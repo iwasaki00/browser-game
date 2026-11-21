@@ -3,22 +3,22 @@ export const TRACE = Object.freeze({
   widths: Object.freeze({ small: 3, medium: 5, large: 8 }),
   strengths: Object.freeze({ weak: .3, standard: .7, strong: 1 }),
   profiles: Object.freeze({
-    weak: Object.freeze({ steps: 1, halo: 0, ring: 2, passes: 1, work: 60000 }),
-    standard: Object.freeze({ steps: 3, halo: 1, ring: 3, passes: 2, work: 120000 }),
-    strong: Object.freeze({ steps: 5, halo: 2, ring: 4, passes: 3, work: 180000 })
+    weak: Object.freeze({ steps: 2, halo: 0, ring: 2, passes: 1, reach: 110, work: 120000 }),
+    standard: Object.freeze({ steps: 5, halo: 1, ring: 3, passes: 1, reach: 150, work: 240000 }),
+    strong: Object.freeze({ steps: 9, halo: 2, ring: 4, passes: 1, reach: 190, work: 360000 })
   }),
-  chainRadius: 4, chainNodes: 40, maxSamples: 768, maxWork: 180000, resolutionMobilityExponent: .5
+  maxSamples: 768, maxWork: 360000, resolutionMobilityExponent: .5, speedReference: 1.5
 });
 export const traceRadius = (width, size = 'medium') => (TRACE.widths[size] ?? TRACE.widths.medium) * width / 180;
 const hash = value => { value = Math.imul(value ^ value >>> 16, 0x45d9f3b); return (value ^ value >>> 16) >>> 0; };
 
 function buffers(e) {
   if (e.traceWork?.moves.length === e.count && e.traceWork.dirty?.length === e.grid.length) return e.traceWork;
-  return e.traceWork = { moves: new Uint8Array(e.count), seen: new Uint32Array(e.grid.length),
+  return e.traceWork = { moves: new Uint8Array(e.count), transported: new Uint8Array(e.count), mixed: new Uint8Array(e.count),
+    directionX: new Int8Array(e.count), directionY: new Int8Array(e.count),
     touched: new Uint8Array(e.count),
     dirty: new Uint8Array(e.grid.length),
-    queue: new Int32Array(128), parent: new Int16Array(128), depth: new Uint8Array(128),
-    cells: new Int32Array(32), ids: new Int32Array(32), stamp: 0 };
+    cells: new Int32Array(32), ids: new Int32Array(32) };
 }
 
 function commit(e, id, cell, work) {
@@ -34,40 +34,29 @@ function commit(e, id, cell, work) {
 // Display-only grain variation, only where trace has actually moved a grain.
 export const traceShade = (e, id) => e.traceWork?.touched[id] ? .98 + (hash(id + 1) % 5) * .01 : 1;
 
-// Vacancy propagation moves every involved ID by exactly one cardinal cell.
-function push(e, start, sx, sy, cx, cy, reach, radius, budget, work, stats) {
-  const limit = Math.min(128, Math.ceil(TRACE.chainNodes * e.width / 180));
-  let head = 0, tail = 1, end = -1;
-  work.queue[0] = start; work.parent[0] = -1; work.depth[0] = 0;
-  if (++work.stamp === 0xffffffff) { work.seen.fill(0); work.stamp = 1; }
-  work.seen[start] = work.stamp;
-  while (head < tail && stats.work < stats.limit) {
-    const index = head++, cell = work.queue[index], x = cell % e.width, y = Math.floor(cell / e.width);
-    if (work.depth[index] >= reach) continue;
-    for (let n = 0; n < 4 && stats.work < stats.limit; n++) {
-      stats.work++;
-      const dx = n === 0 ? sx : n === 1 ? -sy : n === 2 ? sy : -sx;
-      const dy = n === 0 ? sy : n === 1 ? sx : n === 2 ? -sx : -sy;
-      const nx = x + dx, ny = y + dy, next = ny * e.width + nx;
-      if (nx < 0 || nx >= e.width || ny < 0 || ny >= e.height || e.walls[next] ||
-          (nx - cx) ** 2 + (ny - cy) ** 2 > radius ** 2 || work.seen[next] === work.stamp) continue;
-      const id = e.grid[next] - 1;
-      if (id >= 0 && work.moves[id] >= budget) continue;
-      if (tail >= limit) break;
-      work.seen[next] = work.stamp; work.queue[tail] = next;
-      work.parent[tail] = index; work.depth[tail] = work.depth[index] + 1;
-      if (id < 0) { end = tail; break; }
-      tail++;
-    }
-    if (end >= 0) break;
+// A bounded directional pressure lane, not a teleport or an ID exchange.
+// First validate the entire cardinal path. Then propagate its vacancy backwards:
+// every ID advances one cell; only the empty cell travels the full lane length.
+function push(e, start, sx, sy, reach, budget, work, stats) {
+  const x = start % e.width, y = Math.floor(start / e.width);
+  let length = 0;
+  for (let n = 0; n < reach && stats.work < stats.limit; n++) {
+    stats.work++;
+    const nx = x + sx * n, ny = y + sy * n, cell = ny * e.width + nx;
+    if (nx < 0 || nx >= e.width || ny < 0 || ny >= e.height || e.walls[cell]) return false;
+    const id = e.grid[cell] - 1;
+    if (id < 0) { length = n; break; }
+    // Do not push a grain back along a direction it already travelled this input.
+    if (work.moves[id] >= budget || work.directionX[id] * sx + work.directionY[id] * sy < 0) return false;
   }
-  if (end < 0) return false;
-  stats.maxChainLength = Math.max(stats.maxChainLength, work.depth[end]);
-  while (work.parent[end] >= 0) {
-    const fromIndex = work.parent[end], from = work.queue[fromIndex], to = work.queue[end];
+  if (!length || stats.work + length > stats.limit) return false;
+  stats.maxChainLength = Math.max(stats.maxChainLength, length);
+  for (let n = length - 1; n >= 0; n--) {
+    const from = (y + sy * n) * e.width + x + sx * n, to = from + sy * e.width + sx;
     const id = e.grid[from] - 1;
-    e.grid[to] = id + 1; e.grid[from] = 0; commit(e, id, to, work); stats.moves++;
-    end = fromIndex;
+    e.grid[to] = id + 1; e.grid[from] = 0; commit(e, id, to, work);
+    work.transported[id] = 1; work.directionX[id] = sx; work.directionY[id] = sy;
+    stats.moves++; stats.work++;
   }
   return true;
 }
@@ -94,26 +83,9 @@ function shear(e, x, y, sx, sy, turn, cx, cy, radius, budget, work, stats, ringL
   }
   for (let n = 0; n < count; n++) {
     const to = work.cells[(n + 1) % count], id = work.ids[n];
-    e.grid[to] = id + 1; commit(e, id, to, work);
+    e.grid[to] = id + 1; commit(e, id, to, work); work.mixed[id] = 1;
   }
   stats.moves += count; stats.mixMoves += count; stats.cycles++; return true;
-}
-
-// Dense patches must not spend their whole input budget on fruitless BFS.
-// Probe a bounded lane and adjacent vacancies before choosing push or mixing.
-function vacancyNearby(e, x, y, sx, sy, reach, work, stats) {
-  for (let direction = 0; direction < 4 && stats.work < stats.limit; direction++) {
-    const dx = direction === 0 ? sx : direction === 1 ? -sy : direction === 2 ? sy : -sx;
-    const dy = direction === 0 ? sy : direction === 1 ? sx : direction === 2 ? -sx : -sy;
-    const distanceLimit = direction === 0 ? reach : 1;
-    for (let distance = 1; distance <= distanceLimit && stats.work < stats.limit; distance++) {
-      stats.work++;
-      const nx = x + dx * distance, ny = y + dy * distance, cell = ny * e.width + nx;
-      if (nx < 0 || nx >= e.width || ny < 0 || ny >= e.height || e.walls[cell]) break;
-      if (!e.grid[cell]) return true;
-    }
-  }
-  return false;
 }
 
 export function naturalTrace(e, ax, ay, bx, by, radius, elapsedMs = 50, strength = 'standard') {
@@ -121,17 +93,17 @@ export function naturalTrace(e, ax, ay, bx, by, radius, elapsedMs = 50, strength
   const length = Math.hypot(bx - ax, by - ay);
   if (length < .1) return 0;
   const scale = e.width / 180, ux = (bx - ax) / length, uy = (by - ay) / length;
-  const speed = Math.min(1, length / scale / Math.max(8, elapsedMs) / 1.5);
+  const speed = Math.min(1, length / scale / Math.max(8, elapsedMs) / TRACE.speedReference);
   const force = TRACE.strengths[strength] ?? TRACE.strengths.standard;
   const profile = TRACE.profiles[strength] ?? TRACE.profiles.standard;
   const steps = Math.min(TRACE.maxSamples, Math.max(1, Math.ceil(length / scale)));
   const influence = radius + profile.halo * scale;
-  const reach = Math.max(1, Math.ceil((TRACE.chainRadius + profile.halo) * scale));
+  const reach = Math.max(1, Math.ceil(profile.reach * scale));
   const resolutionGain = Math.max(1, scale) ** TRACE.resolutionMobilityExponent;
   const budget = Math.max(1, Math.ceil(resolutionGain * scale * (profile.steps + (speed > .6 ? (strength === 'weak' ? 1 : 2) : 0))));
-  const work = buffers(e); work.moves.fill(0);
+  const work = buffers(e); work.moves.fill(0); work.directionX.fill(0); work.directionY.fill(0);
   const stats = e.lastTraceStats = { work: 0, moves: 0, cycles: 0, mixMoves: 0, pushes: 0, chainMoves: 0, maxChainLength: 0,
-    samples: steps + 1, budget, reach, influenceRadius: influence, workLimit: profile.work, limit: 0 };
+    samples: steps + 1, budget, reach, influenceRadius: reach + radius, brushRadius: influence, workLimit: profile.work, limit: 0 };
   const serial = e.traceSerial = (e.traceSerial || 0) + 1;
   // Interpolated dabs have fixed screen-space spacing, independent of event rate.
   for (let sample = 0; sample <= steps && stats.work < profile.work; sample++) {
@@ -151,12 +123,11 @@ export function naturalTrace(e, ax, ay, bx, by, radius, elapsedMs = 50, strength
       const jitter = ((noise >>> 16) / 65535 - .5) * (.15 + speed * .3);
       const fx = -uy * side + ux * (.15 + speed * .4) + jitter;
       const fy = ux * side + uy * (.15 + speed * .4) - jitter;
-      const forward = (noise >>> 24) / 256 < .06 + speed * .22;
+      const forward = (noise >>> 24) / 256 < .08 + speed * .65;
       const tx = forward ? ux : fx, ty = forward ? uy : fy;
       const sx = Math.abs(tx) >= Math.abs(ty) ? Math.sign(tx) : 0, sy = sx ? 0 : Math.sign(ty);
       const before = stats.moves;
-      const pushed = vacancyNearby(e, x, y, sx, sy, reach, work, stats) &&
-        push(e, cell, sx, sy, cx, cy, reach, influence, budget, work, stats);
+      const pushed = push(e, cell, sx, sy, reach, budget, work, stats);
       if (pushed) {
         stats.pushes++; stats.chainMoves += stats.moves - before;
       } else {

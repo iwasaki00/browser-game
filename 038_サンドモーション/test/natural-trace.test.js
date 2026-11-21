@@ -35,7 +35,8 @@ for (const [w, h] of [[180, 300], [270, 450]]) {
     assert.ok(moved(e) > 0); invariant(e, colors, count);
     assert.ok(e.lastTraceStats.work <= TRACE.maxWork);
     for (let id = 0; id < count; id++) {
-      const outside = Math.abs(e.originY[id] - h * .45) > traceRadius(w) + scale || e.originX[id] < w * .3 - traceRadius(w) - scale || e.originX[id] > w * .7 + traceRadius(w) + scale;
+      const scope = e.lastTraceStats.influenceRadius;
+      const outside = Math.hypot(e.originX[id] - Math.max(w*.3,Math.min(w*.7,e.originX[id])), e.originY[id] - h*.45) > scope;
       if (outside) { assert.equal(e.x[id], e.originX[id]); assert.equal(e.y[id], e.originY[id]); }
       assert.ok(traceShade(e, id) >= .98 && traceShade(e, id) <= 1.02);
       if (outside) assert.equal(traceShade(e, id), 1);

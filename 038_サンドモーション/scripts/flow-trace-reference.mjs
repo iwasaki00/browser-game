@@ -2,8 +2,7 @@
 import fs from 'node:fs';
 import os from 'node:os';
 import assert from 'node:assert/strict';
-import { PathEngine } from '../src/paths.js';
-import { TRACE, traceRadius } from '../src/trace.js';
+import { TraceV064Engine as PathEngine, TRACE, traceRadius } from './fixtures/trace-v0.6.4.mjs';
 import { TraceV063Engine } from './fixtures/trace-v0.6.3.mjs';
 import { naturalFixture, naturalRaster, referenceSheet } from '../test/natural-reference.js';
 import { png } from './reference-raster.mjs';

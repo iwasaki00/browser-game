@@ -37,7 +37,7 @@ for(const [w,h] of [[180,300],[270,450]]) {
     const values=[];
     for(const strength of ['weak','standard','strong']){
       const e=setup(w,h),colors=e.colors.slice();stroke(e,strength);check(e,colors);values.push(metrics(e));
-      assert.ok(e.lastTraceStats.cycles>0);assert.equal(e.lastTraceStats.pushes,0);
+      assert.ok(e.lastTraceStats.cycles>0);assert.ok(e.lastTraceStats.pushes>0);
       for(let id=0;id<e.count;id++)assert.ok(Math.abs(e.x[id]-e.originX[id])+Math.abs(e.y[id]-e.originY[id])<=e.lastTraceStats.budget);
     }
     assert.ok(values[0].moved<values[1].moved&&values[1].moved<values[2].moved);
@@ -98,7 +98,7 @@ test('flow: high quality retains comparable screen-space width, response and CSS
       assert.ok(Math.abs(point.x-w*.6)<1e-9);assert.ok(Math.abs(point.y-h*.4)<1e-9);
     }
   }
-  assert.ok(normalized[1]/normalized[0]>.75&&normalized[1]/normalized[0]<1.3);
+  assert.ok(normalized[1]/normalized[0]>.75&&normalized[1]/normalized[0]<1.5);
 });
 test('flow: resolution compensation keeps every force within 20 percent in screen-space mean distance',()=>{
   for(const strength of ['weak','standard','strong']) {

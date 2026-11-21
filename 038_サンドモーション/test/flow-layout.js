@@ -23,7 +23,7 @@ run.addEventListener('click',async()=>{
       get('settings-open').click();get('settings-panel').querySelector('.panel-body').scrollTop=10000;await tick();hit('settings-close');get('settings-close').click();
       results.push({width,height,app:{width:a.width,height:a.height,left:a.left},canvas:{cssWidth:c.width,cssHeight:c.height,left:c.left,gridWidth:get('sand').width,gridHeight:get('sand').height},visualViewport:{width:win.visualViewport?.width,scale:win.visualViewport?.scale,offsetLeft:win.visualViewport?.offsetLeft},scrollWidth:doc.documentElement.scrollWidth,quickSettingsVisible:true,statePreserved:true});
     }
-    out.textContent=JSON.stringify({version:'0.6.4',userAgent:navigator.userAgent,results},null,2);
+    out.textContent=JSON.stringify({version:'0.6.5',userAgent:navigator.userAgent,results},null,2);
   }catch(error){out.textContent='FAILED: '+error.stack+'\n'+JSON.stringify(results);}
   finally{run.disabled=false;}
 });

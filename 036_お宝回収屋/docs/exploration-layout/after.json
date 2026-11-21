@@ -38,28 +38,28 @@
     "field": "B",
     "mode": "focus",
     "canvas": {
-      "x": 9.90625,
-      "y": 115,
-      "width": 300.171875,
-      "height": 271
+      "x": 2.203125,
+      "y": 119.40625,
+      "width": 283.5625,
+      "height": 256
     },
     "fieldBox": {
       "x": 0,
-      "y": 70,
+      "y": 74.40625,
       "width": 320,
-      "height": 349
+      "height": 340.1875
     },
     "viewport": {
       "x": 1,
-      "y": 115,
+      "y": 119.40625,
       "width": 318,
-      "height": 271
+      "height": 262.1875
     },
-    "canvasHeightPercent": 47.7112676056338,
-    "canvasAreaPercent": 44.75493954940581,
-    "fieldHeightPercent": 61.443661971830984,
-    "scaleX": 0.8338107638888889,
-    "scaleY": 0.8338461538461538,
+    "canvasHeightPercent": 45.07042253521127,
+    "canvasAreaPercent": 39.93838028169014,
+    "fieldHeightPercent": 59.89216549295775,
+    "scaleX": 0.7876736111111111,
+    "scaleY": 0.7876923076923077,
     "documentHeight": 568,
     "screenHeight": 568
   },
@@ -102,28 +102,28 @@
     "field": "R-rope",
     "mode": "focus",
     "canvas": {
-      "x": 9.90625,
-      "y": 115,
-      "width": 300.171875,
-      "height": 271
+      "x": 2.203125,
+      "y": 119.40625,
+      "width": 283.5625,
+      "height": 256
     },
     "fieldBox": {
       "x": 0,
-      "y": 70,
+      "y": 74.40625,
       "width": 320,
-      "height": 349
+      "height": 340.1875
     },
     "viewport": {
       "x": 1,
-      "y": 115,
+      "y": 119.40625,
       "width": 318,
-      "height": 271
+      "height": 262.1875
     },
-    "canvasHeightPercent": 47.7112676056338,
-    "canvasAreaPercent": 44.75493954940581,
-    "fieldHeightPercent": 61.443661971830984,
-    "scaleX": 0.8338107638888889,
-    "scaleY": 0.8338461538461538,
+    "canvasHeightPercent": 45.07042253521127,
+    "canvasAreaPercent": 39.93838028169014,
+    "fieldHeightPercent": 59.89216549295775,
+    "scaleX": 0.7876736111111111,
+    "scaleY": 0.7876923076923077,
     "documentHeight": 568,
     "screenHeight": 568
   },
@@ -230,28 +230,28 @@
     "field": "B",
     "mode": "focus",
     "canvas": {
-      "x": 9.90625,
-      "y": 115,
-      "width": 300.171875,
-      "height": 271
+      "x": 28.234375,
+      "y": 119.40625,
+      "width": 231.5,
+      "height": 209
     },
     "fieldBox": {
       "x": 0,
-      "y": 70,
+      "y": 74.40625,
       "width": 320,
-      "height": 349
+      "height": 340.1875
     },
     "viewport": {
       "x": 1,
-      "y": 115,
+      "y": 119.40625,
       "width": 318,
-      "height": 271
+      "height": 262.1875
     },
-    "canvasHeightPercent": 47.7112676056338,
-    "canvasAreaPercent": 44.75493954940581,
-    "fieldHeightPercent": 61.443661971830984,
-    "scaleX": 0.8338107638888889,
-    "scaleY": 0.8338461538461538,
+    "canvasHeightPercent": 36.79577464788733,
+    "canvasAreaPercent": 26.619443221830984,
+    "fieldHeightPercent": 59.89216549295775,
+    "scaleX": 0.6430555555555556,
+    "scaleY": 0.6430769230769231,
     "documentHeight": 568,
     "screenHeight": 568
   },
@@ -422,28 +422,28 @@
     "field": "B",
     "mode": "focus",
     "canvas": {
-      "x": 1,
-      "y": 211.359375,
-      "width": 388,
-      "height": 350.265625
+      "x": 1.203125,
+      "y": 225.8125,
+      "width": 355.5625,
+      "height": 321
     },
     "fieldBox": {
       "x": 0,
-      "y": 72,
+      "y": 180.8125,
       "width": 390,
-      "height": 621
+      "height": 403.375
     },
     "viewport": {
       "x": 1,
-      "y": 117,
+      "y": 225.8125,
       "width": 388,
-      "height": 539
+      "height": 321.375
     },
-    "canvasHeightPercent": 41.500666469194314,
-    "canvasAreaPercent": 41.28784253858306,
-    "fieldHeightPercent": 73.5781990521327,
-    "scaleX": 1.0777777777777777,
-    "scaleY": 1.0777403846153846,
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276,
+    "fieldHeightPercent": 47.79324644549763,
+    "scaleX": 0.9876736111111111,
+    "scaleY": 0.9876923076923076,
     "documentHeight": 844,
     "screenHeight": 844
   },
@@ -486,28 +486,28 @@
     "field": "R-rope",
     "mode": "focus",
     "canvas": {
-      "x": 1.203125,
-      "y": 117,
-      "width": 355.5625,
-      "height": 321
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350
     },
     "fieldBox": {
       "x": 0,
-      "y": 72,
+      "y": 166.375,
       "width": 390,
-      "height": 621
+      "height": 432.265625
     },
     "viewport": {
       "x": 1,
-      "y": 117,
+      "y": 211.375,
       "width": 388,
-      "height": 539
+      "height": 350.265625
     },
-    "canvasHeightPercent": 38.03317535545024,
-    "canvasAreaPercent": 34.67479721108276,
-    "fieldHeightPercent": 73.5781990521327,
-    "scaleX": 0.9876736111111111,
-    "scaleY": 0.9876923076923076,
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482,
+    "fieldHeightPercent": 51.21630627962085,
+    "scaleX": 1.0769097222222221,
+    "scaleY": 1.0769230769230769,
     "documentHeight": 844,
     "screenHeight": 844
   },
@@ -550,28 +550,28 @@
     "field": "G-gather",
     "mode": "focus",
     "canvas": {
-      "x": 1,
-      "y": 211.359375,
-      "width": 388,
-      "height": 350.265625
+      "x": 1.203125,
+      "y": 225.8125,
+      "width": 355.5625,
+      "height": 321
     },
     "fieldBox": {
       "x": 0,
-      "y": 72,
+      "y": 180.8125,
       "width": 390,
-      "height": 621
+      "height": 403.375
     },
     "viewport": {
       "x": 1,
-      "y": 117,
+      "y": 225.8125,
       "width": 388,
-      "height": 539
+      "height": 321.375
     },
-    "canvasHeightPercent": 41.500666469194314,
-    "canvasAreaPercent": 41.28784253858306,
-    "fieldHeightPercent": 73.5781990521327,
-    "scaleX": 1.0777777777777777,
-    "scaleY": 1.0777403846153846,
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276,
+    "fieldHeightPercent": 47.79324644549763,
+    "scaleX": 0.9876736111111111,
+    "scaleY": 0.9876923076923076,
     "documentHeight": 844,
     "screenHeight": 844
   },
@@ -614,28 +614,28 @@
     "field": "B",
     "mode": "focus",
     "canvas": {
-      "x": 1,
-      "y": 211.359375,
-      "width": 388,
-      "height": 350.265625
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350
     },
     "fieldBox": {
       "x": 0,
-      "y": 72,
+      "y": 166.375,
       "width": 390,
-      "height": 621
+      "height": 432.265625
     },
     "viewport": {
       "x": 1,
-      "y": 117,
+      "y": 211.375,
       "width": 388,
-      "height": 539
+      "height": 350.265625
     },
-    "canvasHeightPercent": 41.500666469194314,
-    "canvasAreaPercent": 41.28784253858306,
-    "fieldHeightPercent": 73.5781990521327,
-    "scaleX": 1.0777777777777777,
-    "scaleY": 1.0777403846153846,
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482,
+    "fieldHeightPercent": 51.21630627962085,
+    "scaleX": 1.0769097222222221,
+    "scaleY": 1.0769230769230769,
     "documentHeight": 844,
     "screenHeight": 844
   },
@@ -678,28 +678,28 @@
     "field": "R-rope",
     "mode": "focus",
     "canvas": {
-      "x": 1,
-      "y": 211.359375,
-      "width": 388,
-      "height": 350.265625
+      "x": 1.203125,
+      "y": 225.8125,
+      "width": 355.5625,
+      "height": 321
     },
     "fieldBox": {
       "x": 0,
-      "y": 72,
+      "y": 180.8125,
       "width": 390,
-      "height": 621
+      "height": 403.375
     },
     "viewport": {
       "x": 1,
-      "y": 117,
+      "y": 225.8125,
       "width": 388,
-      "height": 539
+      "height": 321.375
     },
-    "canvasHeightPercent": 41.500666469194314,
-    "canvasAreaPercent": 41.28784253858306,
-    "fieldHeightPercent": 73.5781990521327,
-    "scaleX": 1.0777777777777777,
-    "scaleY": 1.0777403846153846,
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276,
+    "fieldHeightPercent": 47.79324644549763,
+    "scaleX": 0.9876736111111111,
+    "scaleY": 0.9876923076923076,
     "documentHeight": 844,
     "screenHeight": 844
   },
@@ -743,25 +743,25 @@
     "mode": "focus",
     "canvas": {
       "x": 1.203125,
-      "y": 117,
+      "y": 225.8125,
       "width": 355.5625,
       "height": 321
     },
     "fieldBox": {
       "x": 0,
-      "y": 72,
+      "y": 180.8125,
       "width": 390,
-      "height": 621
+      "height": 403.375
     },
     "viewport": {
       "x": 1,
-      "y": 117,
+      "y": 225.8125,
       "width": 388,
-      "height": 539
+      "height": 321.375
     },
     "canvasHeightPercent": 38.03317535545024,
     "canvasAreaPercent": 34.67479721108276,
-    "fieldHeightPercent": 73.5781990521327,
+    "fieldHeightPercent": 47.79324644549763,
     "scaleX": 0.9876736111111111,
     "scaleY": 0.9876923076923076,
     "documentHeight": 844,

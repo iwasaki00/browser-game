@@ -27,6 +27,7 @@ export class PathEngine extends SandEngine {
     this.tracing = false; this.traceSerial = 0;
     this.traceWork?.touched.fill(0);
     this.traceWork?.dirty?.fill(0);
+    this.traceWork?.transported?.fill(0); this.traceWork?.mixed?.fill(0);
     this.removedOnReset = 0;
     for (let id = 0; this.wallCount && id < this.count; id++) {
       const cell = this.originY[id] * this.width + this.originX[id];

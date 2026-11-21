@@ -1,11 +1,12 @@
 import { PathEngine } from '../src/paths.js';
-import { TraceV063Engine } from '../scripts/fixtures/trace-v0.6.3.mjs';
-import { naturalFixture, naturalRaster, referenceStroke, referenceMetrics, referenceSheet } from './natural-reference.js';
+import { TraceV064Engine } from '../scripts/fixtures/trace-v0.6.4.mjs';
+import { freeStroke, freeMetrics } from './free-reference.js';
+import { naturalFixture, naturalRaster, referenceSheet } from './natural-reference.js';
 const $ = id => document.getElementById(id), wait = ms => new Promise(resolve => setTimeout(resolve, ms));
 const assert = (value, why) => { if (!value) throw new Error(why); };
 $('run').addEventListener('click', async () => {
   $('run').disabled = true;
-  const report = { version: '0.6.4', userAgent: navigator.userAgent,
+  const report = { version: '0.6.5', userAgent: navigator.userAgent,
     environment: 'Real Canvas and app iframe, synthetic PointerEvents with capture adapter; no Safari/iPhone claim',
     references: [], app: [], layouts: [] }, images = {};
   const win = $('app').contentWindow, doc = $('app').contentDocument, get = id => doc.getElementById(id), canvas = get('sand');
@@ -15,7 +16,7 @@ $('run').addEventListener('click', async () => {
   const choose = name => { get('tools-open').click(); get('tool-' + name).click(); };
   const stroke = () => {
     const rect = canvas.getBoundingClientRect(), start = win.performance.now();
-    for (const [type, x, elapsed] of [['pointerdown',.3,0],['pointermove',.7,800],['pointerup',.7,800]]) {
+    for (const [type, x, elapsed] of [['pointerdown',.3,0],...Array.from({length:24},(_,i)=>['pointermove',.3+.4*(i+1)/24,800*(i+1)/24]),['pointerup',.7,800]]) {
       const event = new win.PointerEvent(type, { bubbles:true, cancelable:true, pointerId:43, pointerType:'touch',button:0,
         clientX:rect.left+rect.width*x,clientY:rect.top+rect.height*.4 });
       Object.defineProperty(event,'timeStamp',{value:start+elapsed}); canvas.dispatchEvent(event);
@@ -29,16 +30,16 @@ $('run').addEventListener('click', async () => {
     for (const [quality,w,h] of [['standard',180,300],['high',270,450]]) {
       $('status').textContent = quality + '：比較描画';
       for (const previous of [true,false]) {
-        const engine = naturalFixture(previous ? TraceV063Engine : PathEngine,w,h), frames=[naturalRaster(engine)], samples=[{stroke:0,...referenceMetrics(engine,undefined,previous?4:6)}], times=[];
+        const engine = naturalFixture(previous ? TraceV064Engine : PathEngine,w,h), frames=[naturalRaster(engine)], samples=[{stroke:0,...freeMetrics(engine)}], times=[];
         engine.beginTrace();
         for(let i=1;i<=30;i++) {
-          const start=performance.now(); engine.traceSegment(w*.3,h*.45,w*.7,h*.45,(previous?3:5)*w/180,800,'standard'); times.push(performance.now()-start); engine.assertIntegrity();
-          if([1,10,30].includes(i)){frames.push(naturalRaster(engine));samples.push({stroke:i,...referenceMetrics(engine,undefined,previous?4:6)});}
+          const start=performance.now(); freeStroke(engine); times.push(performance.now()-start); engine.assertIntegrity();
+          if([1,5,30].includes(i)){frames.push(naturalRaster(engine));samples.push({stroke:i,...referenceMetrics(engine,undefined,previous?4:6)});}
         }
         const c=document.createElement('canvas');c.width=w*4;c.height=h;c.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(referenceSheet(w,h,frames)),w*4,h),0,0);
-        const label=document.createElement('p');label.textContent=quality+(previous?' v0.6.3':' v0.6.4')+'：初期／1回／10回／30回';$('comparisons').append(label,c);
+        const label=document.createElement('p');label.textContent=quality+(previous?' v0.6.4':' v0.6.5')+'：初期／1回／5回／30回';$('comparisons').append(label,c);
         images[`browser-${quality}-${previous?'before':'after'}`]=c.toDataURL();times.sort((a,b)=>a-b);
-        report.references.push({quality,version:previous?'0.6.3':'0.6.4',cpuMedianMs:times[15],cpuP95Ms:times[28],samples});
+        report.references.push({quality,version:previous?'0.6.4':'0.6.5',cpuMedianMs:times[15],cpuP95Ms:times[28],samples});
       }
       $('status').textContent=quality+'：実アプリ入力';
       choose('sand');get('quality').value=quality;get('quality').dispatchEvent(new win.Event('change'));
@@ -53,7 +54,7 @@ $('run').addEventListener('click', async () => {
       const start=performance.now();
       for(let i=1;i<=30;i++) {
         stroke();assert(visible()===count,'実Canvasの可視粒子減少');
-        if([1,10,30].includes(i)){samples.push({stroke:i,total:count,visible:visible()});images[`browser-app-${quality}-${i}`]=canvas.toDataURL();}
+        if([1,5,30].includes(i)){samples.push({stroke:i,total:count,visible:visible()});images[`browser-app-${quality}-${i}`]=canvas.toDataURL();}
         await new Promise(resolve=>requestAnimationFrame(resolve));
       }
       const elapsedMs=performance.now()-start, still=canvas.toDataURL();await wait(250);assert(canvas.toDataURL()===still,'指離し後に移動');
@@ -74,7 +75,7 @@ $('run').addEventListener('click', async () => {
       report.layouts.push({width,height,buttonsVisible:true,settingsCloseVisible:true,scrollWidth:doc.documentElement.scrollWidth});
     }
     assert(!document.hidden,'前面タブで再実行');
-    const response=await fetch('/__qa/flow-trace',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...report,images})});assert(response.ok,'結果保存失敗');
+    const response=await fetch('/__qa/free-flow',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...report,images})});assert(response.ok,'結果保存失敗');
     $('status').textContent='完了：実ブラウザ検証成功';$('results').textContent=JSON.stringify(report,null,2);
   }catch(error){$('status').textContent='失敗：'+error.message;$('results').textContent=error.stack;}
   finally{captureMethods.forEach((name,i)=>{canvas[name]=originals[i];});$('run').disabled=false;}
