@@ -7,12 +7,16 @@
     "focus": false,
     "kind": "field-input",
     "uniformScale": true,
-    "backing720x650": true,
+    "adaptiveBacking": [
+      720,
+      650
+    ],
     "realTouchDigAndDrag": true,
     "exposureAndRecovery": true,
     "magnetAndRope": true,
     "goldGatherAndGrain": true,
     "quickSlotsAndSelectedTool": true,
+    "workbarReachableWithDrawer": true,
     "layoutActionsStatePure": true
   },
   {
@@ -23,12 +27,16 @@
     "focus": true,
     "kind": "field-input",
     "uniformScale": true,
-    "backing720x650": true,
+    "adaptiveBacking": [
+      720,
+      650
+    ],
     "realTouchDigAndDrag": true,
     "exposureAndRecovery": true,
     "magnetAndRope": true,
     "goldGatherAndGrain": true,
     "quickSlotsAndSelectedTool": true,
+    "workbarReachableWithDrawer": true,
     "layoutActionsStatePure": true
   },
   {
@@ -57,12 +65,16 @@
     "focus": false,
     "kind": "field-input",
     "uniformScale": true,
-    "backing720x650": true,
+    "adaptiveBacking": [
+      720,
+      960
+    ],
     "realTouchDigAndDrag": true,
     "exposureAndRecovery": true,
     "magnetAndRope": true,
     "goldGatherAndGrain": true,
     "quickSlotsAndSelectedTool": true,
+    "workbarReachableWithDrawer": true,
     "layoutActionsStatePure": true
   },
   {
@@ -73,12 +85,16 @@
     "focus": true,
     "kind": "field-input",
     "uniformScale": true,
-    "backing720x650": true,
+    "adaptiveBacking": [
+      720,
+      960
+    ],
     "realTouchDigAndDrag": true,
     "exposureAndRecovery": true,
     "magnetAndRope": true,
     "goldGatherAndGrain": true,
     "quickSlotsAndSelectedTool": true,
+    "workbarReachableWithDrawer": true,
     "layoutActionsStatePure": true
   },
   {
@@ -107,12 +123,16 @@
     "focus": false,
     "kind": "field-input",
     "uniformScale": true,
-    "backing720x650": true,
+    "adaptiveBacking": [
+      720,
+      650
+    ],
     "realTouchDigAndDrag": true,
     "exposureAndRecovery": true,
     "magnetAndRope": true,
     "goldGatherAndGrain": true,
     "quickSlotsAndSelectedTool": true,
+    "workbarReachableWithDrawer": true,
     "layoutActionsStatePure": true
   },
   {
@@ -123,12 +143,16 @@
     "focus": true,
     "kind": "field-input",
     "uniformScale": true,
-    "backing720x650": true,
+    "adaptiveBacking": [
+      720,
+      650
+    ],
     "realTouchDigAndDrag": true,
     "exposureAndRecovery": true,
     "magnetAndRope": true,
     "goldGatherAndGrain": true,
     "quickSlotsAndSelectedTool": true,
+    "workbarReachableWithDrawer": true,
     "layoutActionsStatePure": true
   },
   {

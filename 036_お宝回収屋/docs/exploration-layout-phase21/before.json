@@ -1,0 +1,2642 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "debug": false,
+    "scene": "B",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 4,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 16,
+      "y": 51,
+      "width": 288,
+      "height": 16,
+      "right": 304,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 70,
+      "width": 288,
+      "height": 334,
+      "right": 304,
+      "bottom": 404
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 71,
+      "width": 286,
+      "height": 44,
+      "right": 303,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 17,
+      "y": 115,
+      "width": 286,
+      "height": 256,
+      "right": 303,
+      "bottom": 371
+    },
+    "canvas": {
+      "x": 18.203125,
+      "y": 115,
+      "width": 283.5625,
+      "height": 256,
+      "right": 301.765625,
+      "bottom": 371
+    },
+    "caption": {
+      "x": 17,
+      "y": 371,
+      "width": 286,
+      "height": 32,
+      "right": 303,
+      "bottom": 403
+    },
+    "wash": {
+      "x": 16,
+      "y": 407,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 451
+    },
+    "tools": {
+      "x": 16,
+      "y": 454,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 498
+    },
+    "nav": {
+      "x": 16,
+      "y": 501,
+      "width": 288,
+      "height": 48,
+      "right": 304,
+      "bottom": 549
+    },
+    "footer": {
+      "x": 16,
+      "y": 552,
+      "width": 288,
+      "height": 12,
+      "right": 304,
+      "bottom": 564
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 45.07042253521127,
+    "canvasAreaPercent": 39.93838028169014
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": false,
+    "scene": "B",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 4,
+      "width": 320,
+      "height": 44,
+      "right": 320,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 5,
+      "y": 51,
+      "width": 310,
+      "height": 16,
+      "right": 315,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 70,
+      "width": 320,
+      "height": 349,
+      "right": 320,
+      "bottom": 419
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 71,
+      "width": 318,
+      "height": 44,
+      "right": 319,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 1,
+      "y": 115,
+      "width": 318,
+      "height": 271,
+      "right": 319,
+      "bottom": 386
+    },
+    "canvas": {
+      "x": 9.90625,
+      "y": 115,
+      "width": 300.171875,
+      "height": 271,
+      "right": 310.078125,
+      "bottom": 386
+    },
+    "caption": {
+      "x": 1,
+      "y": 386,
+      "width": 318,
+      "height": 32,
+      "right": 319,
+      "bottom": 418
+    },
+    "wash": {
+      "x": 5,
+      "y": 422,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 466
+    },
+    "tools": {
+      "x": 5,
+      "y": 469,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 513
+    },
+    "nav": {
+      "x": 5,
+      "y": 516,
+      "width": 310,
+      "height": 48,
+      "right": 315,
+      "bottom": 564
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 47.7112676056338,
+    "canvasAreaPercent": 44.75493954940581
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": false,
+    "scene": "R-rope",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 4,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 16,
+      "y": 51,
+      "width": 288,
+      "height": 16,
+      "right": 304,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 70,
+      "width": 288,
+      "height": 334,
+      "right": 304,
+      "bottom": 404
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 71,
+      "width": 286,
+      "height": 44,
+      "right": 303,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 17,
+      "y": 115,
+      "width": 286,
+      "height": 256,
+      "right": 303,
+      "bottom": 371
+    },
+    "canvas": {
+      "x": 18.203125,
+      "y": 115,
+      "width": 283.5625,
+      "height": 256,
+      "right": 301.765625,
+      "bottom": 371
+    },
+    "caption": {
+      "x": 17,
+      "y": 371,
+      "width": 286,
+      "height": 32,
+      "right": 303,
+      "bottom": 403
+    },
+    "wash": {
+      "x": 16,
+      "y": 407,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 451
+    },
+    "tools": {
+      "x": 16,
+      "y": 454,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 498
+    },
+    "nav": {
+      "x": 16,
+      "y": 501,
+      "width": 288,
+      "height": 48,
+      "right": 304,
+      "bottom": 549
+    },
+    "footer": {
+      "x": 16,
+      "y": 552,
+      "width": 288,
+      "height": 12,
+      "right": 304,
+      "bottom": 564
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 45.07042253521127,
+    "canvasAreaPercent": 39.93838028169014
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": false,
+    "scene": "R-rope",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 4,
+      "width": 320,
+      "height": 44,
+      "right": 320,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 5,
+      "y": 51,
+      "width": 310,
+      "height": 16,
+      "right": 315,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 70,
+      "width": 320,
+      "height": 349,
+      "right": 320,
+      "bottom": 419
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 71,
+      "width": 318,
+      "height": 44,
+      "right": 319,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 1,
+      "y": 115,
+      "width": 318,
+      "height": 271,
+      "right": 319,
+      "bottom": 386
+    },
+    "canvas": {
+      "x": 9.90625,
+      "y": 115,
+      "width": 300.171875,
+      "height": 271,
+      "right": 310.078125,
+      "bottom": 386
+    },
+    "caption": {
+      "x": 1,
+      "y": 386,
+      "width": 318,
+      "height": 32,
+      "right": 319,
+      "bottom": 418
+    },
+    "wash": {
+      "x": 5,
+      "y": 422,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 466
+    },
+    "tools": {
+      "x": 5,
+      "y": 469,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 513
+    },
+    "nav": {
+      "x": 5,
+      "y": 516,
+      "width": 310,
+      "height": 48,
+      "right": 315,
+      "bottom": 564
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 47.7112676056338,
+    "canvasAreaPercent": 44.75493954940581
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": false,
+    "scene": "G-gather",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 4,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 16,
+      "y": 51,
+      "width": 288,
+      "height": 16,
+      "right": 304,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 70,
+      "width": 288,
+      "height": 334,
+      "right": 304,
+      "bottom": 404
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 71,
+      "width": 286,
+      "height": 44,
+      "right": 303,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 17,
+      "y": 115,
+      "width": 286,
+      "height": 256,
+      "right": 303,
+      "bottom": 371
+    },
+    "canvas": {
+      "x": 18.203125,
+      "y": 115,
+      "width": 283.5625,
+      "height": 256,
+      "right": 301.765625,
+      "bottom": 371
+    },
+    "caption": {
+      "x": 17,
+      "y": 371,
+      "width": 286,
+      "height": 32,
+      "right": 303,
+      "bottom": 403
+    },
+    "wash": {
+      "x": 16,
+      "y": 407,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 451
+    },
+    "tools": {
+      "x": 16,
+      "y": 454,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 498
+    },
+    "nav": {
+      "x": 16,
+      "y": 501,
+      "width": 288,
+      "height": 48,
+      "right": 304,
+      "bottom": 549
+    },
+    "footer": {
+      "x": 16,
+      "y": 552,
+      "width": 288,
+      "height": 12,
+      "right": 304,
+      "bottom": 564
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 45.07042253521127,
+    "canvasAreaPercent": 39.93838028169014
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": false,
+    "scene": "G-gather",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 4,
+      "width": 320,
+      "height": 44,
+      "right": 320,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 5,
+      "y": 51,
+      "width": 310,
+      "height": 16,
+      "right": 315,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 70,
+      "width": 320,
+      "height": 349,
+      "right": 320,
+      "bottom": 419
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 71,
+      "width": 318,
+      "height": 44,
+      "right": 319,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 1,
+      "y": 115,
+      "width": 318,
+      "height": 271,
+      "right": 319,
+      "bottom": 386
+    },
+    "canvas": {
+      "x": 9.90625,
+      "y": 115,
+      "width": 300.171875,
+      "height": 271,
+      "right": 310.078125,
+      "bottom": 386
+    },
+    "caption": {
+      "x": 1,
+      "y": 386,
+      "width": 318,
+      "height": 32,
+      "right": 319,
+      "bottom": 418
+    },
+    "wash": {
+      "x": 5,
+      "y": 422,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 466
+    },
+    "tools": {
+      "x": 5,
+      "y": 469,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 513
+    },
+    "nav": {
+      "x": 5,
+      "y": 516,
+      "width": 310,
+      "height": 48,
+      "right": 315,
+      "bottom": 564
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 47.7112676056338,
+    "canvasAreaPercent": 44.75493954940581
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": true,
+    "scene": "B",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 51,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 95
+    },
+    "energy": {
+      "x": 16,
+      "y": 98,
+      "width": 288,
+      "height": 16,
+      "right": 304,
+      "bottom": 114
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 117,
+      "width": 288,
+      "height": 287,
+      "right": 304,
+      "bottom": 404
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 118,
+      "width": 286,
+      "height": 44,
+      "right": 303,
+      "bottom": 162
+    },
+    "viewport": {
+      "x": 17,
+      "y": 162,
+      "width": 286,
+      "height": 209,
+      "right": 303,
+      "bottom": 371
+    },
+    "canvas": {
+      "x": 44.234375,
+      "y": 162,
+      "width": 231.5,
+      "height": 209,
+      "right": 275.734375,
+      "bottom": 371
+    },
+    "caption": {
+      "x": 17,
+      "y": 371,
+      "width": 286,
+      "height": 32,
+      "right": 303,
+      "bottom": 403
+    },
+    "wash": {
+      "x": 16,
+      "y": 407,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 451
+    },
+    "tools": {
+      "x": 16,
+      "y": 454,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 498
+    },
+    "nav": {
+      "x": 16,
+      "y": 501,
+      "width": 288,
+      "height": 48,
+      "right": 304,
+      "bottom": 549
+    },
+    "footer": {
+      "x": 16,
+      "y": 552,
+      "width": 288,
+      "height": 12,
+      "right": 304,
+      "bottom": 564
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 36.79577464788733,
+    "canvasAreaPercent": 26.619443221830984
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": true,
+    "scene": "B",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 4,
+      "width": 320,
+      "height": 44,
+      "right": 320,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 5,
+      "y": 51,
+      "width": 310,
+      "height": 16,
+      "right": 315,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 70,
+      "width": 320,
+      "height": 349,
+      "right": 320,
+      "bottom": 419
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 71,
+      "width": 318,
+      "height": 44,
+      "right": 319,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 1,
+      "y": 115,
+      "width": 318,
+      "height": 271,
+      "right": 319,
+      "bottom": 386
+    },
+    "canvas": {
+      "x": 9.90625,
+      "y": 115,
+      "width": 300.171875,
+      "height": 271,
+      "right": 310.078125,
+      "bottom": 386
+    },
+    "caption": {
+      "x": 1,
+      "y": 386,
+      "width": 318,
+      "height": 32,
+      "right": 319,
+      "bottom": 418
+    },
+    "wash": {
+      "x": 5,
+      "y": 422,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 466
+    },
+    "tools": {
+      "x": 5,
+      "y": 469,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 513
+    },
+    "nav": {
+      "x": 5,
+      "y": 516,
+      "width": 310,
+      "height": 48,
+      "right": 315,
+      "bottom": 564
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 47.7112676056338,
+    "canvasAreaPercent": 44.75493954940581
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": true,
+    "scene": "R-rope",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 51,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 95
+    },
+    "energy": {
+      "x": 16,
+      "y": 98,
+      "width": 288,
+      "height": 16,
+      "right": 304,
+      "bottom": 114
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 117,
+      "width": 288,
+      "height": 287,
+      "right": 304,
+      "bottom": 404
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 118,
+      "width": 286,
+      "height": 44,
+      "right": 303,
+      "bottom": 162
+    },
+    "viewport": {
+      "x": 17,
+      "y": 162,
+      "width": 286,
+      "height": 209,
+      "right": 303,
+      "bottom": 371
+    },
+    "canvas": {
+      "x": 44.234375,
+      "y": 162,
+      "width": 231.5,
+      "height": 209,
+      "right": 275.734375,
+      "bottom": 371
+    },
+    "caption": {
+      "x": 17,
+      "y": 371,
+      "width": 286,
+      "height": 32,
+      "right": 303,
+      "bottom": 403
+    },
+    "wash": {
+      "x": 16,
+      "y": 407,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 451
+    },
+    "tools": {
+      "x": 16,
+      "y": 454,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 498
+    },
+    "nav": {
+      "x": 16,
+      "y": 501,
+      "width": 288,
+      "height": 48,
+      "right": 304,
+      "bottom": 549
+    },
+    "footer": {
+      "x": 16,
+      "y": 552,
+      "width": 288,
+      "height": 12,
+      "right": 304,
+      "bottom": 564
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 36.79577464788733,
+    "canvasAreaPercent": 26.619443221830984
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": true,
+    "scene": "R-rope",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 4,
+      "width": 320,
+      "height": 44,
+      "right": 320,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 5,
+      "y": 51,
+      "width": 310,
+      "height": 16,
+      "right": 315,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 70,
+      "width": 320,
+      "height": 349,
+      "right": 320,
+      "bottom": 419
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 71,
+      "width": 318,
+      "height": 44,
+      "right": 319,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 1,
+      "y": 115,
+      "width": 318,
+      "height": 271,
+      "right": 319,
+      "bottom": 386
+    },
+    "canvas": {
+      "x": 9.90625,
+      "y": 115,
+      "width": 300.171875,
+      "height": 271,
+      "right": 310.078125,
+      "bottom": 386
+    },
+    "caption": {
+      "x": 1,
+      "y": 386,
+      "width": 318,
+      "height": 32,
+      "right": 319,
+      "bottom": 418
+    },
+    "wash": {
+      "x": 5,
+      "y": 422,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 466
+    },
+    "tools": {
+      "x": 5,
+      "y": 469,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 513
+    },
+    "nav": {
+      "x": 5,
+      "y": 516,
+      "width": 310,
+      "height": 48,
+      "right": 315,
+      "bottom": 564
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 47.7112676056338,
+    "canvasAreaPercent": 44.75493954940581
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": true,
+    "scene": "G-gather",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 51,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 95
+    },
+    "energy": {
+      "x": 16,
+      "y": 98,
+      "width": 288,
+      "height": 16,
+      "right": 304,
+      "bottom": 114
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 117,
+      "width": 288,
+      "height": 287,
+      "right": 304,
+      "bottom": 404
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 118,
+      "width": 286,
+      "height": 44,
+      "right": 303,
+      "bottom": 162
+    },
+    "viewport": {
+      "x": 17,
+      "y": 162,
+      "width": 286,
+      "height": 209,
+      "right": 303,
+      "bottom": 371
+    },
+    "canvas": {
+      "x": 44.234375,
+      "y": 162,
+      "width": 231.5,
+      "height": 209,
+      "right": 275.734375,
+      "bottom": 371
+    },
+    "caption": {
+      "x": 17,
+      "y": 371,
+      "width": 286,
+      "height": 32,
+      "right": 303,
+      "bottom": 403
+    },
+    "wash": {
+      "x": 16,
+      "y": 407,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 451
+    },
+    "tools": {
+      "x": 16,
+      "y": 454,
+      "width": 288,
+      "height": 44,
+      "right": 304,
+      "bottom": 498
+    },
+    "nav": {
+      "x": 16,
+      "y": 501,
+      "width": 288,
+      "height": 48,
+      "right": 304,
+      "bottom": 549
+    },
+    "footer": {
+      "x": 16,
+      "y": 552,
+      "width": 288,
+      "height": 12,
+      "right": 304,
+      "bottom": 564
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 36.79577464788733,
+    "canvasAreaPercent": 26.619443221830984
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "debug": true,
+    "scene": "G-gather",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 4,
+      "width": 320,
+      "height": 44,
+      "right": 320,
+      "bottom": 48
+    },
+    "energy": {
+      "x": 5,
+      "y": 51,
+      "width": 310,
+      "height": 16,
+      "right": 315,
+      "bottom": 67
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 70,
+      "width": 320,
+      "height": 349,
+      "right": 320,
+      "bottom": 419
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 71,
+      "width": 318,
+      "height": 44,
+      "right": 319,
+      "bottom": 115
+    },
+    "viewport": {
+      "x": 1,
+      "y": 115,
+      "width": 318,
+      "height": 271,
+      "right": 319,
+      "bottom": 386
+    },
+    "canvas": {
+      "x": 9.90625,
+      "y": 115,
+      "width": 300.171875,
+      "height": 271,
+      "right": 310.078125,
+      "bottom": 386
+    },
+    "caption": {
+      "x": 1,
+      "y": 386,
+      "width": 318,
+      "height": 32,
+      "right": 319,
+      "bottom": 418
+    },
+    "wash": {
+      "x": 5,
+      "y": 422,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 466
+    },
+    "tools": {
+      "x": 5,
+      "y": 469,
+      "width": 310,
+      "height": 44,
+      "right": 315,
+      "bottom": 513
+    },
+    "nav": {
+      "x": 5,
+      "y": 516,
+      "width": 310,
+      "height": 48,
+      "right": 315,
+      "bottom": 564
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 320,
+      "height": 568
+    },
+    "screen": {
+      "width": 320,
+      "height": 568
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0,
+      "total": 0
+    },
+    "canvasHeightPercent": 47.7112676056338,
+    "canvasAreaPercent": 44.75493954940581
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": false,
+    "scene": "B",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 6,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 16,
+      "y": 55,
+      "width": 358,
+      "height": 16,
+      "right": 374,
+      "bottom": 71
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 171.3125,
+      "width": 358,
+      "height": 403.375,
+      "right": 374,
+      "bottom": 574.6875
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 172.3125,
+      "width": 356,
+      "height": 44,
+      "right": 373,
+      "bottom": 216.3125
+    },
+    "viewport": {
+      "x": 17,
+      "y": 216.3125,
+      "width": 356,
+      "height": 321.375,
+      "right": 373,
+      "bottom": 537.6875
+    },
+    "canvas": {
+      "x": 17.203125,
+      "y": 216.3125,
+      "width": 355.5625,
+      "height": 321,
+      "right": 372.765625,
+      "bottom": 537.3125
+    },
+    "caption": {
+      "x": 17,
+      "y": 537.6875,
+      "width": 356,
+      "height": 36,
+      "right": 373,
+      "bottom": 573.6875
+    },
+    "wash": {
+      "x": 16,
+      "y": 579.6875,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 623.6875
+    },
+    "tools": {
+      "x": 16,
+      "y": 724,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 768
+    },
+    "nav": {
+      "x": 16,
+      "y": 773,
+      "width": 358,
+      "height": 48,
+      "right": 374,
+      "bottom": 821
+    },
+    "footer": {
+      "x": 16,
+      "y": 826,
+      "width": 358,
+      "height": 12,
+      "right": 374,
+      "bottom": 838
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.375,
+      "total": 0.375
+    },
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": false,
+    "scene": "B",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 6,
+      "width": 390,
+      "height": 44,
+      "right": 390,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 5,
+      "y": 53,
+      "width": 380,
+      "height": 16,
+      "right": 385,
+      "bottom": 69
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 166.375,
+      "width": 390,
+      "height": 432.265625,
+      "right": 390,
+      "bottom": 598.640625
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 167.375,
+      "width": 388,
+      "height": 44,
+      "right": 389,
+      "bottom": 211.375
+    },
+    "viewport": {
+      "x": 1,
+      "y": 211.375,
+      "width": 388,
+      "height": 350.265625,
+      "right": 389,
+      "bottom": 561.640625
+    },
+    "canvas": {
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350,
+      "right": 388.828125,
+      "bottom": 561.375
+    },
+    "caption": {
+      "x": 1,
+      "y": 561.640625,
+      "width": 388,
+      "height": 36,
+      "right": 389,
+      "bottom": 597.640625
+    },
+    "wash": {
+      "x": 5,
+      "y": 601.640625,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 645.640625
+    },
+    "tools": {
+      "x": 5,
+      "y": 743,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 787
+    },
+    "nav": {
+      "x": 5,
+      "y": 790,
+      "width": 380,
+      "height": 48,
+      "right": 385,
+      "bottom": 838
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.265625,
+      "total": 0.265625
+    },
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": false,
+    "scene": "R-rope",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 6,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 16,
+      "y": 55,
+      "width": 358,
+      "height": 16,
+      "right": 374,
+      "bottom": 71
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 171.3125,
+      "width": 358,
+      "height": 403.375,
+      "right": 374,
+      "bottom": 574.6875
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 172.3125,
+      "width": 356,
+      "height": 44,
+      "right": 373,
+      "bottom": 216.3125
+    },
+    "viewport": {
+      "x": 17,
+      "y": 216.3125,
+      "width": 356,
+      "height": 321.375,
+      "right": 373,
+      "bottom": 537.6875
+    },
+    "canvas": {
+      "x": 17.203125,
+      "y": 216.3125,
+      "width": 355.5625,
+      "height": 321,
+      "right": 372.765625,
+      "bottom": 537.3125
+    },
+    "caption": {
+      "x": 17,
+      "y": 537.6875,
+      "width": 356,
+      "height": 36,
+      "right": 373,
+      "bottom": 573.6875
+    },
+    "wash": {
+      "x": 16,
+      "y": 579.6875,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 623.6875
+    },
+    "tools": {
+      "x": 16,
+      "y": 724,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 768
+    },
+    "nav": {
+      "x": 16,
+      "y": 773,
+      "width": 358,
+      "height": 48,
+      "right": 374,
+      "bottom": 821
+    },
+    "footer": {
+      "x": 16,
+      "y": 826,
+      "width": 358,
+      "height": 12,
+      "right": 374,
+      "bottom": 838
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.375,
+      "total": 0.375
+    },
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": false,
+    "scene": "R-rope",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 6,
+      "width": 390,
+      "height": 44,
+      "right": 390,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 5,
+      "y": 53,
+      "width": 380,
+      "height": 16,
+      "right": 385,
+      "bottom": 69
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 166.375,
+      "width": 390,
+      "height": 432.265625,
+      "right": 390,
+      "bottom": 598.640625
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 167.375,
+      "width": 388,
+      "height": 44,
+      "right": 389,
+      "bottom": 211.375
+    },
+    "viewport": {
+      "x": 1,
+      "y": 211.375,
+      "width": 388,
+      "height": 350.265625,
+      "right": 389,
+      "bottom": 561.640625
+    },
+    "canvas": {
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350,
+      "right": 388.828125,
+      "bottom": 561.375
+    },
+    "caption": {
+      "x": 1,
+      "y": 561.640625,
+      "width": 388,
+      "height": 36,
+      "right": 389,
+      "bottom": 597.640625
+    },
+    "wash": {
+      "x": 5,
+      "y": 601.640625,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 645.640625
+    },
+    "tools": {
+      "x": 5,
+      "y": 743,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 787
+    },
+    "nav": {
+      "x": 5,
+      "y": 790,
+      "width": 380,
+      "height": 48,
+      "right": 385,
+      "bottom": 838
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.265625,
+      "total": 0.265625
+    },
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": false,
+    "scene": "G-gather",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 6,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 16,
+      "y": 55,
+      "width": 358,
+      "height": 16,
+      "right": 374,
+      "bottom": 71
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 171.3125,
+      "width": 358,
+      "height": 403.375,
+      "right": 374,
+      "bottom": 574.6875
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 172.3125,
+      "width": 356,
+      "height": 44,
+      "right": 373,
+      "bottom": 216.3125
+    },
+    "viewport": {
+      "x": 17,
+      "y": 216.3125,
+      "width": 356,
+      "height": 321.375,
+      "right": 373,
+      "bottom": 537.6875
+    },
+    "canvas": {
+      "x": 17.203125,
+      "y": 216.3125,
+      "width": 355.5625,
+      "height": 321,
+      "right": 372.765625,
+      "bottom": 537.3125
+    },
+    "caption": {
+      "x": 17,
+      "y": 537.6875,
+      "width": 356,
+      "height": 36,
+      "right": 373,
+      "bottom": 573.6875
+    },
+    "wash": {
+      "x": 16,
+      "y": 579.6875,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 623.6875
+    },
+    "tools": {
+      "x": 16,
+      "y": 724,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 768
+    },
+    "nav": {
+      "x": 16,
+      "y": 773,
+      "width": 358,
+      "height": 48,
+      "right": 374,
+      "bottom": 821
+    },
+    "footer": {
+      "x": 16,
+      "y": 826,
+      "width": 358,
+      "height": 12,
+      "right": 374,
+      "bottom": 838
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.375,
+      "total": 0.375
+    },
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": false,
+    "scene": "G-gather",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 6,
+      "width": 390,
+      "height": 44,
+      "right": 390,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 5,
+      "y": 53,
+      "width": 380,
+      "height": 16,
+      "right": 385,
+      "bottom": 69
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 166.375,
+      "width": 390,
+      "height": 432.265625,
+      "right": 390,
+      "bottom": 598.640625
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 167.375,
+      "width": 388,
+      "height": 44,
+      "right": 389,
+      "bottom": 211.375
+    },
+    "viewport": {
+      "x": 1,
+      "y": 211.375,
+      "width": 388,
+      "height": 350.265625,
+      "right": 389,
+      "bottom": 561.640625
+    },
+    "canvas": {
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350,
+      "right": 388.828125,
+      "bottom": 561.375
+    },
+    "caption": {
+      "x": 1,
+      "y": 561.640625,
+      "width": 388,
+      "height": 36,
+      "right": 389,
+      "bottom": 597.640625
+    },
+    "wash": {
+      "x": 5,
+      "y": 601.640625,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 645.640625
+    },
+    "tools": {
+      "x": 5,
+      "y": 743,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 787
+    },
+    "nav": {
+      "x": 5,
+      "y": 790,
+      "width": 380,
+      "height": 48,
+      "right": 385,
+      "bottom": 838
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.265625,
+      "total": 0.265625
+    },
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": true,
+    "scene": "B",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 55,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 99
+    },
+    "energy": {
+      "x": 16,
+      "y": 104,
+      "width": 358,
+      "height": 16,
+      "right": 374,
+      "bottom": 120
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 195.8125,
+      "width": 358,
+      "height": 403.375,
+      "right": 374,
+      "bottom": 599.1875
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 196.8125,
+      "width": 356,
+      "height": 44,
+      "right": 373,
+      "bottom": 240.8125
+    },
+    "viewport": {
+      "x": 17,
+      "y": 240.8125,
+      "width": 356,
+      "height": 321.375,
+      "right": 373,
+      "bottom": 562.1875
+    },
+    "canvas": {
+      "x": 17.203125,
+      "y": 240.8125,
+      "width": 355.5625,
+      "height": 321,
+      "right": 372.765625,
+      "bottom": 561.8125
+    },
+    "caption": {
+      "x": 17,
+      "y": 562.1875,
+      "width": 356,
+      "height": 36,
+      "right": 373,
+      "bottom": 598.1875
+    },
+    "wash": {
+      "x": 16,
+      "y": 604.1875,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 648.1875
+    },
+    "tools": {
+      "x": 16,
+      "y": 724,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 768
+    },
+    "nav": {
+      "x": 16,
+      "y": 773,
+      "width": 358,
+      "height": 48,
+      "right": 374,
+      "bottom": 821
+    },
+    "footer": {
+      "x": 16,
+      "y": 826,
+      "width": 358,
+      "height": 12,
+      "right": 374,
+      "bottom": 838
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.375,
+      "total": 0.375
+    },
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": true,
+    "scene": "B",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 6,
+      "width": 390,
+      "height": 44,
+      "right": 390,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 5,
+      "y": 53,
+      "width": 380,
+      "height": 16,
+      "right": 385,
+      "bottom": 69
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 166.375,
+      "width": 390,
+      "height": 432.265625,
+      "right": 390,
+      "bottom": 598.640625
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 167.375,
+      "width": 388,
+      "height": 44,
+      "right": 389,
+      "bottom": 211.375
+    },
+    "viewport": {
+      "x": 1,
+      "y": 211.375,
+      "width": 388,
+      "height": 350.265625,
+      "right": 389,
+      "bottom": 561.640625
+    },
+    "canvas": {
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350,
+      "right": 388.828125,
+      "bottom": 561.375
+    },
+    "caption": {
+      "x": 1,
+      "y": 561.640625,
+      "width": 388,
+      "height": 36,
+      "right": 389,
+      "bottom": 597.640625
+    },
+    "wash": {
+      "x": 5,
+      "y": 601.640625,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 645.640625
+    },
+    "tools": {
+      "x": 5,
+      "y": 743,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 787
+    },
+    "nav": {
+      "x": 5,
+      "y": 790,
+      "width": 380,
+      "height": 48,
+      "right": 385,
+      "bottom": 838
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.265625,
+      "total": 0.265625
+    },
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": true,
+    "scene": "R-rope",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 55,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 99
+    },
+    "energy": {
+      "x": 16,
+      "y": 104,
+      "width": 358,
+      "height": 16,
+      "right": 374,
+      "bottom": 120
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 195.8125,
+      "width": 358,
+      "height": 403.375,
+      "right": 374,
+      "bottom": 599.1875
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 196.8125,
+      "width": 356,
+      "height": 44,
+      "right": 373,
+      "bottom": 240.8125
+    },
+    "viewport": {
+      "x": 17,
+      "y": 240.8125,
+      "width": 356,
+      "height": 321.375,
+      "right": 373,
+      "bottom": 562.1875
+    },
+    "canvas": {
+      "x": 17.203125,
+      "y": 240.8125,
+      "width": 355.5625,
+      "height": 321,
+      "right": 372.765625,
+      "bottom": 561.8125
+    },
+    "caption": {
+      "x": 17,
+      "y": 562.1875,
+      "width": 356,
+      "height": 36,
+      "right": 373,
+      "bottom": 598.1875
+    },
+    "wash": {
+      "x": 16,
+      "y": 604.1875,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 648.1875
+    },
+    "tools": {
+      "x": 16,
+      "y": 724,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 768
+    },
+    "nav": {
+      "x": 16,
+      "y": 773,
+      "width": 358,
+      "height": 48,
+      "right": 374,
+      "bottom": 821
+    },
+    "footer": {
+      "x": 16,
+      "y": 826,
+      "width": 358,
+      "height": 12,
+      "right": 374,
+      "bottom": 838
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.375,
+      "total": 0.375
+    },
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": true,
+    "scene": "R-rope",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 6,
+      "width": 390,
+      "height": 44,
+      "right": 390,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 5,
+      "y": 53,
+      "width": 380,
+      "height": 16,
+      "right": 385,
+      "bottom": 69
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 166.375,
+      "width": 390,
+      "height": 432.265625,
+      "right": 390,
+      "bottom": 598.640625
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 167.375,
+      "width": 388,
+      "height": 44,
+      "right": 389,
+      "bottom": 211.375
+    },
+    "viewport": {
+      "x": 1,
+      "y": 211.375,
+      "width": 388,
+      "height": 350.265625,
+      "right": 389,
+      "bottom": 561.640625
+    },
+    "canvas": {
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350,
+      "right": 388.828125,
+      "bottom": 561.375
+    },
+    "caption": {
+      "x": 1,
+      "y": 561.640625,
+      "width": 388,
+      "height": 36,
+      "right": 389,
+      "bottom": 597.640625
+    },
+    "wash": {
+      "x": 5,
+      "y": 601.640625,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 645.640625
+    },
+    "tools": {
+      "x": 5,
+      "y": 743,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 787
+    },
+    "nav": {
+      "x": 5,
+      "y": 790,
+      "width": 380,
+      "height": 48,
+      "right": 385,
+      "bottom": 838
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.265625,
+      "total": 0.265625
+    },
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": true,
+    "scene": "G-gather",
+    "mode": "normal",
+    "header": {
+      "x": 16,
+      "y": 55,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 99
+    },
+    "energy": {
+      "x": 16,
+      "y": 104,
+      "width": 358,
+      "height": 16,
+      "right": 374,
+      "bottom": 120
+    },
+    "fieldBox": {
+      "x": 16,
+      "y": 195.8125,
+      "width": 358,
+      "height": 403.375,
+      "right": 374,
+      "bottom": 599.1875
+    },
+    "fieldTitle": {
+      "x": 17,
+      "y": 196.8125,
+      "width": 356,
+      "height": 44,
+      "right": 373,
+      "bottom": 240.8125
+    },
+    "viewport": {
+      "x": 17,
+      "y": 240.8125,
+      "width": 356,
+      "height": 321.375,
+      "right": 373,
+      "bottom": 562.1875
+    },
+    "canvas": {
+      "x": 17.203125,
+      "y": 240.8125,
+      "width": 355.5625,
+      "height": 321,
+      "right": 372.765625,
+      "bottom": 561.8125
+    },
+    "caption": {
+      "x": 17,
+      "y": 562.1875,
+      "width": 356,
+      "height": 36,
+      "right": 373,
+      "bottom": 598.1875
+    },
+    "wash": {
+      "x": 16,
+      "y": 604.1875,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 648.1875
+    },
+    "tools": {
+      "x": 16,
+      "y": 724,
+      "width": 358,
+      "height": 44,
+      "right": 374,
+      "bottom": 768
+    },
+    "nav": {
+      "x": 16,
+      "y": 773,
+      "width": 358,
+      "height": 48,
+      "right": 374,
+      "bottom": 821
+    },
+    "footer": {
+      "x": 16,
+      "y": 826,
+      "width": 358,
+      "height": 12,
+      "right": 374,
+      "bottom": 838
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.375,
+      "total": 0.375
+    },
+    "canvasHeightPercent": 38.03317535545024,
+    "canvasAreaPercent": 34.67479721108276
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "debug": true,
+    "scene": "G-gather",
+    "mode": "focus",
+    "header": {
+      "x": 0,
+      "y": 6,
+      "width": 390,
+      "height": 44,
+      "right": 390,
+      "bottom": 50
+    },
+    "energy": {
+      "x": 5,
+      "y": 53,
+      "width": 380,
+      "height": 16,
+      "right": 385,
+      "bottom": 69
+    },
+    "fieldBox": {
+      "x": 0,
+      "y": 166.375,
+      "width": 390,
+      "height": 432.265625,
+      "right": 390,
+      "bottom": 598.640625
+    },
+    "fieldTitle": {
+      "x": 1,
+      "y": 167.375,
+      "width": 388,
+      "height": 44,
+      "right": 389,
+      "bottom": 211.375
+    },
+    "viewport": {
+      "x": 1,
+      "y": 211.375,
+      "width": 388,
+      "height": 350.265625,
+      "right": 389,
+      "bottom": 561.640625
+    },
+    "canvas": {
+      "x": 1.140625,
+      "y": 211.375,
+      "width": 387.6875,
+      "height": 350,
+      "right": 388.828125,
+      "bottom": 561.375
+    },
+    "caption": {
+      "x": 1,
+      "y": 561.640625,
+      "width": 388,
+      "height": 36,
+      "right": 389,
+      "bottom": 597.640625
+    },
+    "wash": {
+      "x": 5,
+      "y": 601.640625,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 645.640625
+    },
+    "tools": {
+      "x": 5,
+      "y": 743,
+      "width": 380,
+      "height": 44,
+      "right": 385,
+      "bottom": 787
+    },
+    "nav": {
+      "x": 5,
+      "y": 790,
+      "width": 380,
+      "height": 48,
+      "right": 385,
+      "bottom": 838
+    },
+    "footer": {
+      "x": 0,
+      "y": 0,
+      "width": 0,
+      "height": 0,
+      "right": 0,
+      "bottom": 0
+    },
+    "page": {
+      "width": 390,
+      "height": 844
+    },
+    "screen": {
+      "width": 390,
+      "height": 844
+    },
+    "blank": {
+      "top": 0,
+      "bottom": 0.265625,
+      "total": 0.265625
+    },
+    "canvasHeightPercent": 41.46919431279621,
+    "canvasAreaPercent": 41.22330325677482
+  }
+]

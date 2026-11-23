@@ -1,4 +1,4 @@
-import {VIEW,unproject} from './surface';
+import {VIEW,setCameraMode,unproject} from './surface';
 export function fitSurface(width:number,height:number){const scale=Math.max(0,Math.min(width/VIEW.width,height/VIEW.height));return {width:VIEW.width*scale,height:VIEW.height*scale,left:(width-VIEW.width*scale)/2,top:(height-VIEW.height*scale)/2,scale};}
 export function surfacePoint(x:number,y:number,rect:{left:number;top:number;width:number;height:number}){return unproject((x-rect.left)/rect.width*VIEW.width,(y-rect.top)/rect.height*VIEW.height);}
 // Layout is session-local UI state; it never receives or writes a game State.
@@ -14,7 +14,7 @@ export function mountFieldLayout(main:HTMLElement,canvas:HTMLCanvasElement,onCha
  drawer.addEventListener('click',e=>{if((e.target as Element).closest('[data-slot],#bare'))setOpen(false);});
  document.addEventListener('pointerdown',e=>{if(open&&!control.contains(e.target as Node))setOpen(false);});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&open){setOpen(false);toggle.focus();}});
- function size(){frame=0;const vv=window.visualViewport;if(!vv||Math.abs(vv.scale-1)<.01)main.style.setProperty('--app-height',(vv?.height??window.innerHeight)+'px');const natural=viewport.clientWidth/VIEW.width*VIEW.height;main.style.setProperty('--surface-height',natural+'px');const fit=fitSurface(viewport.clientWidth,viewport.clientHeight);for(const key of ['width','height','left','top'] as const)canvas.style[key]=fit[key]+'px';onChange();}
+ function size(){frame=0;const vv=window.visualViewport,appHeight=vv?.height??window.innerHeight;if(!vv||Math.abs(vv.scale-1)<.01)main.style.setProperty('--app-height',appHeight+'px');const portrait=matchMedia('(orientation: portrait)').matches&&appHeight>=700&&viewport.clientWidth>=340;setCameraMode(portrait?'portrait':'standard');main.dataset.camera=portrait?'portrait':'standard';canvas.width=VIEW.width*2;canvas.height=VIEW.height*2;canvas.style.aspectRatio=VIEW.width+'/'+VIEW.height;const natural=viewport.clientWidth/VIEW.width*VIEW.height;main.style.setProperty('--surface-height',natural+'px');const fit=fitSurface(viewport.clientWidth,viewport.clientHeight);for(const key of ['width','height','left','top'] as const)canvas.style[key]=fit[key]+'px';onChange();}
  function schedule(){if(!frame)frame=requestAnimationFrame(size);}
  new ResizeObserver(schedule).observe(viewport);window.addEventListener('resize',schedule);window.visualViewport?.addEventListener('resize',schedule);schedule();
  return {setTool:(name:string,icon:string)=>{currentName=name;el('#current-tool-name').textContent=name;el('#current-tool-icon').innerHTML=icon;toggle.setAttribute('aria-label','使用中：'+name+'。クイック道具を'+(open?'閉じる':'開く'));},closeTools:()=>setOpen(false)};

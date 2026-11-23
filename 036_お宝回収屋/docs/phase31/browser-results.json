@@ -1,0 +1,44 @@
+[
+  {
+    "channel": "chrome",
+    "width": 390,
+    "height": 844,
+    "riverRows": 10,
+    "riverDirectEquip": true,
+    "targetStateUnchanged": true,
+    "goldGuide": "1. 砂利を採取採取地点の輪を、素手または砂利用の道具で押し続けるか、なぞります。",
+    "hideReopenAck": true,
+    "reloadPreserved": true,
+    "seenScenario": true,
+    "noHorizontalOverflow": true,
+    "errors": []
+  },
+  {
+    "channel": "msedge",
+    "width": 320,
+    "height": 568,
+    "riverRows": 10,
+    "riverDirectEquip": true,
+    "targetStateUnchanged": true,
+    "goldGuide": "1. 砂利を採取採取地点の輪を、素手または砂利用の道具で押し続けるか、なぞります。",
+    "hideReopenAck": true,
+    "reloadPreserved": true,
+    "seenScenario": true,
+    "noHorizontalOverflow": true,
+    "errors": []
+  },
+  {
+    "channel": "chrome",
+    "width": 844,
+    "height": 390,
+    "riverRows": 10,
+    "riverDirectEquip": true,
+    "targetStateUnchanged": true,
+    "goldGuide": "1. 砂利を採取採取地点の輪を、素手または砂利用の道具で押し続けるか、なぞります。",
+    "hideReopenAck": true,
+    "reloadPreserved": true,
+    "seenScenario": true,
+    "noHorizontalOverflow": true,
+    "errors": []
+  }
+]

@@ -2,9 +2,14 @@ import {LAYERS,layerAt} from './digging';
 import {plotDepthScale,BEACH_ADDED,detectorTool} from './beach-tools';
 import {exposure,MAX_DEPTH,type Plot} from './engine';
 import {CONFIG,treasure} from './data';
+export type CameraMode='standard'|'portrait';
 export const VIEW={width:360,height:325};
-export function project(x:number,y:number){return {x:180+(x-180)*(.8+.2*y/280),y:48+.88*y};}
-export function unproject(x:number,y:number){const v=(y-48)/.88;return {x:180+(x-180)/(.8+.2*v/280),y:v};}
+let camera:CameraMode='standard';
+const cameraProjection=()=>camera==='portrait'?{top:58,depthScale:1.4,height:480}:{top:48,depthScale:.88,height:325};
+export function setCameraMode(mode:CameraMode){camera=mode;VIEW.height=cameraProjection().height;return VIEW;}
+export function cameraMode(){return camera;}
+export function project(x:number,y:number){const view=cameraProjection();return {x:180+(x-180)*(.8+.2*y/280),y:view.top+view.depthScale*y};}
+export function unproject(x:number,y:number){const view=cameraProjection(),v=(y-view.top)/view.depthScale;return {x:180+(x-180)/(.8+.2*v/280),y:v};}
 export const onSurface=(p:{x:number;y:number})=>p.x>=0&&p.x<360&&p.y>=0&&p.y<280;
 const paths:Record<string,string>={
  G101:'<path d="M8 3l10 14M4 4l5-3 5 5-6 5M15 16l14 13c-9 7-19 0-14-13z" fill="#92a390"/>',
@@ -51,12 +56,12 @@ export function toolCursor(id:string){return `url("data:image/svg+xml,${encodeUR
 export function visibleFinds(p:Plot){return p.items.filter(f=>f.state==='buried'&&exposure(p,f)>.1);}
 function polygon(ctx:CanvasRenderingContext2D,points:{x:number;y:number}[]){ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.closePath();}
 export function renderSurface(ctx:CanvasRenderingContext2D,p:Plot,time:number,detector?:{x:number;y:number;signal:number},tutorialHint=false,mode:'full'|'light'|'off'='full'){
- ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,360,325);
- const sea=ctx.createLinearGradient(0,0,0,100);sea.addColorStop(0,'#77bbb5');sea.addColorStop(1,'#c8e0cf');ctx.fillStyle=sea;ctx.fillRect(0,0,360,325);
+ ctx.setTransform(2,0,0,2,0,0);ctx.clearRect(0,0,VIEW.width,VIEW.height);
+ const sea=ctx.createLinearGradient(0,0,0,Math.max(100,VIEW.height*.3));sea.addColorStop(0,'#77bbb5');sea.addColorStop(1,'#c8e0cf');ctx.fillStyle=sea;ctx.fillRect(0,0,VIEW.width,VIEW.height);
  ctx.strokeStyle='#e6efe0';ctx.lineWidth=2;for(let n=0;n<3;n++){ctx.beginPath();for(let x=0;x<=360;x+=4){const y=12+n*12+Math.sin(x/37+time*.4+n)*2;x?ctx.lineTo(x,y):ctx.moveTo(x,y);}ctx.stroke();}
  const corners=[project(0,0),project(360,0),project(360,280),project(0,280)];
  ctx.save();ctx.shadowColor='#4c684d55';ctx.shadowBlur=13;ctx.shadowOffsetY=8;polygon(ctx,corners);ctx.fillStyle='#cfb07d';ctx.fill();ctx.restore();
- ctx.save();polygon(ctx,corners);ctx.clip();const sand=ctx.createLinearGradient(0,35,100,325);sand.addColorStop(0,'#e7d2a6');sand.addColorStop(.5,'#ebd4a5');sand.addColorStop(1,'#d3b57f');ctx.fillStyle=sand;ctx.fillRect(0,0,360,325);
+ ctx.save();polygon(ctx,corners);ctx.clip();const sand=ctx.createLinearGradient(0,35,100,VIEW.height);sand.addColorStop(0,'#e7d2a6');sand.addColorStop(.5,'#ebd4a5');sand.addColorStop(1,'#d3b57f');ctx.fillStyle=sand;ctx.fillRect(0,0,VIEW.width,VIEW.height);
  // Perspective ripples and stable grain texture; no depth bands or numeric labels.
  ctx.lineWidth=.6;for(let row=0;row<28;row++){ctx.strokeStyle='rgba(149,112,61,.065)';ctx.beginPath();for(let x=0;x<=360;x+=12){const q=project(x,row*10+Math.sin(x/34+row)*2);x?ctx.lineTo(q.x,q.y):ctx.moveTo(q.x,q.y);}ctx.stroke();}
  for(let y=0;y<28;y++)for(let x=0;x<36;x++){const h=((x*71+y*43+p.seed)%97)/97,q=project(x*10+2+h*5,y*10+3);ctx.fillStyle=`rgba(109,79,37,${.07+h*.11})`;ctx.fillRect(q.x,q.y,1,1);}

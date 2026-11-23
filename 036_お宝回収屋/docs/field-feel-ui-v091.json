@@ -1,0 +1,122 @@
+[
+  {
+    "channel": "chrome",
+    "width": 320,
+    "river": [
+      0.6352587093637677,
+      0.34626351102566144
+    ],
+    "freq": [
+      0.2558264659901736,
+      0.2558264659901737
+    ],
+    "touchProgress": 0.1637289382337113,
+    "gathered": [
+      8.20299999982119,
+      13.751666666567331
+    ],
+    "screened": [
+      8,
+      16
+    ],
+    "hold": true,
+    "releaseStop": true,
+    "blurStop": true,
+    "touchCancel": true,
+    "toolProgress": true,
+    "save": true,
+    "equipment4": true,
+    "lab": true,
+    "errors": []
+  },
+  {
+    "channel": "chrome",
+    "width": 390,
+    "river": [
+      0.6345415107240048,
+      0.34339471638823793
+    ],
+    "freq": [
+      0.2558264659901737,
+      0.2558264659901737
+    ],
+    "touchProgress": 0.1637289382337113,
+    "gathered": [
+      8.141999999880793,
+      13.591666666666672
+    ],
+    "screened": [
+      8,
+      16
+    ],
+    "hold": true,
+    "releaseStop": true,
+    "blurStop": true,
+    "touchCancel": true,
+    "toolProgress": true,
+    "save": true,
+    "equipment4": true,
+    "lab": true,
+    "errors": []
+  },
+  {
+    "channel": "chrome",
+    "width": 1280,
+    "river": [
+      0.6343622110440258,
+      0.3399999760869985
+    ],
+    "freq": [
+      0.25582646599017367,
+      0.2558264659901737
+    ],
+    "touchProgress": 0.1637289382337113,
+    "gathered": [
+      8.063000000119214,
+      13.616666666666672
+    ],
+    "screened": [
+      8,
+      16
+    ],
+    "hold": true,
+    "releaseStop": true,
+    "blurStop": true,
+    "touchCancel": true,
+    "toolProgress": true,
+    "save": true,
+    "equipment4": true,
+    "lab": true,
+    "errors": []
+  },
+  {
+    "channel": "msedge",
+    "width": 390,
+    "river": [
+      0.6371413558298821,
+      0.33904371122685656
+    ],
+    "freq": [
+      0.2558264659901737,
+      0.2558264659901737
+    ],
+    "touchProgress": 0.15861240891390782,
+    "gathered": [
+      8.040999999940398,
+      13.57333333343268
+    ],
+    "screened": [
+      8,
+      16
+    ],
+    "hold": true,
+    "releaseStop": true,
+    "blurStop": true,
+    "touchCancel": true,
+    "toolProgress": true,
+    "save": true,
+    "equipment4": true,
+    "lab": false,
+    "errors": []
+  }
+]

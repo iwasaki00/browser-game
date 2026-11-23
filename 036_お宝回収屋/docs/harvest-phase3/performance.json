@@ -1,0 +1,217 @@
+{
+  "conditions": "Chrome headless 390x844、同一DEBUGシナリオ、各2回。物理iPhoneのFPSではない。",
+  "rows": [
+    {
+      "round": 0,
+      "scene": "B-detector",
+      "feedback": "off",
+      "frames": 126,
+      "meanFrameMs": 16.68095238095238,
+      "p95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 2.118897636340359,
+      "p95CanvasDrawMs": 2.6000000089406967,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 0,
+      "scene": "B-detector",
+      "feedback": "on",
+      "frames": 124,
+      "meanFrameMs": 16.679838709677416,
+      "p95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 1.7559999994039535,
+      "p95CanvasDrawMs": 2.2000000029802322,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 0,
+      "scene": "R-rope",
+      "feedback": "off",
+      "frames": 153,
+      "meanFrameMs": 16.680392156862744,
+      "p95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0.5974025974025974,
+      "p95CanvasDrawMs": 1.0999999940395355,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 0,
+      "scene": "R-rope",
+      "feedback": "on",
+      "frames": 155,
+      "meanFrameMs": 16.680645161290318,
+      "p95FrameMs": 16.799999999999955,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0.6711538467460718,
+      "p95CanvasDrawMs": 1.1000000089406967,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 0,
+      "scene": "G-pan",
+      "feedback": "off",
+      "frames": 110,
+      "meanFrameMs": 16.680000000000003,
+      "p95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0,
+      "p95CanvasDrawMs": 0,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 0,
+      "scene": "G-pan",
+      "feedback": "on",
+      "frames": 110,
+      "meanFrameMs": 16.68090909090909,
+      "p95FrameMs": 16.799999999999955,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0,
+      "p95CanvasDrawMs": 0,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 1,
+      "scene": "B-detector",
+      "feedback": "off",
+      "frames": 117,
+      "meanFrameMs": 16.680341880341885,
+      "p95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 1.72627118596081,
+      "p95CanvasDrawMs": 2.2999999970197678,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 1,
+      "scene": "B-detector",
+      "feedback": "on",
+      "frames": 118,
+      "meanFrameMs": 16.680508474576268,
+      "p95FrameMs": 16.799999999999955,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 1.510924369848075,
+      "p95CanvasDrawMs": 2.2000000029802322,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 1,
+      "scene": "R-rope",
+      "feedback": "off",
+      "frames": 152,
+      "meanFrameMs": 16.680921052631582,
+      "p95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0.6346405235186122,
+      "p95CanvasDrawMs": 0.8999999910593033,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 1,
+      "scene": "R-rope",
+      "feedback": "on",
+      "frames": 155,
+      "meanFrameMs": 16.680000000000003,
+      "p95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0.8083333330085645,
+      "p95CanvasDrawMs": 1.5999999940395355,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 1,
+      "scene": "G-pan",
+      "feedback": "off",
+      "frames": 111,
+      "meanFrameMs": 16.68018018018018,
+      "p95FrameMs": 16.799999999999955,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0,
+      "p95CanvasDrawMs": 0,
+      "activeFX": 0,
+      "fxCap": 9
+    },
+    {
+      "round": 1,
+      "scene": "G-pan",
+      "feedback": "on",
+      "frames": 111,
+      "meanFrameMs": 16.67927927927928,
+      "p95FrameMs": 16.799999999999727,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0,
+      "p95CanvasDrawMs": 0,
+      "activeFX": 0,
+      "fxCap": 9
+    }
+  ],
+  "summary": [
+    {
+      "scene": "B-detector",
+      "feedback": "off",
+      "meanFrameMs": 16.68064713064713,
+      "meanP95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 1.9225844111505845,
+      "maxActiveFX": 0
+    },
+    {
+      "scene": "B-detector",
+      "feedback": "on",
+      "meanFrameMs": 16.68017359212684,
+      "meanP95FrameMs": 16.800000000000068,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 1.6334621846260142,
+      "maxActiveFX": 0
+    },
+    {
+      "scene": "R-rope",
+      "feedback": "off",
+      "meanFrameMs": 16.680656604747163,
+      "meanP95FrameMs": 16.800000000000182,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0.6160215604606047,
+      "maxActiveFX": 0
+    },
+    {
+      "scene": "R-rope",
+      "feedback": "on",
+      "meanFrameMs": 16.68032258064516,
+      "meanP95FrameMs": 16.800000000000068,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0.7397435898773181,
+      "maxActiveFX": 0
+    },
+    {
+      "scene": "G-pan",
+      "feedback": "off",
+      "meanFrameMs": 16.68009009009009,
+      "meanP95FrameMs": 16.800000000000068,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0,
+      "maxActiveFX": 0
+    },
+    {
+      "scene": "G-pan",
+      "feedback": "on",
+      "meanFrameMs": 16.680094185094184,
+      "meanP95FrameMs": 16.79999999999984,
+      "longFramesOver50ms": 0,
+      "meanCanvasDrawMs": 0,
+      "maxActiveFX": 0
+    }
+  ]
+}

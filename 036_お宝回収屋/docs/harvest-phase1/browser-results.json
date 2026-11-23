@@ -6,7 +6,9 @@
     "sameInitialUIDsAndState": true,
     "actualContact": true,
     "exposureOnce": true,
-    "unwashedNotRegistered": true
+    "unwashedNotRegistered": true,
+    "detectorTrendAndDepth": true,
+    "detectorToggle": true
   },
   {
     "channel": "chrome",
@@ -55,7 +57,9 @@
     "sameInitialUIDsAndState": true,
     "actualContact": true,
     "exposureOnce": true,
-    "unwashedNotRegistered": true
+    "unwashedNotRegistered": true,
+    "detectorTrendAndDepth": true,
+    "detectorToggle": true
   },
   {
     "channel": "msedge",

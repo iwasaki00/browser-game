@@ -1,0 +1,4 @@
+field,runs,regular_draw_mean,regular_draw_p50,regular_draw_p95,regular_draw_max,jackpot_plot_mean,jackpot_plot_p50,jackpot_plot_p95,jackpot_plot_max,completed
+B,1000,1579.404,1471,2793,5794,,,,,1000
+R,1000,883.581,819,1591,3459,1459.165,1192,3676,6718,1000
+G,1000,1157.246,1053,1993,4614,1459.165,1192,3676,6718,1000

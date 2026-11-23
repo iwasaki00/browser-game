@@ -1,0 +1,9 @@
+import fs from 'node:fs';
+const p='docs/long-term-play-data.json',d=JSON.parse(fs.readFileSync(p,'utf8'));
+d.basis.collection='1000 seeds。各品の最適候補エリアにおける独立幾何待ち時間の最大値。生成固有枠・品間相関を省略した比較指標で、完了回数の上限・下限や実プレイ時間ではない。R/GのJ区画ゲートも独立近似。詳細はLONG_TERM_PLAY_REVIEW.md。';
+fs.writeFileSync(p,JSON.stringify(d,null,2)+'\n');
+const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;');
+function chart(title,rows,max,unit){return `<section><h2>${title}</h2><p>${unit}</p><svg viewBox="0 0 800 ${rows.length*42+10}" role="img" aria-label="${title}">${rows.map(([name,value],i)=>`<text x="0" y="${i*42+24}" font-size="16">${esc(name)}</text><rect x="150" y="${i*42+6}" width="${value/max*520}" height="24" fill="#4a9d9c"/><text x="${158+value/max*520}" y="${i*42+24}" font-size="14">${value.toFixed(1)}</text>`).join('')}</svg></section>`;}
+const html=`<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Phase 4 モデル比較</title><style>body{font:16px system-ui;max-width:900px;margin:24px auto;padding:16px;color:#18333c;background:#f2f6f5}section{background:white;padding:20px;margin:24px 0;border-radius:12px}svg{width:100%;height:auto}p{line-height:1.7}</style><h1>Phase 4 長期プレイ評価</h1><p>固定操作時間・準備済み材料・独立抽選近似の比較です。人間のプレイ時間や300種完成時間を示しません。条件と制約は LONG_TERM_PLAY_REVIEW.md を参照。</p>${chart('初道具購入の中央値',d.earlySummary.map(r=>[r.policy,r.firstPurchaseSeconds.p50/60]),30,'モデル分 / 各方針100 seed。到達ケースのみ。')}${chart('20バッチの操作数',d.equipmentSummary.filter(r=>r.batches===20&&[0,1].includes(r.mode)).map(r=>[r.field+' '+(r.mode?'設備1台':'手動'),r.operations.mean]),500,'操作回数 / 10 seed平均。採取前の材料を準備済み。')}${chart('R/GのJ独立待ち時間近似',[['中央値',1192],['95%点',3676],['最大',6718]],7000,'D区画数の近似指標 / 1000 seed。正確な2種類完成分布とは異なる。')}<p>技術的な通常回収監査: 300/300成功。判定: CONDITIONAL。</p></html>`;
+fs.writeFileSync('docs/long-term-play-chart.html',html+'\n');
+console.log('report artifacts generated');

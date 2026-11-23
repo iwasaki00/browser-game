@@ -6,7 +6,7 @@ const state=()=>window.__finders.getState();
 async function stores(p){return p.evaluate(async keys=>{const values={};for(const key of keys){const primary=await new Promise((resolve,reject)=>{const q=indexedDB.open(key,1);q.onerror=()=>reject(q.error);q.onsuccess=()=>{const db=q.result,t=db.transaction('saves'),r=t.objectStore('saves').get('current');r.onsuccess=()=>{db.close();resolve(r.result);};};});values[key]={backup:localStorage.getItem(key),primary};}return JSON.stringify(values);},keys);}
 async function start(p){await p.locator('#start').click();await p.locator('#title').waitFor({state:'hidden'});}
 async function lab(p,tab=2){await p.locator('#debug-open').click();await p.locator('[data-tab="'+tab+'"]').click();}
-async function canvasPoint(p,x,y){const r=await p.locator('#beach').boundingBox();return {x:r.x+(180+(x-180)*(.8+.2*y/280))/360*r.width,y:r.y+(48+.88*y)/325*r.height};}
+async function canvasPoint(p,x,y){return p.locator('#beach').evaluate((canvas,{x,y})=>{const r=canvas.getBoundingClientRect(),portrait=canvas.height===960,viewHeight=portrait?480:325,top=portrait?58:48,depthScale=portrait?1.4:.88;return {x:r.x+(180+(x-180)*(.8+.2*y/280))/360*r.width,y:r.y+(top+depthScale*y)/viewHeight*r.height};},{x,y});}
 async function hold(p,point,ms){await p.mouse.move(point.x,point.y);await p.mouse.down();await p.waitForTimeout(ms);await p.mouse.up();}
 const record=row=>{rows.push(row);fs.writeFileSync(output+'/browser-progress.json',JSON.stringify(rows,null,2)+'\n');console.log('PASS',JSON.stringify(row));};
 try{for(const [channel,width]of [['chrome',390],['msedge',320],['chrome',1280]]){

@@ -12,6 +12,7 @@ import {createState,surfaceY,refresh,type State,type Plot} from './engine';
 import {plotDepthScale} from './beach-tools';
 import {validateGold} from './gold';
 import {migrateEquipment} from './equipment';
+import {validateGoldGuide} from './gold-guide';
 // Keep the existing keys so 0.1.0 saves remain discoverable.
 const normalKey=STATIC_DEBUG?'finders-static-debug-v1':DEBUG_AVAILABLE?'finders-dev-v1':'finders-v1';
 export type SaveScope='normal'|'debug';
@@ -63,7 +64,7 @@ export function migrate(raw:unknown):State {
  // Optional fields are initialized lazily: v2 depth, inventories and old quality remain unchanged.
  if(s.world){if(s.world.version!==1||!Array.isArray(s.world.unlocked)||s.world.unlocked.some(id=>!environments[id])||Object.keys(s.world.visits).some(id=>!environments[id])||Object.values(s.world.visits).some(n=>!Number.isSafeInteger(n)||n<0))throw Error('探索進捗が不正です');s.world.milestones=collectionMilestones(s);}
  for(const p of s.explorationAreas)if(p.environment&&(Object.values(p.environment).some(n=>!Number.isFinite(n)||n<0)||p.environment.current<=0||p.environment.hardness<=0||p.environment.volume<=0))throw Error('環境条件が不正です');
- if(s.digWorkSeconds!==undefined&&(!Number.isFinite(s.digWorkSeconds)||s.digWorkSeconds<0)||s.digBatchSerial!==undefined&&(!Number.isSafeInteger(s.digBatchSerial)||s.digBatchSerial<0))throw Error('掘削時間の保存が不正です');for(const p of s.explorationAreas)if(p.digLayersSeen&&(!Array.isArray(p.digLayersSeen)||p.digLayersSeen.some(n=>!Number.isInteger(n)||n<1||n>10)))throw Error('地層到達記録が不正です');validateExplorationGoal(s);validateSandReferences(s);validateExperience(s,r.experience===undefined);compactHistory(s);validateLedger(s);validateGold(s);restoreAutomation(s);validateFacilities(s);validateLines(s);migrateEquipment(s);refresh(s);return s;
+ if(s.digWorkSeconds!==undefined&&(!Number.isFinite(s.digWorkSeconds)||s.digWorkSeconds<0)||s.digBatchSerial!==undefined&&(!Number.isSafeInteger(s.digBatchSerial)||s.digBatchSerial<0))throw Error('掘削時間の保存が不正です');for(const p of s.explorationAreas)if(p.digLayersSeen&&(!Array.isArray(p.digLayersSeen)||p.digLayersSeen.some(n=>!Number.isInteger(n)||n<1||n>10)))throw Error('地層到達記録が不正です');validateExplorationGoal(s);validateSandReferences(s);validateExperience(s,r.experience===undefined);validateGoldGuide(s);compactHistory(s);validateLedger(s);validateGold(s);restoreAutomation(s);validateFacilities(s);validateLines(s);migrateEquipment(s);refresh(s);return s;
 }
 const revisions=new Map<string,number>(),sequences=new Map<string,number>(),blocked=new Set<string>(),notices=new Map<string,string>();
 let saveAllowed=()=>true,sessionOwner:string|undefined;
