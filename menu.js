@@ -3,6 +3,17 @@
 
   const games = [
     {
+      number: "039",
+      title: "RHYTHM AUDIO LAB",
+      genre: "Rhythm / Audio Tool",
+      description: "原曲・背景音・オート演奏・手動演奏を聴き比べるリズムゲーム用の音源実験室。波形にノートを置いて、切り抜きやフェードで再演奏の聴こえ方がどう変わるか確認できます。",
+      href: "./039_ビーマニ/phase0_rhythm_audio_test.html",
+      icon: "./039_ビーマニ/menu-icon.svg",
+      alt: "鍵盤と波形を描いたアイコン",
+      cta: "音源実験室を開く",
+      ariaLabel: "RHYTHM AUDIO LABを開く"
+    },
+    {
       number: "038",
       title: "SAND MOTION / サンドモーション",
       genre: "Physics / Creative",
