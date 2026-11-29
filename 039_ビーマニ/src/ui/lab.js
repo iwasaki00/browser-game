@@ -73,9 +73,9 @@ function describeSources(aligned, usingFull) {
     if (usingFull) info.push('原曲の切り抜きで検証中。');
     else {
       const { sampleRate } = state.original;
-      const first = state.onsets.get(state.source);
-      const shifted = first === null ? '検出なし' : `${((first + aligned.offset) / sampleRate * 1000).toFixed(2)} ms`;
-      info.push(`分離音源の補正後信号開始 ${shifted}、原曲と重なる長さ ${(aligned.overlapFrames / sampleRate).toFixed(3)} s。`);
+      const first = firstSignal(aligned.channels);
+      const shifted = first === null ? '検出なし' : `${(first / sampleRate * 1000).toFixed(2)} ms`;
+      info.push(`位置補正 ${(aligned.offset / sampleRate * 1000).toFixed(3)} ms、補正後の信号開始 ${shifted}、原曲と重なる長さ ${(aligned.overlapFrames / sampleRate).toFixed(3)} s。`);
       if (state.original.channels.length !== state.source.channels.length) {
         info.push(state.original.channels.length === 1 ? '分離音源を左右の平均でモノラル化。' : '分離音源のモノラル信号を左右に複製。');
       }
@@ -111,7 +111,7 @@ function rebuild(refreshNotes = false) {
       ? alignSource(state.original, stem, inputNumber('stem-offset', '分離音源の位置補正')) : { channels: blank() };
     describeSources(state.sourceReady ? aligned : null, usingFull);
     if (!usingFull && stem && !aligned.overlapFrames) state.sourceReady = false;
-    const activeNotes = state.sourceReady ? state.notes : [];
+    const activeNotes = state.notes;
     const totalLength = activeNotes.reduce((seconds, note) => seconds + (note.length ?? config.noteLength), 0);
     if (totalLength > 90) throw new Error('ノートの切り抜き長の合計を90秒以内にしてください。');
     state.mix = buildMix(state.original, aligned.channels, activeNotes, config);
@@ -406,7 +406,8 @@ LANES.forEach((lane, index) => {
   button.type = 'button';
   button.append(lane === 'S' ? 'SCR' : lane, key);
   button.setAttribute('aria-label', `${laneLabel(lane)}（${lane === 'S' ? 'Space' : shortcuts[index]}）`);
-  button.addEventListener('click', () => hit(lane));
+  button.addEventListener('pointerdown', event => { if (event.button === 0) hit(lane); });
+  button.addEventListener('click', event => { if (event.detail === 0) hit(lane); });
   button.addEventListener('contextmenu', event => event.preventDefault());
   el('pads').append(button);
   pads.push(button);

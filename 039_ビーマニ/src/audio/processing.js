@@ -1,6 +1,5 @@
 export const MAX_SECONDS = 180;
 export const MAX_NOTES = 300;
-export const NOTE_LENGTH_LIMIT = 3;
 export const LANES = ['1', '2', '3', '4', '5', 'S'];
 
 export function clamp(value, low, high) {
@@ -26,10 +25,16 @@ export function alignSource(original, source, offsetMs) {
 }
 
 export function firstSignal(channels, threshold = 0.001) {
-  for (let i = 0; i < channels[0].length; i++) {
-    if (channels.some(channel => Math.abs(channel[i]) >= threshold)) return i;
+  let first = channels[0].length;
+  for (const channel of channels) {
+    for (let i = 0; i < first; i++) {
+      if (Math.abs(channel[i]) >= threshold) {
+        first = i;
+        break;
+      }
+    }
   }
-  return null;
+  return first === channels[0].length ? null : first;
 }
 
 function fadeWeight(index, length, fadeIn, fadeOut) {
