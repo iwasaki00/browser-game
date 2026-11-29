@@ -1,0 +1,5 @@
+bin/
+obj/
+.sdk/
+.packages/
+.artifacts/

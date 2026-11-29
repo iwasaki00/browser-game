@@ -1,0 +1,176 @@
+using NAudio.Dsp;
+using NAudio.Wave;
+
+namespace RhythmAudioLab;
+
+public readonly record struct FrameRange(int Start, int End)
+{
+    public int Length => End - Start;
+
+    public FrameRange Intersect(FrameRange other) => new(Math.Max(Start, other.Start), Math.Min(End, other.End));
+
+    public void Validate(int frameCount)
+    {
+        if (Start < 0 || End > frameCount || Length <= 0)
+            throw new ArgumentOutOfRangeException(nameof(frameCount), "音源内の空でない範囲を指定してください。");
+    }
+}
+
+public sealed record AudioTrack(string Name, int Rate, int Channels, float[] Samples)
+{
+    public const int MaxSeconds = 180;
+    public const int MaxSamples = 18_000_000;
+    public int Frames => Samples.Length / Channels;
+    public FrameRange Extent => new(0, Frames);
+
+    public string Format => $"{Rate:N0} Hz / {Channels} ch / {Frames / (double)Rate:F3} 秒";
+    public int FramesFromMs(double milliseconds) => (int)Math.Round(milliseconds * Rate / 1000, MidpointRounding.AwayFromZero);
+    public double MsFromFrames(int frames) => frames * 1000d / Rate;
+
+    public int? FirstSignal(float threshold = 0.001f)
+    {
+        for (var i = 0; i < Samples.Length; i++)
+            if (Math.Abs(Samples[i]) >= threshold) return i / Channels;
+        return null;
+    }
+}
+
+public sealed record AlignedTarget(AudioTrack Track, FrameRange Coverage, int OffsetFrames);
+
+public static class WaveFiles
+{
+    public static AudioTrack Read(string path)
+    {
+        using var reader = new WaveFileReader(path);
+        var format = reader.WaveFormat is WaveFormatExtensible extended ? extended.ToStandardWaveFormat() : reader.WaveFormat;
+        var channels = format.Channels;
+        var rate = format.SampleRate;
+        if (channels is < 1 or > 2 || rate is < 8000 or > 192000 || format.BlockAlign == 0)
+            throw new NotSupportedException("モノラル／ステレオの8～192 kHz WAVを選んでください。");
+        var frames = reader.Length / format.BlockAlign;
+        if (reader.Length % format.BlockAlign != 0 || frames < 1 || frames > rate * (long)AudioTrack.MaxSeconds || frames * channels > AudioTrack.MaxSamples)
+            throw new InvalidDataException("WAVが空・不完全か、180秒または1,800万チャンネルサンプルの上限を超えています。");
+
+        if (format.Encoding is not (WaveFormatEncoding.Pcm or WaveFormatEncoding.IeeeFloat) || reader.WaveFormat.BlockAlign != format.BlockAlign)
+            throw new NotSupportedException("非圧縮PCMまたはIEEE FloatのWAVを選んでください。");
+        IWaveProvider bytes = new PcmWaveProvider(reader, format);
+        var provider = bytes.ToSampleProvider();
+        var samples = new float[(int)frames * channels];
+        var completed = 0;
+        while (completed < samples.Length)
+        {
+            var read = provider.Read(samples, completed, Math.Min(samples.Length - completed, 8192));
+            if (read <= 0) throw new EndOfStreamException("宣言された長さより前でWAVが途切れています。");
+            completed += read;
+        }
+        foreach (var sample in samples)
+            if (!float.IsFinite(sample) || Math.Abs(sample) > 256) throw new InvalidDataException("WAVに無効な浮動小数点振幅が含まれています。");
+        return new(Path.GetFileName(path), rate, channels, samples);
+    }
+
+    public static void WritePcm16(string path, AudioTrack track, double gain)
+    {
+        using var writer = new WaveFileWriter(path, new WaveFormat(track.Rate, 16, track.Channels));
+        var bytes = new byte[8192];
+        for (var i = 0; i < track.Samples.Length;)
+        {
+            var count = Math.Min(bytes.Length / 2, track.Samples.Length - i);
+            for (var j = 0; j < count; j++)
+            {
+                var value = (short)Math.Round(Math.Clamp(track.Samples[i + j] * gain, -1, 32767d / 32768) * 32768);
+                System.Buffers.Binary.BinaryPrimitives.WriteInt16LittleEndian(bytes.AsSpan(j * 2, 2), value);
+            }
+            writer.Write(bytes, 0, count * 2);
+            i += count;
+        }
+    }
+
+    private sealed class PcmWaveProvider(WaveFileReader reader, WaveFormat format) : IWaveProvider
+    {
+        public WaveFormat WaveFormat => format;
+        public int Read(byte[] buffer, int offset, int count) => reader.Read(buffer, offset, count);
+    }
+}
+
+public static class Alignment
+{
+    public static AlignedTarget Fit(AudioTrack original, AudioTrack source, int offset)
+    {
+        var data = new float[original.Samples.Length];
+        var first = Math.Clamp(offset, 0, original.Frames);
+        var resampledLength = (int)Math.Round(source.Frames * (double)original.Rate / source.Rate, MidpointRounding.AwayFromZero);
+        var end = (int)Math.Clamp((long)offset + resampledLength, first, original.Frames);
+        var coverage = new FrameRange(first, end);
+        if (coverage.Length == 0) return new(original with { Name = source.Name, Samples = data }, coverage, offset);
+
+        ISampleProvider reader = new ArrayProvider(source, original.Channels);
+        if (source.Rate != original.Rate) reader = new SincProvider(reader, original.Rate);
+        var framesToSkip = first - offset;
+        var scratch = new float[4096];
+        while (framesToSkip > 0)
+        {
+            var needed = Math.Min(scratch.Length, framesToSkip * original.Channels);
+            if (reader.Read(scratch, 0, needed) != needed) throw new InvalidDataException("リサンプリング中に音源が途切れました。");
+            framesToSkip -= needed / original.Channels;
+        }
+
+        var position = first * original.Channels;
+        while (position < end * original.Channels)
+        {
+            var needed = Math.Min(4096, end * original.Channels - position);
+            var read = reader.Read(data, position, needed);
+            if (read <= 0) throw new InvalidDataException("リサンプリング中に音源が途切れました。");
+            position += read;
+        }
+        return new(original with { Name = source.Name, Samples = data }, coverage, offset);
+    }
+
+    private sealed class SincProvider : ISampleProvider
+    {
+        private readonly WdlResampler resampler = new();
+        private readonly ISampleProvider source;
+        public WaveFormat WaveFormat { get; }
+
+        public SincProvider(ISampleProvider source, int outputRate)
+        {
+            this.source = source;
+            WaveFormat = WaveFormat.CreateIeeeFloatWaveFormat(outputRate, source.WaveFormat.Channels);
+            // A symmetric sinc filter avoids the frequency-dependent delay of the default IIR mode.
+            resampler.SetMode(interp: true, filtercnt: 0, sinc: true, sinc_size: 64);
+            resampler.SetRates(source.WaveFormat.SampleRate, outputRate);
+        }
+
+        public int Read(float[] buffer, int offset, int count)
+        {
+            var channels = WaveFormat.Channels;
+            var frames = count / channels;
+            var needed = resampler.ResamplePrepare(frames, channels, out var input, out var inputOffset);
+            var read = source.Read(input, inputOffset, needed * channels);
+            return resampler.ResampleOut(buffer, offset, read / channels, frames, channels) * channels;
+        }
+    }
+
+    // The resampler sees zero padding beyond EOF for its filter. Fit crops output to the nominal duration.
+    private sealed class ArrayProvider(AudioTrack source, int channels) : ISampleProvider
+    {
+        private int frame;
+        public WaveFormat WaveFormat { get; } = WaveFormat.CreateIeeeFloatWaveFormat(source.Rate, channels);
+
+        public int Read(float[] buffer, int offset, int count)
+        {
+            for (var i = 0; i < count; i += channels, frame++)
+            {
+                var index = frame * source.Channels;
+                var left = frame < source.Frames ? source.Samples[index] : 0;
+                var right = frame < source.Frames && source.Channels == 2 ? source.Samples[index + 1] : left;
+                if (channels == 1) buffer[offset + i] = (left + right) * 0.5f;
+                else
+                {
+                    buffer[offset + i] = left;
+                    buffer[offset + i + 1] = right;
+                }
+            }
+            return count;
+        }
+    }
+}

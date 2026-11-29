@@ -1,0 +1,193 @@
+namespace RhythmAudioLab.Editor;
+
+internal sealed partial class EditorForm
+{
+    private readonly WaveTimeline wave = new() { Dock = DockStyle.Fill };
+    private readonly HScrollBar scroll = new() { Dock = DockStyle.Fill, Height = 19, SmallChange = 100, LargeChange = 1 };
+    private readonly Label originalInfo = Info("未読み込み"), sourceInfo = Info("未読み込み"), alignmentInfo = Info("　");
+    private readonly NumericUpDown originalGain = Number(0, 200, 100), sourceGain = Number(0, 200, 100), removal = Number(0, 100, 100);
+    private readonly CheckBox originalMute = new() { Text = "ミュート", AutoSize = true }, originalSolo = new() { Text = "ソロ", AutoSize = true };
+    private readonly CheckBox sourceMute = new() { Text = "ミュート", AutoSize = true }, sourceSolo = new() { Text = "ソロ", AutoSize = true };
+    private readonly ComboBox sourceKind = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
+    private readonly TextBox song = new() { MaxLength = 200, Dock = DockStyle.Fill };
+    private readonly NumericUpDown bpm = Number(1, 999, 120, 2), alignMs = Number(-180000, 180000, 0, 3);
+    private readonly NumericUpDown rangeFrom = Number(0, 180000, 0, 3), rangeTo = Number(0, 180000, 0, 3);
+    private readonly NumericUpDown noteStart = Number(0, 180000, 0, 3), noteLength = Number(0.001m, 90000, 220, 3);
+    private readonly NumericUpDown fadeIn = Number(0, 10000, 3, 3), fadeOut = Number(0, 10000, 10, 3);
+    private readonly NumericUpDown noteGain = Number(0, 100, 100), timing = Number(-1000, 1000, 0, 3), previewGain = Number(0, 100, 75);
+    private readonly ComboBox lanes = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
+    private readonly ListBox noteList = new() { Dock = DockStyle.Fill, Height = 125, IntegralHeight = false, AccessibleName = "ノート一覧" };
+    private readonly Label selectionInfo = Info("範囲未選択"), metrics = Info("再構成の比較結果がここに表示されます。"), status = Info("原曲WAVまたはデモを読み込んでください。", 1150);
+    private readonly Label manualFeedback = Info("手動再演奏の入力 A / S / D / J / K / Space", 1150);
+    private readonly Button add = ButtonFor("範囲から追加"), update = ButtonFor("ノートを更新"), delete = ButtonFor("削除");
+    private readonly Button applyLevels = ButtonFor("処理設定を反映"), compare = ButtonFor("選択範囲を測定"), export = ButtonFor("WAV・譜面を書き出し");
+    private readonly Button previewOriginal = ButtonFor("原曲再生"), previewBed = ButtonFor("背景音源"), previewAuto = ButtonFor("オート再構成"), previewManual = ButtonFor("手動再演奏");
+    private readonly Button previewMonitor = ButtonFor("選択範囲を試聴"), pause = ButtonFor("一時停止"), stop = ButtonFor("停止");
+    private readonly Button[] pads = [ButtonFor("1 / A"), ButtonFor("2 / S"), ButtonFor("3 / D"), ButtonFor("4 / J"), ButtonFor("5 / K"), ButtonFor("SCR / Space")];
+    private readonly Panel workArea = new() { Dock = DockStyle.Fill };
+
+    private void BuildLayout()
+    {
+        Text = "RHYTHM AUDIO LAB v0.2.0 | 音源・譜面編集";
+        AccessibleName = "RHYTHM AUDIO LAB 音源・譜面編集";
+        MinimumSize = new(1050, 690);
+        ClientSize = new(1340, 850);
+        StartPosition = FormStartPosition.CenterScreen;
+        AutoScaleMode = AutoScaleMode.Dpi;
+        KeyPreview = true;
+
+        var root = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, Padding = new(9) };
+        root.RowStyles.Add(new(SizeType.AutoSize));
+        root.RowStyles.Add(new(SizeType.Percent, 100));
+        root.RowStyles.Add(new(SizeType.AutoSize));
+        var title = Heading("RHYTHM AUDIO LAB  /  Windows 音源・譜面編集");
+        title.Margin = new(4, 6, 4, 10);
+        root.Controls.Add(title, 0, 0);
+        root.Controls.Add(workArea, 0, 1);
+        root.Controls.Add(status, 0, 2);
+        Controls.Add(root);
+
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 3 };
+        layout.ColumnStyles.Add(new(SizeType.Absolute, 225));
+        layout.ColumnStyles.Add(new(SizeType.Percent, 100));
+        layout.ColumnStyles.Add(new(SizeType.Absolute, 278));
+        layout.RowStyles.Add(new(SizeType.Percent, 100));
+        layout.RowStyles.Add(new(SizeType.AutoSize));
+        workArea.Controls.Add(layout);
+        layout.Controls.Add(ScrollPane(BuildTracks()), 0, 0);
+        layout.Controls.Add(BuildTimeline(), 1, 0);
+        layout.Controls.Add(ScrollPane(BuildInspector()), 2, 0);
+        var transport = Stack();
+        transport.Dock = DockStyle.Fill;
+        AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, export));
+        AddRow(transport, Buttons(pads));
+        AddRow(transport, manualFeedback);
+        layout.Controls.Add(transport, 0, 1);
+        layout.SetColumnSpan(transport, 3);
+    }
+
+    private TableLayoutPanel BuildTracks()
+    {
+        var pane = Stack();
+        var loadOriginal = ButtonFor("原曲WAVを開く");
+        var loadStem = ButtonFor("分離済みWAVを開く");
+        var demo = ButtonFor("デモを読み込む");
+        loadOriginal.Click += async (_, _) => await ChooseWavAsync(false);
+        loadStem.Click += async (_, _) => await ChooseWavAsync(true);
+        demo.Click += async (_, _) => await UseDemoAsync();
+        AddRow(pane, Heading("トラック"));
+        AddRow(pane, demo);
+        AddRow(pane, loadOriginal);
+        AddRow(pane, originalInfo);
+        AddRow(pane, Field("原曲 音量 (%)", originalGain));
+        AddRow(pane, Buttons(originalMute, originalSolo));
+        AddRow(pane, loadStem);
+        AddRow(pane, sourceInfo);
+        AddRow(pane, Field("対象音 音量 (%)", sourceGain));
+        AddRow(pane, Buttons(sourceMute, sourceSolo));
+        AddRow(pane, Info("ミュート・ソロは選択範囲のトラック試聴に適用します。音量は処理設定の反映後に再構成にも適用されます。"));
+        AddRow(pane, Field("曲名", song));
+        AddRow(pane, Field("BPM（書き出し用）", bpm));
+        return pane;
+    }
+
+    private TableLayoutPanel BuildTimeline()
+    {
+        var panel = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 5, Padding = new(6, 0, 6, 0) };
+        panel.RowStyles.Add(new(SizeType.AutoSize));
+        panel.RowStyles.Add(new(SizeType.AutoSize));
+        panel.RowStyles.Add(new(SizeType.Percent, 100));
+        panel.RowStyles.Add(new(SizeType.AutoSize));
+        panel.RowStyles.Add(new(SizeType.AutoSize));
+        var zoomIn = ButtonFor("拡大 ＋");
+        var zoomOut = ButtonFor("縮小 −");
+        var zoomFit = ButtonFor("全体表示");
+        var applyRange = ButtonFor("範囲を指定");
+        zoomIn.Click += (_, _) => wave.Zoom(0.5);
+        zoomOut.Click += (_, _) => wave.Zoom(2);
+        zoomFit.Click += (_, _) => wave.Fit();
+        applyRange.Click += (_, _) => SetRangeFromFields();
+        panel.Controls.Add(Buttons(zoomIn, zoomOut, zoomFit, previewMonitor), 0, 0);
+        panel.Controls.Add(selectionInfo, 0, 1);
+        panel.Controls.Add(wave, 0, 2);
+        panel.Controls.Add(scroll, 0, 3);
+        panel.Controls.Add(Buttons(Field("開始 (ms)", rangeFrom), Field("終了 (ms)", rangeTo), applyRange), 0, 4);
+        return panel;
+    }
+
+    private TableLayoutPanel BuildInspector()
+    {
+        var pane = Stack();
+        sourceKind.Items.AddRange(["分離済み音源", "原曲の切り抜き"]);
+        sourceKind.SelectedIndex = 0;
+        lanes.Items.AddRange(["1 / A", "2 / S", "3 / D", "4 / J", "5 / K", "6 / SCR Space"]);
+        lanes.SelectedIndex = 0;
+        AddRow(pane, Heading("ノート編集"));
+        AddRow(pane, noteList);
+        AddRow(pane, Field("レーン", lanes));
+        AddRow(pane, Field("切り抜き開始 (ms)", noteStart));
+        AddRow(pane, Field("切り抜き長 (ms)", noteLength));
+        AddRow(pane, Field("フェード入 (ms)", fadeIn));
+        AddRow(pane, Field("フェード切 (ms)", fadeOut));
+        AddRow(pane, Field("ノート音量 (%)", noteGain));
+        AddRow(pane, Field("再生位置補正 (ms)", timing));
+        AddRow(pane, Buttons(add, update, delete));
+        AddRow(pane, Heading("再構成設定"));
+        AddRow(pane, Field("取り出し元", sourceKind));
+        AddRow(pane, Field("分離音源位置 (ms)", alignMs));
+        AddRow(pane, Field("除去率 (%)", removal));
+        AddRow(pane, alignmentInfo);
+        AddRow(pane, applyLevels);
+        AddRow(pane, Field("試聴音量 (%)", previewGain));
+        AddRow(pane, Heading("再構成誤差"));
+        AddRow(pane, compare);
+        AddRow(pane, metrics);
+        return pane;
+    }
+
+    private static Panel ScrollPane(Control contents)
+    {
+        var container = new Panel { Dock = DockStyle.Fill, AutoScroll = true, Padding = new(4, 0, 7, 0) };
+        container.Controls.Add(contents);
+        return container;
+    }
+
+    private static Button ButtonFor(string text) => new() { Text = text, AutoSize = true, MinimumSize = new(42, 30), UseVisualStyleBackColor = true };
+    private static Label Info(string text, int width = 224) => new() { Text = text, AutoSize = true, MaximumSize = new(width, 0), Padding = new(2, 4, 2, 4) };
+    private static Label Heading(string text) => new() { Text = text, AutoSize = true, Font = new(SystemFonts.MessageBoxFont!.FontFamily, 11, FontStyle.Bold), Padding = new(2, 8, 0, 3) };
+    private static NumericUpDown Number(decimal min, decimal max, decimal value, int decimals = 0) => new()
+    {
+        Minimum = min, Maximum = max, Value = value, DecimalPlaces = decimals, Width = 110, Dock = DockStyle.Fill,
+    };
+
+    private static TableLayoutPanel Stack() => new()
+    {
+        AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Dock = DockStyle.Top, ColumnCount = 1, RowCount = 0,
+    };
+
+    private static void AddRow(TableLayoutPanel stack, Control child)
+    {
+        var row = stack.RowCount++;
+        stack.RowStyles.Add(new(SizeType.AutoSize));
+        stack.Controls.Add(child, 0, row);
+    }
+
+    private static Control Field(string name, Control control)
+    {
+        var row = new TableLayoutPanel { ColumnCount = 2, RowCount = 1, AutoSize = true, Dock = DockStyle.Fill };
+        row.ColumnStyles.Add(new(SizeType.AutoSize));
+        row.ColumnStyles.Add(new(SizeType.Percent, 100));
+        var label = new Label { Text = name, AutoSize = true, Anchor = AnchorStyles.Left, Margin = new(2, 4, 4, 4) };
+        control.AccessibleName = name;
+        row.Controls.Add(label, 0, 0);
+        row.Controls.Add(control, 1, 0);
+        return row;
+    }
+
+    private static FlowLayoutPanel Buttons(params Control[] controls)
+    {
+        var flow = new FlowLayoutPanel { AutoSize = true, AutoSizeMode = AutoSizeMode.GrowAndShrink, Dock = DockStyle.Fill, WrapContents = true, Margin = new(0) };
+        flow.Controls.AddRange(controls);
+        return flow;
+    }
+}
