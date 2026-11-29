@@ -1,0 +1,960 @@
+{
+  "version": "1.0.0-rc.1",
+  "scope": "実generateWorld・Dエリア解放後の区画生成。回収時間は含まない。",
+  "rows": [
+    {
+      "run": 0,
+      "field": "R",
+      "seedStart": 1000001,
+      "plots": 976,
+      "first": {
+        "R012": 260,
+        "R100": 976
+      },
+      "occurrences": {
+        "R012": 2,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 0,
+      "field": "G",
+      "seedStart": 1000001,
+      "plots": 427,
+      "first": {
+        "G100": 260,
+        "G012": 427
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 1,
+      "field": "R",
+      "seedStart": 1100001,
+      "plots": 2030,
+      "first": {
+        "R100": 22,
+        "R012": 2030
+      },
+      "occurrences": {
+        "R100": 3,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 1,
+      "field": "G",
+      "seedStart": 1100001,
+      "plots": 2030,
+      "first": {
+        "G100": 22,
+        "G012": 2030
+      },
+      "occurrences": {
+        "G100": 3,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 2,
+      "field": "R",
+      "seedStart": 1200001,
+      "plots": 529,
+      "first": {
+        "R100": 253,
+        "R012": 529
+      },
+      "occurrences": {
+        "R100": 2,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 2,
+      "field": "G",
+      "seedStart": 1200001,
+      "plots": 510,
+      "first": {
+        "G100": 253,
+        "G012": 510
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 3,
+      "field": "R",
+      "seedStart": 1300001,
+      "plots": 520,
+      "first": {
+        "R100": 489,
+        "R012": 520
+      },
+      "occurrences": {
+        "R100": 2,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 3,
+      "field": "G",
+      "seedStart": 1300001,
+      "plots": 505,
+      "first": {
+        "G100": 489,
+        "G012": 505
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 4,
+      "field": "R",
+      "seedStart": 1400001,
+      "plots": 2309,
+      "first": {
+        "R100": 526,
+        "R012": 2309
+      },
+      "occurrences": {
+        "R100": 4,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 4,
+      "field": "G",
+      "seedStart": 1400001,
+      "plots": 1976,
+      "first": {
+        "G012": 526,
+        "G100": 1976
+      },
+      "occurrences": {
+        "G012": 2,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 5,
+      "field": "R",
+      "seedStart": 1500001,
+      "plots": 464,
+      "first": {
+        "R012": 19,
+        "R100": 464
+      },
+      "occurrences": {
+        "R012": 3,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 5,
+      "field": "G",
+      "seedStart": 1500001,
+      "plots": 1412,
+      "first": {
+        "G012": 19,
+        "G100": 1412
+      },
+      "occurrences": {
+        "G012": 7,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 6,
+      "field": "R",
+      "seedStart": 1600001,
+      "plots": 1432,
+      "first": {
+        "R012": 881,
+        "R100": 1432
+      },
+      "occurrences": {
+        "R012": 1,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 6,
+      "field": "G",
+      "seedStart": 1600001,
+      "plots": 1432,
+      "first": {
+        "G012": 881,
+        "G100": 1432
+      },
+      "occurrences": {
+        "G012": 1,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 7,
+      "field": "R",
+      "seedStart": 1700001,
+      "plots": 3496,
+      "first": {
+        "R100": 141,
+        "R012": 3496
+      },
+      "occurrences": {
+        "R100": 1,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 7,
+      "field": "G",
+      "seedStart": 1700001,
+      "plots": 6868,
+      "first": {
+        "G012": 141,
+        "G100": 6868
+      },
+      "occurrences": {
+        "G012": 5,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 8,
+      "field": "R",
+      "seedStart": 1800001,
+      "plots": 1366,
+      "first": {
+        "R012": 82,
+        "R100": 1366
+      },
+      "occurrences": {
+        "R012": 1,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 8,
+      "field": "G",
+      "seedStart": 1800001,
+      "plots": 1366,
+      "first": {
+        "G100": 82,
+        "G012": 1366
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 9,
+      "field": "R",
+      "seedStart": 1900001,
+      "plots": 1211,
+      "first": {
+        "R100": 1144,
+        "R012": 1211
+      },
+      "occurrences": {
+        "R100": 1,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 9,
+      "field": "G",
+      "seedStart": 1900001,
+      "plots": 1211,
+      "first": {
+        "G100": 1144,
+        "G012": 1211
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 10,
+      "field": "R",
+      "seedStart": 2000001,
+      "plots": 3504,
+      "first": {
+        "R100": 259,
+        "R012": 3504
+      },
+      "occurrences": {
+        "R100": 10,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 10,
+      "field": "G",
+      "seedStart": 2000001,
+      "plots": 1721,
+      "first": {
+        "G100": 259,
+        "G012": 1721
+      },
+      "occurrences": {
+        "G100": 3,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 11,
+      "field": "R",
+      "seedStart": 2100001,
+      "plots": 910,
+      "first": {
+        "R012": 134,
+        "R100": 910
+      },
+      "occurrences": {
+        "R012": 3,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 11,
+      "field": "G",
+      "seedStart": 2100001,
+      "plots": 699,
+      "first": {
+        "G100": 134,
+        "G012": 699
+      },
+      "occurrences": {
+        "G100": 2,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 12,
+      "field": "R",
+      "seedStart": 2200001,
+      "plots": 659,
+      "first": {
+        "R012": 349,
+        "R100": 659
+      },
+      "occurrences": {
+        "R012": 3,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 12,
+      "field": "G",
+      "seedStart": 2200001,
+      "plots": 1870,
+      "first": {
+        "G100": 349,
+        "G012": 1870
+      },
+      "occurrences": {
+        "G100": 5,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 13,
+      "field": "R",
+      "seedStart": 2300001,
+      "plots": 1427,
+      "first": {
+        "R012": 505,
+        "R100": 1427
+      },
+      "occurrences": {
+        "R012": 4,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 13,
+      "field": "G",
+      "seedStart": 2300001,
+      "plots": 1228,
+      "first": {
+        "G100": 505,
+        "G012": 1228
+      },
+      "occurrences": {
+        "G100": 2,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 14,
+      "field": "R",
+      "seedStart": 2400001,
+      "plots": 995,
+      "first": {
+        "R100": 55,
+        "R012": 995
+      },
+      "occurrences": {
+        "R100": 2,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 14,
+      "field": "G",
+      "seedStart": 2400001,
+      "plots": 1694,
+      "first": {
+        "G100": 55,
+        "G012": 1694
+      },
+      "occurrences": {
+        "G100": 3,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 15,
+      "field": "R",
+      "seedStart": 2500001,
+      "plots": 2066,
+      "first": {
+        "R100": 340,
+        "R012": 2066
+      },
+      "occurrences": {
+        "R100": 2,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 15,
+      "field": "G",
+      "seedStart": 2500001,
+      "plots": 1278,
+      "first": {
+        "G012": 340,
+        "G100": 1278
+      },
+      "occurrences": {
+        "G012": 1,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 16,
+      "field": "R",
+      "seedStart": 2600001,
+      "plots": 376,
+      "first": {
+        "R100": 175,
+        "R012": 376
+      },
+      "occurrences": {
+        "R100": 3,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 16,
+      "field": "G",
+      "seedStart": 2600001,
+      "plots": 233,
+      "first": {
+        "G100": 175,
+        "G012": 233
+      },
+      "occurrences": {
+        "G100": 2,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 17,
+      "field": "R",
+      "seedStart": 2700001,
+      "plots": 1658,
+      "first": {
+        "R100": 21,
+        "R012": 1658
+      },
+      "occurrences": {
+        "R100": 2,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 17,
+      "field": "G",
+      "seedStart": 2700001,
+      "plots": 1658,
+      "first": {
+        "G012": 21,
+        "G100": 1658
+      },
+      "occurrences": {
+        "G012": 2,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 18,
+      "field": "R",
+      "seedStart": 2800001,
+      "plots": 456,
+      "first": {
+        "R100": 282,
+        "R012": 456
+      },
+      "occurrences": {
+        "R100": 2,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 18,
+      "field": "G",
+      "seedStart": 2800001,
+      "plots": 337,
+      "first": {
+        "G100": 282,
+        "G012": 337
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 19,
+      "field": "R",
+      "seedStart": 2900001,
+      "plots": 493,
+      "first": {
+        "R100": 361,
+        "R012": 493
+      },
+      "occurrences": {
+        "R100": 1,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 19,
+      "field": "G",
+      "seedStart": 2900001,
+      "plots": 1115,
+      "first": {
+        "G012": 361,
+        "G100": 1115
+      },
+      "occurrences": {
+        "G012": 3,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 20,
+      "field": "R",
+      "seedStart": 3000001,
+      "plots": 320,
+      "first": {
+        "R012": 51,
+        "R100": 320
+      },
+      "occurrences": {
+        "R012": 1,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 20,
+      "field": "G",
+      "seedStart": 3000001,
+      "plots": 2456,
+      "first": {
+        "G012": 51,
+        "G100": 2456
+      },
+      "occurrences": {
+        "G012": 3,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 21,
+      "field": "R",
+      "seedStart": 3100001,
+      "plots": 1032,
+      "first": {
+        "R100": 571,
+        "R012": 1032
+      },
+      "occurrences": {
+        "R100": 1,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 21,
+      "field": "G",
+      "seedStart": 3100001,
+      "plots": 1032,
+      "first": {
+        "G012": 571,
+        "G100": 1032
+      },
+      "occurrences": {
+        "G012": 1,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 22,
+      "field": "R",
+      "seedStart": 3200001,
+      "plots": 3286,
+      "first": {
+        "R012": 32,
+        "R100": 3286
+      },
+      "occurrences": {
+        "R012": 3,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 22,
+      "field": "G",
+      "seedStart": 3200001,
+      "plots": 3286,
+      "first": {
+        "G100": 32,
+        "G012": 3286
+      },
+      "occurrences": {
+        "G100": 3,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 23,
+      "field": "R",
+      "seedStart": 3300001,
+      "plots": 363,
+      "first": {
+        "R100": 211,
+        "R012": 363
+      },
+      "occurrences": {
+        "R100": 1,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 23,
+      "field": "G",
+      "seedStart": 3300001,
+      "plots": 363,
+      "first": {
+        "G100": 211,
+        "G012": 363
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 24,
+      "field": "R",
+      "seedStart": 3400001,
+      "plots": 1141,
+      "first": {
+        "R100": 383,
+        "R012": 1141
+      },
+      "occurrences": {
+        "R100": 1,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 24,
+      "field": "G",
+      "seedStart": 3400001,
+      "plots": 1235,
+      "first": {
+        "G012": 383,
+        "G100": 1235
+      },
+      "occurrences": {
+        "G012": 2,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 25,
+      "field": "R",
+      "seedStart": 3500001,
+      "plots": 213,
+      "first": {
+        "R012": 158,
+        "R100": 213
+      },
+      "occurrences": {
+        "R012": 1,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 25,
+      "field": "G",
+      "seedStart": 3500001,
+      "plots": 213,
+      "first": {
+        "G100": 158,
+        "G012": 213
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 26,
+      "field": "R",
+      "seedStart": 3600001,
+      "plots": 2087,
+      "first": {
+        "R012": 635,
+        "R100": 2087
+      },
+      "occurrences": {
+        "R012": 1,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 26,
+      "field": "G",
+      "seedStart": 3600001,
+      "plots": 2557,
+      "first": {
+        "G012": 635,
+        "G100": 2557
+      },
+      "occurrences": {
+        "G012": 3,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 27,
+      "field": "R",
+      "seedStart": 3700001,
+      "plots": 396,
+      "first": {
+        "R012": 159,
+        "R100": 396
+      },
+      "occurrences": {
+        "R012": 1,
+        "R100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 27,
+      "field": "G",
+      "seedStart": 3700001,
+      "plots": 396,
+      "first": {
+        "G012": 159,
+        "G100": 396
+      },
+      "occurrences": {
+        "G012": 1,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 28,
+      "field": "R",
+      "seedStart": 3800001,
+      "plots": 422,
+      "first": {
+        "R100": 334,
+        "R012": 422
+      },
+      "occurrences": {
+        "R100": 2,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 28,
+      "field": "G",
+      "seedStart": 3800001,
+      "plots": 1814,
+      "first": {
+        "G012": 334,
+        "G100": 1814
+      },
+      "occurrences": {
+        "G012": 4,
+        "G100": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 29,
+      "field": "R",
+      "seedStart": 3900001,
+      "plots": 1781,
+      "first": {
+        "R100": 166,
+        "R012": 1781
+      },
+      "occurrences": {
+        "R100": 1,
+        "R012": 1
+      },
+      "complete": true
+    },
+    {
+      "run": 29,
+      "field": "G",
+      "seedStart": 3900001,
+      "plots": 1781,
+      "first": {
+        "G100": 166,
+        "G012": 1781
+      },
+      "occurrences": {
+        "G100": 1,
+        "G012": 1
+      },
+      "complete": true
+    }
+  ],
+  "summary": [
+    {
+      "field": "R",
+      "allJ": {
+        "n": 30,
+        "p50": 995,
+        "p90": 2309,
+        "p95": 3286,
+        "max": 3504
+      },
+      "individual": {
+        "R012": {
+          "n": 30,
+          "p50": 505,
+          "p90": 2066,
+          "p95": 2309,
+          "max": 3504
+        },
+        "R100": {
+          "n": 30,
+          "p50": 361,
+          "p90": 1427,
+          "p95": 1432,
+          "max": 3286
+        }
+      }
+    },
+    {
+      "field": "G",
+      "allJ": {
+        "n": 30,
+        "p50": 1278,
+        "p90": 2456,
+        "p95": 2557,
+        "max": 6868
+      },
+      "individual": {
+        "G012": {
+          "n": 30,
+          "p50": 505,
+          "p90": 1781,
+          "p95": 1870,
+          "max": 3286
+        },
+        "G100": {
+          "n": 30,
+          "p50": 396,
+          "p90": 1976,
+          "p95": 2456,
+          "max": 6868
+        }
+      }
+    }
+  ]
+}
