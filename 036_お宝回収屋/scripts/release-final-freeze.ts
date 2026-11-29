@@ -1,0 +1,15 @@
+import fs from 'node:fs';
+import cp from 'node:child_process';
+import crypto from 'node:crypto';
+import {VERSION} from '../src/data';
+import {jCollectionFixture} from '../src/dev-j-collection';
+import {migrate} from '../src/save';
+import {purchaseMachine} from '../src/automation';
+import {createLine} from '../src/lines';
+const out='docs/release-final';fs.mkdirSync(out,{recursive:true});
+const git=(args:string[])=>cp.execFileSync('git',args,{encoding:'utf8'});
+const files=git(['ls-files','src','public','package.json','package-lock.json','vite.config.ts']).trim().split('\n');
+fs.writeFileSync(out+'/freeze.json',JSON.stringify({version:VERSION,branch:git(['branch','--show-current']).trim(),head:git(['rev-parse','HEAD']).trim(),status:git(['status','--porcelain']),files:files.map(file=>({file,sha256:crypto.createHash('sha256').update(fs.readFileSync(file)).digest('hex')}))},null,2)+'\n');
+const s=migrate(jCollectionFixture('R','start').state);s.currentFN=500000;for(const id of ['B301','R301','G304'] as const){if(!purchaseMachine(s,id))throw Error('fixture machine '+id);}for(const field of ['B','R','G'] as const){if(!createLine(s,field).ok)throw Error('fixture line '+field);}s.currentFN=123456;s.explorationGoal={target:'G007',completed:['B001']};delete s.discoveredTreasures.G007;
+fs.writeFileSync(out+'/rc-save.json',JSON.stringify(s,null,2)+'\n');
+console.log({version:VERSION,files:files.length,fixture:'synthetic RC save, no user storage accessed'});

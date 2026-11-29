@@ -1,0 +1,210 @@
+{
+  "version": "1.0.0",
+  "lockConsistent": true,
+  "sourceChanges": [
+    "package-lock.json",
+    "package.json",
+    "src/data.ts",
+    "src/main.ts"
+  ],
+  "unchangedProtectedFiles": 124,
+  "imagesAndSaveCodeUnchanged": true,
+  "builds": [
+    {
+      "dir": "dist",
+      "count": 13,
+      "bytes": 838104,
+      "sourceMaps": 0,
+      "files": [
+        {
+          "file": "dist/assets/beach_daily_sheet-CVvYXOda.png",
+          "bytes": 34807,
+          "sha256": "a39bf6a77427dd205f3377fe44dddb0641f0eb20f053f4b7def8cc8470214486"
+        },
+        {
+          "file": "dist/assets/beach_nature_sheet-BLzdjJMS.png",
+          "bytes": 23343,
+          "sha256": "b03001a2e91bc37cc1085e8d0063c2fac9f8a1350dac5a190e7f617c31337b2f"
+        },
+        {
+          "file": "dist/assets/beach_valuable_sheet-TV8aywRI.png",
+          "bytes": 48219,
+          "sha256": "bcc476283f25ffd9a5d719a835d169008a1158af62813fd7ee6668d03ae74244"
+        },
+        {
+          "file": "dist/assets/gold_mineral_sheet-BVWUXu8b.png",
+          "bytes": 43403,
+          "sha256": "8e6abab1debb8127dbdaee12b7c775806724c1f3e3b0c23b076c6b441f112255"
+        },
+        {
+          "file": "dist/assets/gold_rare_sheet-Crv9OYjk.png",
+          "bytes": 22444,
+          "sha256": "055a118a76656c128b1c8222ab46fe67c5a0c46cd3c0a272c4161c96d0ba04b1"
+        },
+        {
+          "file": "dist/assets/gold_stone_sheet-Ve0tmw4R.png",
+          "bytes": 40775,
+          "sha256": "6a4f6f304d815337bf292c689bdf5d02942fc339a78e5df883bc3abf117fc2ee"
+        },
+        {
+          "file": "dist/assets/index-B4juxGMD.css",
+          "bytes": 47416,
+          "sha256": "3c05c167e04cd16d463afb585d2a2288baa7bc77246766d2df731842b613cd63"
+        },
+        {
+          "file": "dist/assets/index-DOnbF6Se.js",
+          "bytes": 483142,
+          "sha256": "86c77cee506079371753c0654a94c213742a64734cb622023d87228896e78aa1"
+        },
+        {
+          "file": "dist/assets/river_metal_sheet-CLjx6PSi.png",
+          "bytes": 36277,
+          "sha256": "e2eb4116eddacf7af0f08c8d8a1f25c91f6ba5c5f9968011d666510d903a61ce"
+        },
+        {
+          "file": "dist/assets/river_rare_sheet-BYyi8Exj.png",
+          "bytes": 27665,
+          "sha256": "068ada7b81ef3e3c92eb1ea09ac1381b66a67e3258501cabcc980539e34f44c3"
+        },
+        {
+          "file": "dist/assets/river_tool_sheet-CSIuxSBf.png",
+          "bytes": 28525,
+          "sha256": "c918bda602f908ec92ce43dbdbf70074c3c60bc6e169ec3e2e7e801ddc53fbf1"
+        },
+        {
+          "file": "dist/index.html",
+          "bytes": 602,
+          "sha256": "aba5898f6c93b5b0f7bc8b09a42ce266138c2b5aa3c75ef108ac2cbd4299451b"
+        },
+        {
+          "file": "dist/THIRD_PARTY_NOTICES.txt",
+          "bytes": 1486,
+          "sha256": "64e7ee04ad902e11711e19058843aa7fd2cac51d67eb9623e19374bdaee2d216"
+        }
+      ]
+    },
+    {
+      "dir": "dist-debug",
+      "count": 23,
+      "bytes": 2196677,
+      "sourceMaps": 0,
+      "files": [
+        {
+          "file": "dist-debug/assets/beach_daily_sheet-CVvYXOda.png",
+          "bytes": 34807,
+          "sha256": "a39bf6a77427dd205f3377fe44dddb0641f0eb20f053f4b7def8cc8470214486"
+        },
+        {
+          "file": "dist-debug/assets/beach_nature_sheet-BLzdjJMS.png",
+          "bytes": 23343,
+          "sha256": "b03001a2e91bc37cc1085e8d0063c2fac9f8a1350dac5a190e7f617c31337b2f"
+        },
+        {
+          "file": "dist-debug/assets/beach_valuable_sheet-TV8aywRI.png",
+          "bytes": 48219,
+          "sha256": "bcc476283f25ffd9a5d719a835d169008a1158af62813fd7ee6668d03ae74244"
+        },
+        {
+          "file": "dist-debug/assets/dev-advanced-worker-MzETdeO-.js",
+          "bytes": 268859,
+          "sha256": "612ef652840a283488e50901def96d892aac0ad19dc6a97829ab8e133143c24b"
+        },
+        {
+          "file": "dist-debug/assets/dev-auto-worker-BNc3B37X.js",
+          "bytes": 234032,
+          "sha256": "f3d73cd766e0e6bfeabd6548d5ac53d2a871f8781a4693b445ffbbae39e3de09"
+        },
+        {
+          "file": "dist-debug/assets/dev-DI2xuZyG.js",
+          "bytes": 93371,
+          "sha256": "80562c0cf10ca635c67f1de9fe2ffb820c7d5aae20d8b37c72b5671c774d191f"
+        },
+        {
+          "file": "dist-debug/assets/dev-line-worker-BDUWDffE.js",
+          "bytes": 252497,
+          "sha256": "05434a626db60b2a42ddefce4e23e8a4e038ad90a86444c9e4b16b7bbe657d3f"
+        },
+        {
+          "file": "dist-debug/assets/dev-qyKo3vbR.css",
+          "bytes": 1576,
+          "sha256": "e2feac6f885248fe217fd0514f235637e86012e015c1d428e0e5cf14bf186b66"
+        },
+        {
+          "file": "dist-debug/assets/dev-route-worker-DafuiUKQ.js",
+          "bytes": 225304,
+          "sha256": "13410992ee29960681b79fa9fbbcd82e9c66d2f9b5222b928150192d8fb09efa"
+        },
+        {
+          "file": "dist-debug/assets/dev-ux-worker-jpYDjD1D.js",
+          "bytes": 275303,
+          "sha256": "5c119fda2f66da56573c6172fd45a5e1a53a4121c2e14f581e2e642515e81394"
+        },
+        {
+          "file": "dist-debug/assets/engine-COBx3Icj.js",
+          "bytes": 280561,
+          "sha256": "a53ce60c056c9cc055b7bf48adccfbf327b7f51d7722a9e0b166b9bde2277340"
+        },
+        {
+          "file": "dist-debug/assets/gold_mineral_sheet-BVWUXu8b.png",
+          "bytes": 43403,
+          "sha256": "8e6abab1debb8127dbdaee12b7c775806724c1f3e3b0c23b076c6b441f112255"
+        },
+        {
+          "file": "dist-debug/assets/gold_rare_sheet-Crv9OYjk.png",
+          "bytes": 22444,
+          "sha256": "055a118a76656c128b1c8222ab46fe67c5a0c46cd3c0a272c4161c96d0ba04b1"
+        },
+        {
+          "file": "dist-debug/assets/gold_stone_sheet-Ve0tmw4R.png",
+          "bytes": 40775,
+          "sha256": "6a4f6f304d815337bf292c689bdf5d02942fc339a78e5df883bc3abf117fc2ee"
+        },
+        {
+          "file": "dist-debug/assets/growth-biufIG84.js",
+          "bytes": 100631,
+          "sha256": "9491718d36300432b504f8348aed04efbdb36b33fc463d4dffdb4a8c90677dd6"
+        },
+        {
+          "file": "dist-debug/assets/index-B4juxGMD.css",
+          "bytes": 47416,
+          "sha256": "3c05c167e04cd16d463afb585d2a2288baa7bc77246766d2df731842b613cd63"
+        },
+        {
+          "file": "dist-debug/assets/index-BtmhGc23.js",
+          "bytes": 109093,
+          "sha256": "3600ad2aee058ac78c2b2d0ff56fda12d400a514c2100c49cd999967c49d5b56"
+        },
+        {
+          "file": "dist-debug/assets/river_metal_sheet-CLjx6PSi.png",
+          "bytes": 36277,
+          "sha256": "e2eb4116eddacf7af0f08c8d8a1f25c91f6ba5c5f9968011d666510d903a61ce"
+        },
+        {
+          "file": "dist-debug/assets/river_rare_sheet-BYyi8Exj.png",
+          "bytes": 27665,
+          "sha256": "068ada7b81ef3e3c92eb1ea09ac1381b66a67e3258501cabcc980539e34f44c3"
+        },
+        {
+          "file": "dist-debug/assets/river_tool_sheet-CSIuxSBf.png",
+          "bytes": 28525,
+          "sha256": "c918bda602f908ec92ce43dbdbf70074c3c60bc6e169ec3e2e7e801ddc53fbf1"
+        },
+        {
+          "file": "dist-debug/assets/static-debug-state-Dl0OUyQm.js",
+          "bytes": 336,
+          "sha256": "80c1348e955c89290eb9c66c2a69db52151622d79c94fddeb45e89b82b80df90"
+        },
+        {
+          "file": "dist-debug/index.html",
+          "bytes": 754,
+          "sha256": "b0d4ce96d89c3bebbb82166dfddf0f37de5e20bb257eab38077a9b6bd0ae58ce"
+        },
+        {
+          "file": "dist-debug/THIRD_PARTY_NOTICES.txt",
+          "bytes": 1486,
+          "sha256": "64e7ee04ad902e11711e19058843aa7fd2cac51d67eb9623e19374bdaee2d216"
+        }
+      ]
+    }
+  ]
+}

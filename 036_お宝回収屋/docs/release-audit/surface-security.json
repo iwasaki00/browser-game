@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-rc.1",
+  "version": "1.0.0",
   "distribution": [
     {
       "file": "dist\\assets\\beach_daily_sheet-CVvYXOda.png",
@@ -30,8 +30,8 @@
       "bytes": 47416
     },
     {
-      "file": "dist\\assets\\index-rsOaijXL.js",
-      "bytes": 483177
+      "file": "dist\\assets\\index-DOnbF6Se.js",
+      "bytes": 483142
     },
     {
       "file": "dist\\assets\\river_metal_sheet-CLjx6PSi.png",

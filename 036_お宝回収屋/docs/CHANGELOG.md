@@ -1,3 +1,10 @@
+# Version 1.0.0 — 正式版ローカル準備（2026-11-30）
+
+- package/lock/共通Version定義を1.0.0へ更新し、タイトル・フッターのRC表示を整理。
+- Phase 5の300種登録5系列・監査結果を引き継ぎ、正式版表記で試験と通常/DEBUGビルドを再実行。詳細はRELEASE_CHECKLIST_v1.0.0.md。
+- iPhone Safari最終7項目はユーザー申告で合格。機種・OS情報は未提供。
+- セーブキー・saveVersion・形式、画像、性能、確率、報酬は維持。commit/push/tag/Release/Pages公開は未実施。
+
 # TREASURE SPRITE SHEET FOUNDATION（Version変更なし）
 
 - 300件を9ジャンルの32×32セルへ固定割当し、54件を既存SVG由来の試作透過PNGで表示。

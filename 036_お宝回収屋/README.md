@@ -1,6 +1,8 @@
 # お宝回収屋 — THE FINDERS
 
-**Version 1.0.0-rc.1 — FINAL ACCEPTANCE & RELEASE CANDIDATE**
+**Version 1.0.0 — THE FINDERS**
+
+正式版ローカル完成・公開承認待ち。[リリースノート](docs/RELEASE_NOTES_v1.0.0.md) / [最終チェック](docs/RELEASE_CHECKLIST_v1.0.0.md) / [公開計画](docs/DEPLOY_PLAN_v1.0.0.md)。以下のRC資料は当時の検証記録として保持します。
 
 砂浜を掘り、川底で引き上げ、河原で砂金を選別する探索ゲームです。素手から道具を揃え、洗ったお宝の報酬で次の作業を育てます。3分野・12エリア・300種類のお宝。FNはゲーム内だけの架空通貨で、課金や換金はありません。
 

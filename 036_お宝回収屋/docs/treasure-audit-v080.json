@@ -295,7 +295,7 @@
     "collectible": true,
     "paid": 180,
     "duplicate": 0,
-    "operations": 7,
+    "operations": 5,
     "status": "正常",
     "issues": []
   },
@@ -340,7 +340,7 @@
     "collectible": true,
     "paid": 650,
     "duplicate": 0,
-    "operations": 11,
+    "operations": 8,
     "status": "正常",
     "issues": []
   },

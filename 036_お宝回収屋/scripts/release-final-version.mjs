@@ -1,0 +1,4 @@
+import fs from 'node:fs';
+for(const file of ['package.json','package-lock.json','src/data.ts']){const text=fs.readFileSync(file,'utf8');if(!text.includes('1.0.0-rc.1'))throw Error('unexpected version '+file);fs.writeFileSync(file,text.replaceAll('1.0.0-rc.1','1.0.0').replaceAll('\r\n','\n'));}
+const main='src/main.ts';let text=fs.readFileSync(main,'utf8');text=text.replace('RC / V${VERSION}','V${VERSION}').replace('VERSION ${VERSION} — FINAL ACCEPTANCE & RELEASE CANDIDATE','VERSION ${VERSION} — THE FINDERS');fs.writeFileSync(main,text.replaceAll('\r\n','\n'));
+const readme='README.md';text=fs.readFileSync(readme,'utf8').replace('**Version 1.0.0-rc.1 — FINAL ACCEPTANCE & RELEASE CANDIDATE**','**Version 1.0.0 — THE FINDERS**\n\n正式版ローカル完成・公開承認待ち。[リリースノート](docs/RELEASE_NOTES_v1.0.0.md) / [最終チェック](docs/RELEASE_CHECKLIST_v1.0.0.md) / [公開計画](docs/DEPLOY_PLAN_v1.0.0.md)。以下のRC資料は当時の検証記録として保持します。');fs.writeFileSync(readme,text.replaceAll('\r\n','\n'));

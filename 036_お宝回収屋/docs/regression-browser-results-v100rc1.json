@@ -2,36 +2,36 @@
   {
     "name": "browser",
     "exitCode": 0,
-    "seconds": 49.132
+    "seconds": 45.312
   },
   {
     "name": "depth-browser",
     "exitCode": 0,
-    "seconds": 29.395
+    "seconds": 31.316
   },
   {
     "name": "reveal-browser",
     "exitCode": 0,
-    "seconds": 13.527
+    "seconds": 13.571
   },
   {
     "name": "river-browser",
     "exitCode": 0,
-    "seconds": 63.118
+    "seconds": 62.36
   },
   {
     "name": "gold-browser",
     "exitCode": 0,
-    "seconds": 66.271
+    "seconds": 74.904
   },
   {
     "name": "beach-browser",
     "exitCode": 0,
-    "seconds": 37.108
+    "seconds": 47.028
   },
   {
     "name": "field-browser",
     "exitCode": 0,
-    "seconds": 66.135
+    "seconds": 72.855
   }
 ]

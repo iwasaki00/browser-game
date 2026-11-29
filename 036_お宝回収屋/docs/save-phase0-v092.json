@@ -2,11 +2,11 @@
   "phase": 0,
   "largeHistory": {
     "before": 849576,
-    "after": 30054,
+    "after": 30060,
     "recent": 200,
     "paid": 10000,
-    "progress": 3.3,
-    "liveProgress": 3.3,
+    "progress": 3.3003,
+    "liveProgress": 3.3003,
     "FN": 1234,
     "sequence": 3
   },

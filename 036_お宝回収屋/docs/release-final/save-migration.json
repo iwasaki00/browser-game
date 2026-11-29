@@ -1,0 +1,8586 @@
+{
+  "sourceVersion": "1.0.0-rc.1",
+  "targetVersion": "1.0.0",
+  "synthetic": true,
+  "normalUserStorageAccessed": false,
+  "fields": [
+    "saveVersion",
+    "currentFN",
+    "ownedTools",
+    "discoveredTreasures",
+    "explorationGoal",
+    "jCollection",
+    "automation",
+    "lines"
+  ],
+  "onlineClocks": [
+    {
+      "path": ".automation.machines.B301.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.machines.B301.stopped",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.machines.R301.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.machines.R301.stopped",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.machines.G304.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.machines.G304.stopped",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.instances.B301:1.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.instances.B301:1.stopped",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.instances.R301:1.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.instances.R301:1.stopped",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.instances.G304:1.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.instances.G304:1.stopped",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.B.stages.0.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.B.stages.1.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.B.stages.2.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.B.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.R.stages.0.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.R.stages.1.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.R.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.G.stages.0.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.G.stages.1.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.G.stages.2.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.G.stages.3.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".lines.G.elapsed",
+      "value": 0.517
+    },
+    {
+      "path": ".automation.machines.B301.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.B301.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.R301.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.R301.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.G304.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.G304.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.B301:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.B301:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.R301:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.R301:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.G304:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.G304:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.2.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.2.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.3.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.B301.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.machines.B301.stopped",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.machines.R301.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.machines.R301.stopped",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.machines.G304.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.machines.G304.stopped",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.instances.B301:1.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.instances.B301:1.stopped",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.instances.R301:1.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.instances.R301:1.stopped",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.instances.G304:1.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.instances.G304:1.stopped",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.B.stages.0.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.B.stages.1.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.B.stages.2.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.B.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.R.stages.0.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.R.stages.1.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.R.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.G.stages.0.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.G.stages.1.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.G.stages.2.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.G.stages.3.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".lines.G.elapsed",
+      "value": 0.7337999999999999
+    },
+    {
+      "path": ".automation.machines.B301.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.B301.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.R301.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.R301.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.G304.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.G304.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.B301:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.B301:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.R301:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.R301:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.G304:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.G304:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.2.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.2.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.3.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.B301.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.machines.B301.stopped",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.machines.R301.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.machines.R301.stopped",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.machines.G304.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.machines.G304.stopped",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.instances.B301:1.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.instances.B301:1.stopped",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.instances.R301:1.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.instances.R301:1.stopped",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.instances.G304:1.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.instances.G304:1.stopped",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.B.stages.0.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.B.stages.1.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.B.stages.2.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.B.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.R.stages.0.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.R.stages.1.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.R.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.G.stages.0.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.G.stages.1.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.G.stages.2.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.G.stages.3.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".lines.G.elapsed",
+      "value": 0.2001000000000004
+    },
+    {
+      "path": ".automation.machines.B301.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.B301.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.R301.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.R301.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.G304.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.machines.G304.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.B301:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.B301:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.R301:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.R301:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.G304:1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".automation.instances.G304:1.stopped",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.stages.2.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.B.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.R.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.0.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.1.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.2.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.stages.3.elapsed",
+      "value": 0
+    },
+    {
+      "path": ".lines.G.elapsed",
+      "value": 0
+    }
+  ],
+  "changedFields": [
+    "automation",
+    "lines"
+  ],
+  "idempotent": true,
+  "reload": true,
+  "backupRestore": true,
+  "before": {
+    "saveVersion": 2,
+    "currentFN": 123456,
+    "ownedTools": [
+      "B101",
+      "B102",
+      "B103",
+      "B104",
+      "B105",
+      "B106",
+      "B107",
+      "B108",
+      "B109",
+      "B110",
+      "B201",
+      "B202",
+      "B203",
+      "B204",
+      "B205",
+      "B206",
+      "B207",
+      "B208",
+      "B209",
+      "B302",
+      "R101",
+      "R102",
+      "R103",
+      "R104",
+      "R106",
+      "R110",
+      "R201",
+      "R202",
+      "R203",
+      "R204",
+      "R205",
+      "R206",
+      "R210",
+      "G101",
+      "G102",
+      "G103",
+      "G104",
+      "G105",
+      "G106",
+      "G108",
+      "G110",
+      "G201",
+      "G202",
+      "G203",
+      "G204",
+      "G205"
+    ],
+    "discoveredTreasures": {
+      "B001": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B002": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B003": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B004": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B005": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B006": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B007": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B008": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B009": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B010": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B011": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B012": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R001": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R002": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R003": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R004": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R005": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R006": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R007": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R008": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R009": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R010": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R011": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G001": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G002": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G003": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G004": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G005": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G006": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G008": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-B",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G009": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G010": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G011": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B013": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B014": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B015": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B016": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B017": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B018": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B019": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B020": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B021": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B022": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B023": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B024": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B025": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B026": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B027": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B028": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B029": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B030": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B031": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B032": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B033": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B034": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B035": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B036": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B037": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B038": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B039": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B040": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B041": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B042": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B043": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B044": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B045": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B046": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B047": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B048": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B049": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B050": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B051": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B052": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B053": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B054": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B055": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B056": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B057": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B058": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B059": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B060": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B061": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B062": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B063": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B064": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B065": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B066": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B067": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B068": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B069": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B070": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B071": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B072": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B073": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B074": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B075": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B076": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B077": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B078": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B079": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B080": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B081": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B082": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B083": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B084": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B085": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B086": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B087": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B088": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B089": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B090": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B091": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B092": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B093": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B094": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B095": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B096": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B097": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B098": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B099": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B100": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R013": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R014": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R015": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R016": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R017": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R018": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R019": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R020": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R021": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R022": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R023": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R024": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R025": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R026": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R027": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R028": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R029": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R030": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R031": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R032": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R033": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R034": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R035": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R036": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R037": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R038": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R039": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R040": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R041": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R042": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R043": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R044": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R045": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R046": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R047": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R048": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R049": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R050": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R051": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R052": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R053": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R054": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R055": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R056": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R057": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R058": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R059": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R060": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R061": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R062": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R063": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R064": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R065": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R066": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R067": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R068": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R069": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R070": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R071": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R072": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R073": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R074": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R075": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R076": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R077": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R078": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R079": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R080": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R081": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R082": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R083": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R084": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R085": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R086": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R087": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R088": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R089": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R090": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R091": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R092": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R093": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R094": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R095": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R096": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R097": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R098": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R099": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G013": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G014": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G015": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G016": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G017": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G018": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G019": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G020": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G021": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G022": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G023": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G024": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G025": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G026": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G027": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G028": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G029": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G030": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G031": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G032": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G033": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G034": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G035": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G036": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G037": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G038": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G039": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G040": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G041": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G042": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G043": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G044": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G045": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G046": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G047": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G048": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G049": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G050": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G051": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G052": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G053": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G054": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G055": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G056": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G057": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G058": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G059": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G060": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G061": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G062": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G063": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G064": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G065": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G066": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G067": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G068": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G069": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G070": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G071": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G072": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G073": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G074": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G075": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G076": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G077": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G078": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G079": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G080": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G081": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G082": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G083": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G084": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G085": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G086": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G087": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G088": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G089": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G090": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G091": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G092": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G093": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G094": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G095": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G096": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G097": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G098": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      }
+    },
+    "explorationGoal": {
+      "target": "G007",
+      "completed": [
+        "B001"
+      ]
+    },
+    "jCollection": {
+      "version": 1,
+      "wait": {
+        "R012": 59,
+        "R100": 59
+      }
+    },
+    "automation": {
+      "version": 1,
+      "next": 1,
+      "machines": {
+        "B301": {
+          "id": "B301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0,
+          "stopped": 0,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "B301:1",
+          "level": 1,
+          "investment": 25000
+        },
+        "R301": {
+          "id": "R301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0,
+          "stopped": 0,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "R301:1",
+          "level": 1,
+          "investment": 30000
+        },
+        "G304": {
+          "id": "G304",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0,
+          "stopped": 0,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "G304:1",
+          "level": 1,
+          "investment": 48000
+        }
+      },
+      "jobs": [],
+      "history": [],
+      "instances": {
+        "B301:1": {
+          "id": "B301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0,
+          "stopped": 0,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "B301:1",
+          "level": 1,
+          "investment": 25000
+        },
+        "R301:1": {
+          "id": "R301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0,
+          "stopped": 0,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "R301:1",
+          "level": 1,
+          "investment": 30000
+        },
+        "G304:1": {
+          "id": "G304",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0,
+          "stopped": 0,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "G304:1",
+          "level": 1,
+          "investment": 48000
+        }
+      }
+    },
+    "lines": {
+      "B": {
+        "version": 1,
+        "id": "LINE-B",
+        "name": "砂浜ラインA",
+        "instanceId": "B301:1",
+        "field": "B",
+        "machine": "B301",
+        "running": false,
+        "policy": "fifo",
+        "primary": "B208",
+        "tools": [
+          "B208"
+        ],
+        "support": [],
+        "stages": [
+          {
+            "id": "transport",
+            "input": "sand",
+            "output": "sand",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "screen",
+            "input": "sand",
+            "output": "dirty",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "organize",
+            "input": "dirty",
+            "output": "unwashed",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          }
+        ],
+        "transportCredit": 0,
+        "organizeCredit": 0,
+        "elapsed": 0,
+        "fn": 0,
+        "completed": 0,
+        "sampleAt": 0,
+        "samples": [],
+        "mesh": "fine"
+      },
+      "R": {
+        "version": 1,
+        "id": "LINE-R",
+        "name": "川底ラインA",
+        "instanceId": "R301:1",
+        "field": "R",
+        "machine": "R301",
+        "running": false,
+        "policy": "fifo",
+        "primary": "R104",
+        "tools": [
+          "R104",
+          "R110"
+        ],
+        "support": [],
+        "stages": [
+          {
+            "id": "pull",
+            "input": "target",
+            "output": "dirty",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "organize",
+            "input": "dirty",
+            "output": "unwashed",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          }
+        ],
+        "transportCredit": 0,
+        "organizeCredit": 0,
+        "elapsed": 0,
+        "fn": 0,
+        "completed": 0,
+        "sampleAt": 0,
+        "samples": [],
+        "mesh": "fine"
+      },
+      "G": {
+        "version": 1,
+        "id": "LINE-G",
+        "name": "河原ラインA",
+        "instanceId": "G304:1",
+        "field": "G",
+        "machine": "G304",
+        "running": false,
+        "policy": "fifo",
+        "primary": "G203",
+        "tools": [
+          "G203",
+          "G202"
+        ],
+        "support": [],
+        "stages": [
+          {
+            "id": "transport",
+            "input": "gravel",
+            "output": "gravel",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "screen",
+            "input": "gravel",
+            "output": "screened",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "separate",
+            "input": "screened",
+            "output": "concentrate",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "precision",
+            "input": "concentrate",
+            "output": "unwashed",
+            "mode": "manual",
+            "paused": false,
+            "elapsed": 0,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          }
+        ],
+        "transportCredit": 0,
+        "organizeCredit": 0,
+        "elapsed": 0,
+        "fn": 0,
+        "completed": 0,
+        "sampleAt": 0,
+        "samples": [],
+        "mesh": "fine"
+      }
+    }
+  },
+  "after": {
+    "saveVersion": 2,
+    "currentFN": 123456,
+    "ownedTools": [
+      "B101",
+      "B102",
+      "B103",
+      "B104",
+      "B105",
+      "B106",
+      "B107",
+      "B108",
+      "B109",
+      "B110",
+      "B201",
+      "B202",
+      "B203",
+      "B204",
+      "B205",
+      "B206",
+      "B207",
+      "B208",
+      "B209",
+      "B302",
+      "R101",
+      "R102",
+      "R103",
+      "R104",
+      "R106",
+      "R110",
+      "R201",
+      "R202",
+      "R203",
+      "R204",
+      "R205",
+      "R206",
+      "R210",
+      "G101",
+      "G102",
+      "G103",
+      "G104",
+      "G105",
+      "G106",
+      "G108",
+      "G110",
+      "G201",
+      "G202",
+      "G203",
+      "G204",
+      "G205"
+    ],
+    "discoveredTreasures": {
+      "B001": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B002": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B003": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B004": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B005": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B006": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B007": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B008": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B009": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B010": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B011": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B012": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R001": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R002": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R003": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R004": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R005": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R006": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R007": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R008": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R009": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R010": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R011": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G001": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G002": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G003": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G004": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G005": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G006": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G008": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-B",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G009": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G010": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G011": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B013": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B014": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B015": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B016": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B017": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B018": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B019": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B020": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B021": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B022": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B023": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B024": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B025": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B026": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B027": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B028": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B029": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B030": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B031": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B032": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B033": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B034": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B035": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B036": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B037": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B038": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B039": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B040": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B041": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B042": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B043": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B044": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-B",
+          "B-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B045": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B046": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B047": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B048": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B049": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B050": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B051": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B052": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B053": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B054": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B055": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B056": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B057": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B058": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B059": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B060": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B061": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B062": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B063": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B064": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B065": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B066": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B067": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B068": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B069": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B070": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B071": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B072": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B073": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B074": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B075": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B076": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B077": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B078": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B079": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B080": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B081": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B082": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B083": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B084": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-A",
+          "B-B",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B085": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B086": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B087": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B088": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B089": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B090": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B091": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B092": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B093": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B094": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B095": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B096": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B097": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B098": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B099": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "B100": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "B-C",
+          "B-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R013": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R014": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R015": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R016": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R017": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R018": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R019": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R020": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R021": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R022": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R023": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R024": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R025": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R026": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R027": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R028": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R029": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R030": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R031": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R032": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R033": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R034": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R035": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R036": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R037": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R038": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R039": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R040": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R041": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R042": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R043": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R044": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R045": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R046": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R047": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R048": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R049": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R050": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R051": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R052": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R053": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R054": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R055": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R056": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R057": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R058": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R059": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R060": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R061": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R062": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R063": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R064": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R065": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R066": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R067": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R068": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R069": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R070": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R071": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R072": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R073": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R074": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R075": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R076": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R077": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R078": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-B",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R079": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R080": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R081": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R082": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R083": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R084": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R085": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R086": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R087": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R088": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-A",
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R089": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R090": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R091": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R092": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R093": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R094": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R095": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R096": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R097": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R098": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "R099": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "R-C",
+          "R-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G013": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G014": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G015": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G016": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G017": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G018": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G019": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G020": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G021": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G022": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G023": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G024": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G025": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G026": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G027": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G028": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G029": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G030": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G031": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G032": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G033": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G034": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G035": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G036": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-C"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G037": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G038": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G039": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G040": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G041": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G042": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G043": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G044": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G045": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G046": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G047": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G048": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G049": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G050": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G051": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G052": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G053": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G054": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G055": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G056": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G057": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G058": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G059": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G060": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G061": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G062": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G063": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G064": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G065": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G066": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G067": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G068": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G069": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G070": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G071": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G072": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G073": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G074": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G075": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G076": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G077": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G078": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G079": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G080": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G081": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G082": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G083": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G084": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-A",
+          "G-B",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G085": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G086": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G087": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G088": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G089": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G090": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G091": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G092": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G093": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G094": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G095": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G096": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G097": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      },
+      "G098": {
+        "count": 1,
+        "first": "DEBUG",
+        "best": 0,
+        "locations": [
+          "G-C",
+          "G-D"
+        ],
+        "tools": [
+          "hand"
+        ]
+      }
+    },
+    "explorationGoal": {
+      "target": "G007",
+      "completed": [
+        "B001"
+      ]
+    },
+    "jCollection": {
+      "version": 1,
+      "wait": {
+        "R012": 59,
+        "R100": 59
+      }
+    },
+    "automation": {
+      "version": 1,
+      "next": 1,
+      "machines": {
+        "B301": {
+          "id": "B301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0.2001000000000004,
+          "stopped": 0.2001000000000004,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "B301:1",
+          "level": 1,
+          "investment": 25000
+        },
+        "R301": {
+          "id": "R301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0.2001000000000004,
+          "stopped": 0.2001000000000004,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "R301:1",
+          "level": 1,
+          "investment": 30000
+        },
+        "G304": {
+          "id": "G304",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0.2001000000000004,
+          "stopped": 0.2001000000000004,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "G304:1",
+          "level": 1,
+          "investment": 48000
+        }
+      },
+      "jobs": [],
+      "history": [],
+      "instances": {
+        "B301:1": {
+          "id": "B301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0.2001000000000004,
+          "stopped": 0.2001000000000004,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "B301:1",
+          "level": 1,
+          "investment": 25000
+        },
+        "R301:1": {
+          "id": "R301",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0.2001000000000004,
+          "stopped": 0.2001000000000004,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "R301:1",
+          "level": 1,
+          "investment": 30000
+        },
+        "G304:1": {
+          "id": "G304",
+          "running": false,
+          "status": "停止中",
+          "reason": "保存した進捗から再開できます。閉じていた時間は処理しません",
+          "processed": 0,
+          "uptime": 0,
+          "elapsed": 0.2001000000000004,
+          "stopped": 0.2001000000000004,
+          "found": 0,
+          "input": 0,
+          "fn": 0,
+          "instanceId": "G304:1",
+          "level": 1,
+          "investment": 48000
+        }
+      }
+    },
+    "lines": {
+      "B": {
+        "version": 1,
+        "id": "LINE-B",
+        "name": "砂浜ラインA",
+        "instanceId": "B301:1",
+        "field": "B",
+        "machine": "B301",
+        "running": false,
+        "policy": "fifo",
+        "primary": "B208",
+        "tools": [
+          "B208"
+        ],
+        "support": [],
+        "stages": [
+          {
+            "id": "transport",
+            "input": "sand",
+            "output": "sand",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "screen",
+            "input": "sand",
+            "output": "dirty",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "organize",
+            "input": "dirty",
+            "output": "unwashed",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          }
+        ],
+        "transportCredit": 0,
+        "organizeCredit": 0,
+        "elapsed": 0.2001000000000004,
+        "fn": 0,
+        "completed": 0,
+        "sampleAt": 0,
+        "samples": [],
+        "mesh": "fine"
+      },
+      "R": {
+        "version": 1,
+        "id": "LINE-R",
+        "name": "川底ラインA",
+        "instanceId": "R301:1",
+        "field": "R",
+        "machine": "R301",
+        "running": false,
+        "policy": "fifo",
+        "primary": "R104",
+        "tools": [
+          "R104",
+          "R110"
+        ],
+        "support": [],
+        "stages": [
+          {
+            "id": "pull",
+            "input": "target",
+            "output": "dirty",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "organize",
+            "input": "dirty",
+            "output": "unwashed",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          }
+        ],
+        "transportCredit": 0,
+        "organizeCredit": 0,
+        "elapsed": 0.2001000000000004,
+        "fn": 0,
+        "completed": 0,
+        "sampleAt": 0,
+        "samples": [],
+        "mesh": "fine"
+      },
+      "G": {
+        "version": 1,
+        "id": "LINE-G",
+        "name": "河原ラインA",
+        "instanceId": "G304:1",
+        "field": "G",
+        "machine": "G304",
+        "running": false,
+        "policy": "fifo",
+        "primary": "G203",
+        "tools": [
+          "G203",
+          "G202"
+        ],
+        "support": [],
+        "stages": [
+          {
+            "id": "transport",
+            "input": "gravel",
+            "output": "gravel",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "screen",
+            "input": "gravel",
+            "output": "screened",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "separate",
+            "input": "screened",
+            "output": "concentrate",
+            "mode": "auto",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          },
+          {
+            "id": "precision",
+            "input": "concentrate",
+            "output": "unwashed",
+            "mode": "manual",
+            "paused": false,
+            "elapsed": 0.2001000000000004,
+            "active": 0,
+            "blocked": 0,
+            "processed": 0,
+            "manualOperations": 0
+          }
+        ],
+        "transportCredit": 0,
+        "organizeCredit": 0,
+        "elapsed": 0.2001000000000004,
+        "fn": 0,
+        "completed": 0,
+        "sampleAt": 0,
+        "samples": [],
+        "mesh": "fine"
+      }
+    }
+  },
+  "errors": []
+}

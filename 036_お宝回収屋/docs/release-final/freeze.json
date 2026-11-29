@@ -1,0 +1,520 @@
+{
+  "version": "1.0.0-rc.1",
+  "branch": "main",
+  "head": "282c0525bd3203c15b90b685fb00f5b04955cd75",
+  "status": "?? \"036_\\343\\201\\212\\345\\256\\235\\345\\233\\236\\345\\217\\216\\345\\261\\213/docs/release-final/\"\n?? \"036_\\343\\201\\212\\345\\256\\235\\345\\233\\236\\345\\217\\216\\345\\261\\213/scripts/release-final-freeze.ts\"\n?? \"036_\\343\\201\\212\\345\\256\\235\\345\\233\\236\\345\\217\\216\\345\\261\\213/scripts/release-final-version.mjs\"\n",
+  "files": [
+    {
+      "file": "package-lock.json",
+      "sha256": "fc97e1c663b50c9ba8294cd6dcc986bc6d178eaa107b9c5eff4cd282a08237a2"
+    },
+    {
+      "file": "package.json",
+      "sha256": "bbacf861b1a0e196a85e5752a77ae2b7063663307e8fbd52acbfe0f7d0ef303c"
+    },
+    {
+      "file": "public/THIRD_PARTY_NOTICES.txt",
+      "sha256": "64e7ee04ad902e11711e19058843aa7fd2cac51d67eb9623e19374bdaee2d216"
+    },
+    {
+      "file": "src/assets/treasures/beach/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/assets/treasures/gold/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/assets/treasures/river/.gitkeep",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "file": "src/assets/treasures/sheets/beach_daily_sheet.png",
+      "sha256": "a39bf6a77427dd205f3377fe44dddb0641f0eb20f053f4b7def8cc8470214486"
+    },
+    {
+      "file": "src/assets/treasures/sheets/beach_nature_sheet.png",
+      "sha256": "b03001a2e91bc37cc1085e8d0063c2fac9f8a1350dac5a190e7f617c31337b2f"
+    },
+    {
+      "file": "src/assets/treasures/sheets/beach_valuable_sheet.png",
+      "sha256": "bcc476283f25ffd9a5d719a835d169008a1158af62813fd7ee6668d03ae74244"
+    },
+    {
+      "file": "src/assets/treasures/sheets/gold_mineral_sheet.png",
+      "sha256": "8e6abab1debb8127dbdaee12b7c775806724c1f3e3b0c23b076c6b441f112255"
+    },
+    {
+      "file": "src/assets/treasures/sheets/gold_rare_sheet.png",
+      "sha256": "055a118a76656c128b1c8222ab46fe67c5a0c46cd3c0a272c4161c96d0ba04b1"
+    },
+    {
+      "file": "src/assets/treasures/sheets/gold_stone_sheet.png",
+      "sha256": "6a4f6f304d815337bf292c689bdf5d02942fc339a78e5df883bc3abf117fc2ee"
+    },
+    {
+      "file": "src/assets/treasures/sheets/river_metal_sheet.png",
+      "sha256": "e2eb4116eddacf7af0f08c8d8a1f25c91f6ba5c5f9968011d666510d903a61ce"
+    },
+    {
+      "file": "src/assets/treasures/sheets/river_rare_sheet.png",
+      "sha256": "068ada7b81ef3e3c92eb1ea09ac1381b66a67e3258501cabcc980539e34f44c3"
+    },
+    {
+      "file": "src/assets/treasures/sheets/river_tool_sheet.png",
+      "sha256": "c918bda602f908ec92ce43dbdbf70074c3c60bc6e169ec3e2e7e801ddc53fbf1"
+    },
+    {
+      "file": "src/automation-ui.ts",
+      "sha256": "a3e435e077f318f496f16fb4764a93f2329210f6c3d18b5bf77c3f105b9d2b92"
+    },
+    {
+      "file": "src/automation.css",
+      "sha256": "84328eefc5449b12d363ad36b4aedd6fe834d4de66ba2158c751f5200795c03d"
+    },
+    {
+      "file": "src/automation.ts",
+      "sha256": "e451e25ef1dda955804408bc6e5bf73d25478b08f80156554968589c3c75f3dc"
+    },
+    {
+      "file": "src/backup-ui.ts",
+      "sha256": "3454dbc708532c42ed483dc56a0a38064082bdc4470dc2842327cbf3055dd1bf"
+    },
+    {
+      "file": "src/beach-tools.ts",
+      "sha256": "299ba76ce21e1d0d5d540165b7259b4934e16703f740f4f33c776c07666f34e3"
+    },
+    {
+      "file": "src/build-mode.ts",
+      "sha256": "e9ca552facb05ab43f820f614907d19890c286328950f1cacdda0364041280e7"
+    },
+    {
+      "file": "src/collection-themes-ui.ts",
+      "sha256": "253ce3539165fa5165bf6feacad8a4e8f16015ecee52dbef9122f3b8047da9cb"
+    },
+    {
+      "file": "src/collection-themes.css",
+      "sha256": "5b0a917f76bbba88d2a83719d61745d1b2f7a4001504750ac51a1ad7a0461dc2"
+    },
+    {
+      "file": "src/collection-themes.ts",
+      "sha256": "fff0fce6634ec8be8a173a4c4b9f57d65e43e676e15a553988a19b41ff7b3c8a"
+    },
+    {
+      "file": "src/collection.ts",
+      "sha256": "f36dd146e056bba174e598670b2bd700f3017eac6d53028587a7196dc8d3bbf5"
+    },
+    {
+      "file": "src/data.ts",
+      "sha256": "4ad40010a2515c59ada4478f9f09dde17b4d71844116bc0ff9ddd4c351eed14d"
+    },
+    {
+      "file": "src/dev-actions.ts",
+      "sha256": "de9af63c23edc3b9e3889c5bae354647ef82a8c9ada9a61ea9e2ad6334f07a12"
+    },
+    {
+      "file": "src/dev-advanced-load.ts",
+      "sha256": "1f4073fb10edd1d68edc6ab5af44c13d4afdc82a55e61b1549d1c29b6379e9bb"
+    },
+    {
+      "file": "src/dev-advanced-model.ts",
+      "sha256": "3f668af2fedd214d4ac64b036a82d08c0a6c6838aad1ac6d1ef6896df9561a99"
+    },
+    {
+      "file": "src/dev-advanced-worker.ts",
+      "sha256": "144620120013423795b008cba9a49c302747c267247f00a6a2f2dbf39b352c0b"
+    },
+    {
+      "file": "src/dev-advanced.ts",
+      "sha256": "dbdf4c29ba4fbcdc2886e4e7019ba1863d6f13c1eb8d648b70ab7407de3ecd08"
+    },
+    {
+      "file": "src/dev-auto-model.ts",
+      "sha256": "3ff5bdb46f6cff3f7bb47b12459dba0b8f4a9a30358f22cd398aa4e728e482fc"
+    },
+    {
+      "file": "src/dev-auto-ui.ts",
+      "sha256": "d51b226a6f14f48236f507f73594ad486f12161a641219f1189f279a8591e440"
+    },
+    {
+      "file": "src/dev-auto-worker.ts",
+      "sha256": "f1b528a242729c8045c4826030a2fb7acfd4b00d6162e8d2fa8132c8d6a17df1"
+    },
+    {
+      "file": "src/dev-automation-state.ts",
+      "sha256": "e5c0cb4ca5bf94b56aa43c68f8f69fcc086d76d672006fdfd36a607faa8611b0"
+    },
+    {
+      "file": "src/dev-automation.ts",
+      "sha256": "efd36f25838d37b3a321e2e6353a281abcdafab727da5a607cffb804aa5ad1c5"
+    },
+    {
+      "file": "src/dev-beach-ui.ts",
+      "sha256": "473201106cef65417b0911e2c8ee10ae1061fd8df5b67930d48e1a3ee72ffe7b"
+    },
+    {
+      "file": "src/dev-beach.ts",
+      "sha256": "7bb7139f7bfe4dddc6983353ef85b2a13b0eba7d758d96069cce61d5893cdd16"
+    },
+    {
+      "file": "src/dev-dig-model.ts",
+      "sha256": "17f50d817a6b808e97e8d6622be71931b9710682c070012d50abbc1deffce03f"
+    },
+    {
+      "file": "src/dev-digging.ts",
+      "sha256": "7e2455008542898a41b9e7bef642461359dfc39607fe2252ef0a99bc2814b5e6"
+    },
+    {
+      "file": "src/dev-discovery.ts",
+      "sha256": "6c2c8a6b921d7cee2017281d843c0c17c00500f231a745fd63c5651d985a94a9"
+    },
+    {
+      "file": "src/dev-field-feel-model.ts",
+      "sha256": "d8b7f622c84d859605b7be9b2376fbd57c90bc72a3e6df859c340f6179dc5b4a"
+    },
+    {
+      "file": "src/dev-field-feel.ts",
+      "sha256": "a4bf2e5045c87844be3a3f7160c5b391c3ba8f43b80023f08054132751de2348"
+    },
+    {
+      "file": "src/dev-field.ts",
+      "sha256": "8bcd76bbe05fab36b6f788d16308779201fb3758bd3f8f4a7f5d6644bd1d17a6"
+    },
+    {
+      "file": "src/dev-gold.ts",
+      "sha256": "0948c9d0cc8c1033bfa959065fdc1f74377d386e95b20049e17944e24fe1537d"
+    },
+    {
+      "file": "src/dev-harvest.ts",
+      "sha256": "12afb660f8c02bd4f80e86108f27b9c52e862649bf3c3320bc6b40ae2c6055da"
+    },
+    {
+      "file": "src/dev-j-collection.ts",
+      "sha256": "7dee0e2867e7d3d98faea15533510aa9d8ebb173e1bf7c8e3a26db559fa8c604"
+    },
+    {
+      "file": "src/dev-line-model.ts",
+      "sha256": "7880e02b7d7e1a2a5cffbe7a959556c2a02ec65b6dab3a28c66674595bfe55a4"
+    },
+    {
+      "file": "src/dev-line-worker.ts",
+      "sha256": "a591087b97e4b42da36b2d866fbdd38ba11dcb5e341ef6276ab0f08f4b9ef41d"
+    },
+    {
+      "file": "src/dev-lines.ts",
+      "sha256": "2af473d84e27f434d57390ffdf35f5c1329ab354110c342a13bee6ccb17e0cf0"
+    },
+    {
+      "file": "src/dev-reachability.ts",
+      "sha256": "a68c21303d30d46e56a16aab8fa7d55f19e85383b3f353a5d322a2f1fc54e1e3"
+    },
+    {
+      "file": "src/dev-route-ui.ts",
+      "sha256": "81981e71d74cdd6272709c21cfb82ade7c263ff2fa3ceed88460c86452a8f0c2"
+    },
+    {
+      "file": "src/dev-route-worker.ts",
+      "sha256": "716cfa1dd4db3b31954f6708b24613a1a74287580c19fba59b0b52d57440042c"
+    },
+    {
+      "file": "src/dev-routes.ts",
+      "sha256": "454d76d6a447049b8d401c4ac7f64c547651f0084a5146a7c97e43fd595db297"
+    },
+    {
+      "file": "src/dev-theme-fixture.ts",
+      "sha256": "839474ebffea25e8e1af05955659a1a6059cabccfd658bee66c76c4b5e2dff11"
+    },
+    {
+      "file": "src/dev-treasure-check.ts",
+      "sha256": "428ebad84b171ac15f77570e2bab1856d1bbaae3a5875c35503376e6c0c4ffe6"
+    },
+    {
+      "file": "src/dev-ux-model.ts",
+      "sha256": "5e2dc6dc08ed32781f70fe56898e6a7c3a96978ff487be04b0c815ac5a185024"
+    },
+    {
+      "file": "src/dev-ux-worker.ts",
+      "sha256": "840c36c11fcdf218b8980ea65273bd3b7653fcb4a6b1c4fb1dd1f12c9e46985e"
+    },
+    {
+      "file": "src/dev-ux.ts",
+      "sha256": "c893698ac3e3f0d90430abbad6da621fbf667bbc09c3c6644f806b3df4f4f69e"
+    },
+    {
+      "file": "src/dev-world-model.ts",
+      "sha256": "344b4166af92a709f18bf9780f8ffc96203fb0f7484def7fc14e5801b443538f"
+    },
+    {
+      "file": "src/dev-world.ts",
+      "sha256": "b0751c4e7f1053278fcd2f5b5486295670ab1e07a69699c41f3ba1e5e532be6a"
+    },
+    {
+      "file": "src/dev.css",
+      "sha256": "67994a9a338682ddd379867a6633c053e76fceae3487c87fdf305e1e9c21cb1b"
+    },
+    {
+      "file": "src/dev.ts",
+      "sha256": "52c411911adc2a4a1444b13b00bbb51accaccc66d307f69f11633cd43c760c79"
+    },
+    {
+      "file": "src/dig-input.ts",
+      "sha256": "64f79221511c21d91572ca72d49fd1d6d205b4ff83c46efeda76c59bc6342957"
+    },
+    {
+      "file": "src/digging.css",
+      "sha256": "eab90552e327df5b740fed5ecffe0e86d8994802a664ca8765e165f696c70117"
+    },
+    {
+      "file": "src/digging.ts",
+      "sha256": "6a2167e4f042cbb31f5d1605d5b76fcb9b483fd607a4fadcac513453fac1e547"
+    },
+    {
+      "file": "src/discovery-ui.ts",
+      "sha256": "4f1bc65f6d88d3407864585e7ece02ecf9b5e01cf059420184a204eb8a69ea2d"
+    },
+    {
+      "file": "src/discovery.css",
+      "sha256": "29ab6d9d4ae1c1b87652fc81a5b607d36c36a973521463eba0478f2e73432e00"
+    },
+    {
+      "file": "src/discovery.ts",
+      "sha256": "eaca35aab51550ef4f61e61852d1e60cbfad8879cb3e9542fbabc8e71d01d666"
+    },
+    {
+      "file": "src/engine.ts",
+      "sha256": "8cc504a99df6c8c08552727d8c190a1ecbab7b07bd13cce2b94458a3dbd1392a"
+    },
+    {
+      "file": "src/env.d.ts",
+      "sha256": "424faf9241dd699dda995b367ed36665732da1e6ec1f33b2fd40394488ecac92"
+    },
+    {
+      "file": "src/equipment.ts",
+      "sha256": "16e00365caddcb230b19fb8891fef20ae18aede4e54b2b32c87a8d0b47624b15"
+    },
+    {
+      "file": "src/events.ts",
+      "sha256": "3c3dc2b9fa29b9c0f7ae818ac79d2bb65f6ea47f7cc9081de0e0d769b028327a"
+    },
+    {
+      "file": "src/experience.css",
+      "sha256": "5cd9509640cf56036fe29a1042f408f8c3ec31bf0cd8ed6fe7c94673f6a43948"
+    },
+    {
+      "file": "src/experience.ts",
+      "sha256": "ddf75736c18b9d89f8daafda805688699c17cbf6de2fae18e7b32d1f59f2750d"
+    },
+    {
+      "file": "src/exploration-goals-ui.ts",
+      "sha256": "5b74a0ea8bbeee95646fef8a2ff82ac6cd67f25facf16466e15748a0b1c05433"
+    },
+    {
+      "file": "src/exploration-goals.css",
+      "sha256": "a93575c217ba4e6f2c74e0f7c94efabeaf390bcf50b7061eba06a6dba150766d"
+    },
+    {
+      "file": "src/exploration-goals.ts",
+      "sha256": "7fc3b15abdf527edd8454e88786d85c1e75fd86a674eba401d9ad6611d050fed"
+    },
+    {
+      "file": "src/facilities.ts",
+      "sha256": "a876c150f728ac0380ac580e56b32fe9497b644264e63831f310c1655732592c"
+    },
+    {
+      "file": "src/feedback.ts",
+      "sha256": "decd84721dfe2c7c23823d96adafb37bd0defaf1db52f77001123254bf13a789"
+    },
+    {
+      "file": "src/field-feel-ui.ts",
+      "sha256": "0fe5c66a12aa2396808a7a49829c7e25386e7a6b85d91f31e4b0d7efcd5cc7c2"
+    },
+    {
+      "file": "src/field-feel.css",
+      "sha256": "59da984fedc47b61d227d4d9a0ef6fd06246fbc03f6a5a5d635c74641ee01831"
+    },
+    {
+      "file": "src/field-layout.css",
+      "sha256": "7cbfae1591e7de987b5217ab2b487353696b6366409995814a8648cf45be8870"
+    },
+    {
+      "file": "src/field-layout.ts",
+      "sha256": "a8aeb871b73053b15274bb2ee2c0ed0aac3d90c211cd6642c83996e6352903b0"
+    },
+    {
+      "file": "src/field-shop.ts",
+      "sha256": "ebb4a58b60195ad125487e4ca9541611a83db045abe4a0df008b2779f47a288c"
+    },
+    {
+      "file": "src/field-tools.ts",
+      "sha256": "83b745a45bcd4312298ecb539f1e895092b44f9b386b9755a4da596851404316"
+    },
+    {
+      "file": "src/gold-guide.ts",
+      "sha256": "d0d0a96548f05492ec74ce14379e23405992ef29a70ee9e0e80df2cf3e5cb689"
+    },
+    {
+      "file": "src/gold-ui.ts",
+      "sha256": "f31d6d807cf893f519ec42894dc7066e844e1e04da66e57eb06c69ae64d0cbc3"
+    },
+    {
+      "file": "src/gold-view.ts",
+      "sha256": "e26770ec374cf8947a5cc3941aa7faa66b97dbc147ee33049bf8cdf0a5a2703e"
+    },
+    {
+      "file": "src/gold.ts",
+      "sha256": "cf76533d5c1d1b7318614d151b0cb48635c6e2008563190ecd6816c8a313c822"
+    },
+    {
+      "file": "src/growth.ts",
+      "sha256": "eb2e35a11722f0c761b3cb55aa0f99eceb7e0b4490a292a7d344259bd9cef4a2"
+    },
+    {
+      "file": "src/harvest-feedback-view.ts",
+      "sha256": "44fb603eb4a5df3ceab6b85654c89b3681618e20f85a8eee230cb5a86e0aef90"
+    },
+    {
+      "file": "src/harvest-feedback.css",
+      "sha256": "0c61872a8adbe4799ffe6d05f6789a88428b00691d1d8d0094e0654cbcb5b41a"
+    },
+    {
+      "file": "src/harvest-feedback.ts",
+      "sha256": "9c850148c43a978728ac0b609ce697b325d9ea95e11893df933bd0c3e37fe112"
+    },
+    {
+      "file": "src/harvest-guidance.ts",
+      "sha256": "e88fda682a72315370cfccdc0d5b96e930a9e4c32495af702f773534a298035e"
+    },
+    {
+      "file": "src/j-collection.ts",
+      "sha256": "47b16090fde022a6543506226e09e34c5feacc1fae42a805189a6e59b895b10a"
+    },
+    {
+      "file": "src/ledger.ts",
+      "sha256": "73ed88cccf17a8cf3ee4e10bb8eb280e10469f1911de28337d68f1d75b1c413d"
+    },
+    {
+      "file": "src/lines-ui.ts",
+      "sha256": "196befc8363c0b3ab55681710e09938cdf02047ddb720e1758c9059e40178ed5"
+    },
+    {
+      "file": "src/lines.css",
+      "sha256": "59669fa1b8b90e7b87408f5617e43f7837d63eb0a1b12b2b982ec0359ef917f1"
+    },
+    {
+      "file": "src/lines.ts",
+      "sha256": "929a9fb52d2f49a517f0102927803a10f3ee8b09d4af8db9d8cc3e75bd6ac79f"
+    },
+    {
+      "file": "src/main.ts",
+      "sha256": "a97131fe58475ef2b91598f89644df938e9a992b30e1aa888121342ee2d12319"
+    },
+    {
+      "file": "src/master-source.json",
+      "sha256": "d8a8eec05d2a55c9c4b8c428bcbc581da5081a076699643f5f4608c195eaead8"
+    },
+    {
+      "file": "src/measure.ts",
+      "sha256": "7f58e6420fb8065042ffff0ac74963f12ebd60d9713262dbee49ec39fc799796"
+    },
+    {
+      "file": "src/money.ts",
+      "sha256": "893c691fcbfd2b6bf3eabe4a1aa9a8dcbbe44415da8918d479965e1628015759"
+    },
+    {
+      "file": "src/reveal.ts",
+      "sha256": "b921057a20e5b56bfba80fa28cd403fb53e5187280d24b1b367cdf3de9806455"
+    },
+    {
+      "file": "src/river-tool-compare.ts",
+      "sha256": "1c75943d1159cfe6858c9f095b90ac2df0ce955c886c631eae1e40ea51818240"
+    },
+    {
+      "file": "src/river-view.ts",
+      "sha256": "9108b51ac7479aaa9df36dae201602ea3d11655c8fcf7ca7c0f32e0bb56dd8d1"
+    },
+    {
+      "file": "src/river.ts",
+      "sha256": "985c6a21092bd15d0592f321289c81b2b3be0978c6b0f1e5852e91fb91c97827"
+    },
+    {
+      "file": "src/save-validation.ts",
+      "sha256": "d445c6b14754b9205582bbf5d0b7596ec719f11dc4487ceafe8fc6550a405af0"
+    },
+    {
+      "file": "src/save.ts",
+      "sha256": "119c959427d770c025d1e630724485fdc14f0e972cb314d2c0636d79925cd3cb"
+    },
+    {
+      "file": "src/session.ts",
+      "sha256": "b5833e756e3ab08342bc2571c31b5cac475805b6a1ba03933392959bc8c43510"
+    },
+    {
+      "file": "src/shop.ts",
+      "sha256": "017d14f6bea8c00d92448832df0020c200e3d2e89654ed878ff409127d81a494"
+    },
+    {
+      "file": "src/stability.css",
+      "sha256": "08b9c7e21691c30c39b39f73d182280c00b650febac693c7cdbe9b070f87d5ad"
+    },
+    {
+      "file": "src/static-debug-state.ts",
+      "sha256": "78030c44e07b9294e3582e2de9d05a85d74ac66e58f63927a135a913d4e0105a"
+    },
+    {
+      "file": "src/style.css",
+      "sha256": "ca01a0e83fbde8656aafe74176a68f652d3d2acd23e4c35cc686104b5002a2d0"
+    },
+    {
+      "file": "src/surface.ts",
+      "sha256": "d4f6e7f9de534ee936d6361e9705a44ca79fa6707d345a6ff2b0ee323e74df2d"
+    },
+    {
+      "file": "src/tool-value.ts",
+      "sha256": "76c8c7462e77f3c1b71936973fda9ee0aafd7f8fdf888e8d80168bbe0e6fae27"
+    },
+    {
+      "file": "src/treasure-assets.ts",
+      "sha256": "34f74c2b9c7ccfd450a99238943e401feeefe894fe50ea6de3374a47b736a8c4"
+    },
+    {
+      "file": "src/treasure-expansion.json",
+      "sha256": "7a322c4ce66c4a5533a894af947a685b22d7cbf133841a9a4d078f720b8f730d"
+    },
+    {
+      "file": "src/treasure-sprite-map.json",
+      "sha256": "5a742bfbd42bbc1a1fe0f6b8c8ee291d2a2068328ba79ad42d2da4771b848344"
+    },
+    {
+      "file": "src/treasure-sprite-map.ts",
+      "sha256": "7a112288977d58e27809f2342c24fa0601cee5e3714f46e0055f66f555e97887"
+    },
+    {
+      "file": "src/treasure-sprites.css",
+      "sha256": "636d98e8c1cbbd40eced2f0256688a7d86cdf9258227231c173040efe417e443"
+    },
+    {
+      "file": "src/ux-guidance.ts",
+      "sha256": "22f91a1bce1519735b1fd8d1ea02cdc0ed0b204c0423ac50cf311f1fc15cb279"
+    },
+    {
+      "file": "src/world-generation.ts",
+      "sha256": "6beda77d3159ab7dad873eae50f32faea324136da2f3e055c0e8fd75a49a1bf9"
+    },
+    {
+      "file": "src/world-rules.ts",
+      "sha256": "48bf7f8fca0d151e81c702e9651e968f3fb44ad27efaea2628f32aa3b5c39d7e"
+    },
+    {
+      "file": "src/world-view.ts",
+      "sha256": "b0ff194e534ff3bb5eb242f990acf2ec90e3c4c6232f7a16a890d7f2bbd3a8b3"
+    },
+    {
+      "file": "src/world.css",
+      "sha256": "804fd77d952d779a71769bd5d54adb77b548f71a3db5591bf57e74900d31632d"
+    },
+    {
+      "file": "vite.config.ts",
+      "sha256": "78db8839aad6f220ef4d7191ec3d76495dc114149133fe6fa3188de203145912"
+    }
+  ]
+}

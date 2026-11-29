@@ -4,9 +4,9 @@
     "targets": 1002,
     "recovered": 1002,
     "saveBytes": 479843,
-    "heapBefore": 16198384,
-    "heapAfter": 61755656,
-    "ms": 29096.7434
+    "heapBefore": 16503424,
+    "heapAfter": 50788456,
+    "ms": 28925.362100000002
   },
   "hours": 24,
   "lines": 6,
@@ -18,171 +18,171 @@
       "hour": 1,
       "bytes": 177926,
       "paid": 192,
-      "heap": 97073560,
+      "heap": 95727360,
       "jobs": 0
     },
     {
       "hour": 2,
       "bytes": 180804,
       "paid": 372,
-      "heap": 74310616,
+      "heap": 71081416,
       "jobs": 0
     },
     {
       "hour": 3,
       "bytes": 182659,
       "paid": 552,
-      "heap": 48762936,
+      "heap": 51546136,
       "jobs": 0
     },
     {
       "hour": 4,
       "bytes": 184022,
       "paid": 732,
-      "heap": 79241152,
+      "heap": 91989904,
       "jobs": 0
     },
     {
       "hour": 5,
       "bytes": 183821,
       "paid": 912,
-      "heap": 44377288,
+      "heap": 67219520,
       "jobs": 0
     },
     {
       "hour": 6,
       "bytes": 183740,
       "paid": 1092,
-      "heap": 75857272,
+      "heap": 108714904,
       "jobs": 0
     },
     {
       "hour": 7,
       "bytes": 183984,
       "paid": 1272,
-      "heap": 107422528,
+      "heap": 83762888,
       "jobs": 0
     },
     {
       "hour": 8,
       "bytes": 184344,
       "paid": 1452,
-      "heap": 69810032,
+      "heap": 122373872,
       "jobs": 0
     },
     {
       "hour": 9,
       "bytes": 184345,
       "paid": 1632,
-      "heap": 98482416,
+      "heap": 94635472,
       "jobs": 0
     },
     {
       "hour": 10,
       "bytes": 184141,
       "paid": 1812,
-      "heap": 126952456,
+      "heap": 133476224,
       "jobs": 0
     },
     {
       "hour": 11,
       "bytes": 184388,
       "paid": 1992,
-      "heap": 154853288,
+      "heap": 105270744,
       "jobs": 0
     },
     {
       "hour": 12,
       "bytes": 184261,
       "paid": 2172,
-      "heap": 30572704,
+      "heap": 59177592,
       "jobs": 0
     },
     {
       "hour": 13,
       "bytes": 184196,
       "paid": 2352,
-      "heap": 58804664,
+      "heap": 97610448,
       "jobs": 0
     },
     {
       "hour": 14,
       "bytes": 184261,
       "paid": 2532,
-      "heap": 86838792,
+      "heap": 69888840,
       "jobs": 0
     },
     {
       "hour": 15,
       "bytes": 183846,
       "paid": 2712,
-      "heap": 114624080,
+      "heap": 107960752,
       "jobs": 0
     },
     {
       "hour": 16,
       "bytes": 184316,
       "paid": 2892,
-      "heap": 75738136,
+      "heap": 79359208,
       "jobs": 0
     },
     {
       "hour": 17,
       "bytes": 184052,
       "paid": 3072,
-      "heap": 102483736,
+      "heap": 116596512,
       "jobs": 0
     },
     {
       "hour": 18,
       "bytes": 184124,
       "paid": 3252,
-      "heap": 128965480,
+      "heap": 86892088,
       "jobs": 0
     },
     {
       "hour": 19,
       "bytes": 183793,
       "paid": 3432,
-      "heap": 155068528,
+      "heap": 123214592,
       "jobs": 0
     },
     {
       "hour": 20,
       "bytes": 184481,
       "paid": 3612,
-      "heap": 114713912,
+      "heap": 74801824,
       "jobs": 0
     },
     {
       "hour": 21,
       "bytes": 183925,
       "paid": 3792,
-      "heap": 140852792,
+      "heap": 44808624,
       "jobs": 0
     },
     {
       "hour": 22,
       "bytes": 183993,
       "paid": 3972,
-      "heap": 166656192,
+      "heap": 80927824,
       "jobs": 0
     },
     {
       "hour": 23,
       "bytes": 183885,
       "paid": 4152,
-      "heap": 192468512,
+      "heap": 50520416,
       "jobs": 0
     },
     {
       "hour": 24,
       "bytes": 183806,
       "paid": 4332,
-      "heap": 33592912,
+      "heap": 86583272,
       "jobs": 0
     }
   ],
-  "totalMs": 64955.6477,
+  "totalMs": 64468.7791,
   "memory": "Node.jsプロセスheap。iPhoneのメモリではない"
 }
