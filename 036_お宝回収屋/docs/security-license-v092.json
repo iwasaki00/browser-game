@@ -1,8 +1,8 @@
 {
   "version": "0.9.2",
   "date": "2026-11-12",
-  "trackedCount": 4944,
-  "scannedText": 2002,
+  "trackedCount": 6562,
+  "scannedText": 2510,
   "scope": "Git tracked repository files + current production dist; binary assets excluded from text scanning",
   "skipped": [],
   "credentialCandidates": [
@@ -160,12 +160,48 @@
   },
   "outputs": [
     {
-      "path": "dist\\assets\\index-Didvjovp.css",
-      "bytes": 25609
+      "path": "dist\\assets\\beach_daily_sheet-CVvYXOda.png",
+      "bytes": 34807
     },
     {
-      "path": "dist\\assets\\index-D_Yx38_3.js",
-      "bytes": 401650
+      "path": "dist\\assets\\beach_nature_sheet-BLzdjJMS.png",
+      "bytes": 23343
+    },
+    {
+      "path": "dist\\assets\\beach_valuable_sheet-TV8aywRI.png",
+      "bytes": 48219
+    },
+    {
+      "path": "dist\\assets\\gold_mineral_sheet-BVWUXu8b.png",
+      "bytes": 43403
+    },
+    {
+      "path": "dist\\assets\\gold_rare_sheet-Crv9OYjk.png",
+      "bytes": 22444
+    },
+    {
+      "path": "dist\\assets\\gold_stone_sheet-Ve0tmw4R.png",
+      "bytes": 40775
+    },
+    {
+      "path": "dist\\assets\\index-B4juxGMD.css",
+      "bytes": 47416
+    },
+    {
+      "path": "dist\\assets\\index-rsOaijXL.js",
+      "bytes": 483177
+    },
+    {
+      "path": "dist\\assets\\river_metal_sheet-CLjx6PSi.png",
+      "bytes": 36277
+    },
+    {
+      "path": "dist\\assets\\river_rare_sheet-BYyi8Exj.png",
+      "bytes": 27665
+    },
+    {
+      "path": "dist\\assets\\river_tool_sheet-CSIuxSBf.png",
+      "bytes": 28525
     },
     {
       "path": "dist\\index.html",
@@ -182,7 +218,17 @@
       "signature": "AudioContext"
     }
   ],
-  "assets": [],
+  "assets": [
+    "src\\assets\\treasures\\sheets\\beach_daily_sheet.png",
+    "src\\assets\\treasures\\sheets\\beach_nature_sheet.png",
+    "src\\assets\\treasures\\sheets\\beach_valuable_sheet.png",
+    "src\\assets\\treasures\\sheets\\gold_mineral_sheet.png",
+    "src\\assets\\treasures\\sheets\\gold_rare_sheet.png",
+    "src\\assets\\treasures\\sheets\\gold_stone_sheet.png",
+    "src\\assets\\treasures\\sheets\\river_metal_sheet.png",
+    "src\\assets\\treasures\\sheets\\river_rare_sheet.png",
+    "src\\assets\\treasures\\sheets\\river_tool_sheet.png"
+  ],
   "transitiveDeclarations": [
     {
       "path": "node_modules/@esbuild/aix-ppc64",

@@ -3,6 +3,8 @@ import {registerExplorationGoal,type ExplorationGoal} from './exploration-goals'
 import {freshExperience,firstEvent,type Experience} from './experience';
 import {advanceDepth,digProfiles} from './digging';
 import {generateWorld} from './world-generation';
+import {applyJCollection,type JCollection} from './j-collection';
+export interface State {jCollection?:JCollection;}
 import {environment,recordVisit,collectionMilestones,worldUnlocked,type Environment} from './world-rules';
 import {clearRiverBeforeMove,type Line,type Field,type LineKey,type StageId} from './lines';
 import {recoveryCount,rewardEligible,confirmReward,compactHistory,issueUID,retireUID,type RewardLedger} from './ledger';
@@ -173,7 +175,7 @@ export function addPlot(s:State,seed=Date.now()>>>0,noJackpot=false,area=areaId(
  const old=plot(s);clearRiverBeforeMove(s);rememberEquipment(s);for(const f of old.items)if(f.state==='buried'&&!f.automationJob)retireUID(s,f.uid);
  s.retainedFinds=allFinds(s).filter(f=>f.state==='stored'||f.state==='batch'||f.state==='transit'||!!f.automationJob);
  s.sandSampled ||= s.sandBatches.length>0;s.sandBatches=s.sandBatches.filter(b=>!b.processed);
- s.handFeedback=[];delete s.lastScan;s.exploredPlots++;delete s.riverSession;const next=generateWorld(seed,area,noJackpot);recordVisit(s,area);
+ s.handFeedback=[];delete s.lastScan;s.exploredPlots++;delete s.riverSession;const next=generateWorld(seed,area,noJackpot);applyJCollection(s,next,!noJackpot);recordVisit(s,area);
  next.id=`${area}-${seed}-${s.exploredPlots}`;const remap=new Map<string,string>();next.items.forEach((f,i)=>{const uid=s.rewardLedger?issueUID(s):`${s.playerId}:${s.exploredPlots}:${seed}:${i}`;remap.set(f.uid,uid);f.uid=uid;});next.goldSites?.forEach(site=>site.items=site.items.map(uid=>remap.get(uid)!));
  s.explorationAreas=[next];s.currentPlot=0;restoreEquipment(s);s.gravelBatches=s.gravelBatches?.filter(b=>b.id===s.goldWork?.batchId||b.contents.some(uid=>!b.recovered.includes(uid))||b.processed<b.amount);
  s.activeContracts=s.activeContracts.filter(uid=>s.retainedFinds.some(f=>f.uid===uid));refresh(s);

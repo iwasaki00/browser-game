@@ -1,0 +1,98 @@
+[
+  {
+    "width": 320,
+    "field": "R",
+    "mode": "start",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "field": "R",
+    "mode": "guarantee",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "field": "R",
+    "mode": "retry",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "field": "G",
+    "mode": "start",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "field": "G",
+    "mode": "guarantee",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 320,
+    "field": "G",
+    "mode": "retry",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "field": "R",
+    "mode": "start",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "field": "R",
+    "mode": "guarantee",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "field": "R",
+    "mode": "retry",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "field": "G",
+    "mode": "start",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "field": "G",
+    "mode": "guarantee",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  },
+  {
+    "width": 390,
+    "field": "G",
+    "mode": "retry",
+    "persisted": true,
+    "registered": 295,
+    "errors": []
+  }
+]

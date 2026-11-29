@@ -13,6 +13,7 @@ import {plotDepthScale} from './beach-tools';
 import {validateGold} from './gold';
 import {migrateEquipment} from './equipment';
 import {validateGoldGuide} from './gold-guide';
+import {validateJCollection} from './j-collection';
 // Keep the existing keys so 0.1.0 saves remain discoverable.
 const normalKey=STATIC_DEBUG?'finders-static-debug-v1':DEBUG_AVAILABLE?'finders-dev-v1':'finders-v1';
 export type SaveScope='normal'|'debug';
@@ -39,6 +40,7 @@ function validateCore(r:State){
 export function migrate(raw:unknown):State {
  validateJSONTree(raw);if(!raw||typeof raw!=='object')throw Error('セーブ形式が不正です');const r=raw as State;validateCore(r);validateExplorationGoal(structuredClone(r));if(r.saveVersion>2)throw Error('新しいバージョンのセーブです');
  const defaults=createState(),s={...defaults,...structuredClone(r),settings:{...defaults.settings,...r.settings}};
+ validateJCollection(s);
  if(!Array.isArray(s.explorationAreas)||!s.explorationAreas.length||!Number.isFinite(s.currentFN)||s.currentFN<0||!Number.isInteger(s.currentPlot)||s.currentPlot<0||s.currentPlot>=s.explorationAreas.length)throw Error('セーブが破損しています');
  if(s.explorationAreas.some(p=>!Array.isArray(p?.mask)||p.mask.length!==1008||p.mask.some(n=>!Number.isFinite(n)||n<0||n>1)))throw Error('地形データが不正です');
  // v2 uses the same normalized depth representation in 0.1.1 and 0.1.2.

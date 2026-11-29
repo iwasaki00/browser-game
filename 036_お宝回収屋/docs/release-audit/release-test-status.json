@@ -1,0 +1,58 @@
+{
+  "version": "1.0.0-rc.1",
+  "tests": "758",
+  "unitPass": true,
+  "normalBuild": true,
+  "debugBuild": true,
+  "rcSuites": [
+    {
+      "name": "browser",
+      "exitCode": 0,
+      "seconds": 49.132
+    },
+    {
+      "name": "depth-browser",
+      "exitCode": 0,
+      "seconds": 29.395
+    },
+    {
+      "name": "reveal-browser",
+      "exitCode": 0,
+      "seconds": 13.527
+    },
+    {
+      "name": "river-browser",
+      "exitCode": 0,
+      "seconds": 63.118
+    },
+    {
+      "name": "gold-browser",
+      "exitCode": 0,
+      "seconds": 66.271
+    },
+    {
+      "name": "beach-browser",
+      "exitCode": 0,
+      "seconds": 37.108
+    },
+    {
+      "name": "field-browser",
+      "exitCode": 0,
+      "seconds": 66.135
+    }
+  ],
+  "rcPass": true,
+  "savePass": true,
+  "productionPass": true,
+  "multiTabPass": true,
+  "currentBrowser": {
+    "j": 12,
+    "layout": 9,
+    "staticDebug": 10,
+    "phase31": 3,
+    "themes": 24,
+    "discovery": 17
+  },
+  "webkitAvailable": false,
+  "iPhoneSafari": "未確認"
+}

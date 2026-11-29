@@ -1,0 +1,3337 @@
+{
+  "scope": "295登録・準備済み装備/資金/体力。R/G-D交互の内部回収監査。同seed。人間のプレイ時間ではない。最終5種はinitialMissing参照。",
+  "rows": [
+    {
+      "run": 0,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 1951,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 122,
+      "failures": 0,
+      "first": {
+        "G099": 38,
+        "R012": 519,
+        "G100": 520,
+        "G012": 854,
+        "R100": 1951
+      },
+      "events": [
+        {
+          "seed": 1000019,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 38
+        },
+        {
+          "seed": 1000260,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 519
+        },
+        {
+          "seed": 1000260,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 520
+        },
+        {
+          "seed": 1000427,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 854
+        },
+        {
+          "seed": 1000976,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 1951
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 0,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 418,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 27,
+      "failures": 0,
+      "first": {
+        "G099": 38,
+        "R012": 381,
+        "G012": 382,
+        "R100": 417,
+        "G100": 418
+      },
+      "events": [
+        {
+          "seed": 1000019,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 38
+        },
+        {
+          "seed": 1000191,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 381
+        },
+        {
+          "seed": 1000191,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 382
+        },
+        {
+          "seed": 1000209,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 417
+        },
+        {
+          "seed": 1000209,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 418
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 1,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 298,
+      "duplicates": 211,
+      "failures": 0,
+      "first": {
+        "G099": 18,
+        "R100": 43,
+        "G100": 44
+      },
+      "events": [
+        {
+          "seed": 1100009,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 18
+        },
+        {
+          "seed": 1100022,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 43
+        },
+        {
+          "seed": 1100022,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 44
+        }
+      ],
+      "remaining": [
+        "R012",
+        "G012"
+      ]
+    },
+    {
+      "run": 1,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 480,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 23,
+      "failures": 0,
+      "first": {
+        "G099": 18,
+        "R100": 43,
+        "G100": 44,
+        "R012": 479,
+        "G012": 480
+      },
+      "events": [
+        {
+          "seed": 1100009,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 18
+        },
+        {
+          "seed": 1100022,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 43
+        },
+        {
+          "seed": 1100022,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 44
+        },
+        {
+          "seed": 1100240,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 479
+        },
+        {
+          "seed": 1100240,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 480
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 2,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 1057,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 48,
+      "failures": 0,
+      "first": {
+        "G099": 40,
+        "R100": 505,
+        "G100": 506,
+        "G012": 1020,
+        "R012": 1057
+      },
+      "events": [
+        {
+          "seed": 1200020,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 40
+        },
+        {
+          "seed": 1200253,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 505
+        },
+        {
+          "seed": 1200253,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 506
+        },
+        {
+          "seed": 1200510,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 1020
+        },
+        {
+          "seed": 1200529,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 1057
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 2,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 268,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 12,
+      "failures": 0,
+      "first": {
+        "G099": 40,
+        "R012": 231,
+        "G012": 232,
+        "R100": 267,
+        "G100": 268
+      },
+      "events": [
+        {
+          "seed": 1200020,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 40
+        },
+        {
+          "seed": 1200116,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 231
+        },
+        {
+          "seed": 1200116,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 232
+        },
+        {
+          "seed": 1200134,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 267
+        },
+        {
+          "seed": 1200134,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 268
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 3,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 1039,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 58,
+      "failures": 0,
+      "first": {
+        "G099": 20,
+        "R100": 977,
+        "G100": 978,
+        "G012": 1010,
+        "R012": 1039
+      },
+      "events": [
+        {
+          "seed": 1300010,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 20
+        },
+        {
+          "seed": 1300489,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 977
+        },
+        {
+          "seed": 1300489,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 978
+        },
+        {
+          "seed": 1300505,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 1010
+        },
+        {
+          "seed": 1300520,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 1039
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 3,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 378,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 18,
+      "failures": 0,
+      "first": {
+        "G099": 20,
+        "R012": 311,
+        "G012": 312,
+        "R100": 377,
+        "G100": 378
+      },
+      "events": [
+        {
+          "seed": 1300010,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 20
+        },
+        {
+          "seed": 1300156,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 311
+        },
+        {
+          "seed": 1300156,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 312
+        },
+        {
+          "seed": 1300189,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 377
+        },
+        {
+          "seed": 1300189,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 378
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 4,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 299,
+      "duplicates": 245,
+      "failures": 0,
+      "first": {
+        "G099": 12,
+        "R100": 1051,
+        "G012": 1052,
+        "G100": 3952
+      },
+      "events": [
+        {
+          "seed": 1400006,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 12
+        },
+        {
+          "seed": 1400526,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 1051
+        },
+        {
+          "seed": 1400526,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 1052
+        },
+        {
+          "seed": 1401976,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 3952
+        }
+      ],
+      "remaining": [
+        "R012"
+      ]
+    },
+    {
+      "run": 4,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 380,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 18,
+      "failures": 0,
+      "first": {
+        "G099": 12,
+        "R012": 295,
+        "G012": 296,
+        "R100": 379,
+        "G100": 380
+      },
+      "events": [
+        {
+          "seed": 1400006,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 12
+        },
+        {
+          "seed": 1400148,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 295
+        },
+        {
+          "seed": 1400148,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 296
+        },
+        {
+          "seed": 1400190,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 379
+        },
+        {
+          "seed": 1400190,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 380
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 5,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2824,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 161,
+      "failures": 0,
+      "first": {
+        "G099": 16,
+        "R012": 37,
+        "G012": 38,
+        "R100": 927,
+        "G100": 2824
+      },
+      "events": [
+        {
+          "seed": 1500008,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 16
+        },
+        {
+          "seed": 1500019,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 37
+        },
+        {
+          "seed": 1500019,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 38
+        },
+        {
+          "seed": 1500464,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 927
+        },
+        {
+          "seed": 1501412,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 2824
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 5,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 250,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 12,
+      "failures": 0,
+      "first": {
+        "G099": 16,
+        "R012": 37,
+        "G012": 38,
+        "R100": 249,
+        "G100": 250
+      },
+      "events": [
+        {
+          "seed": 1500008,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 16
+        },
+        {
+          "seed": 1500019,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 37
+        },
+        {
+          "seed": 1500019,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 38
+        },
+        {
+          "seed": 1500125,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 249
+        },
+        {
+          "seed": 1500125,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 250
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 6,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2864,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 191,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R012": 1761,
+        "G012": 1762,
+        "R100": 2863,
+        "G100": 2864
+      },
+      "events": [
+        {
+          "seed": 1600004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 1600881,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 1761
+        },
+        {
+          "seed": 1600881,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 1762
+        },
+        {
+          "seed": 1601432,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 2863
+        },
+        {
+          "seed": 1601432,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 2864
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 6,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 450,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 23,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R012": 243,
+        "G012": 244,
+        "R100": 449,
+        "G100": 450
+      },
+      "events": [
+        {
+          "seed": 1600004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 1600122,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 243
+        },
+        {
+          "seed": 1600122,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 244
+        },
+        {
+          "seed": 1600225,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 449
+        },
+        {
+          "seed": 1600225,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 450
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 7,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 298,
+      "duplicates": 254,
+      "failures": 0,
+      "first": {
+        "G099": 14,
+        "R100": 281,
+        "G012": 282
+      },
+      "events": [
+        {
+          "seed": 1700007,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 14
+        },
+        {
+          "seed": 1700141,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 281
+        },
+        {
+          "seed": 1700141,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 282
+        }
+      ],
+      "remaining": [
+        "R012",
+        "G100"
+      ]
+    },
+    {
+      "run": 7,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 308,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 19,
+      "failures": 0,
+      "first": {
+        "G099": 14,
+        "R012": 279,
+        "G012": 280,
+        "R100": 281,
+        "G100": 308
+      },
+      "events": [
+        {
+          "seed": 1700007,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 14
+        },
+        {
+          "seed": 1700140,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 279
+        },
+        {
+          "seed": 1700140,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 280
+        },
+        {
+          "seed": 1700141,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 281
+        },
+        {
+          "seed": 1700154,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 308
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 8,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2732,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 159,
+      "failures": 0,
+      "first": {
+        "G099": 10,
+        "R012": 163,
+        "G100": 164,
+        "R100": 2731,
+        "G012": 2732
+      },
+      "events": [
+        {
+          "seed": 1800005,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 10
+        },
+        {
+          "seed": 1800082,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 163
+        },
+        {
+          "seed": 1800082,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 164
+        },
+        {
+          "seed": 1801366,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 2731
+        },
+        {
+          "seed": 1801366,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 2732
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 8,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 388,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 22,
+      "failures": 0,
+      "first": {
+        "G099": 10,
+        "R012": 163,
+        "G100": 164,
+        "R100": 387,
+        "G012": 388
+      },
+      "events": [
+        {
+          "seed": 1800005,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 10
+        },
+        {
+          "seed": 1800082,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 163
+        },
+        {
+          "seed": 1800082,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 164
+        },
+        {
+          "seed": 1800194,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 387
+        },
+        {
+          "seed": 1800194,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 388
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 9,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2422,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 138,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R100": 2287,
+        "G100": 2288,
+        "R012": 2421,
+        "G012": 2422
+      },
+      "events": [
+        {
+          "seed": 1900002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 1901144,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 2287
+        },
+        {
+          "seed": 1901144,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 2288
+        },
+        {
+          "seed": 1901211,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 2421
+        },
+        {
+          "seed": 1901211,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 2422
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 9,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 480,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 32,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 315,
+        "G012": 316,
+        "R100": 479,
+        "G100": 480
+      },
+      "events": [
+        {
+          "seed": 1900002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 1900158,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 315
+        },
+        {
+          "seed": 1900158,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 316
+        },
+        {
+          "seed": 1900240,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 479
+        },
+        {
+          "seed": 1900240,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 480
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 10,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 299,
+      "duplicates": 240,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R100": 517,
+        "G100": 518,
+        "G012": 3442
+      },
+      "events": [
+        {
+          "seed": 2000004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2000259,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 517
+        },
+        {
+          "seed": 2000259,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 518
+        },
+        {
+          "seed": 2001721,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 3442
+        }
+      ],
+      "remaining": [
+        "R012"
+      ]
+    },
+    {
+      "run": 10,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 398,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 24,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R012": 395,
+        "G012": 396,
+        "R100": 397,
+        "G100": 398
+      },
+      "events": [
+        {
+          "seed": 2000004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2000198,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 395
+        },
+        {
+          "seed": 2000198,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 396
+        },
+        {
+          "seed": 2000199,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 397
+        },
+        {
+          "seed": 2000199,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 398
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 11,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 1819,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 101,
+      "failures": 0,
+      "first": {
+        "G099": 30,
+        "R012": 267,
+        "G100": 268,
+        "G012": 1398,
+        "R100": 1819
+      },
+      "events": [
+        {
+          "seed": 2100015,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 30
+        },
+        {
+          "seed": 2100134,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 267
+        },
+        {
+          "seed": 2100134,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 268
+        },
+        {
+          "seed": 2100699,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 1398
+        },
+        {
+          "seed": 2100910,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 1819
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 11,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 338,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 20,
+      "failures": 0,
+      "first": {
+        "G099": 30,
+        "R012": 267,
+        "G100": 268,
+        "R100": 337,
+        "G012": 338
+      },
+      "events": [
+        {
+          "seed": 2100015,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 30
+        },
+        {
+          "seed": 2100134,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 267
+        },
+        {
+          "seed": 2100134,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 268
+        },
+        {
+          "seed": 2100169,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 337
+        },
+        {
+          "seed": 2100169,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 338
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 12,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 3740,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 217,
+      "failures": 0,
+      "first": {
+        "G099": 2,
+        "R012": 697,
+        "G100": 698,
+        "R100": 1317,
+        "G012": 3740
+      },
+      "events": [
+        {
+          "seed": 2200001,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 2
+        },
+        {
+          "seed": 2200349,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 697
+        },
+        {
+          "seed": 2200349,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 698
+        },
+        {
+          "seed": 2200659,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 1317
+        },
+        {
+          "seed": 2201870,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 3740
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 12,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 458,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 30,
+      "failures": 0,
+      "first": {
+        "G099": 2,
+        "R012": 367,
+        "G012": 368,
+        "R100": 457,
+        "G100": 458
+      },
+      "events": [
+        {
+          "seed": 2200001,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 2
+        },
+        {
+          "seed": 2200184,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 367
+        },
+        {
+          "seed": 2200184,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 368
+        },
+        {
+          "seed": 2200229,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 457
+        },
+        {
+          "seed": 2200229,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 458
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 13,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2853,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 169,
+      "failures": 0,
+      "first": {
+        "G099": 22,
+        "R012": 1009,
+        "G100": 1010,
+        "G012": 2456,
+        "R100": 2853
+      },
+      "events": [
+        {
+          "seed": 2300011,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 22
+        },
+        {
+          "seed": 2300505,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 1009
+        },
+        {
+          "seed": 2300505,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 1010
+        },
+        {
+          "seed": 2301228,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 2456
+        },
+        {
+          "seed": 2301427,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 2853
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 13,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 404,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 20,
+      "failures": 0,
+      "first": {
+        "G099": 22,
+        "R012": 351,
+        "G012": 352,
+        "R100": 403,
+        "G100": 404
+      },
+      "events": [
+        {
+          "seed": 2300011,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 22
+        },
+        {
+          "seed": 2300176,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 351
+        },
+        {
+          "seed": 2300176,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 352
+        },
+        {
+          "seed": 2300202,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 403
+        },
+        {
+          "seed": 2300202,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 404
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 14,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 3388,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 178,
+      "failures": 0,
+      "first": {
+        "G099": 10,
+        "R100": 109,
+        "G100": 110,
+        "R012": 1989,
+        "G012": 3388
+      },
+      "events": [
+        {
+          "seed": 2400005,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 10
+        },
+        {
+          "seed": 2400055,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 109
+        },
+        {
+          "seed": 2400055,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 110
+        },
+        {
+          "seed": 2400995,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 1989
+        },
+        {
+          "seed": 2401694,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 3388
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 14,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 266,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 23,
+      "failures": 0,
+      "first": {
+        "G099": 10,
+        "R100": 109,
+        "G100": 110,
+        "R012": 265,
+        "G012": 266
+      },
+      "events": [
+        {
+          "seed": 2400005,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 10
+        },
+        {
+          "seed": 2400055,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 109
+        },
+        {
+          "seed": 2400055,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 110
+        },
+        {
+          "seed": 2400133,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 265
+        },
+        {
+          "seed": 2400133,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 266
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 15,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 299,
+      "duplicates": 229,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R100": 679,
+        "G012": 680,
+        "G100": 2556
+      },
+      "events": [
+        {
+          "seed": 2500004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2500340,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 679
+        },
+        {
+          "seed": 2500340,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 680
+        },
+        {
+          "seed": 2501278,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 2556
+        }
+      ],
+      "remaining": [
+        "R012"
+      ]
+    },
+    {
+      "run": 15,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 380,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 26,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R012": 305,
+        "G012": 306,
+        "R100": 379,
+        "G100": 380
+      },
+      "events": [
+        {
+          "seed": 2500004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2500153,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 305
+        },
+        {
+          "seed": 2500153,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 306
+        },
+        {
+          "seed": 2500190,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 379
+        },
+        {
+          "seed": 2500190,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 380
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 16,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 751,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 35,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R100": 349,
+        "G100": 350,
+        "G012": 466,
+        "R012": 751
+      },
+      "events": [
+        {
+          "seed": 2600004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2600175,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 349
+        },
+        {
+          "seed": 2600175,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 350
+        },
+        {
+          "seed": 2600233,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 466
+        },
+        {
+          "seed": 2600376,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 751
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 16,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 432,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 22,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R100": 349,
+        "G100": 350,
+        "R012": 431,
+        "G012": 432
+      },
+      "events": [
+        {
+          "seed": 2600004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2600175,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 349
+        },
+        {
+          "seed": 2600175,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 350
+        },
+        {
+          "seed": 2600216,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 431
+        },
+        {
+          "seed": 2600216,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 432
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 17,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 3316,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 177,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R100": 41,
+        "G012": 42,
+        "R012": 3315,
+        "G100": 3316
+      },
+      "events": [
+        {
+          "seed": 2700004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2700021,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 41
+        },
+        {
+          "seed": 2700021,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 42
+        },
+        {
+          "seed": 2701658,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 3315
+        },
+        {
+          "seed": 2701658,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 3316
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 17,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 480,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 27,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R100": 41,
+        "G012": 42,
+        "R012": 479,
+        "G100": 480
+      },
+      "events": [
+        {
+          "seed": 2700004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 2700021,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 41
+        },
+        {
+          "seed": 2700021,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 42
+        },
+        {
+          "seed": 2700240,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 479
+        },
+        {
+          "seed": 2700240,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 480
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 18,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 911,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 40,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R100": 563,
+        "G100": 564,
+        "G012": 674,
+        "R012": 911
+      },
+      "events": [
+        {
+          "seed": 2800002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 2800282,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 563
+        },
+        {
+          "seed": 2800282,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 564
+        },
+        {
+          "seed": 2800337,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 674
+        },
+        {
+          "seed": 2800456,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 911
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 18,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 480,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 21,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 241,
+        "G012": 242,
+        "R100": 479,
+        "G100": 480
+      },
+      "events": [
+        {
+          "seed": 2800002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 2800121,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 241
+        },
+        {
+          "seed": 2800121,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 242
+        },
+        {
+          "seed": 2800240,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 479
+        },
+        {
+          "seed": 2800240,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 480
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 19,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2230,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 126,
+      "failures": 0,
+      "first": {
+        "G099": 12,
+        "R100": 721,
+        "G012": 722,
+        "R012": 985,
+        "G100": 2230
+      },
+      "events": [
+        {
+          "seed": 2900006,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 12
+        },
+        {
+          "seed": 2900361,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 721
+        },
+        {
+          "seed": 2900361,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 722
+        },
+        {
+          "seed": 2900493,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 985
+        },
+        {
+          "seed": 2901115,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 2230
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 19,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 480,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 27,
+      "failures": 0,
+      "first": {
+        "G099": 12,
+        "R012": 453,
+        "G012": 454,
+        "R100": 479,
+        "G100": 480
+      },
+      "events": [
+        {
+          "seed": 2900006,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 12
+        },
+        {
+          "seed": 2900227,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 453
+        },
+        {
+          "seed": 2900227,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 454
+        },
+        {
+          "seed": 2900240,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 479
+        },
+        {
+          "seed": 2900240,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 480
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 20,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 299,
+      "duplicates": 206,
+      "failures": 0,
+      "first": {
+        "G099": 6,
+        "R012": 101,
+        "G012": 102,
+        "R100": 639
+      },
+      "events": [
+        {
+          "seed": 3000003,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 6
+        },
+        {
+          "seed": 3000051,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 101
+        },
+        {
+          "seed": 3000051,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 102
+        },
+        {
+          "seed": 3000320,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 639
+        }
+      ],
+      "remaining": [
+        "G100"
+      ]
+    },
+    {
+      "run": 20,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 342,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 19,
+      "failures": 0,
+      "first": {
+        "G099": 6,
+        "R012": 101,
+        "G012": 102,
+        "R100": 341,
+        "G100": 342
+      },
+      "events": [
+        {
+          "seed": 3000003,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 6
+        },
+        {
+          "seed": 3000051,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 101
+        },
+        {
+          "seed": 3000051,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 102
+        },
+        {
+          "seed": 3000171,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 341
+        },
+        {
+          "seed": 3000171,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 342
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 21,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2064,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 124,
+      "failures": 0,
+      "first": {
+        "G099": 6,
+        "R100": 1141,
+        "G012": 1142,
+        "R012": 2063,
+        "G100": 2064
+      },
+      "events": [
+        {
+          "seed": 3100003,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 6
+        },
+        {
+          "seed": 3100571,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 1141
+        },
+        {
+          "seed": 3100571,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 1142
+        },
+        {
+          "seed": 3101032,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 2063
+        },
+        {
+          "seed": 3101032,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 2064
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 21,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 480,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 24,
+      "failures": 0,
+      "first": {
+        "G099": 6,
+        "R012": 377,
+        "G012": 378,
+        "R100": 479,
+        "G100": 480
+      },
+      "events": [
+        {
+          "seed": 3100003,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 6
+        },
+        {
+          "seed": 3100189,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 377
+        },
+        {
+          "seed": 3100189,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 378
+        },
+        {
+          "seed": 3100240,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 479
+        },
+        {
+          "seed": 3100240,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 480
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 22,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 298,
+      "duplicates": 221,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 63,
+        "G100": 64
+      },
+      "events": [
+        {
+          "seed": 3200002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3200032,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 63
+        },
+        {
+          "seed": 3200032,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 64
+        }
+      ],
+      "remaining": [
+        "G012",
+        "R100"
+      ]
+    },
+    {
+      "run": 22,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 250,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 17,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 63,
+        "G100": 64,
+        "R100": 249,
+        "G012": 250
+      },
+      "events": [
+        {
+          "seed": 3200002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3200032,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 63
+        },
+        {
+          "seed": 3200032,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 64
+        },
+        {
+          "seed": 3200125,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 249
+        },
+        {
+          "seed": 3200125,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 250
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 23,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 726,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 53,
+      "failures": 0,
+      "first": {
+        "G099": 14,
+        "R100": 421,
+        "G100": 422,
+        "R012": 725,
+        "G012": 726
+      },
+      "events": [
+        {
+          "seed": 3300007,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 14
+        },
+        {
+          "seed": 3300211,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 421
+        },
+        {
+          "seed": 3300211,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 422
+        },
+        {
+          "seed": 3300363,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 725
+        },
+        {
+          "seed": 3300363,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 726
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 23,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 422,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 35,
+      "failures": 0,
+      "first": {
+        "G099": 14,
+        "R012": 323,
+        "G012": 324,
+        "R100": 421,
+        "G100": 422
+      },
+      "events": [
+        {
+          "seed": 3300007,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 14
+        },
+        {
+          "seed": 3300162,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 323
+        },
+        {
+          "seed": 3300162,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 324
+        },
+        {
+          "seed": 3300211,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 421
+        },
+        {
+          "seed": 3300211,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 422
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 24,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 2470,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 149,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R100": 765,
+        "G012": 766,
+        "R012": 2281,
+        "G100": 2470
+      },
+      "events": [
+        {
+          "seed": 3400004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 3400383,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 765
+        },
+        {
+          "seed": 3400383,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 766
+        },
+        {
+          "seed": 3401141,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 2281
+        },
+        {
+          "seed": 3401235,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 2470
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 24,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 482,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 25,
+      "failures": 0,
+      "first": {
+        "G099": 8,
+        "R012": 479,
+        "G012": 480,
+        "R100": 481,
+        "G100": 482
+      },
+      "events": [
+        {
+          "seed": 3400004,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 8
+        },
+        {
+          "seed": 3400240,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 479
+        },
+        {
+          "seed": 3400240,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 480
+        },
+        {
+          "seed": 3400241,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 481
+        },
+        {
+          "seed": 3400241,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 482
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 25,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 426,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 26,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 315,
+        "G100": 316,
+        "R100": 425,
+        "G012": 426
+      },
+      "events": [
+        {
+          "seed": 3500002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3500158,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 315
+        },
+        {
+          "seed": 3500158,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 316
+        },
+        {
+          "seed": 3500213,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 425
+        },
+        {
+          "seed": 3500213,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 426
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 25,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 426,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 26,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 315,
+        "G100": 316,
+        "R100": 425,
+        "G012": 426
+      },
+      "events": [
+        {
+          "seed": 3500002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3500158,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 315
+        },
+        {
+          "seed": 3500158,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 316
+        },
+        {
+          "seed": 3500213,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 425
+        },
+        {
+          "seed": 3500213,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 426
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 26,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 4000,
+      "jComplete": false,
+      "registered": 298,
+      "duplicates": 244,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 1269,
+        "G012": 1270
+      },
+      "events": [
+        {
+          "seed": 3600002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3600635,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 1269
+        },
+        {
+          "seed": 3600635,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 1270
+        }
+      ],
+      "remaining": [
+        "R100",
+        "G100"
+      ]
+    },
+    {
+      "run": 26,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 438,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 29,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 307,
+        "G012": 308,
+        "R100": 437,
+        "G100": 438
+      },
+      "events": [
+        {
+          "seed": 3600002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3600154,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 307
+        },
+        {
+          "seed": 3600154,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 308
+        },
+        {
+          "seed": 3600219,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 437
+        },
+        {
+          "seed": 3600219,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 438
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 27,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 792,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 50,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 317,
+        "G012": 318,
+        "R100": 791,
+        "G100": 792
+      },
+      "events": [
+        {
+          "seed": 3700002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3700159,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 317
+        },
+        {
+          "seed": 3700159,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 318
+        },
+        {
+          "seed": 3700396,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 791
+        },
+        {
+          "seed": 3700396,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 792
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 27,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 440,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 29,
+      "failures": 0,
+      "first": {
+        "G099": 4,
+        "R012": 139,
+        "G012": 140,
+        "R100": 439,
+        "G100": 440
+      },
+      "events": [
+        {
+          "seed": 3700002,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 4
+        },
+        {
+          "seed": 3700070,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 139
+        },
+        {
+          "seed": 3700070,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 140
+        },
+        {
+          "seed": 3700220,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 439
+        },
+        {
+          "seed": 3700220,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 440
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 28,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 3628,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 223,
+      "failures": 0,
+      "first": {
+        "G099": 16,
+        "R100": 667,
+        "G012": 668,
+        "R012": 843,
+        "G100": 3628
+      },
+      "events": [
+        {
+          "seed": 3800008,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 16
+        },
+        {
+          "seed": 3800334,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 667
+        },
+        {
+          "seed": 3800334,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 668
+        },
+        {
+          "seed": 3800422,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 843
+        },
+        {
+          "seed": 3801814,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 3628
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 28,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 478,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 27,
+      "failures": 0,
+      "first": {
+        "G099": 16,
+        "R012": 417,
+        "G012": 418,
+        "R100": 477,
+        "G100": 478
+      },
+      "events": [
+        {
+          "seed": 3800008,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 16
+        },
+        {
+          "seed": 3800209,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 417
+        },
+        {
+          "seed": 3800209,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 418
+        },
+        {
+          "seed": 3800239,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 477
+        },
+        {
+          "seed": 3800239,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 478
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 29,
+      "rescue": false,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 3562,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 208,
+      "failures": 0,
+      "first": {
+        "G099": 36,
+        "R100": 331,
+        "G100": 332,
+        "R012": 3561,
+        "G012": 3562
+      },
+      "events": [
+        {
+          "seed": 3900018,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 36
+        },
+        {
+          "seed": 3900166,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 331
+        },
+        {
+          "seed": 3900166,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 332
+        },
+        {
+          "seed": 3901781,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 3561
+        },
+        {
+          "seed": 3901781,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 3562
+        }
+      ],
+      "remaining": []
+    },
+    {
+      "run": 29,
+      "rescue": true,
+      "initialMissing": [
+        "R012",
+        "R100",
+        "G012",
+        "G100",
+        "G099"
+      ],
+      "targetD": 360,
+      "jComplete": true,
+      "registered": 300,
+      "duplicates": 11,
+      "failures": 0,
+      "first": {
+        "G099": 36,
+        "R100": 331,
+        "G100": 332,
+        "R012": 359,
+        "G012": 360
+      },
+      "events": [
+        {
+          "seed": 3900018,
+          "area": "G-D",
+          "id": "G099",
+          "targetD": 36
+        },
+        {
+          "seed": 3900166,
+          "area": "R-D",
+          "id": "R100",
+          "targetD": 331
+        },
+        {
+          "seed": 3900166,
+          "area": "G-D",
+          "id": "G100",
+          "targetD": 332
+        },
+        {
+          "seed": 3900180,
+          "area": "R-D",
+          "id": "R012",
+          "targetD": 359
+        },
+        {
+          "seed": 3900180,
+          "area": "G-D",
+          "id": "G012",
+          "targetD": 360
+        }
+      ],
+      "remaining": []
+    }
+  ],
+  "summary": [
+    {
+      "rescue": false,
+      "runs": 30,
+      "jComplete": 22,
+      "within1000": 5,
+      "completion300": 22,
+      "completion300Within1000": 5,
+      "targetD": {
+        "n": 22,
+        "p50": 2230,
+        "p90": 3388,
+        "p95": 3562,
+        "max": 3740
+      },
+      "duplicates": 4603,
+      "failedRecovery": 0
+    },
+    {
+      "rescue": true,
+      "runs": 30,
+      "jComplete": 30,
+      "within1000": 30,
+      "completion300": 30,
+      "completion300Within1000": 30,
+      "targetD": {
+        "n": 30,
+        "p50": 418,
+        "p90": 480,
+        "p95": 480,
+        "max": 482
+      },
+      "duplicates": 688,
+      "failedRecovery": 0
+    }
+  ]
+}

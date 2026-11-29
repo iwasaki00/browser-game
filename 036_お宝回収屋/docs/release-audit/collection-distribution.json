@@ -1,0 +1,28 @@
+{
+  "method": "nearest rank; n=5; small-sample statistics, not population guarantee",
+  "completed": 5,
+  "incomplete": 0,
+  "distribution": [
+    {
+      "metric": "plots",
+      "P50": 872,
+      "P90": 960,
+      "P95": 960,
+      "max": 960
+    },
+    {
+      "metric": "targetD",
+      "P50": 480,
+      "P90": 541,
+      "P95": 541,
+      "max": 541
+    },
+    {
+      "metric": "modelSeconds",
+      "P50": 135040.6000005643,
+      "P90": 142862.30000072325,
+      "P95": 142862.30000072325,
+      "max": 142862.30000072325
+    }
+  ]
+}
