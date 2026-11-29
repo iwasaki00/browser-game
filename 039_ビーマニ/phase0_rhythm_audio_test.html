@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>RHYTHM AUDIO LAB</title>
+  <link rel="stylesheet" href="src/ui/lab.css">
+  <script type="module" src="src/ui/lab.js"></script>
+</head>
+<body>
+  <main>
+    <header class="page-header">
+      <div><h1>RHYTHM AUDIO LAB</h1><p>音源の減算と再演奏を聴き比べる</p></div>
+      <span id="version"></span>
+    </header>
+
+    <section aria-labelledby="source-title">
+      <div class="heading"><h2 id="source-title">音源</h2><button id="demo">デモを読み込む</button></div>
+      <div class="columns sources">
+        <label>原曲<input type="file" id="original-file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg"></label>
+        <label>分離済みの演奏対象音<input type="file" id="stem-file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg"></label>
+        <label>演奏対象の取り出し元<select id="source-kind"><option value="stem">分離済み音源</option><option value="full">原曲の切り抜き</option></select></label>
+        <label>分離音源の位置補正（ms）<input id="stem-offset" type="number" value="0" min="-180000" max="180000" step="any"></label>
+      </div>
+      <p class="hint">位置補正が正なら、分離音源を原曲に対して後ろへ移動します。原曲の切り抜きでは、ミス時に同じ区間のほかの楽器も欠けます。</p>
+      <p id="source-info" class="readout"></p>
+    </section>
+
+    <section aria-labelledby="play-title">
+      <div class="heading"><h2 id="play-title">再生と波形</h2><output id="position">0.000 s</output></div>
+      <fieldset id="modes"><legend>再生モード</legend>
+        <label><input type="radio" name="mode" value="original" checked>原曲</label>
+        <label><input type="radio" name="mode" value="background">背景のみ</label>
+        <label><input type="radio" name="mode" value="auto">オート再構成</label>
+        <label><input type="radio" name="mode" value="manual">手動再構成</label>
+      </fieldset>
+      <div class="controls">
+        <button id="play" class="primary" disabled>再生</button>
+        <button id="pause" disabled>一時停止</button>
+        <button id="stop" disabled>停止</button>
+      </div>
+      <p id="status" role="status">デモまたは音声ファイルを読み込んでください。</p>
+      <div class="legend"><span class="original-color">原曲</span><span class="stem-color">位置補正後の対象音</span><span class="background-color">背景</span><span>縦線はノート位置</span></div>
+      <canvas id="wave" aria-label="原曲・演奏対象音・背景の波形。下の入力欄でもノート位置を編集できます。"></canvas>
+      <div id="wave-scale" class="scale" aria-hidden="true"></div>
+      <p class="hint">波形をタップ・クリックすると追加時刻が入ります。再生区間を絞ると波形を拡大できます。</p>
+      <div class="columns">
+        <label>区間開始（秒）<input id="range-start" type="number" value="0" min="0" step="any"></label>
+        <label>区間終了（秒）<input id="range-end" type="number" value="0" min="0" step="any"></label>
+      </div>
+      <div id="pads" class="pads" aria-label="手動再構成の入力"></div>
+      <p id="manual-info" class="hint">手動再構成では、波形の再生線がノートに近づいたら対応するキーまたはボタンを押します。</p>
+    </section>
+
+    <section aria-labelledby="settings-title">
+      <h2 id="settings-title">再構成の調整</h2>
+      <div class="columns">
+        <label>除去率（%）<input id="removal" type="number" value="100" min="0" max="100" step="any"></label>
+        <label>背景音量（%）<input id="background-gain" type="number" value="100" min="0" max="200" step="any"></label>
+        <label>全体音量（%）<input id="master-gain" type="number" value="100" min="0" max="200" step="any"></label>
+        <label>ノート再生の位置補正（ms）<input id="timing" type="number" value="0" min="-500" max="500" step="any"></label>
+        <label>標準切り抜き長（ms）<input id="note-length" type="number" value="220" min="1" max="3000" step="any"></label>
+        <label>フェードイン（ms）<input id="fade-in" type="number" value="3" min="0" max="3000" step="any"></label>
+        <label>フェードアウト（ms）<input id="fade-out" type="number" value="10" min="0" max="3000" step="any"></label>
+      </div>
+      <p class="hint">調整値を確定すると再生位置が区間開始に戻ります。各ノートの切り抜き長は下の一覧で上書きできます。</p>
+    </section>
+
+    <section aria-labelledby="notes-title">
+      <div class="heading"><h2 id="notes-title">ノート</h2><output id="note-count">0 件</output></div>
+      <form id="note-form" class="columns note-form">
+        <label>切り抜き開始（秒）<input id="note-time" type="number" value="0" min="0" step="any" required></label>
+        <label>入力<select id="note-lane"></select></label>
+        <button id="add-note" type="submit" disabled>ノートを追加</button>
+      </form>
+      <div class="table-wrap"><table>
+        <thead><tr><th scope="col">切り抜き開始（秒）</th><th scope="col">入力</th><th scope="col">個別の長さ（ms）</th><th scope="col">再生位置（秒）</th><th scope="col">操作</th></tr></thead>
+        <tbody id="notes"></tbody>
+      </table></div>
+    </section>
+
+    <section aria-labelledby="analysis-title">
+      <div class="heading"><h2 id="analysis-title">数値検証</h2><button id="compare" disabled>選択区間を比較</button></div>
+      <p class="hint">原曲と再構成の差を、サンプル計算と Web Audio のオフライン描画で比較します。スピーカーやイヤホンの出力と遅延は実機で評価してください。</p>
+      <p id="comparison-status" role="status"></p>
+      <div id="metrics" class="table-wrap"></div>
+    </section>
+
+    <section aria-labelledby="evaluation-title">
+      <h2 id="evaluation-title">主観評価</h2>
+      <form id="evaluation-form">
+        <div class="columns">
+          <label>押した瞬間の違和感<select id="attack-rating"><option value="">未評価</option><option>なし</option><option>少しある</option><option>明確にある</option></select></label>
+          <label>ミス時の他楽器への影響<select id="miss-rating"><option value="">未評価</option><option>なし</option><option>少しある</option><option>明確にある</option></select></label>
+        </div>
+        <label class="memo">試聴メモ<textarea id="memo" rows="3" maxlength="2000" placeholder="端末、出力先、気になった時刻や音"></textarea></label>
+        <div class="controls"><button id="save-evaluation" type="submit" disabled>評価を記録</button><button id="export" type="button" disabled>記録をJSONで保存</button></div>
+      </form>
+      <p id="record-status" role="status"></p>
+      <ol id="records"></ol>
+    </section>
+  </main>
+</body>
+</html>

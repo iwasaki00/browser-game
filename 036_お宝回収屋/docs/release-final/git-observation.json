@@ -1,0 +1,7 @@
+{
+  "baselineHead": "282c0525bd3203c15b90b685fb00f5b04955cd75",
+  "currentHead": "aac4d7e09956df4ffaafb72ad4837ddf1a7bc9a8",
+  "headChangedExternally": true,
+  "agentPerformedCommitPushTagReleaseDeploy": false,
+  "note": "HEAD変更を観測。操作主体は推測せず、巻戻しや履歴変更はしない。差分一覧は凍結時HEADと比較。"
+}

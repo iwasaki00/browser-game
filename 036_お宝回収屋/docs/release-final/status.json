@@ -1,0 +1,49 @@
+{
+  "version": "1.0.0",
+  "decision": "RELEASE READY — v1.0.0 ローカル完成・公開承認待ち",
+  "unit": {
+    "pass": 758,
+    "fail": 0,
+    "skipped": 0
+  },
+  "typecheck": true,
+  "rcSuites": 7,
+  "currentBrowserCases": {
+    "layout": 9,
+    "staticDebug": 10,
+    "j": 12,
+    "phase31": 3,
+    "themes": 24,
+    "discovery": 17
+  },
+  "save": true,
+  "multiTab": true,
+  "production": true,
+  "stress": true,
+  "migration": true,
+  "builds": [
+    {
+      "dir": "dist",
+      "count": 13,
+      "bytes": 838104,
+      "sourceMaps": 0
+    },
+    {
+      "dir": "dist-debug",
+      "count": 23,
+      "bytes": 2196677,
+      "sourceMaps": 0
+    }
+  ],
+  "dependencyVulnerabilities": 0,
+  "iPhoneSafari": {
+    "source": "ユーザー申告",
+    "passed": 7,
+    "total": 7,
+    "model": "未提供",
+    "OS": "未提供"
+  },
+  "criticalHighConfirmed": 0,
+  "published": false,
+  "debugDistribution": "承認待ち"
+}

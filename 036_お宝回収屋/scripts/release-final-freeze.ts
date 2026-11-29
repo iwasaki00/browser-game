@@ -6,6 +6,7 @@ import {jCollectionFixture} from '../src/dev-j-collection';
 import {migrate} from '../src/save';
 import {purchaseMachine} from '../src/automation';
 import {createLine} from '../src/lines';
+if(VERSION!=='1.0.0-rc.1')throw Error('RC凍結記録は正式版から上書きしないでください');
 const out='docs/release-final';fs.mkdirSync(out,{recursive:true});
 const git=(args:string[])=>cp.execFileSync('git',args,{encoding:'utf8'});
 const files=git(['ls-files','src','public','package.json','package-lock.json','vite.config.ts']).trim().split('\n');
