@@ -1,0 +1,921 @@
+{
+  "version": "1.3.0-E1",
+  "results": [
+    {
+      "mission": "M01",
+      "classId": "RANGER",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "opening": {
+        "frames": 303,
+        "attached": 1,
+        "releases": 1,
+        "reel": true,
+        "payout": true
+      },
+      "seconds": 71.9999999999972,
+      "frames": 4017,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 101,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": true,
+        "x": 130.49999999999983,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "RANGER",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 66.81666666666416,
+      "frames": 4011,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 88,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": true,
+        "x": 130.49999999999983,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "RANGER",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 66.81666666666416,
+      "frames": 4011,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 88,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": false,
+        "x": 130.49999999999983,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "SCOUT",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "opening": {
+        "frames": 170,
+        "attached": 1,
+        "releases": 1,
+        "reel": true,
+        "payout": true
+      },
+      "seconds": 47.383333333331926,
+      "frames": 2673,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 40,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": true,
+        "x": 190,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "SCOUT",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 45.08333333333206,
+      "frames": 2705,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 42,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": true,
+        "x": 190,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "SCOUT",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 45.08333333333206,
+      "frames": 2705,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 42,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": false,
+        "x": 190,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "GUARDIAN",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "opening": {
+        "frames": 435,
+        "attached": 1,
+        "releases": 1,
+        "reel": true,
+        "payout": true
+      },
+      "seconds": 88.06666666666295,
+      "frames": 4851,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 133,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": true,
+        "x": 109.4999999999998,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "GUARDIAN",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 86.6833333333297,
+      "frames": 5201,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 132,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": true,
+        "x": 109.4999999999998,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "GUARDIAN",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 86.6833333333297,
+      "frames": 5201,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 132,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": false,
+        "x": 109.4999999999998,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M01",
+      "classId": "WING",
+      "mode": "FLIGHT",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 62.01666666666443,
+      "frames": 3721,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4100,
+      "y": 116,
+      "maxHp": 65,
+      "hp": 65,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 75,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "boss",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M02",
+        "wire": false,
+        "x": 140.99999999999991,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "RANGER",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "opening": {
+        "frames": 31,
+        "attached": 1,
+        "releases": 1,
+        "reel": true,
+        "payout": true
+      },
+      "seconds": 81.33333333333,
+      "frames": 4849,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4947.583333333357,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 37,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 130.49999999999983,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "RANGER",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 81.48333333333,
+      "frames": 4889,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4947.583333333357,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 28,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": -8
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 130.49999999999983,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "RANGER",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 81.48333333333,
+      "frames": 4889,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4947.583333333357,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 28,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": -8
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 130.49999999999983,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "SCOUT",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "opening": {
+        "frames": 28,
+        "attached": 1,
+        "releases": 1,
+        "reel": true,
+        "payout": true
+      },
+      "seconds": 58.08333333333132,
+      "frames": 3457,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4948,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 25,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": -4
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 190,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "SCOUT",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 57.88333333333133,
+      "frames": 3473,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4949,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 26,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 190,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "SCOUT",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 57.88333333333133,
+      "frames": 3473,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4949,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 26,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 190,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "GUARDIAN",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "opening": {
+        "frames": 34,
+        "attached": 1,
+        "releases": 1,
+        "reel": true,
+        "payout": true
+      },
+      "seconds": 106.44999999999524,
+      "frames": 6353,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4947.999999999888,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 72,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 109.4999999999998,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "GUARDIAN",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 105.88333333332861,
+      "frames": 6353,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4947.999999999888,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 75,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": -4
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 109.4999999999998,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "GUARDIAN",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 105.88333333332861,
+      "frames": 6353,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4947.999999999888,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 75,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": -4
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 109.4999999999998,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M02",
+      "classId": "WING",
+      "mode": "FLIGHT",
+      "kind": "ASSISTED",
+      "opening": null,
+      "seconds": 74.01666666666375,
+      "frames": 4441,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 4948.33333333323,
+      "y": 116,
+      "maxHp": 65,
+      "hp": 65,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 23,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 0,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "queen",
+          "hp": 0
+        }
+      ],
+      "recorded": true,
+      "next": {
+        "mission": "M03",
+        "wire": false,
+        "x": 140.99999999999991,
+        "seconds": 0.7000000000000005,
+        "shots": 6
+      }
+    }
+  ]
+}

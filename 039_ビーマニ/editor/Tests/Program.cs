@@ -2,6 +2,12 @@ using System.Text.Json;
 using NAudio.Wave;
 using RhythmAudioLab;
 
+if (args is ["--assist-fixture", var fixtureDirectory])
+{
+    ChartAssistTests.WriteFixture(fixtureDirectory);
+    return 0;
+}
+
 if (args is ["--player-demo", var output])
 {
     var result = PlayerTests.ExportDemo(output);
@@ -24,6 +30,7 @@ if (args is ["--player-demo", var output])
     .. PlayerTests.Cases,
     .. WebReplayTests.Cases,
     .. TakeQualityTests.Cases,
+    .. ChartAssistTests.Cases,
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)

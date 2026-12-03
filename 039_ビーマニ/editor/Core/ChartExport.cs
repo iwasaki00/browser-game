@@ -51,7 +51,7 @@ public static class ChartExport
             }
             var chart = new
             {
-                schema = "rhythm-audio-lab-preview", schemaVersion = 1, editorVersion = "0.6.0", title, bpm,
+                schema = "rhythm-audio-lab-preview", schemaVersion = 1, editorVersion = "0.8.0", title, bpm,
                 timeline = new { sampleRate = mix.Original.Rate, originSample = 0, originMs = 0, durationSamples = extent.End },
                 channels = mix.Original.Channels, encoding = "pcm16", exportGain = scale,
                 audio = new { original = "original.wav", background = "background.wav", auto = "auto.wav" },

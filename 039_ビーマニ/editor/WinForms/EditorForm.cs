@@ -23,6 +23,8 @@ internal sealed partial class EditorForm : Form
         BindActions();
         BindStudyActions();
         BindStemActions();
+        BindAssistActions();
+        BindWorkflowActions();
         RefreshStemControls(null);
         SynchronizeButtons();
     }
@@ -163,7 +165,7 @@ internal sealed partial class EditorForm : Form
             await WorkAsync("WAVを読み込んでいます。", () => isSource ? RegisterWavsAsync(picker.FileNames) : LoadWavAsync(picker.FileName, false));
     }
 
-    private async Task LoadWavAsync(string path, bool isSource)
+    private async Task LoadWavAsync(string path, bool isSource, bool retainExistingStems = true)
     {
         if (isSource)
         {
@@ -171,7 +173,7 @@ internal sealed partial class EditorForm : Form
             return;
         }
         var track = await Task.Run(() => WaveFiles.Read(path));
-        var available = EnsureActive(stems.Where(stem => !stem.Spec.Demo).ToArray());
+        var available = retainExistingStems ? EnsureActive(stems.Where(stem => !stem.Spec.Demo).ToArray()) : [];
         await InstallProjectAsync(track, available, [], ReadSettings(), true);
         originalPath = path;
         originalDemo = false;
@@ -189,7 +191,7 @@ internal sealed partial class EditorForm : Form
         originalDemo = true;
         evaluations.Clear();
         song.Text = "RHYTHM AUDIO LAB デモ";
-        bpm.Value = 120;
+        SetAssistTempo(120);
         sourceKind.SelectedIndex = 0;
         originalGain.Value = sourceGain.Value = removal.Value = 100;
         settingsDirty = false;
@@ -197,7 +199,7 @@ internal sealed partial class EditorForm : Form
     });
 
     private async Task InstallProjectAsync(AudioTrack nextOriginal, LoadedStem[] nextStems, ChartNote[] nextNotes,
-        AppliedSettings settings, bool reset, int? selectId = null, string? focusId = null)
+        AppliedSettings settings, bool reset, int? selectId = null, string? focusId = null, bool recordAssistUndo = true)
     {
         var sameGrid = original == nextOriginal;
         var result = await Task.Run(() =>
@@ -207,6 +209,19 @@ internal sealed partial class EditorForm : Form
             return (Stems: prepared, Bands: bands, Mix: Reconstructor.BuildStems(nextOriginal, prepared, settings.UseFullMix, nextNotes, settings.Levels));
         });
         beforeEdit = !reset && mix is not null && sameGrid ? new(mix.Background, mix.Auto, CaptureProject(false)) : null;
+        if (reset)
+        {
+            assist = AssistState.Empty;
+            workflow = StemWorkflowState.Empty.Advance(WorkflowStep.Original);
+            assistUndo.Clear();
+            assistRedo.Clear();
+        }
+        else if (!nextStems.Select(stem => stem.Spec).SequenceEqual(stems.Select(stem => stem.Spec)) || applied != settings)
+        {
+            assistUndo.Clear();
+            assistRedo.Clear();
+        }
+        else if (recordAssistUndo && !nextNotes.SequenceEqual(notes)) RememberAssist();
         manualInputs.Clear();
         manualRange = default;
         manualReached = 0;
@@ -215,6 +230,7 @@ internal sealed partial class EditorForm : Form
         lastComparison = null;
         measurementRange = null;
         (original, stems, notes, applied, mix) = (nextOriginal, result.Stems, nextNotes, settings, result.Mix);
+        workflow = StemWorkflow.RecordConversions(workflow, original, stems);
         if (reset) nextNoteId = notes.Length == 0 ? 1 : notes.Max(note => note.Id) + 1;
         settingsDirty = ReadSettings() != applied;
         originalInfo.Text = TrackInfo(original);
@@ -222,6 +238,7 @@ internal sealed partial class EditorForm : Form
         RefreshStemControls(focusId ?? FocusedStem?.Spec.Id);
         RefillNotes(selectId);
         metrics.Text = "選択範囲を測定できます。";
+        RefreshAssist();
     }
 
     private string AlignmentText()
@@ -378,6 +395,7 @@ internal sealed partial class EditorForm : Form
         await WorkAsync("WAVと譜面データを書き出しています。", async () =>
         {
             var package = await ExportAsync(picker.SelectedPath, forPlayer);
+            if (forPlayer) workflow = workflow.Advance(WorkflowStep.Exported);
             lastExport = package;
             lastPcm16 = package.Verification;
             SetStatus($"出力先　{package.Path}\n共通ゲイン {package.Gain:P1} ／ ノート {package.Notes} 件 ／ 曲外で省略 {package.OmittedNotes} 件");
@@ -501,6 +519,8 @@ internal sealed partial class EditorForm : Form
         pause.Text = output.Paused ? "再開" : "一時停止";
         foreach (var pad in pads) pad.Enabled = output.Active && output.Mode == PreviewMode.Manual && !output.Paused;
         UpdateStudyButtons(ready, reconstruct);
+        UpdateAssistButtons();
+        stemWorkflow.Enabled = !busy;
     }
 
     private void SetStatus(string message, bool error = false)

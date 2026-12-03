@@ -95,7 +95,8 @@ public sealed record StudyProject(int SchemaVersion, string Title, decimal Bpm, 
     TrackLevels Levels, FrameRange Range, ChartNote[] Notes, double ManualOffsetMs, float PreviewGain,
     string SeparationMethod = "", bool OriginalMute = false, bool OriginalSolo = false, bool SourceMute = false, bool SourceSolo = false,
     StemSpec[]? Stems = null, string? FocusStemId = null, JsonElement[]? Evaluations = null,
-    Comparison? LastComparison = null, FrameRange? MeasurementRange = null, PcmVerification? LastPcm16 = null);
+    Comparison? LastComparison = null, FrameRange? MeasurementRange = null, PcmVerification? LastPcm16 = null,
+    AssistState? ChartAssist = null, StemWorkflowState? Workflow = null);
 
 public static class StudyJson
 {
@@ -122,6 +123,11 @@ public static class StudyJson
             throw new InvalidDataException("対応する編集プロジェクトJSONを選んでください。");
         project.Range.Validate(project.Frames);
         if (project.SchemaVersion == 2) StemLibrary.Validate(project.Stems ?? throw new InvalidDataException("音源一覧がありません。"));
+        if (project.ChartAssist is { } assistance) ChartAssist.Validate(assistance, project.Frames, project.Rate);
+        if (project.Workflow is { } workflow && (workflow.Details is null || workflow.Events is null || workflow.Conversions is null
+            || workflow.Events.Length > 8 || workflow.Conversions.Length > 2000 || workflow.Events.Any(item => item is null || !Enum.IsDefined(item.Step))
+            || workflow.Conversions.Any(item => item is null || string.IsNullOrWhiteSpace(item.StemId))))
+            throw new InvalidDataException("音源分離の作業履歴が不正です。");
         return project;
     }
 

@@ -28,7 +28,7 @@ internal sealed partial class EditorForm
 
     private void BuildLayout()
     {
-        Text = "RHYTHM AUDIO LAB v0.6.0 | 音源・譜面編集";
+        Text = "RHYTHM AUDIO LAB v0.8.0 | 音源・譜面編集";
         AccessibleName = "RHYTHM AUDIO LAB 音源・譜面編集";
         MinimumSize = new(1050, 690);
         ClientSize = new(1340, 850);
@@ -60,6 +60,7 @@ internal sealed partial class EditorForm
         transport.Dock = DockStyle.Fill;
         AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, openCompare, export, exportPlayer));
         AddRow(transport, Buttons([.. pads, webReplay, qualityLab]));
+        AddRow(transport, Buttons(stemWorkflow, openAssist, undoAssist, redoAssist));
         AddRow(transport, manualFeedback);
         layout.Controls.Add(transport, 0, 1);
         layout.SetColumnSpan(transport, 3);

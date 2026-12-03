@@ -1,5 +1,5 @@
 import {WORLD,PLAYER_CLASSES,clamp} from './data.js';
-import {movePlayerBody} from './player.js';
+import {moveClassPlayer,movePlayerBody} from './player.js';
 import {segmentEntry} from './weapons.js';
 export const WIRE=Object.freeze({max:180,min:24,shot:600,reel:100,payout:120,accel:240,speed:320,retain:1,boost:0,rearm:.08,settle:.025});
 export const WIRE_MODES=Object.freeze({CLASSIC:{accel:360,drag:4,reverse:1.5,retain:.85,boost:60,air:1.5},PHYSICS:{accel:240,drag:.2,reverse:1,retain:1,boost:0,air:.35},HYBRID:{accel:300,drag:1,reverse:1.6,retain:1,boost:40,air:.8},'A-BASELINE':{accel:240,drag:0,reverse:1,retain:1,boost:0,air:1}});
@@ -16,6 +16,33 @@ const techniqueProfiles={
 export const CLASS_WIRE_KEY='pixel-defense-front-lab-wire-v1';
 export const CLASS_WIRE_CLASSES=Object.freeze(['RANGER','SCOUT','GUARDIAN']);
 export const CLASS_WIRE_PROFILES=Object.freeze(['COMMON','CLASS SPECIFIC','CUSTOM']);
+export const CAMPAIGN_WIRE_MISSIONS=Object.freeze(['M01','M02']);
+export const CAMPAIGN_WIRE_CLASSES=Object.freeze({
+ RANGER:'万能ワイヤー',SCOUT:'高速・長距離ワイヤー',GUARDIAN:'安定型ワイヤー'
+});
+const cityArenaAnchors=[
+ {wireId:'city-arena-west',x:4205,y:66,w:90,h:8},
+ {wireId:'city-arena-east',x:4480,y:54,w:112,h:8}
+];
+
+export function campaignWireAvailable(mission,classId){
+ return CAMPAIGN_WIRE_MISSIONS.includes(mission)&&Object.hasOwn(CAMPAIGN_WIRE_CLASSES,classId);
+}
+export function setupCampaignWire(game){
+ if(!campaignWireAvailable(game.missionId,game.player.classId))return;
+ if(game.missionId==='M01')game.platforms.push(...cityArenaAnchors.map(tile=>({...tile})));
+ for(const tile of game.platforms){
+  tile.h??=8;
+  tile.wireId??=`${game.missionId}-${tile.x}-${tile.y}`;
+  tile.wire=!tile.moving&&!tile.gate&&tile.kind!=='barrier';
+ }
+ game.campaignWire=freshCampaignWire(game.player.classId);
+}
+export function freshCampaignWire(classId){
+ const w=createClassWire('HYBRID',classId,'CLASS SPECIFIC');
+ w.campaign=true;
+ return w;
+}
 export const CLASS_WIRE_LIMITS=Object.freeze({
  min:[16,60],max:[60,400],shot:[100,1100],reel:[10,220],payout:[10,240],
  accel:[0,650],speed:[65,520],retain:[0,1],boost:[0,120],rearm:[0,.4],settle:[0,.08],
@@ -111,10 +138,10 @@ export function clearWireInput(w){
 }
 
 // The first intersected surface decides whether a shot can attach.
-function traceWire(a,b,platforms){
+function traceWire(a,b,platforms,ignore=null){
  let best=null;
  for(const target of platforms){
-  if(target.active===false)continue;
+  if(target===ignore||target.active===false)continue;
   const contact=segmentEntry(a.x,a.y,b.x,b.y,target.x,target.y,target.x+target.w,target.y+target.h);
   if(contact&&(!best||contact.t<best.t)){
    best={...contact,target,x:a.x+(b.x-a.x)*contact.t,y:a.y+(b.y-a.y)*contact.t};
@@ -237,6 +264,17 @@ export function moveWire(p,input,platforms,w,dt){
   w.confirm+=dt;if(w.confirm>=s.settle)launchWire(p,w,side,platforms);
  }else if(!up)w.confirm=0;
  w.jumpHeld=jump;
+ if(w.campaign&&(w.state==='READY'||w.state==='RELEASED'&&p.onGround)){
+  w.state='READY';w.chain=0;w.releasedAt=null;w.jumpOrigin=null;
+  moveClassPlayer(p,input,platforms,dt);
+  return;
+ }
+ if(w.campaign){
+  p.dashTime=0;
+  p.dashCd=Math.max(0,p.dashCd-dt);
+  p.dashHeld=!!input.special;
+  p.hitPose=Math.max(0,p.hitPose-dt);
+ }
  for(let elapsed=0;elapsed<dt-1e-9;){const step=Math.min(1/240,dt-elapsed);elapsed+=step;
   if(w.state==='FIRING'){
    const distance=Math.min(s.shot*step,s.max-w.travel),next={x:w.anchor.x+w.dx*distance,y:w.anchor.y+w.dy*distance};
@@ -304,7 +342,8 @@ export function moveWire(p,input,platforms,w,dt){
   if(attached){const o=origin(p),dx=o.x-w.anchor.x,dy=o.y-w.anchor.y,d=Math.hypot(dx,dy)||1;w.distance=d;w.tension=d>=w.length-.5;
    if(d>w.length){const nx=dx/d,ny=dy/d,excess=d-w.length,oldVx=p.vx,oldVy=p.vy;p.vx=-nx*excess/step;p.vy=-ny*excess/step;movePlayerBody(p,platforms,step,true);p.vx=oldVx;p.vy=oldVy;const outward=p.vx*nx+p.vy*ny;if(outward>0){p.vx-=outward*nx;p.vy-=outward*ny}}
    const o2=origin(p),near={x:w.anchor.x+(o2.x-w.anchor.x)*.002,y:w.anchor.y+(o2.y-w.anchor.y)*.002};w.error=Math.max(0,Math.hypot(o2.x-w.anchor.x,o2.y-w.anchor.y)-w.length);w.radial=(p.vx*dx+p.vy*dy)/d;w.tangent=(p.vx*dy-p.vy*dx)/d;
-   if(hit(o2,near,platforms,w.target)||!baseline&&w.error>8){
+   const obstruction=w.campaign?traceWire(o2,near,platforms,w.target):hit(o2,near,platforms,w.target);
+   if(obstruction||!baseline&&w.error>8){
     if(!baseline)w.stats.collisionAborts++;
     releaseWire(w,p);w.recoveryStart=null;
    }

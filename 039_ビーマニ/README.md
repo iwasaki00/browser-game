@@ -1,8 +1,10 @@
 # RHYTHM AUDIO LAB v0.1.1
 
-Windows Formsで編集した曲の演奏、ZIP読み込み、機器別のタイミング調整、演奏品質のテイク比較は [Webプレイツール v0.6.0](player/README.md) と [Windows編集ツール](editor/README.md) を参照してください。
+Windows Forms v0.7.0に、分離WAVから発音候補を検出・試聴して採用する「ノート候補生成」を追加しました。譜面の編集と書き出しは [Windows編集ツール](editor/README.md)、演奏とZIP読み込みは [Webプレイツール](player/README.md) を参照してください。
 
 [v0.6.0の負荷試験とスクリーンショット](reports/v0.6.0/README.md)
+
+[v0.7.0の検出試験とスクリーンショット](reports/v0.7.0/README.md)
 
 Windows Forms版の音源・譜面編集ツールは [editor/README.md](editor/README.md) を参照してください。このページはブラウザ検証版の説明です。
 

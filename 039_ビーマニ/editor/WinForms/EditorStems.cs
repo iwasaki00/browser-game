@@ -139,22 +139,27 @@ internal sealed partial class EditorForm
         private readonly NumericUpDown gain = Number(0, 200, 100, 2), offset = Number(-180000, 180000, 0, 3);
         private readonly CheckBox mute = new() { Text = "ミュート（試聴）", AutoSize = true }, solo = new() { Text = "ソロ（試聴）", AutoSize = true };
         private readonly CheckBox include = new() { Text = "背景の減算・ノート再演奏に使用", AutoSize = true }, invert = new() { Text = "極性を反転", AutoSize = true };
+        private readonly ComboBox category = new() { Dock = DockStyle.Fill, MaxLength = 80 };
         private readonly StemSpec originalSpec;
         public StemSpec Result => originalSpec with { Name = name.Text.Trim(), Group = group.Text.Trim(), Method = method.Text.Trim(), Gain = Gain(gain),
-            OffsetMs = (double)offset.Value, Mute = mute.Checked, Solo = solo.Checked, IncludeInBackground = include.Checked, Invert = invert.Checked };
+            OffsetMs = (double)offset.Value, Mute = mute.Checked, Solo = solo.Checked, IncludeInBackground = include.Checked, Invert = invert.Checked,
+            Category = category.Text.Trim() };
 
         public StemSettingsDialog(StemSpec spec)
         {
             originalSpec = spec;
             Text = "分離音源の設定";
-            ClientSize = new(510, 330);
+            ClientSize = new(510, 365);
             StartPosition = FormStartPosition.CenterParent;
             name.Text = spec.Name; group.Text = spec.Group; method.Text = spec.Method;
+            category.Items.AddRange(StemWorkflow.Categories);
+            category.Text = spec.Category;
             SetNumber(gain, spec.Gain * 100); SetNumber(offset, spec.OffsetMs);
             mute.Checked = spec.Mute; solo.Checked = spec.Solo; include.Checked = spec.IncludeInBackground; invert.Checked = spec.Invert;
             var layout = Stack();
             layout.Padding = new(10);
             AddRow(layout, Field("名前", name)); AddRow(layout, Field("楽器・グループ名", group)); AddRow(layout, Field("分離方式", method));
+            AddRow(layout, Field("分類・解析プリセット", category));
             AddRow(layout, Info("同じグループの音源は、採用した1件をノートと背景の生成に使用します。", 460));
             AddRow(layout, Field("音量 (%)", gain)); AddRow(layout, Field("位置補正 (ms)", offset));
             AddRow(layout, Buttons(mute, solo, invert)); AddRow(layout, include);

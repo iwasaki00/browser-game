@@ -2,7 +2,7 @@ namespace RhythmAudioLab;
 
 public sealed record StemSpec(string Id, string Group, string Name, string Method, string? Path, bool Demo = false,
     float Gain = 1, bool Mute = false, bool Solo = false, double OffsetMs = 0, bool IncludeInBackground = true,
-    bool Active = true, bool Invert = false);
+    bool Active = true, bool Invert = false, string Category = "", StemOrigin? Origin = null);
 
 public sealed record LoadedStem(StemSpec Spec, AudioTrack Raw, AlignedTarget? Aligned = null)
 {

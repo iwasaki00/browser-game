@@ -69,7 +69,7 @@ export function runtime(seed=null,{recordDraw=true,debug=false,search=debug?'?de
     change(id,value,checked,dataset){for(const fn of listeners.get("change")||[])fn({target:{id,value,checked,dataset}})},
     input(id,value){get(id).value=value;for(const fn of get(id).listeners.input||[])fn({target:get(id)});for(const fn of listeners.get('input')||[])fn({target:get(id)})},
     key(event,key){for(const fn of listeners.get(`window:${event}`)||[])fn({key,preventDefault(){}})},
-    pointer(id,event,values={}){for(const fn of get(id).listeners[event]||[])fn({preventDefault(){},pointerId:Math.max(0,touchButtons.findIndex(b=>b.id===id))+2,clientX:160,clientY:90,buttons:1,...values})},
+    pointer(id,event,values={}){for(const fn of get(id).listeners[event]||[])fn({preventDefault(){},stopImmediatePropagation(){},pointerId:Math.max(0,touchButtons.findIndex(b=>b.id===id))+2,clientX:160,clientY:90,buttons:1,...values})},
     event(name){for(const fn of listeners.get(`window:${name}`)||listeners.get(name)||[])fn({})},
     flush(){const pending=[...timers.values()];timers.clear();pending.forEach(fn=>fn())}};
 }

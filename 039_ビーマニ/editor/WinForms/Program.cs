@@ -12,6 +12,19 @@ internal static class Program
             return TestWebReplay(replayDirectory, package, log);
         using var window = new EditorForm();
         var exitCode = 0;
+        if (args is ["--assist-test", var assistDirectory])
+        {
+            window.Shown += async (_, _) =>
+            {
+                try { await window.RunAssistSmokeAsync(assistDirectory); }
+                catch (Exception error)
+                {
+                    File.WriteAllText(Path.Combine(assistDirectory, "assist-error.txt"), error.ToString());
+                    exitCode = 1;
+                }
+                window.Close();
+            };
+        }
         if (args is ["--smoke-test", var directory])
         {
             window.Shown += async (_, _) =>

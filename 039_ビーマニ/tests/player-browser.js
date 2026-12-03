@@ -100,8 +100,10 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
   assert.ok(Number(await evaluate('document.querySelector("#score").textContent')) > 0);
   await click('#pause');
   await wait(state('paused'), 'ポーズ');
-  await delay(70);
-  const paused = await frame();
+  await click('#save-log');
+  const paused = await evaluate("window.qaLog.then(log => log.transitions.findLast(item => item.state === 'paused').frame)");
+  await showPage();
+  await wait(`Number(document.querySelector('#position').dataset.frame) === ${paused}`, '停止フレームを描画');
   await delay(100);
   assert.equal(await frame(), paused);
   await play();

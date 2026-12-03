@@ -1,5 +1,9 @@
 # ドット防衛戦線 — Game Spec
 
+## 1.3.0-E1 / WIRE CAMPAIGN INTEGRATION
+
+M01・M02の全10エリアにHYBRID／CLASS SPECIFICのワイヤーを適用する。RANGER、SCOUT、GUARDIANが対象で、出撃直後から使用できる。既存の方向領域を8方向パッドとして使用する。通常キャンペーンのクリア・武器報酬・戦績・実績は同じ保存経路を使用する。詳細は[地形と進行仕様](WIRE_CAMPAIGN_M01_M02.md)。
+
 ## 1.2.0-C3 / URL INVINCIBLE DEBUG MODE
 
 URLSearchParamsの先頭の`debug`値が厳密に`2`のときだけ、通常キャンペーンUIの無敵試験を有効にする。起動時の読込・正常化保存より前に保存先を専用キーへ決定し、以後の通常形式の進行・報酬・戦績・実績・設定・兵科・装備も同じ専用セーブだけへ保存する。通常キーからのコピー／移行や削除はしない。

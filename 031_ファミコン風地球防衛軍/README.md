@@ -1,5 +1,9 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-E1 — WIRE CAMPAIGN INTEGRATION
+
+M01・M02のRANGER／SCOUT／GUARDIANは最初からワイヤーを使用できます。↑／斜め上で射出、接続中の↑／↓で巻き取り／繰り出し、JUMPで解除します。FIREは従来の照準を使います。[対象地形と操作](docs/WIRE_CAMPAIGN_M01_M02.md)／[検証記録](reports/wire-campaign-e1/README.md)
+
 ## 1.3.0-D — CLASS WIRE SYSTEM
 
 `?debug=1` → TEST LAB → ステージ → CLASS WIRE LAB。COMMON、CLASS SPECIFIC、CUSTOMを選び、3方式×3兵科を比較できます。コース11〜14と兵科別設定表を追加しました。[操作・設定](docs/CLASS_WIRE_SYSTEM.md)／[検証記録](reports/class-wire-system/README.md)

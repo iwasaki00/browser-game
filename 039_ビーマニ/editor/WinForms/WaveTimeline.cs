@@ -7,6 +7,10 @@ internal sealed class WaveTimeline : Control
     private int firstStem;
     private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<AudioTrack, WavePeaks> Peaks = new();
     private IReadOnlyList<ChartNote> notes = [];
+    private IReadOnlyList<NoteCandidate> candidates = [];
+    private BeatGrid? beatGrid;
+    private decimal tempo = 120;
+    private int? candidateFocus;
     private int viewStart, viewLength;
     private int? dragStart, playhead, noteId;
     private const int LabelWidth = 124;
@@ -29,6 +33,7 @@ internal sealed class WaveTimeline : Control
     public int ScrollLimit => (original?.Frames ?? 0) - viewLength;
     public event Action? RangeChanged;
     public event Action<int>? NotePicked;
+    public event Action<int>? CandidatePicked;
     public event Action? ViewChanged;
 
     internal sealed record Band(string Id, string Label, WavePeaks Peaks, bool Invert = false);
@@ -77,6 +82,14 @@ internal sealed class WaveTimeline : Control
     }
 
     public void FocusNote(int? id) { noteId = id; Invalidate(); }
+    internal void ShowAssist(IReadOnlyList<NoteCandidate> items, BeatGrid? grid, decimal bpm, int? focus = null)
+    {
+        candidates = items;
+        beatGrid = grid;
+        tempo = bpm;
+        candidateFocus = focus;
+        Invalidate();
+    }
     public void SetPlayhead(int? frame)
     {
         if (playhead == frame) return;
@@ -126,6 +139,14 @@ internal sealed class WaveTimeline : Control
     {
         base.OnMouseDown(e);
         if (original is null || e.Button != MouseButtons.Left || e.X < LabelWidth) return;
+        if (CandidatePicked is not null && e.Y >= AxisHeight && e.Y < LanesTop)
+        {
+            var index = (e.Y - AxisHeight) / WaveHeight;
+            var band = index == 0 ? bands[0] : bands[firstStem + index];
+            var item = candidates.Where(candidate => candidate.SourceId == band.Id && Math.Abs(X(candidate.Onset) - e.X) <= 8)
+                .MinBy(candidate => Math.Abs(X(candidate.Onset) - e.X));
+            if (item is not null) { CandidatePicked.Invoke(item.Id); return; }
+        }
         if (e.Y >= LanesTop)
         {
             var lane = (e.Y - LanesTop) / LaneHeight + 1;
@@ -202,6 +223,19 @@ internal sealed class WaveTimeline : Control
             g.DrawLine(grid, 0, y, Width, y);
             TextRenderer.DrawText(g, lane == 6 ? "SCRATCH" : $"KEY{lane}", Font, new Point(6, y), Color.LightGray);
         }
+        if (beatGrid is { Visible: true } beat)
+        {
+            var period = beat.Step(original.Rate, tempo);
+            var thin = Math.Max(1, Math.Ceiling(viewLength / (period * Math.Max(1, PlotWidth / 7))));
+            var stride = thin * period;
+            var first = Math.Ceiling((viewStart - beat.Origin) / stride);
+            using var beatPen = new Pen(Color.FromArgb(106, 115, 150)) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dot };
+            for (var n = first; beat.Origin + n * stride <= viewEnd; n++)
+            {
+                var x = X((int)Math.Round(beat.Origin + n * stride));
+                g.DrawLine(beatPen, x, AxisHeight, x, Height);
+            }
+        }
         var state = g.Save();
         g.SetClip(new Rectangle(LabelWidth, LanesTop, PlotWidth, Math.Max(1, Height - LanesTop)));
         using var bar = new SolidBrush(Color.FromArgb(66, 147, 118));
@@ -220,10 +254,43 @@ internal sealed class WaveTimeline : Control
                 g.DrawLine(judgment, X(note.Start), y + 1, X(note.Start), y + LaneHeight - 1);
         }
         g.Restore(state);
+        DrawCandidates(g, viewEnd);
         if (playhead is int frame && frame >= viewStart && frame <= viewEnd)
         {
             using var cursor = new Pen(Color.FromArgb(252, 212, 114), 2);
             g.DrawLine(cursor, X(frame), 0, X(frame), Height);
+        }
+    }
+
+    private void DrawCandidates(Graphics g, int viewEnd)
+    {
+        using var pending = new Pen(Color.Gold);
+        using var adopted = new Pen(Color.MediumSpringGreen);
+        using var excluded = new Pen(Color.SlateGray);
+        using var focus = new Pen(Color.White, 2);
+        using var grid = new Pen(Color.DeepSkyBlue, 2);
+        foreach (var item in candidates)
+        {
+            var pen = item.Id == candidateFocus ? focus : item.Status switch
+            {
+                CandidateStatus.Adopted => adopted, CandidateStatus.Excluded => excluded, _ => pending,
+            };
+            if (item.Onset >= viewStart && item.Onset <= viewEnd)
+            {
+                for (var i = 1; i < VisibleBands; i++)
+                {
+                    if (bands[firstStem + i].Id != item.SourceId) continue;
+                    var top = AxisHeight + i * WaveHeight;
+                    var at = X(item.Onset);
+                    g.DrawLine(pen, at, top, at, top + WaveHeight - 1);
+                    g.DrawLine(pen, at - 3, top + 4, at + 3, top + 4);
+                }
+            }
+            if (item.Lane > 0 && item.Judge >= viewStart && item.Judge <= viewEnd && item.Status == CandidateStatus.Pending)
+            {
+                var y = LanesTop + (item.Lane - 1) * LaneHeight;
+                g.DrawLine(item.Judge == item.Onset ? pen : grid, X(item.Judge), y + 2, X(item.Judge), y + LaneHeight - 2);
+            }
         }
     }
 

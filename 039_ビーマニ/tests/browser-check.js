@@ -206,15 +206,21 @@ async function runBrowser(name, executable, url) {
     console.log(`${name} (${version.Browser}) · 4モード、停止／再開、波形比較、記録、WAV・入力エラー、ノート編集、タッチ・モバイル幅、ピーク超過 OK`);
     console.log(`${name} 最大誤差 · 計算 ${metrics[2][2]} / Web Audio ${metrics[4][2]}`);
   } finally {
-    socket?.close();
     if (browser.pid && browser.exitCode === null) {
       const closed = once(browser, 'exit');
-      browser.kill();
-      await Promise.race([closed, delay(1500)]);
+      if (socket?.readyState === WebSocket.OPEN) {
+        socket.send(JSON.stringify({ id: 0, method: 'Browser.close' }));
+        await Promise.race([closed, delay(1800)]);
+      }
+      if (browser.exitCode === null && browser.signalCode === null) {
+        browser.kill();
+        await Promise.race([closed, delay(1500)]);
+      }
     }
+    socket?.close();
     const exactProfile = await realpath(profile);
     if (dirname(exactProfile) === tempRoot && basename(exactProfile).startsWith('rhythm-lab-cdp-')) {
-      await rm(exactProfile, { recursive: true, maxRetries: 5, retryDelay: 200 });
+      await rm(exactProfile, { recursive: true, maxRetries: 8, retryDelay: 200 });
     }
   }
 }

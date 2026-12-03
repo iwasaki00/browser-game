@@ -62,7 +62,8 @@ internal sealed partial class EditorForm
         applied.UseFullMix, 0, applied.Levels, wave.Selection, notes, (double)manualOffset.Value,
         Gain(previewGain), "", originalMute.Checked, originalSolo.Checked, sourceMute.Checked, sourceSolo.Checked,
         stems.Select(stem => stem.Spec).ToArray(), FocusedStem?.Spec.Id, includeResults ? evaluations.ToArray() : null,
-        includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null);
+        includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null,
+        includeResults ? assist : null, includeResults ? workflow : null);
 
     private async Task ChooseSaveProjectAsync()
     {
@@ -108,7 +109,10 @@ internal sealed partial class EditorForm
         originalPath = media;
         originalDemo = data.DemoOriginal;
         song.Text = data.Title;
-        bpm.Value = data.Bpm;
+        SetAssistTempo(data.Bpm);
+        assist = data.ChartAssist ?? AssistState.Empty;
+        workflow = data.Workflow ?? StemWorkflow.RecordConversions(StemWorkflowState.Empty.Advance(WorkflowStep.Original), raw, stems);
+        RefreshAssist();
         sourceKind.SelectedIndex = data.UseFullMix ? 1 : 0;
         SetNumber(originalGain, data.Levels.Original * 100);
         SetNumber(sourceGain, data.Levels.Target * 100);
@@ -179,6 +183,7 @@ internal sealed partial class EditorForm
         });
         if (dialog is null) return;
         using (dialog) dialog.ShowDialog(this);
+        workflow = workflow.Advance(WorkflowStep.Compared);
         SetStatus("比較試聴を終了しました。");
     }
 
@@ -256,7 +261,10 @@ internal sealed partial class EditorForm
 
     private void ArchiveEvaluation(JsonElement evaluation)
     {
-        evaluations.Add(evaluation);
+        var entry = JsonSerializer.SerializeToNode(evaluation)!.AsObject();
+        entry["stemWorkflow"] = JsonSerializer.SerializeToNode(workflow);
+        entry["chartAssist"] = JsonSerializer.SerializeToNode(new { assist.Grid, assist.Runs });
+        evaluations.Add(JsonSerializer.SerializeToElement(entry));
         SynchronizeButtons();
     }
 

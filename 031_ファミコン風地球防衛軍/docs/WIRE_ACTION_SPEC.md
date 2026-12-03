@@ -1,5 +1,7 @@
 # WIRE ACTION試作仕様
 
+1.3.0-E1でM01・M02の地上3兵科へ適用した。[通常キャンペーンの仕様](WIRE_CAMPAIGN_M01_M02.md)。
+
 1.3.0-Dの兵科補正と計測は[CLASS WIRE SYSTEM](CLASS_WIRE_SYSTEM.md)を参照。
 
 現行Cの操作補助は[WIRE_TECHNIQUE.md](WIRE_TECHNIQUE.md)、方式の基準値は[WIRE_PHYSICS_MODES.md](WIRE_PHYSICS_MODES.md)。以下はA-BASELINEの基準仕様。

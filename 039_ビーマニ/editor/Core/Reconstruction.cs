@@ -214,7 +214,7 @@ public static class Reconstructor
         return peak;
     }
 
-    private static float Fade(ChartNote note, int index)
+    internal static float Fade(ChartNote note, int index)
     {
         var rise = note.FadeIn == 0 ? 1 : index / (float)note.FadeIn;
         var fall = note.FadeOut == 0 ? 1 : (note.Length - 1 - index) / (float)note.FadeOut;

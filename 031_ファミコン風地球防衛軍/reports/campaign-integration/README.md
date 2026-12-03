@@ -1,14 +1,14 @@
-# CAMPAIGN INTEGRATION QA / 1.3.0-D
+# CAMPAIGN INTEGRATION QA / 1.3.0-E1
 
-実行日時：2026-12-03T12:57:55.110Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-03T12:59:08.490Z。Node v25.9.0 / win32。対象HEAD：03dba92d37b2cce762e925029246d707894c4d97＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
+実行日時：2026-12-03T19:02:49.134Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-03T19:05:31.136Z。Node v25.9.0 / win32。対象HEAD：0faf809075dda4016477cf2c2b7d0d79157b9569＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
 
 ## 集計
 
 | 総ケース | 成功 | 失敗 | NORMAL_SIM未クリア | 未実施HUMAN | BLOCKER | HIGH | MEDIUM | LOW |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 156 | 139 | 1 | 8 | 8 | 0 | 1 | 0 | 0 |
+| 156 | 140 | 0 | 8 | 8 | 0 | 0 | 0 | 0 |
 
-上記は試験グループ・行の数。関連Nodeスイートは別に0テスト。NOT_CLEAREDは実行済み戦闘で未クリア、NOT_RUNは未実施であり、PASSと区別する。各ケースの環境・失敗位置・兵科・武器・保存検証は[results.json](results.json)、関連詳細は[related-tests.txt](related-tests.txt)。
+上記は試験グループ・行の数。関連Nodeスイートは別に846テスト。NOT_CLEAREDは実行済み戦闘で未クリア、NOT_RUNは未実施であり、PASSと区別する。各ケースの環境・失敗位置・兵科・武器・保存検証は[results.json](results.json)、関連詳細は[related-tests.txt](related-tests.txt)。
 
 ## 全8作戦の連続進行（ASSISTED）
 
