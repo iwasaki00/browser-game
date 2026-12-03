@@ -2,6 +2,7 @@ import vm from "node:vm";
 import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
 import * as data from "../../js/data.js";
+import * as wire from "../../js/wire.js";
 import * as challenges from "../../js/challenges.js";
 import * as achievementMaster from "../../js/achievement-master.js";
 import * as campaign from "../../js/campaign.js";
@@ -59,6 +60,7 @@ export function runtime(seed=null,{recordDraw=true,debug=false,search=debug?'?de
   const sandbox={...data,...challenges,...achievementMaster,...campaign,...campaignStats,...camera,...readability,...invasion,...playground,...impact,...player,...weapons,...mission02,...missionLab,...art,...mission03,...mission08,...finalArt,...campaignEnding,...mission07,...mothershipArt,...mission06,...livingArt,...mission05,...mobileArt,...mission04,...skyArt,...fortressUI,...coastalArt,...combatAudio,...gameplayUI,...mobilePlaytest,...mobileAcceptance,FrameProfiler,LiveProfiler,RunProfiler,Math:math,performance,document,navigator:{maxTouchPoints:0},matchMedia:()=>({matches:false}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>{writes.push({key:k,value:v});storage.set(k,v)}},location:{search},URLSearchParams,Image:class{},requestAnimationFrame:()=>++rafCount,setTimeout:fn=>{timers.set(++nextTimer,fn);return nextTimer},clearTimeout:id=>timers.delete(id)};
   sandbox.window={innerHeight:720,addEventListener:(name,fn)=>{(listeners.get(`window:${name}`)||listeners.set(`window:${name}`,[]).get(`window:${name}`)).push(fn)}};
   Object.assign(sandbox,bossDefeat,modules);
+  Object.assign(sandbox,wire);
   const scope=vm.createContext(sandbox);vm.runInContext(sourceText.replace(/^import .*;\r?\n/gm,""),scope);vm.runInContext("save.settings.sound=false",scope);
   const run=code=>vm.runInContext(code,scope),json=code=>JSON.parse(run(`JSON.stringify(${code})`));
   return {run,json,storage,writes,timers,drawCalls,get,rafCount:()=>rafCount,

@@ -7,6 +7,7 @@ import {VERSION,SAVE_KEY,WORLD,VIEW,BATTLE_CAMERA,DENSITY_MODES,INVASION,MISSION
 import {WEAPON_LIMITS,createArsenal,clearArsenal,mineCount,fireExpanded,detonateMines,updateExpanded,drawExpanded,terrainContact,segmentEntry} from "./weapons.js?v=1.2.0-C5";
 import {ArtPreview,artStyleLabel,drawStudyIcon,drawStudyProjectile,drawStudyPlayer,drawStudyEnemy,drawStudyTile,drawUnifiedTile,studyTileVariant,studyEffectWeapon,drawStudyEffect,drawStudyLightning,drawUnifiedSpecial,drawUnifiedEnvironmentalEffect,drawUnifiedTrail} from "./art-preview.js?v=0.2.3-C";
 import {applyPlayerClass,moveClassPlayer,movePlayerBody,classPlayerFrame} from "./player.js?v=0.2.2";
+import {WIRE,createWire,wireTerrain,moveWire,drawWire,padDirection} from './wire.js?v=1.3.0-A';
 import {worldToScreen,clientToScreen,viewBounds,aimTarget,createBattleCamera,updateBattleCamera} from "./camera.js?v=1.2.0-B1";
 import {SpawnDirector,SpatialGrid,AttackDirector,prepareSeparation,nearestEnemy,isMob,variation} from "./invasion.js?v=0.6.0";
 import {FrameProfiler,LiveProfiler,RunProfiler} from "./profiler.js?v=0.6.0";
@@ -36,6 +37,7 @@ import {MobilePlaytest,MOBILE_QA_ITEMS,createMobileQA,setMobileQA,mobileReportTe
 import {ACCEPTANCE,ACCEPTANCE_PRESETS,AcceptanceMeter,AcceptanceArchive,acceptanceText,freshReview,makeIssue,manualAcceptance} from './mobile-acceptance.js?v=1.2.0-A-3';
 
 const audioBus=new CombatAudio(()=>{const AC=window.AudioContext||window.webkitAudioContext;return AC?new AC():null});
+let wirePadOwner=null,wirePadSector=null;
 const touchPointers=new Map(),pressedControls=new Set();let aimPointer=null,remotePointer=null,viewportOrientation=null;
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d",{alpha:false});
 ctx.imageSmoothingEnabled=false;
@@ -282,6 +284,7 @@ function releaseTouch(e,cancel=false){
   if(![...touchPointers.values()].some(p=>p.element===owned.element))setPressed(owned.element,false);
 }
 function resetInput(){
+  if(wirePadOwner!==null)try{document.querySelector('.touch-left').releasePointerCapture?.(wirePadOwner)}catch{}wirePadOwner=null;wirePadSector=null;if(game?.lab?.wire){game.lab.wire.upHeld=true;game.lab.wire.jumpHeld=true;game.lab.wire.confirm=0}
   const captures=[...touchPointers].map(([id,p])=>[p.element,id]);if(aimPointer!==null)captures.push([document.querySelector('#aimPad'),aimPointer]);if(remotePointer!==null)captures.push([document.querySelector('.switch-button'),remotePointer]);
   // Clear ownership before release: lostpointercapture may fire synchronously.
   for(const el of pressedControls){el.classList.toggle('is-pressed',false);el.setAttribute('aria-pressed','false')}pressedControls.clear();touchPointers.clear();aimPointer=remotePointer=null;input.left=input.right=input.jump=input.up=input.down=input.hover=input.special=input.fire=input.switch=false;if(remoteTimer!==null)clearTimeout(remoteTimer);remoteTimer=null;remoteHeld=false;
@@ -532,7 +535,8 @@ function update(dt){if(state==="ending"){endingPlayer?.tick(dt,!document.hidden&
   if(g.mothership)syncMothershipGates(g);
   if(g.living)updateLivingTerrain(g,dt);
   if(g.sky)advanceSkyPlatforms(g,dt);if(g.mobile)advanceMobilePlatforms(g,dt);
-  if(formalClass()){const grounded=p.onGround;moveClassPlayer(p,input,g.platforms,dt);if(grounded&&!p.onGround&&p.vy<0&&p.classId!=="WING")tone(330,.06)}
+  if(g.lab?.wire&&p.classId!=='WING'){const begin=performance.now();moveWire(p,input,g.platforms,g.lab.wire,dt);g.lab.wire.cpu=performance.now()-begin;p.hitPose=Math.max(0,p.hitPose-dt)}
+  else if(formalClass()){const grounded=p.onGround;moveClassPlayer(p,input,g.platforms,dt);if(grounded&&!p.onGround&&p.vy<0&&p.classId!=="WING")tone(330,.06)}
   else if(g.lab?.preset==="FLIGHT")moveFlightPlayer(p,input,g.platforms,dt);else{
   const preset=g.lab?PLAYER_PRESETS[g.lab.preset]:PLAYER_PRESETS.STANDARD;
   const move=(input.right?1:0)-(input.left?1:0);p.vx=move*preset.speed;if(move)p.face=move;if(input.jump&&p.onGround){p.vy=-preset.jump;p.onGround=false;tone(330,.06)}p.vy=Math.min(WORLD.maxFall,p.vy+WORLD.gravity*dt);
@@ -804,7 +808,7 @@ function drawUnderground(g,bounds){
   ctx.font='8px monospace';ctx.fillStyle='#8fe2ac';
   for(const [x,y,label] of [[2020,58,'UPPER →'],[2290,106,'LOWER →'],[3180,46,'MERGE →']])if(x>bounds.left&&x<bounds.right)ctx.fillText(label,x,y);
 }
-function drawPlayer(p){ctx.save();ctx.globalAlpha=playerOpacity(p);drawPlayerSprite(p);ctx.restore()}
+function drawPlayer(p){if(game?.lab?.wire)drawWire(ctx,p,game.lab.wire);ctx.save();ctx.globalAlpha=playerOpacity(p);drawPlayerSprite(p);ctx.restore()}
 function drawPlayerSprite(p){if(drawStudyPlayer(ctx,activeStudy(),p,weapon(activeEquipment()[p.weaponSlot]),images.heldWeapons))return;const frame=classPlayerFrame(p),row=PLAYER_CLASSES[p.spriteClass||p.classId].row;const x=Math.round(p.x-12),y=Math.round(p.y);ctx.save();if(p.face<0){ctx.translate(x+24,0);ctx.scale(-1,1);ctx.drawImage(images.classes,frame*24,row*32,24,32,0,y,24,32)}else ctx.drawImage(images.classes,frame*24,row*32,24,32,x,y,24,32);const w=weapon(activeEquipment()[p.weaponSlot]);if(w.expanded)ctx.drawImage(images.heldWeapons,w.assetIndex*16,0,16,16,(p.face<0?0:x)+14,y+5,16,16);ctx.restore()}
 function drawEnemies(g){let deaths=0,trails=0;for(const e of g.enemies){const x=Math.round(e.x);if(x<g.camera-110||x>g.camera+view.width+110||e.dead&&e.death<=0)continue;
     if(e.dead&&g.bossDefeat?.boss===e){drawFortressDefeat(ctx,skyArt,g.bossDefeat,drawSkyEnemy);continue}
@@ -946,6 +950,7 @@ function loop(ts){
 }
 function resetFrameSurface(){canvas.width=canvas.width;ctx.imageSmoothingEnabled=false;frameFault=false;const message=document.querySelector('#frameErrorStatus');if(message)message.textContent=''}
 function animationFrame(ts){
+  const w=game?.lab?.wire;if(w){const delta=ts-(w.frameAt??ts);w.frameAt=ts;if(state!=='play'||document.hidden||delta>250){w.frames=w.frameTime=0;w.fps=null}else if(delta>0){w.frames=(w.frames||0)+1;w.frameTime=(w.frameTime||0)+delta;if(w.frameTime>=500){w.fps=1000*w.frames/w.frameTime;w.frames=w.frameTime=0}}wireDiagnostics();if(game.player.y>180){game.player.x=64;game.player.y=116;game.player.vx=game.player.vy=0;game.lab.wire=createWire(w.settings)}}
   frameSequence++;lastFrameAt=ts;
   if(game?.awaitingFirstFrame)traceResult('frame-enter');
   try{loop(ts);if(game?.awaitingFirstFrame&&!frameFault){game.awaitingFirstFrame=false;traceResult('frame-ready',`time=${game.time}`)}}
@@ -1029,6 +1034,24 @@ async function copyLabReport(){
   try{if(!navigator.clipboard?.writeText)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(output.value);status.textContent='JSONをコピーしました（通常セーブなし）';setLabMessage(status.textContent)}catch{switchLabTab('metrics');document.querySelector('#labJSON').open=true;output.focus();output.select?.();status.textContent='自動コピーできません。下のJSONを選択して手動コピーしてください。';setLabMessage(status.textContent)}
 }
 
+function startWireLab(){
+ if(!DEBUG||!game?.lab||state!=='lab'||game.lab.preset==='WING')return false;
+ const previous=game.lab;startLab(false);Object.assign(game.lab,{preset:previous.preset,equipped:[...previous.equipped],invincible:previous.invincible});configureLabPlayer();
+ game.world={...WORLD,width:2400,ground:220};game.player.world=game.world;game.platforms=wireTerrain();game.player.x=64;game.player.y=116;game.lab.wire=createWire();game.areaText='WIRE LAB / A 射出 → B 伸縮 → C 谷 → D 連続 → E 射撃';game.areaTimer=8;
+ for(const [type,x,y] of [['crawler',2100,124],['needle',2250,65]])spawnEnemy(type,x,y);
+ renderWireSettings();syncLabUI();return true;
+}
+function renderWireSettings(){const box=document.querySelector('#wireSettings');box.replaceChildren();if(!game?.lab?.wire)return;for(const [key,value] of Object.entries(game.lab.wire.settings)){const label=document.createElement('label');label.textContent=key;const field=document.createElement('input');field.type='number';field.step='.01';field.value=value;field.dataset.wireSetting=key;label.append(field);box.append(label)}}
+function wireDiagnostics(){const el=document.querySelector('#wireDiagnostics'),w=game?.lab?.wire;el.hidden=!w?.debug||state!=='play';if(el.hidden)return;const p=game.player;el.textContent=`WIRE ${w.state} / DIR ${w.direction} / ANCHOR ${w.anchor?Math.round(w.anchor.x)+','+Math.round(w.anchor.y):'—'} / LENGTH ${w.length?.toFixed(1)??0} DIST ${w.distance?.toFixed(1)??0} / ${w.tension?'TENSION':'SLACK'} / VX ${p.vx.toFixed(1)} VY ${p.vy.toFixed(1)} SPEED ${Math.hypot(p.vx,p.vy).toFixed(1)} / FPS ${w.fps?.toFixed(1)??'—'} / WIRE UPDATE ${(w.cpu??0).toFixed(2)}ms`}
+document.addEventListener('change',e=>{if(!game?.lab?.wire||state!=='lab')return;if(e.target.id==='wireDebug')game.lab.wire.debug=e.target.checked;const key=e.target.dataset?.wireSetting;if(Object.hasOwn(WIRE,key)){const v=Number(e.target.value);if(Number.isFinite(v)){const s=game.lab.wire.settings;s[key]=clamp(v,0,key==='retain'?1:1000);s.min=clamp(s.min,12,180);s.max=clamp(s.max,s.min,400)}}});
+document.addEventListener('click',e=>{const action=e.target.closest('[data-action]')?.dataset.action;if(action==='wire-start')startWireLab();if(action==='wire-defaults'&&game?.lab?.wire){game.lab.wire=createWire();renderWireSettings()}});
+const wirePad=document.querySelector('.touch-left');
+// In the wire lab only, W/up is rope input; Space remains the jump/release key.
+window.addEventListener('keydown',e=>{if(game?.lab?.wire&&game.player.classId!=='WING'&&['w','ArrowUp'].includes(e.key))input.jump=false});
+function wirePadInput(e){const r=wirePad.getBoundingClientRect(),d=padDirection((e.clientX-r.left-r.width/2)/(r.width/2),(e.clientY-r.top-r.height/2)/(r.height/2),wirePadSector);wirePadSector=d.sector;input.left=d.x<0;input.right=d.x>0;input.up=d.y<0;input.down=d.y>0}
+wirePad.addEventListener('pointerdown',e=>{if(!game?.lab?.wire||game.player.classId==='WING'||state!=='play')return;e.preventDefault();e.stopImmediatePropagation();if(wirePadOwner!==null)return;wirePadOwner=e.pointerId;try{wirePad.setPointerCapture(e.pointerId)}catch{wirePadOwner=null;return}wirePadInput(e)},true);
+wirePad.addEventListener('pointermove',e=>{if(e.pointerId===wirePadOwner){e.preventDefault();wirePadInput(e)}});
+for(const name of ['pointerup','pointercancel','lostpointercapture'])wirePad.addEventListener(name,e=>{if(e.pointerId===wirePadOwner){wirePadOwner=null;wirePadSector=null;input.left=input.right=input.up=input.down=false}});
 function startLab(openPanel=true,terrain='M01'){
   if(!DEBUG)return false;if(!game?.lab){artPreview.reset();previewRenderScale=1;labTab='stage';labTabScroll={}}labTerrainChoice=null;startMission(terrain,true);
   game.lab=createLabState(save.equipped,save.settings);game.density="MASSIVE";game.enemyLimit=200;game.director.stopped=true;game.items.length=0;
@@ -1045,6 +1068,7 @@ function startLab(openPanel=true,terrain='M01'){
   if(openPanel)openLabPanel();return true;
 }
 function syncLabUI(){
+  gameShell.dataset.wire=String(!!game?.lab?.wire&&game.player.classId!=='WING');
   syncMobileUI();syncAcceptanceUI();document.querySelector('#pauseButton').hidden=state!=='play';
   syncClassControls();
   applyPreviewResolution();document.querySelector('#pauseArtControls').hidden=!DEBUG||!game?.lab;
@@ -1250,6 +1274,7 @@ function labTestShot(){
   closeLabPanel();input.aimMode="touch";input.touchDx=dx/len;input.touchDy=dy/len;p.shotCd=p.switchCd=0;shoot();
 }
 function configureLabPlayer(){
+  if(game?.lab?.wire)delete game.lab.wire;
   const preset=game.lab.preset;applyPlayerClass(game.player,Object.hasOwn(PLAYER_CLASSES,preset)?preset:"RANGER");
   game.player.spriteClass=PLAYER_PRESETS[preset]?.id||game.player.classId;
 }

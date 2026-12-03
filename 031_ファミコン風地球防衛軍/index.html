@@ -7,13 +7,13 @@
   <meta name="description" content="ドット防衛戦線 — 8bit風横スクロール防衛アクションシューティング">
   <title>ドット防衛戦線 | PIXEL DEFENSE FRONT</title>
   <link rel="icon" href="assets/game-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1.2.0-C5">
+  <link rel="stylesheet" href="styles.css?v=1.3.0-A">
 </head>
 <body>
   <main id="app" aria-label="ドット防衛戦線">
     <header class="site-bar">
       <button id="titleButton" class="title-button" type="button" data-action="title" aria-label="ゲームのタイトル画面へ戻る">← TITLE</button>
-      <span>PIXEL DEFENSE FRONT <b>v1.2.0-C5</b></span>
+      <span>PIXEL DEFENSE FRONT <b>v1.3.0-A</b></span>
       <output id="acceptanceHUD" class="acceptance-hud" aria-label="実機診断HUD" aria-live="off" hidden></output>
       <small class="orientation-note">横向き推奨</small>
       <button id="pauseButton" type="button" data-action="pause-game" aria-label="一時停止（再開できます）" hidden>Ⅱ PAUSE</button>
@@ -110,6 +110,7 @@
         <div class="lab-summary" aria-label="現在の設定と次の開始候補"><div id="labCurrentSummary"></div><div id="labVisualSummary"></div><div id="labNextSummary"></div></div>
         <div id="labContent" class="lab-content">
           <section id="labPanel-stage" class="lab-tab-panel" role="tabpanel" aria-labelledby="labTab-stage">
+            <fieldset class="lab-card"><legend>WIRE ACTION LAB / NO SAVE</legend><p>3地上兵科専用。↑/斜め↑で射出、接続中↑↓で伸縮、左右で振る、JUMPで解除。</p><button data-action="wire-start">ワイヤー試験場を開始／リセット</button><details><summary>調整（即時反映）</summary><div id="wireSettings"></div><label><input id="wireDebug" type="checkbox">物理診断</label><button data-action="wire-defaults">初期値</button></details></fieldset>
             <fieldset class="lab-card"><legend>開始候補 <span>開始時に適用</span></legend><div class="lab-form-grid">
               <label>ミッション<select id="labStageMission"><option>M01</option><option>M02</option><option>M03</option><option>M04</option><option>M05</option><option>M06</option><option>M07</option><option>M08</option></select></label>
               <label>エリア<select id="labStageArea"></select></label>
@@ -227,6 +228,7 @@
       </section>
       </div>
       <output id="combatStatus" class="sr-only" aria-label="戦闘ステータス" aria-live="off"></output>
+      <output id="wireDiagnostics" class="lab-performance" hidden></output>
       <div id="touchControls" class="touch-controls" aria-label="タッチ操作">
         <div class="touch-group touch-group--move">
           <span class="touch-label">MOVE</span>
@@ -245,6 +247,6 @@
     </section>
     <footer class="help-line"><span>MOVE <b>WASD</b></span><span>AIM / FIRE <b>MOUSE</b></span><span>SWITCH <b>Q / E</b></span><span>PAUSE <b>ESC</b></span></footer>
   </main>
-  <script type="module" src="js/game.js?v=1.2.0-C5"></script>
+  <script type="module" src="js/game.js?v=1.3.0-A"></script>
 </body>
 </html>

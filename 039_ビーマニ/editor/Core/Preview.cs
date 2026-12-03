@@ -33,15 +33,24 @@ public sealed class PreviewProvider : ISampleProvider
 
     public (int Id, int Error, int QueueDelay)? Hit(int lane, int audibleFrame)
     {
+        var input = RecordHit(lane, audibleFrame, 0, 0);
+        return input.NoteId is int id ? (id, audibleFrame - input.ReferenceFrame!.Value, Math.Max(0, input.WriteFrame - audibleFrame)) : null;
+    }
+
+    public ManualInput RecordHit(int lane, int audibleFrame, int offset, double eventMs)
+    {
         lock (gate)
         {
-            if (next >= range.End) return null;
-            var nearest = notes.Where(clip => clip.Note.Lane == lane && clip.Playback.Start >= range.Start && clip.Playback.Start < range.End
+            var nearest = notes.Where(clip => clip.Note.Lane == lane && clip.Note.Start >= range.Start && clip.Note.Start < range.End
                     && hits.All(hit => hit.Clip != clip))
-                .MinBy(clip => Math.Abs((long)clip.Playback.Start - audibleFrame));
-            if (nearest is null || Math.Abs((long)nearest.Playback.Start - audibleFrame) > audio.FramesFromMs(180)) return null;
-            hits.Add((nearest, next));
-            return (nearest.Note.Id, audibleFrame - nearest.Playback.Start, Math.Max(0, next - audibleFrame));
+                .MinBy(clip => Math.Abs((long)clip.Note.Start - audibleFrame));
+            if (nearest is null || Math.Abs((long)nearest.Note.Start - audibleFrame) > audio.FramesFromMs(180) || next >= range.End)
+                return new(lane, eventMs, audibleFrame, next, null, null, null);
+            int Schedule(NoteClip layer) => Math.Clamp(next + offset + layer.Note.TimingOffset, next, range.End);
+            var layers = notes.Where(clip => clip.Note.Lane == lane && clip.Note.Start == nearest.Note.Start && hits.All(hit => hit.Clip != clip)).ToArray();
+            foreach (var layer in layers) hits.Add((layer, Schedule(layer)));
+            return new(lane, eventMs, audibleFrame, next, nearest.Note.Id, nearest.Note.Start, Schedule(nearest),
+                layers.Length <= 1 ? null : layers.Select(layer => layer.Note.Id).ToArray(), nearest.Note.TimingOffset);
         }
     }
 

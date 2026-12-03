@@ -1,0 +1,313 @@
+namespace RhythmAudioLab.Editor;
+
+internal sealed class CompareDialog : Form
+{
+    private readonly AudioOutput output = new();
+    private readonly System.Windows.Forms.Timer clock = new() { Interval = 30 };
+    private readonly IReadOnlyList<Audition> choices;
+    private readonly StudyProject project;
+    private readonly Comparison internalPcm;
+    private readonly ExportResult? export;
+    private readonly StudyProject? previous;
+    private readonly ManualInput[] inputs;
+    private readonly FrameRange takeRange;
+    private readonly string sourceName, originalName;
+    private readonly Action<System.Text.Json.JsonElement>? archive;
+    private readonly object? variantContext;
+    private readonly PcmVerification? savedPcm;
+    private readonly Button play = new() { Text = "再生", AutoSize = true };
+    private readonly CheckBox loop = new() { Text = "選択区間を繰り返す", Checked = true, AutoSize = true };
+    private readonly CheckBox normalize = new() { Text = "区間RMSで音量をそろえる", AutoSize = true };
+    private readonly Label positionLabel = new() { AutoSize = true };
+    private readonly Label feedback = new() { AutoSize = true };
+    private readonly TrackBar seek = new() { Dock = DockStyle.Fill, TickStyle = TickStyle.None, Maximum = 10000, SmallChange = 25, LargeChange = 200 };
+    private readonly List<Button> targets = [];
+    private readonly HashSet<(string Name, bool Normalized)> used = [];
+    private ComparePlayback? stream;
+    private (string Name, SignalStats Stats)[]? measurements;
+    private int selected, position;
+    private bool dragging;
+
+    public CompareDialog(IReadOnlyList<Audition> choices, StudyProject project, Comparison internalPcm, ExportResult? export,
+        StudyProject? previous, ManualInput[] inputs, FrameRange takeRange, string sourceName, string originalName,
+        Action<System.Text.Json.JsonElement>? archive = null, string? variantCaption = null, object? variantContext = null, PcmVerification? savedPcm = null)
+    {
+        this.choices = choices;
+        this.project = project;
+        this.internalPcm = internalPcm;
+        this.export = export;
+        this.previous = previous;
+        this.inputs = inputs;
+        this.takeRange = takeRange;
+        this.sourceName = sourceName;
+        this.originalName = originalName;
+        this.archive = archive;
+        this.variantContext = variantContext;
+        this.savedPcm = savedPcm;
+        normalize.Checked = variantContext is not null;
+        position = project.Range.Start;
+
+        Text = "音源比較と聴感評価";
+        ClientSize = new(870, 290);
+        MinimumSize = new(650, 275);
+        StartPosition = FormStartPosition.CenterParent;
+        AutoScaleMode = AutoScaleMode.Dpi;
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new(12), AutoScroll = true };
+        var list = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
+        for (var i = 0; i < choices.Count; i++)
+        {
+            var index = i;
+            var button = Button(choices[i].Name, () => Choose(index));
+            targets.Add(button);
+            list.Controls.Add(button);
+        }
+        layout.Controls.Add(new Label { Text = variantCaption ?? "同じ音声位置で切り替え・比較", AutoSize = true, MaximumSize = new(810, 0) });
+        layout.Controls.Add(list);
+        layout.Controls.Add(positionLabel);
+        layout.Controls.Add(seek);
+        var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
+        actions.Controls.AddRange([play, Button("停止", Stop), Button("区間先頭", () => Seek(project.Range.Start)), loop, normalize, Button("比較の数値", ShowMeasurements), Button("評価を記録", Record)]);
+        layout.Controls.Add(actions);
+        var instruction = variantContext is null && choices.All(choice => !choice.Name.StartsWith("D", StringComparison.Ordinal))
+            ? "Dを聴くには、先に比較区間を最後まで手動再演奏します。\n" : "";
+        layout.Controls.Add(new Label { AutoSize = true, Text = instruction + "切り替えは15 msで重ね、切り替え指示はすでにキューに入っている音の後に反映します。" });
+        layout.Controls.Add(feedback);
+        Controls.Add(layout);
+        play.Click += (_, _) => Guard(() =>
+        {
+            if (!output.Active) Start();
+            else output.TogglePause();
+            if (!output.Paused && output.Active) used.Add((choices[selected].Name, normalize.Checked));
+            UpdateDisplay();
+        });
+        seek.MouseDown += (_, _) => dragging = true;
+        seek.Scroll += (_, _) => { if (!dragging) SeekFromControl(); };
+        seek.MouseUp += (_, _) => { if (dragging) { dragging = false; SeekFromControl(); } };
+        seek.MouseCaptureChanged += (_, _) =>
+        {
+            if (dragging && !seek.Capture) { dragging = false; SeekFromControl(); }
+        };
+        loop.CheckedChanged += (_, _) => RestartAtPosition();
+        normalize.CheckedChanged += (_, _) => RestartAtPosition();
+        clock.Tick += (_, _) => Guard(() => { if (output.Frame is int frame) position = frame; UpdateDisplay(); });
+        output.Ended += (error, _) =>
+        {
+            clock.Stop();
+            stream = null;
+            if (error is null) position = project.Range.End;
+            else feedback.Text = error.Message;
+            UpdateDisplay();
+        };
+        FormClosed += (_, _) => { clock.Dispose(); output.Dispose(); };
+        UpdateDisplay();
+    }
+
+    private static Button Button(string text, Action action)
+    {
+        var button = new Button { Text = text, AutoSize = true };
+        button.Click += (_, _) => action();
+        return button;
+    }
+
+    private void Choose(int index)
+    {
+        selected = index;
+        stream?.Switch(index);
+        if (output.Active && !output.Paused) used.Add((choices[index].Name, normalize.Checked));
+        UpdateDisplay();
+    }
+
+    private void Start(bool paused = false)
+    {
+        if (position >= project.Range.End) position = project.Range.Start;
+        stream = new(choices, project.Range, position, selected, loop.Checked, normalize.Checked, project.PreviewGain);
+        output.StartComparison(stream, paused);
+        if (!paused) used.Add((choices[selected].Name, normalize.Checked));
+        clock.Start();
+        feedback.Text = "";
+    }
+
+    private void Stop() => Guard(() =>
+    {
+        position = output.Frame ?? position;
+        output.Stop();
+        stream = null;
+        clock.Stop();
+        UpdateDisplay();
+    });
+
+    private void SeekFromControl() => Seek(project.Range.Start + (int)Math.Round((project.Range.Length - 1) * (double)seek.Value / seek.Maximum));
+
+    private void Seek(int at) => Guard(() =>
+    {
+        position = at;
+        if (output.Active) Start(output.Paused);
+        UpdateDisplay();
+    });
+
+    private void RestartAtPosition() => Guard(() =>
+    {
+        if (output.Frame is int frame) { position = frame; Start(output.Paused); }
+        UpdateDisplay();
+    });
+
+    private void Guard(Action action)
+    {
+        try { action(); }
+        catch (Exception error)
+        {
+            clock.Stop();
+            output.Stop();
+            stream = null;
+            feedback.Text = error.Message;
+            UpdateDisplay();
+        }
+    }
+
+    private void UpdateDisplay()
+    {
+        if (!dragging) seek.Value = Math.Clamp((int)Math.Round((position - project.Range.Start) * (double)seek.Maximum / Math.Max(1, project.Range.Length - 1)), 0, seek.Maximum);
+        var state = output.Paused ? "一時停止" : output.Active ? "再生中" : "停止中";
+        positionLabel.Text = $"{state} · 選択 {choices[selected].Name} · 現在 {position / (double)project.Rate:F3} 秒"
+            + $" ／ 比較範囲 {project.Range.Start / (double)project.Rate:F3}–{project.Range.End / (double)project.Rate:F3} 秒";
+        play.Text = output.Paused ? "再開" : output.Active ? "一時停止" : "再生";
+        for (var i = 0; i < targets.Count; i++) targets[i].BackColor = i == selected ? SystemColors.GradientActiveCaption : SystemColors.Control;
+    }
+
+    private void Record()
+    {
+        Stop();
+        using var dialog = new RatingDialog();
+        if (dialog.ShowDialog(this) != DialogResult.OK) return;
+        var rating = new ListeningRating(dialog.Sound, dialog.Natural, dialog.ClickNoise, dialog.MissingInstruments, dialog.Comment,
+            dialog.BackgroundNatural, dialog.ManualNatural, dialog.Contamination, dialog.Noise);
+        var entry = Evaluation(rating);
+        archive?.Invoke(entry);
+        feedback.Text = "評価をプロジェクトに記録しました。「設定を保存」で保持できます。";
+        using var picker = new SaveFileDialog { Filter = "評価 JSON (*.json)|*.json", FileName = $"evaluation-{DateTime.Now:yyyyMMdd-HHmmss}.json" };
+        if (picker.ShowDialog(this) != DialogResult.OK) return;
+        try
+        {
+            StudyJson.Save(picker.FileName, entry);
+            feedback.Text = $"評価を保存しました。{picker.FileName}";
+        }
+        catch (Exception error) { feedback.Text = error.Message; }
+    }
+
+    private (string Name, SignalStats Stats)[] Measurements() => measurements ??= choices
+        .Select(choice => (choice.Name, SignalStats.Of(choice.Track, project.Range, choices[0].Track))).ToArray();
+
+    private void ShowMeasurements()
+    {
+        var lines = Measurements().Select(item => $"{item.Name}　ピーク {item.Stats.Peak:F5} ／ ±1超 {item.Stats.Clipped:N0} 件\n"
+            + $"　原曲との差　最大 {item.Stats.MaxDifference:E3} ／ RMS {item.Stats.RmsDifference:E3}");
+        MessageBox.Show(this, "選択区間・浮動小数点PCM・試聴ゲイン適用前\n\n" + string.Join("\n\n", lines), "比較の数値");
+    }
+
+    internal sealed record ListeningRating(int Sound, int Natural, string ClickNoise, string MissingInstruments, string Comment,
+        int? BackgroundNatural = null, int? ManualNatural = null, string Contamination = "未確認", string Noise = "未確認");
+
+    internal void SaveEvaluation(string path, ListeningRating listening)
+    {
+        var entry = Evaluation(listening);
+        StudyJson.Save(path, entry);
+        archive?.Invoke(entry);
+    }
+
+    private System.Text.Json.JsonElement Evaluation(ListeningRating listening) => System.Text.Json.JsonSerializer.SerializeToElement(new
+    {
+        schemaVersion = 2, editorVersion = "0.3.0", recordedAt = DateTimeOffset.Now, project, originalName, sourceName, variantContext,
+        selected = choices[selected].Name, auditioned = used.Select(item => new { item.Name, item.Normalized }).ToArray(), normalizedByRms = normalize.Checked, loop = loop.Checked,
+        auditionGains = ComparePlayback.MatchLevels(choices, project.Range, normalize.Checked, project.PreviewGain),
+        auditionChoices = choices.Select(choice => choice.Name).ToArray(), previousSettings = previous,
+        internalPcm, auditionPcm = Measurements().Select(item => new { item.Name, item.Stats }).ToArray(),
+        pcm16WholeSong = export, pcm16Measurement = savedPcm ?? export?.Verification,
+        manualTakeRange = takeRange.Length <= 0 ? null : (FrameRange?)takeRange, manualInputs = inputs, listening,
+    });
+
+    internal async Task ExerciseTransportAsync()
+    {
+        var start = project.Range.Start;
+        var half = project.Range.Length / 2;
+        Start();
+        async Task<int> Reach(int frame)
+        {
+            for (var i = 0; i < 80; i++)
+            {
+                if (output.Frame is int actual && actual >= frame) return actual;
+                await Task.Delay(10);
+            }
+            throw new InvalidOperationException("比較デバイスの再生位置が進みませんでした。");
+        }
+        var before = await Reach(start + half / 8);
+        var priorStream = stream;
+        Choose(1);
+        if (stream != priorStream || output.Frame < before) throw new InvalidOperationException("切り替えで比較位置がリセットされました。");
+        Seek(start + half);
+        await Reach(start + half + half / 8);
+        output.TogglePause();
+        if (!output.Paused) throw new InvalidOperationException("比較を一時停止できませんでした。");
+        output.TogglePause();
+        if (output.Paused) throw new InvalidOperationException("比較を再開できませんでした。");
+        Stop();
+        Start();
+        Stop();
+    }
+}
+
+internal sealed class RatingDialog : Form
+{
+    private readonly ComboBox sound = Choice(["1", "2", "3", "4", "5"], -1);
+    private readonly ComboBox natural = Choice(["1", "2", "3", "4", "5"], -1);
+    private readonly ComboBox background = Choice(["未確認", "1", "2", "3", "4", "5"], 0);
+    private readonly ComboBox manual = Choice(["未確認", "1", "2", "3", "4", "5"], 0);
+    private readonly ComboBox click = Choice(["未確認", "あり", "なし"], 0);
+    private readonly ComboBox missing = Choice(["未確認", "あり", "なし"], 0);
+    private readonly ComboBox contamination = Choice(["未確認", "あり", "なし"], 0);
+    private readonly ComboBox noise = Choice(["未確認", "あり", "なし"], 0);
+    private readonly TextBox comment = new() { Multiline = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, MaxLength = 8000 };
+    public int Sound => sound.SelectedIndex + 1;
+    public int Natural => natural.SelectedIndex + 1;
+    public string ClickNoise => click.Text;
+    public string MissingInstruments => missing.Text;
+    public int? BackgroundNatural => background.SelectedIndex > 0 ? background.SelectedIndex : null;
+    public int? ManualNatural => manual.SelectedIndex > 0 ? manual.SelectedIndex : null;
+    public string Contamination => contamination.Text;
+    public string Noise => noise.Text;
+    public string Comment => comment.Text;
+
+    public RatingDialog()
+    {
+        Text = "比較区間の聴感評価";
+        ClientSize = new(540, 420);
+        StartPosition = FormStartPosition.CenterParent;
+        var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Padding = new(10) };
+        body.ColumnStyles.Add(new(SizeType.AutoSize));
+        body.ColumnStyles.Add(new(SizeType.Percent, 100));
+        var rows = new (string Name, Control Field)[] { ("音質（5が良い）", sound), ("再構成の自然さ（5が自然）", natural),
+            ("背景の自然さ", background), ("手動演奏の自然さ", manual), ("クリックノイズ", click), ("他楽器の欠損", missing),
+            ("対象音への他楽器の混入", contamination), ("その他のノイズ", noise), ("コメント・出力機器", comment) };
+        foreach (var (name, field) in rows)
+        {
+            var i = body.RowCount++;
+            body.RowStyles.Add(new(field == comment ? SizeType.Percent : SizeType.AutoSize, field == comment ? 100 : 0));
+            body.Controls.Add(new Label { Text = name, AutoSize = true, Margin = new(4, 7, 5, 3) }, 0, i);
+            field.AccessibleName = name;
+            body.Controls.Add(field, 1, i);
+        }
+        var ok = new Button { Text = "書き出す", DialogResult = DialogResult.OK, AutoSize = true, Enabled = false };
+        sound.SelectedIndexChanged += (_, _) => ok.Enabled = Sound > 0 && Natural > 0;
+        natural.SelectedIndexChanged += (_, _) => ok.Enabled = Sound > 0 && Natural > 0;
+        body.Controls.Add(ok, 1, body.RowCount++);
+        AcceptButton = ok;
+        Controls.Add(body);
+    }
+
+    private static ComboBox Choice(string[] values, int selected)
+    {
+        var input = new ComboBox { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
+        input.Items.AddRange(values);
+        input.SelectedIndex = selected;
+        return input;
+    }
+}

@@ -818,3 +818,6 @@ input, textarea { user-select: text; -webkit-user-select: text; }
 .ending-copy p{font-size:clamp(10px,1.8vw,14px);margin:0 0 4px}.ending-copy output{font-size:10px;color:#adc8be}
 .ending-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}.ending-actions button{min-height:44px}
 .final-reveal-skip{position:absolute;right:12px;top:36%;z-index:8;min-height:44px;padding:4px 12px;background:#102b37dc;border:1px solid #aec5b5;font-size:12px}
+.game-shell[data-wire="true"] .touch-left { width: 150px; height: 80px; position: relative; touch-action: none; background: #102a3a; border: 1px solid #78cbd4; border-radius: 25px; }
+.game-shell[data-wire="true"] .touch-left button { visibility: hidden; }
+.game-shell[data-wire="true"] .touch-left::after { content: '↖ ↑ ↗\A← · →\A↙ ↓ ↘'; white-space: pre; position: absolute; inset: 4px; text-align: center; pointer-events: none; line-height: 24px; color: #d4e5dd; }

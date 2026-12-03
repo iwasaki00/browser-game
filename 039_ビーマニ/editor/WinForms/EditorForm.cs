@@ -4,23 +4,25 @@ internal sealed partial class EditorForm : Form
 {
     private readonly AudioOutput output = new();
     private readonly System.Windows.Forms.Timer clock = new() { Interval = 30 };
-    private readonly HashSet<Keys> heldKeys = [];
     private static readonly Keys[] LaneKeys = [Keys.A, Keys.S, Keys.D, Keys.J, Keys.K, Keys.Space];
-    private AudioTrack? original, source;
-    private AlignedTarget? target;
+    private AudioTrack? original;
+    private LoadedStem[] stems = [];
     private Reconstruction? mix;
     private ChartNote[] notes = [];
-    private AppliedSettings applied = new(false, 0, new());
-    private bool sourceIsDemo, busy, refreshingList, selectingNote, settingsDirty;
+    private AppliedSettings applied = new(false, new());
+    private bool busy, refreshingList, selectingNote, settingsDirty;
     private int nextNoteId = 1;
     private ChartNote? selectedNote;
 
-    private sealed record AppliedSettings(bool UseFullMix, double OffsetMs, TrackLevels Levels);
+    private sealed record AppliedSettings(bool UseFullMix, TrackLevels Levels);
 
     public EditorForm()
     {
         BuildLayout();
         BindActions();
+        BindStudyActions();
+        BindStemActions();
+        RefreshStemControls(null);
         SynchronizeButtons();
     }
 
@@ -44,6 +46,8 @@ internal sealed partial class EditorForm : Form
         {
             var range = wave.Selection;
             var result = await Task.Run(() => mix!.Compare(range));
+            lastComparison = result;
+            measurementRange = range;
             ShowComparison(result);
             SetStatus("選択範囲の比較が完了しました。測定はPCMサンプルに基づきます。");
         });
@@ -71,32 +75,44 @@ internal sealed partial class EditorForm : Form
 
         clock.Tick += (_, _) =>
         {
-            try { wave.SetPlayhead(output.Frame); }
+            try
+            {
+                var frame = output.Frame;
+                if (output.Mode == PreviewMode.Manual && frame is int current) manualReached = Math.Max(manualReached, current);
+                wave.SetPlayhead(frame);
+            }
             catch (Exception error) { StopPlayback(); SetStatus(error.Message, true); }
         };
         output.Ended += (error, clipped) =>
         {
             if (IsDisposed) return;
+            if (error is null && output.Mode == PreviewMode.Manual) manualReached = manualRange.End;
             clock.Stop();
             wave.SetPlayhead(null);
             SynchronizeButtons();
             SetStatus(error is null ? $"試聴終了。{ClipWarning(clipped)}" : $"再生エラー　{error.Message}", error is not null);
         };
-        KeyDown += (_, args) =>
-        {
-            if (!output.Active || output.Mode != PreviewMode.Manual || args.Modifiers != Keys.None || EditingInput()) return;
-            var index = Array.IndexOf(LaneKeys, args.KeyCode);
-            if (index < 0) return;
-            args.SuppressKeyPress = true;
-            if (heldKeys.Add(args.KeyCode)) Hit(index + 1);
-        };
-        KeyUp += (_, args) => heldKeys.Remove(args.KeyCode);
-        Deactivate += (_, _) => heldKeys.Clear();
         FormClosing += (_, args) => { if (busy) args.Cancel = true; };
         FormClosed += (_, _) => { clock.Dispose(); output.Dispose(); };
 
-        foreach (var input in new[] { originalGain, sourceGain, removal, alignMs }) input.ValueChanged += (_, _) => MarkSettingsDirty();
+        foreach (var input in new[] { originalGain, sourceGain, removal }) input.ValueChanged += (_, _) => MarkSettingsDirty();
         sourceKind.SelectedIndexChanged += (_, _) => MarkSettingsDirty();
+    }
+
+    protected override bool ProcessCmdKey(ref Message message, Keys keyData)
+    {
+        const int keyDown = 0x0100;
+        const long previouslyDown = 1L << 30;
+        if (message.Msg == keyDown && output.Active && output.Mode == PreviewMode.Manual && !EditingInput())
+        {
+            var index = Array.IndexOf(LaneKeys, keyData);
+            if (index >= 0)
+            {
+                if ((message.LParam.ToInt64() & previouslyDown) == 0) Hit(index + 1);
+                return true;
+            }
+        }
+        return base.ProcessCmdKey(ref message, keyData);
     }
 
     private bool EditingInput()
@@ -114,7 +130,7 @@ internal sealed partial class EditorForm : Form
         SetStatus("処理設定を反映すると、再構成に変更が適用されます。トラック試聴では現在の音量を使用します。");
     }
 
-    private AppliedSettings ReadSettings() => new(sourceKind.SelectedIndex == 1, (double)alignMs.Value,
+    private AppliedSettings ReadSettings() => new(sourceKind.SelectedIndex == 1,
         new(Gain(originalGain), Gain(sourceGain), Gain(removal)));
 
     private static float Gain(NumericUpDown control) => (float)(control.Value / 100);
@@ -138,72 +154,76 @@ internal sealed partial class EditorForm : Form
 
     private async Task ChooseWavAsync(bool isSource)
     {
-        using var picker = new OpenFileDialog { Title = isSource ? "分離済み音源を選択" : "原曲を選択", Filter = "WAV ファイル (*.wav)|*.wav", CheckFileExists = true };
+        using var picker = new OpenFileDialog { Title = isSource ? "分離済み音源を選択" : "原曲を選択", Filter = "WAV ファイル (*.wav)|*.wav", CheckFileExists = true, Multiselect = isSource };
         if (picker.ShowDialog(this) == DialogResult.OK)
-            await WorkAsync("WAVを読み込んでいます。", () => LoadWavAsync(picker.FileName, isSource));
+            await WorkAsync("WAVを読み込んでいます。", () => isSource ? RegisterWavsAsync(picker.FileNames) : LoadWavAsync(picker.FileName, false));
     }
 
     private async Task LoadWavAsync(string path, bool isSource)
     {
-        var track = await Task.Run(() => WaveFiles.Read(path));
-        if (isSource && original is null)
+        if (isSource)
         {
-            source = track;
-            sourceIsDemo = false;
-            sourceInfo.Text = TrackInfo(track);
-            SetStatus("分離音源を読み込みました。次に原曲WAVを開いてください。");
+            await RegisterWavsAsync([path]);
             return;
         }
-        var reset = !isSource;
-        var selectedSource = isSource ? track : sourceIsDemo ? null : source;
-        await InstallProjectAsync(isSource ? original! : track, selectedSource, reset ? [] : notes, ReadSettings(), reset);
-        sourceIsDemo = false;
-        if (reset) song.Text = Path.GetFileNameWithoutExtension(path);
+        var track = await Task.Run(() => WaveFiles.Read(path));
+        var available = EnsureActive(stems.Where(stem => !stem.Spec.Demo).ToArray());
+        await InstallProjectAsync(track, available, [], ReadSettings(), true);
+        originalPath = path;
+        originalDemo = false;
+        evaluations.Clear();
+        song.Text = Path.GetFileNameWithoutExtension(path);
         SetStatus($"{track.Name} を読み込みました。{MissingWarning()}");
     }
 
     private Task UseDemoAsync() => WorkAsync("デモを準備しています。", async () =>
     {
         var demo = await Task.Run(DemoAudio.Create);
-        await InstallProjectAsync(demo.Original, demo.Target, demo.Notes, new(false, 0, new()), true);
-        sourceIsDemo = true;
+        await InstallProjectAsync(demo.Original, [new(new("demo", "対象音", "デモ分離音", "人工音源", null, Demo: true), demo.Target)],
+            demo.Notes.Select(note => note with { SourceId = "demo" }).ToArray(), new(false, new()), true);
+        originalPath = null;
+        originalDemo = true;
+        evaluations.Clear();
         song.Text = "RHYTHM AUDIO LAB デモ";
         bpm.Value = 120;
         sourceKind.SelectedIndex = 0;
-        alignMs.Value = 0;
         originalGain.Value = sourceGain.Value = removal.Value = 100;
         settingsDirty = false;
         SetStatus("デモを読み込みました。2.5秒付近でノートの重なりを確認できます。");
     });
 
-    private async Task InstallProjectAsync(AudioTrack nextOriginal, AudioTrack? nextSource, ChartNote[] nextNotes,
-        AppliedSettings settings, bool reset, int? selectId = null)
+    private async Task InstallProjectAsync(AudioTrack nextOriginal, LoadedStem[] nextStems, ChartNote[] nextNotes,
+        AppliedSettings settings, bool reset, int? selectId = null, string? focusId = null)
     {
-        var canReuse = original == nextOriginal && source == nextSource && applied.UseFullMix == settings.UseFullMix && applied.OffsetMs == settings.OffsetMs;
-        var currentTarget = target;
+        var sameGrid = original == nextOriginal;
         var result = await Task.Run(() =>
         {
-            var offset = nextOriginal.FramesFromMs(settings.OffsetMs);
-            var aligned = canReuse ? currentTarget : settings.UseFullMix ? new(nextOriginal, nextOriginal.Extent, 0)
-                : nextSource is null ? null : Alignment.Fit(nextOriginal, nextSource, offset);
-            return (Aligned: aligned, Mix: Reconstructor.Build(nextOriginal, aligned, nextNotes, settings.Levels));
+            var prepared = StemLibrary.Prepare(nextOriginal, sameGrid ? nextStems : nextStems.Select(stem => stem with { Aligned = null }).ToArray());
+            var bands = WaveTimeline.BuildBands(nextOriginal, prepared);
+            return (Stems: prepared, Bands: bands, Mix: Reconstructor.BuildStems(nextOriginal, prepared, settings.UseFullMix, nextNotes, settings.Levels));
         });
-        (original, source, notes, applied, target, mix) = (nextOriginal, nextSource, nextNotes, settings, result.Aligned, result.Mix);
+        beforeEdit = !reset && mix is not null && sameGrid ? new(mix.Background, mix.Auto, CaptureProject(false)) : null;
+        manualInputs.Clear();
+        manualRange = default;
+        manualReached = 0;
+        lastExport = null;
+        lastPcm16 = null;
+        lastComparison = null;
+        measurementRange = null;
+        (original, stems, notes, applied, mix) = (nextOriginal, result.Stems, nextNotes, settings, result.Mix);
         if (reset) nextNoteId = notes.Length == 0 ? 1 : notes.Max(note => note.Id) + 1;
         settingsDirty = ReadSettings() != applied;
         originalInfo.Text = TrackInfo(original);
-        sourceInfo.Text = source is null ? "未読み込み" : TrackInfo(source);
-        alignmentInfo.Text = AlignmentText();
-        wave.SetAudio(original, target, notes, reset);
+        wave.SetAudio(original, result.Bands, notes, reset);
+        RefreshStemControls(focusId ?? FocusedStem?.Spec.Id);
         RefillNotes(selectId);
         metrics.Text = "選択範囲を測定できます。";
     }
 
     private string AlignmentText()
     {
-        if (target is null) return "分離済みWAVを開くか、原曲の切り抜きを選んでください。";
-        if (applied.UseFullMix) return "原曲の切り抜き中。対象音を外すと、同じ区間の他の楽器も欠けます。";
-        var mapping = source!.Channels == original!.Channels ? "" : source.Channels == 1 ? " / モノラルを左右へ複製" : " / 左右平均でモノラル化";
+        if (FocusedStem is not { Aligned: { } target, Raw: { } source }) return "音源一覧から対象音を選ぶと位置補正を確認できます。";
+        var mapping = source.Channels == original!.Channels ? "" : source.Channels == 1 ? " / モノラルを左右へ複製" : " / 左右平均でモノラル化";
         var onset = target.Track.FirstSignal() is int frame ? $"{original.MsFromFrames(frame):F2} ms" : "検出なし";
         return $"補正後 {target.Track.Rate:N0} Hz / {target.Track.Channels} ch{mapping}\n位置補正 {original.MsFromFrames(target.OffsetFrames):F3} ms\n原曲と重なる長さ {original.MsFromFrames(target.Coverage.Length) / 1000:F3} 秒\n補正後の最初の信号 {onset}";
     }
@@ -217,12 +237,17 @@ internal sealed partial class EditorForm : Form
     private Task ApplySettingsAsync() => WorkAsync("再構成しています。", async () =>
     {
         if (original is null) return;
-        await InstallProjectAsync(original, source, notes, ReadSettings(), false, selectedNote?.Id);
+        await InstallProjectAsync(original, stems, notes, ReadSettings(), false, selectedNote?.Id);
         SetStatus($"処理設定を反映しました。{MissingWarning()}");
     });
 
-    private string MissingWarning() => mix is { MissingTargetFrames: > 0 } && original is not null
-        ? $"対象音のないノート範囲 {original.MsFromFrames(mix.MissingTargetFrames):F2} ms は無音として扱います。" : "";
+    private string MissingWarning()
+    {
+        if (mix is null || original is null) return "";
+        var missing = mix.MissingTargetFrames > 0 ? $" 対象WAVの範囲外 {original.MsFromFrames(mix.MissingTargetFrames):F1} ms。" : "";
+        var overlap = mix.CrossStemOverlapFrames > 0 ? $" 別音源の重なり {original.MsFromFrames(mix.CrossStemOverlapFrames):F1} ms。背景を試聴してください。" : "";
+        return missing + overlap;
+    }
 
     private void SetRangeFromFields()
     {
@@ -243,7 +268,9 @@ internal sealed partial class EditorForm : Form
         {
             noteList.ClearSelected();
             SetNumber(noteStart, original.MsFromFrames(range.Start));
+            SetNumber(cutStart, original.MsFromFrames(range.Start));
             SetNumber(noteLength, original.MsFromFrames(range.Length));
+            SelectNoteSource(FocusedStem?.Spec.Id);
         }
         SynchronizeButtons();
     }
@@ -261,8 +288,13 @@ internal sealed partial class EditorForm : Form
         refreshingList = true;
         noteList.BeginUpdate();
         noteList.Items.Clear();
+        var byId = stems.ToDictionary(item => item.Spec.Id, item => item.Spec.Name);
         foreach (var note in notes.OrderBy(note => note.Start).ThenBy(note => note.Id))
-            noteList.Items.Add(new NoteRow(note, $"#{note.Id:D3} · L{note.Lane} · {original!.MsFromFrames(note.PlaybackStart) / 1000:F3}s"));
+        {
+            var name = note.SourceId == StemLibrary.OriginalId ? "原曲" : note.SourceId is { } sourceId ? byId.GetValueOrDefault(sourceId, "既定") : "既定";
+            var lane = note.Lane == 6 ? "SCR" : $"KEY{note.Lane}";
+            noteList.Items.Add(new NoteRow(note, $"#{note.Id:D3} · {lane} · {original!.MsFromFrames(note.Start) / 1000:F3}s · {name}"));
+        }
         noteList.EndUpdate();
         refreshingList = false;
         if (id is int value) SelectList(value);
@@ -286,10 +318,13 @@ internal sealed partial class EditorForm : Form
             selectingNote = false;
             lanes.SelectedIndex = note.Lane - 1;
             SetNumber(noteStart, original.MsFromFrames(note.Start));
+            SetNumber(cutStart, original.MsFromFrames(note.Cut.Start));
             SetNumber(noteLength, original.MsFromFrames(note.Length));
             SetNumber(fadeIn, original.MsFromFrames(note.FadeIn));
             SetNumber(fadeOut, original.MsFromFrames(note.FadeOut));
             SetNumber(noteGain, note.Gain * 100);
+            SetNumber(noteRemoval, note.Removal * 100);
+            SelectNoteSource(note.SourceId);
             SetNumber(timing, original.MsFromFrames(note.TimingOffset));
         }
         SynchronizeButtons();
@@ -309,25 +344,27 @@ internal sealed partial class EditorForm : Form
     {
         int Frames(NumericUpDown field) => original!.FramesFromMs((double)field.Value);
         var note = new ChartNote(id, lanes.SelectedIndex + 1, Frames(noteStart), Math.Max(1, Frames(noteLength)),
-            Frames(fadeIn), Frames(fadeOut), Gain(noteGain), Frames(timing));
+            Frames(fadeIn), Frames(fadeOut), Gain(noteGain), Frames(timing), Frames(cutStart), Gain(noteRemoval),
+            (noteSource.SelectedItem as StemChoice)?.Id ?? (applied.UseFullMix ? StemLibrary.OriginalId : stems.FirstOrDefault(item => item.Spec.Active)?.Spec.Id ?? StemLibrary.OriginalId));
         note.Cut.Validate(original!.Frames);
         var next = replace ? notes.Select(item => item.Id == id ? note : item).ToArray() : [.. notes, note];
-        await InstallProjectAsync(original, source, next, applied, false, id);
+        await InstallProjectAsync(original, stems, next, applied, false, id);
         if (!replace) nextNoteId++;
     }
 
     private Task DeleteNoteAsync() => WorkAsync("ノートを削除しています。", async () =>
     {
         var next = notes.Where(note => note.Id != selectedNote!.Id).ToArray();
-        await InstallProjectAsync(original!, source, next, applied, false);
+        await InstallProjectAsync(original!, stems, next, applied, false);
         SetStatus("選択したノートを削除しました。");
     });
 
     private void ShowComparison(Comparison result)
     {
-        metrics.Text = $"最大絶対誤差　{result.MaxAbsoluteError:E3}\nRMS誤差　{result.RmsError:E3}\n"
+        metrics.Text = $"内部・浮動小数点PCM\n最大絶対誤差　{result.MaxAbsoluteError:E3}\nRMS誤差　{result.RmsError:E3}\n"
             + $"ピーク　原曲 {result.OriginalPeak:F4} ／ 背景 {result.BackgroundPeak:F4} ／ オート {result.AutoPeak:F4}\n"
             + $"オートの±1超　{result.AutoOver:N0} / {result.Samples:N0} サンプル\n切り抜き端点ピーク（全ノート） {mix!.ClipEdgePeak:E3}";
+        metrics.Text += $"\n別音源の重なり（曲全体）{mix.CrossStemOverlapFrames:N0}フレーム\n同一PCMの統合 {mix.IdenticalStemsMerged}音源";
     }
 
     private async Task ChooseExportAsync()
@@ -337,6 +374,8 @@ internal sealed partial class EditorForm : Form
         await WorkAsync("WAVと譜面データを書き出しています。", async () =>
         {
             var package = await ExportAsync(picker.SelectedPath);
+            lastExport = package;
+            lastPcm16 = package.Verification;
             SetStatus($"出力先　{package.Path}\n共通ゲイン {package.Gain:P1} ／ ノート {package.Notes} 件 ／ 曲外で省略 {package.OmittedNotes} 件");
         });
     }
@@ -345,7 +384,7 @@ internal sealed partial class EditorForm : Form
     {
         var title = song.Text.Trim();
         var tempo = bpm.Value;
-        return Task.Run(() => ChartExport.Write(path, title.Length == 0 ? "無題" : title, tempo, mix!));
+        return Task.Run(() => ChartExport.Write(path, title.Length == 0 ? "無題" : title, tempo, mix!, stems.Select(stem => stem.Spec).ToArray()));
     }
 
     private void Play(PreviewMode mode)
@@ -366,7 +405,13 @@ internal sealed partial class EditorForm : Form
         };
         var selection = wave.Selection;
         output.Start(mode, track, selection, Gain(previewGain), mode == PreviewMode.Manual ? mix.Clips : null);
-        heldKeys.Clear();
+        if (mode == PreviewMode.Manual)
+        {
+            manualInputs.Clear();
+            manualRange = selection;
+            manualReached = selection.Start;
+            manualClock.Restart();
+        }
         clock.Start();
         SynchronizeButtons();
         var label = mode switch
@@ -380,30 +425,42 @@ internal sealed partial class EditorForm : Form
 
     private AudioTrack MonitorTrack()
     {
-        var aligned = target?.Track;
-        var hasSolo = originalSolo.Checked || (aligned is not null && sourceSolo.Checked);
+        var monitorStems = stems.Where(stem => stem.Aligned is not null && !stem.Spec.Mute && (stem.Spec.Active || stem.Spec.Solo)).ToArray();
+        var hasSolo = originalSolo.Checked || sourceSolo.Checked || monitorStems.Any(stem => stem.Spec.Solo);
         var a = originalMute.Checked || hasSolo && !originalSolo.Checked ? 0 : Gain(originalGain);
-        var b = aligned is null || sourceMute.Checked || hasSolo && !sourceSolo.Checked ? 0 : Gain(sourceGain);
-        return original! with { Samples = MonitorSamples(original!.Samples, aligned?.Samples, a, b) };
-    }
-
-    private static float[] MonitorSamples(float[] original, float[]? target, float a, float b)
-    {
-        if (target is null || b == 0) return Reconstructor.Scale(original, a);
-        if (a == 0) return Reconstructor.Scale(target, b);
-        var data = new float[original.Length];
-        for (var i = 0; i < data.Length; i++) data[i] = original[i] * a + target[i] * b;
-        return data;
+        var audio = original!;
+        var data = new float[audio.Samples.Length];
+        var selection = wave.Selection;
+        var first = selection.Start * audio.Channels;
+        var end = selection.End * audio.Channels;
+        var sourceLevel = Gain(sourceGain);
+        for (var i = first; i < end; i++) data[i] = audio.Samples[i] * a;
+        if (!sourceMute.Checked)
+        {
+            if (applied.UseFullMix)
+            {
+                if (!hasSolo || sourceSolo.Checked)
+                    for (var i = first; i < end; i++) data[i] += audio.Samples[i] * sourceLevel;
+            }
+            else foreach (var stem in monitorStems.Where(stem => !hasSolo || sourceSolo.Checked || stem.Spec.Solo))
+            {
+                var gain = sourceLevel * stem.Spec.Gain * (stem.Spec.Invert ? -1 : 1);
+                for (var i = first; i < end; i++) data[i] += stem.Aligned!.Track.Samples[i] * gain;
+            }
+        }
+        return audio with { Samples = data };
     }
 
     private void Hit(int lane)
     {
+        var eventTime = manualClock.Elapsed.TotalMilliseconds;
         if (!output.Active || output.Mode != PreviewMode.Manual || output.Paused) return;
         try
         {
-            var hit = output.Hit(lane);
-            manualFeedback.Text = hit is { } input
-                ? $"ノート #{input.Id} · 入力差 {original!.MsFromFrames(input.Error):+0.0;-0.0;0.0} ms · 出力待ち推定 {original.MsFromFrames(input.QueueDelay):F1} ms"
+            var hit = output.Hit(lane, original!.FramesFromMs((double)manualOffset.Value), eventTime);
+            if (hit is not null) manualInputs.Add(hit);
+            manualFeedback.Text = hit is { NoteId: int id, ReferenceFrame: int reference, LiveFrame: int live }
+                ? $"ノート #{id} · 入力差 {original.MsFromFrames(hit.DeviceFrame - reference):+0.0;-0.0;0.0} ms · デバイス位置から発音予約まで {original.MsFromFrames(live - hit.DeviceFrame):F1} ms"
                 : $"レーン {lane} · ±180 msに未演奏ノートがありません。";
         }
         catch (Exception error) { StopPlayback(); SetStatus(error.Message, true); }
@@ -412,6 +469,11 @@ internal sealed partial class EditorForm : Form
     private long StopPlayback()
     {
         clock.Stop();
+        if (output.Active && output.Mode == PreviewMode.Manual)
+        {
+            try { if (output.Frame is int current) manualReached = Math.Max(manualReached, current); }
+            catch (NAudio.MmException) { /* Retain the last position reported by the playback timer. */ }
+        }
         var clipped = output.Stop();
         wave.SetPlayhead(null);
         SynchronizeButtons();
@@ -423,7 +485,7 @@ internal sealed partial class EditorForm : Form
     private void SynchronizeButtons()
     {
         var ready = !busy && mix is not null;
-        var reconstruct = ready && !settingsDirty && target is not null;
+        var reconstruct = ready && !settingsDirty && (applied.UseFullMix || stems.Length > 0 || notes.Any(note => note.SourceId == StemLibrary.OriginalId));
         previewOriginal.Enabled = previewMonitor.Enabled = ready;
         previewBed.Enabled = previewAuto.Enabled = previewManual.Enabled = compare.Enabled = export.Enabled = reconstruct;
         add.Enabled = reconstruct && notes.Length < Reconstructor.MaxNotes && wave.Selection.Length > 0;
@@ -433,6 +495,7 @@ internal sealed partial class EditorForm : Form
         pause.Enabled = stop.Enabled = !busy && output.Active;
         pause.Text = output.Paused ? "再開" : "一時停止";
         foreach (var pad in pads) pad.Enabled = output.Active && output.Mode == PreviewMode.Manual && !output.Paused;
+        UpdateStudyButtons(ready, reconstruct);
     }
 
     private void SetStatus(string message, bool error = false)

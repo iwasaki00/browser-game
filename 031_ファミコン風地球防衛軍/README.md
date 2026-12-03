@@ -1,5 +1,9 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-A — WIRE ACTION LAB（開発試作）
+
+`?debug=1` → TEST LAB → ステージ → WIRE ACTION LAB。通常／debug=2には適用しません。3地上兵科で上／斜め上射出、上下伸縮、左右振り子、JUMP解除。タッチは既存左右領域をスライド8方向へ置換します。[操作・調整・未確認事項](docs/WIRE_ACTION_LAB.md)。C5公開候補は上書きせず維持。以下は完成候補C5の履歴です。
+
 Version 1.2.0-C5 — FINAL RELEASE AUDIT。ビルド不要で動く、オリジナルの横スクロール防衛アクションです。
 
 ## C5：最終回帰・公開前監査

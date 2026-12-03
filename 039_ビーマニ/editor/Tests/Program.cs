@@ -1,8 +1,9 @@
 using System.Text.Json;
+using NAudio.Wave;
 using RhythmAudioLab;
 
-var testCases = new (string Name, Action Test)[]
-{
+(string Name, Action Test)[] testCases =
+[
     ("gain, subtraction and reconstruction", Subtraction),
     ("overlaps, fades and note gains", Overlap),
     ("sample range, shifted notes and missing target coverage", RangeAndShift),
@@ -11,7 +12,9 @@ var testCases = new (string Name, Action Test)[]
     ("four preview modes, manual hit, clipping and end-of-range", Preview),
     ("package schema, WAV reload, gain and cropped notes", Package),
     ("eight-second stereo demo max/RMS comparison", Demo),
-};
+    .. StudyTests.Cases,
+    .. MultiStemTests.Cases,
+];
 var failures = 0;
 foreach (var (name, test) in testCases)
 {
@@ -108,6 +111,16 @@ static void WaveRoundTrip()
         var raw = File.ReadAllBytes(path);
         File.WriteAllBytes(invalid, raw[..^3]);
         Throws<IOException>(() => WaveFiles.Read(invalid));
+        var extended = Path.Combine(directory, "extended-float.wav");
+        using (var writer = new WaveFileWriter(extended, new WaveFormatExtensible(48000, 32, 2)))
+        {
+            writer.Write(BitConverter.GetBytes(0.375f), 0, 4);
+            writer.Write(BitConverter.GetBytes(-0.5f), 0, 4);
+        }
+        var reread = WaveFiles.Read(extended);
+        Check(reread is { Channels: 2, Rate: 48000, Frames: 1 }, "WAV extensible format was not preserved");
+        Near(reread.Samples[0], 0.375);
+        Near(reread.Samples[1], -0.5);
     });
 }
 
@@ -134,6 +147,11 @@ static void Preview()
     var clipped = new PreviewProvider(Track(1.5f, -1.5f), new(0, 2), 1);
     clipped.Read(output, 0, 2);
     Check(clipped.ClampedSamples == 2 && output[0] == 1 && output[1] == -1, "Output clamp failed");
+    var deviceInput = new PreviewProvider(Track(0.5f, 0.5f, -0.5f, -0.5f), new(0, 4), 1, edgeFade: 1).ToWaveProvider16();
+    var bytes = new byte[8];
+    Check(deviceInput.Read(bytes, 0, bytes.Length) == bytes.Length && deviceInput.WaveFormat.BitsPerSample == 16, "Device PCM framing failed");
+    Check(BitConverter.ToInt16(bytes, 0) == 0 && BitConverter.ToInt16(bytes, 2) > 16000 && BitConverter.ToInt16(bytes, 4) < -16000
+        && BitConverter.ToInt16(bytes, 6) == 0, "Preview edge fades or PCM conversion were incorrect");
 }
 
 static void Package()

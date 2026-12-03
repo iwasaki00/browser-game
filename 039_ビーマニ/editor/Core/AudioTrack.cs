@@ -1,4 +1,5 @@
 using NAudio.Dsp;
+using NAudio.Dmo;
 using NAudio.Wave;
 
 namespace RhythmAudioLab;
@@ -11,7 +12,7 @@ public readonly record struct FrameRange(int Start, int End)
 
     public void Validate(int frameCount)
     {
-        if (Start < 0 || End > frameCount || Length <= 0)
+        if (Start < 0 || End > frameCount || End <= Start)
             throw new ArgumentOutOfRangeException(nameof(frameCount), "音源内の空でない範囲を指定してください。");
     }
 }
@@ -42,16 +43,17 @@ public static class WaveFiles
     public static AudioTrack Read(string path)
     {
         using var reader = new WaveFileReader(path);
-        var format = reader.WaveFormat is WaveFormatExtensible extended ? extended.ToStandardWaveFormat() : reader.WaveFormat;
-        var channels = format.Channels;
-        var rate = format.SampleRate;
-        if (channels is < 1 or > 2 || rate is < 8000 or > 192000 || format.BlockAlign == 0)
+        var native = reader.WaveFormat;
+        var channels = native.Channels;
+        var rate = native.SampleRate;
+        if (channels is < 1 or > 2 || rate is < 8000 or > 192000 || native.BlockAlign <= 0)
             throw new NotSupportedException("モノラル／ステレオの8～192 kHz WAVを選んでください。");
-        var frames = reader.Length / format.BlockAlign;
-        if (reader.Length % format.BlockAlign != 0 || frames < 1 || frames > rate * (long)AudioTrack.MaxSeconds || frames * channels > AudioTrack.MaxSamples)
+        var frames = reader.Length / native.BlockAlign;
+        if (reader.Length % native.BlockAlign != 0 || frames < 1 || frames > rate * (long)AudioTrack.MaxSeconds || frames * channels > AudioTrack.MaxSamples)
             throw new InvalidDataException("WAVが空・不完全か、180秒または1,800万チャンネルサンプルの上限を超えています。");
 
-        if (format.Encoding is not (WaveFormatEncoding.Pcm or WaveFormatEncoding.IeeeFloat) || reader.WaveFormat.BlockAlign != format.BlockAlign)
+        var format = ToPcmFormat(native);
+        if (format.Encoding is not (WaveFormatEncoding.Pcm or WaveFormatEncoding.IeeeFloat) || native.BlockAlign != channels * (format.BitsPerSample / 8))
             throw new NotSupportedException("非圧縮PCMまたはIEEE FloatのWAVを選んでください。");
         IWaveProvider bytes = new PcmWaveProvider(reader, format);
         var provider = bytes.ToSampleProvider();
@@ -66,6 +68,21 @@ public static class WaveFiles
         foreach (var sample in samples)
             if (!float.IsFinite(sample) || Math.Abs(sample) > 256) throw new InvalidDataException("WAVに無効な浮動小数点振幅が含まれています。");
         return new(Path.GetFileName(path), rate, channels, samples);
+    }
+
+    private static WaveFormat ToPcmFormat(WaveFormat format)
+    {
+        if (format.Encoding != WaveFormatEncoding.Extensible) return format;
+        // WaveFileReader exposes the RIFF fmt payload as WAVEFORMATEX extra data.
+        if (format is WaveFormatExtraData extra && extra.ExtraSize >= 22)
+        {
+            var subtype = new Guid(extra.ExtraData.AsSpan(6, 16));
+            if (subtype == AudioMediaSubtypes.MEDIASUBTYPE_PCM)
+                return new WaveFormat(format.SampleRate, format.BitsPerSample, format.Channels);
+            if (subtype == AudioMediaSubtypes.MEDIASUBTYPE_IEEE_FLOAT && format.BitsPerSample == 32)
+                return WaveFormat.CreateIeeeFloatWaveFormat(format.SampleRate, format.Channels);
+        }
+        return format;
     }
 
     public static void WritePcm16(string path, AudioTrack track, double gain)
@@ -96,6 +113,8 @@ public static class Alignment
 {
     public static AlignedTarget Fit(AudioTrack original, AudioTrack source, int offset)
     {
+        if (offset == 0 && original.Rate == source.Rate && original.Channels == source.Channels && original.Frames == source.Frames)
+            return new(source, original.Extent, 0);
         var data = new float[original.Samples.Length];
         var first = Math.Clamp(offset, 0, original.Frames);
         var resampledLength = (int)Math.Round(source.Frames * (double)original.Rate / source.Rate, MidpointRounding.AwayFromZero);

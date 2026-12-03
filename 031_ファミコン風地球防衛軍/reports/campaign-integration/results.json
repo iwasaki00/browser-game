@@ -1,6 +1,6 @@
 {
-  "version": "1.2.0-C5",
-  "startedAt": "2026-11-02T11:07:59.138Z",
+  "version": "1.3.0-A",
+  "startedAt": "2026-12-03T00:07:27.435Z",
   "timezone": "Asia/Tokyo",
   "environment": {
     "node": "v25.9.0",
@@ -9,8 +9,8 @@
     "seed": 11001008,
     "dt": 0.016666666666666666,
     "storage": "isolated per-runtime Map only; no browser/user storage",
-    "commit": "c94c39cf9df04c4f679881ac768739dda14d8b53",
-    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M package.json\n M tests/campaign-integration.test.mjs\n M tools/campaign-integration.mjs\n?? tests/helpers/release-transitions.mjs\n?? tests/public-candidate.test.mjs\n?? tests/release-transitions.test.mjs\n?? tools/final-release-audit.mjs\n?? tools/public-candidate.mjs"
+    "commit": "b7c3ace7b9f3b5ec82ebd32d37e09151099c5f19",
+    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M package.json\n M styles.css\n M tests/campaign-integration.test.mjs\n M tests/helpers/runtime.mjs\n?? js/wire.js\n?? tests/wire.test.mjs"
   },
   "cases": [
     {
@@ -5885,7 +5885,7 @@
     "HUMAN: all eight normal-difficulty manual clears",
     "iPhone Safari device / tap positions / FPS / art final review (1.2.0)"
   ],
-  "finishedAt": "2026-11-02T11:09:33.714Z",
+  "finishedAt": "2026-12-03T00:09:08.303Z",
   "summary": {
     "total": 156,
     "pass": 140,

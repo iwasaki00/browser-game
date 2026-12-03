@@ -3,11 +3,13 @@ namespace RhythmAudioLab.Editor;
 internal sealed class WaveTimeline : Control
 {
     private AudioTrack? original;
-    private WavePeaks? rawPeaks, targetPeaks;
+    private Band[] bands = [];
+    private int firstStem;
+    private static readonly System.Runtime.CompilerServices.ConditionalWeakTable<AudioTrack, WavePeaks> Peaks = new();
     private IReadOnlyList<ChartNote> notes = [];
     private int viewStart, viewLength;
     private int? dragStart, playhead, noteId;
-    private const int LabelWidth = 76;
+    private const int LabelWidth = 124;
     private const int AxisHeight = 28;
     private static readonly Color RawColor = Color.FromArgb(155, 216, 250);
     private static readonly Color TargetColor = Color.FromArgb(251, 188, 135);
@@ -29,14 +31,21 @@ internal sealed class WaveTimeline : Control
     public event Action<int>? NotePicked;
     public event Action? ViewChanged;
 
-    public void SetAudio(AudioTrack track, AlignedTarget? target, IReadOnlyList<ChartNote> chart, bool reset)
+    internal sealed record Band(string Id, string Label, WavePeaks Peaks, bool Invert = false);
+
+    internal static Band[] BuildBands(AudioTrack track, IReadOnlyList<LoadedStem> stems)
     {
-        if (original != track)
-        {
-            original = track;
-            rawPeaks = new(track);
-        }
-        if (target?.Track != targetPeaks?.Track) targetPeaks = target is null ? null : new(target.Track);
+        var raw = Peaks.GetValue(track, audio => new(audio));
+        return [new(StemLibrary.OriginalId, "原曲", raw),
+            .. stems.Select(stem => new Band(stem.Spec.Id, $"{(stem.Spec.Active ? "●" : "○")} {stem.Spec.Name}",
+                Peaks.GetValue(stem.Aligned!.Track, audio => new(audio)), stem.Spec.Invert))];
+    }
+
+    public void SetAudio(AudioTrack track, Band[] display, IReadOnlyList<ChartNote> chart, bool reset)
+    {
+        original = track;
+        bands = display;
+        firstStem = Math.Clamp(firstStem, 0, Math.Max(0, bands.Length - 4));
         notes = chart;
         if (reset)
         {
@@ -44,6 +53,15 @@ internal sealed class WaveTimeline : Control
             Fit();
             RangeChanged?.Invoke();
         }
+        Invalidate();
+    }
+
+    public void RevealStem(string? id)
+    {
+        var index = Array.FindIndex(bands, band => band.Id == id) - 1;
+        if (index < 0) return;
+        if (index < firstStem) firstStem = index;
+        if (index >= firstStem + 3) firstStem = index - 2;
         Invalidate();
     }
 
@@ -59,7 +77,19 @@ internal sealed class WaveTimeline : Control
     }
 
     public void FocusNote(int? id) { noteId = id; Invalidate(); }
-    public void SetPlayhead(int? frame) { if (playhead != frame) { playhead = frame; Invalidate(); } }
+    public void SetPlayhead(int? frame)
+    {
+        if (playhead == frame) return;
+        InvalidateCursor(playhead);
+        playhead = frame;
+        InvalidateCursor(playhead);
+    }
+
+    private void InvalidateCursor(int? frame)
+    {
+        if (frame is int value && value >= viewStart && value <= viewStart + viewLength)
+            Invalidate(new Rectangle(X(value) - 2, 0, 5, Height));
+    }
 
     public void Fit()
     {
@@ -85,8 +115,9 @@ internal sealed class WaveTimeline : Control
 
     private void NotifyView() { ViewChanged?.Invoke(); Invalidate(); }
     private int PlotWidth => Math.Max(1, Width - LabelWidth - 6);
-    private int WaveHeight => Math.Max(18, (Height - AxisHeight) * 27 / 100);
-    private int LanesTop => AxisHeight + WaveHeight * 2;
+    private int VisibleBands => Math.Max(1, Math.Min(4, bands.Length));
+    private int WaveHeight => Math.Max(18, (Height - AxisHeight) * 55 / (100 * VisibleBands));
+    private int LanesTop => AxisHeight + WaveHeight * VisibleBands;
     private int LaneHeight => Math.Max(8, (Height - LanesTop - 3) / 6);
     private int X(int frame) => LabelWidth + (int)((frame - (long)viewStart) * PlotWidth / Math.Max(1, viewLength));
     private int FrameAt(int x) => viewStart + (int)(Math.Clamp(x - LabelWidth, 0, PlotWidth) * (long)viewLength / PlotWidth);
@@ -98,7 +129,7 @@ internal sealed class WaveTimeline : Control
         if (e.Y >= LanesTop)
         {
             var lane = (e.Y - LanesTop) / LaneHeight + 1;
-            var candidate = notes.Where(n => n.Lane == lane && (Math.Abs(X(n.PlaybackStart) - e.X) < 8 || e.X >= X(n.Start) && e.X <= X(n.Cut.End)))
+            var candidate = notes.Where(n => n.Lane == lane && (Math.Abs(X(n.PlaybackStart) - e.X) < 8 || e.X >= X(n.Cut.Start) && e.X <= X(n.Cut.End)))
                 .MinBy(n => Math.Abs(X(n.PlaybackStart) - e.X));
             if (candidate is not null) { NotePicked?.Invoke(candidate.Id); return; }
         }
@@ -162,27 +193,31 @@ internal sealed class WaveTimeline : Control
             g.DrawLine(grid, x, AxisHeight - 5, x, Height);
             TextRenderer.DrawText(g, $"{time:F3}s", Font, new Point(x + 2, 4), Color.LightGray);
         }
-        DrawWave(g, rawPeaks, AxisHeight, "原曲", RawColor, grid);
-        DrawWave(g, targetPeaks, AxisHeight + WaveHeight, "対象音", TargetColor, grid);
+        DrawWave(g, bands[0], AxisHeight, RawColor, grid);
+        for (var i = 1; i < VisibleBands; i++)
+            DrawWave(g, bands[firstStem + i], AxisHeight + WaveHeight * i, TargetColor, grid);
         for (var lane = 1; lane <= 6; lane++)
         {
             var y = LanesTop + (lane - 1) * LaneHeight;
             g.DrawLine(grid, 0, y, Width, y);
-            TextRenderer.DrawText(g, lane == 6 ? "SCR" : $"鍵 {lane}", Font, new Point(6, y), Color.LightGray);
+            TextRenderer.DrawText(g, lane == 6 ? "SCRATCH" : $"KEY{lane}", Font, new Point(6, y), Color.LightGray);
         }
         var state = g.Save();
         g.SetClip(new Rectangle(LabelWidth, LanesTop, PlotWidth, Math.Max(1, Height - LanesTop)));
         using var bar = new SolidBrush(Color.FromArgb(66, 147, 118));
         using var active = new SolidBrush(Color.FromArgb(140, 208, 167));
         using var marker = new Pen(Color.FromArgb(200, 243, 212), 2);
+        using var judgment = new Pen(Color.FromArgb(170, 220, 255)) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dot };
         foreach (var note in notes)
         {
             var y = LanesTop + (note.Lane - 1) * LaneHeight;
-            var left = X(note.Start);
-            if (note.Cut.End > viewStart && note.Start < viewEnd)
+            var left = X(note.Cut.Start);
+            if (note.Cut.End > viewStart && note.Cut.Start < viewEnd)
                 g.FillRectangle(note.Id == noteId ? active : bar, left, y + 3, Math.Max(3, X(note.Cut.End) - left), Math.Max(3, LaneHeight - 6));
             if (note.PlaybackStart >= viewStart && note.PlaybackStart <= viewEnd)
                 g.DrawLine(marker, X(note.PlaybackStart), y + 1, X(note.PlaybackStart), y + LaneHeight - 1);
+            if (note.Start != note.PlaybackStart && note.Start >= viewStart && note.Start <= viewEnd)
+                g.DrawLine(judgment, X(note.Start), y + 1, X(note.Start), y + LaneHeight - 1);
         }
         g.Restore(state);
         if (playhead is int frame && frame >= viewStart && frame <= viewEnd)
@@ -192,25 +227,28 @@ internal sealed class WaveTimeline : Control
         }
     }
 
-    private void DrawWave(Graphics g, WavePeaks? peaks, int top, string label, Color color, Pen grid)
+    private void DrawWave(Graphics g, Band band, int top, Color color, Pen grid)
     {
-        TextRenderer.DrawText(g, label, Font, new Point(6, top + 4), color);
+        TextRenderer.DrawText(g, band.Label, Font, new Rectangle(5, top + 4, LabelWidth - 6, WaveHeight - 4), color, TextFormatFlags.EndEllipsis | TextFormatFlags.SingleLine);
         var center = top + WaveHeight / 2;
         g.DrawLine(grid, LabelWidth, center, Width, center);
-        if (peaks is null) return;
         var zoom = WaveHeight * 0.42f;
         using var signal = new Pen(color);
-        for (var x = 0; x < PlotWidth; x++)
+        var clip = g.ClipBounds;
+        var first = Math.Max(0, (int)Math.Floor(clip.Left) - LabelWidth);
+        var last = Math.Min(PlotWidth, (int)Math.Ceiling(clip.Right) - LabelWidth);
+        for (var x = first; x < last; x++)
         {
             var start = viewStart + (int)(x * (long)viewLength / PlotWidth);
             var finish = viewStart + (int)((x + 1) * (long)viewLength / PlotWidth);
-            var (low, high) = peaks.Get(start, Math.Max(start + 1, finish));
+            var (low, high) = band.Peaks.Get(start, Math.Max(start + 1, finish));
+            if (band.Invert) (low, high) = (-high, -low);
             g.DrawLine(signal, LabelWidth + x, center - Math.Clamp(high, -1, 1) * zoom,
                 LabelWidth + x, center - Math.Clamp(low, -1, 1) * zoom + 1);
         }
     }
 
-    private sealed class WavePeaks
+    internal sealed class WavePeaks
     {
         private const int Block = 256;
         private readonly (float Low, float High)[] blocks;
