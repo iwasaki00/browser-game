@@ -6,6 +6,13 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { labServer } from '../tools/serve.js';
+import { runPlayerScenario } from './player-browser.js';
+import { runQualityBenchmark } from './quality-browser.js';
+
+const playerOnly = process.argv[2] === '--player';
+const qualityOnly = process.argv[2] === '--quality';
+const playerPackage = process.argv[3];
+if (playerOnly && !playerPackage) throw new Error('npm run test:player:browser -- <WinFormsで書き出した曲フォルダ>');
 
 async function waitFor(check, label) {
   for (let i = 0; i < 140; i++) {
@@ -35,7 +42,8 @@ async function runBrowser(name, executable, url) {
   const tempRoot = await realpath(tmpdir());
   const profile = await mkdtemp(join(tempRoot, 'rhythm-lab-cdp-'));
   const browser = spawn(executable, ['--headless=new', '--remote-debugging-port=0', '--no-first-run', '--mute-audio',
-    '--autoplay-policy=no-user-gesture-required', `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
+    ...(playerOnly ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
   let processError;
   browser.on('error', error => { processError = error; });
   let socket;
@@ -63,7 +71,8 @@ async function runBrowser(name, executable, url) {
     function send(method, params = {}) {
       return new Promise((resolve, reject) => {
         const callId = ++id;
-        const timer = setTimeout(() => { waiting.delete(callId); reject(new Error(`CDP timeout · ${method}`)); }, 10000);
+        const action = params.type ? `${method} (${params.type})` : method;
+        const timer = setTimeout(() => { waiting.delete(callId); reject(new Error(`${name} CDP timeout · ${action}`)); }, qualityOnly ? 25000 : 10000);
         waiting.set(callId, message => {
           clearTimeout(timer);
           waiting.delete(callId);
@@ -87,6 +96,16 @@ async function runBrowser(name, executable, url) {
     }`);
     const position = () => evaluate('parseFloat(document.querySelector("#position").textContent)');
     await send('Runtime.enable');
+    if (qualityOnly) {
+      await runQualityBenchmark({ send, evaluate, wait, url: new URL('player/', url).href, browser: `${name} (${version.Browser})` });
+      assert.deepEqual(exceptions, []);
+      return;
+    }
+    if (playerOnly) {
+      await runPlayerScenario({ send, evaluate, wait, click, value, url: new URL('player/', url).href, playerPackage, browser: `${name} (${version.Browser})` });
+      assert.deepEqual(exceptions, []);
+      return;
+    }
     await send('Page.navigate', { url });
     await wait('document.querySelector("#version")?.textContent === "v0.1.1"', '初期表示');
     await click('#demo');

@@ -6,6 +6,10 @@ internal static class Program
     private static int Main(string[] args)
     {
         ApplicationConfiguration.Initialize();
+        if (args.Length >= 5 && args[0] == "--quality-test")
+            return TestQuality(args[1], args[2], args[3..]);
+        if (args is ["--web-replay-test", var replayDirectory, var package, var log])
+            return TestWebReplay(replayDirectory, package, log);
         using var window = new EditorForm();
         var exitCode = 0;
         if (args is ["--smoke-test", var directory])
@@ -23,5 +27,45 @@ internal static class Program
         }
         Application.Run(window);
         return exitCode;
+    }
+
+    private static int TestWebReplay(string directory, string package, string log)
+    {
+        var code = 0;
+        try
+        {
+            Directory.CreateDirectory(directory);
+            var result = WebReplay.Read(log, package);
+            using var dialog = new WebReplayDialog(result);
+            dialog.Shown += async (_, _) =>
+            {
+                try { await dialog.RunSmokeAsync(directory); }
+                catch (Exception error) { SaveError(error); }
+                finally { dialog.Close(); }
+            };
+            Application.Run(dialog);
+        }
+        catch (Exception error) { SaveError(error); }
+        return code;
+
+        void SaveError(Exception error)
+        {
+            code = 1;
+            File.WriteAllText(Path.Combine(directory, "winforms-error.txt"), error.ToString());
+        }
+    }
+
+    private static int TestQuality(string output, string package, string[] logs)
+    {
+        var code = 0;
+        using var window = new QualityLabDialog(TakeQuality.Read(package, logs));
+        window.Shown += async (_, _) =>
+        {
+            try { await window.CaptureTestAsync(output); }
+            catch (Exception error) { code = 1; File.WriteAllText(output + ".error.txt", error.ToString()); }
+            finally { window.Close(); }
+        };
+        Application.Run(window);
+        return code;
     }
 }

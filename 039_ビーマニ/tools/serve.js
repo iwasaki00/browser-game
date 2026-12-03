@@ -3,6 +3,7 @@ import { createReadStream } from 'node:fs';
 import { stat } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { networkInterfaces } from 'node:os';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
 const entry = 'phase0_rhythm_audio_test.html';
@@ -11,16 +12,18 @@ const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css
 export function labServer() {
   return createServer(async (request, response) => {
     try {
+      if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
       const url = new URL(request.url, 'http://localhost');
       const pathname = decodeURIComponent(url.pathname).replace(/^\/+/, '');
-      const path = resolve(root, pathname || entry);
+      if (pathname === 'player') { response.writeHead(308, { Location: '/player/' }).end(); return; }
+      const path = resolve(root, pathname === 'player/' ? 'player/index.html' : pathname || entry);
       const route = relative(root, path);
       const type = mime[extname(path)];
-      if (!type || isAbsolute(route) || (route !== entry && !route.startsWith(`src${sep}`)) || !(await stat(path)).isFile()) {
+      if (!type || isAbsolute(route) || (route !== entry && !route.startsWith(`src${sep}`) && !route.startsWith(`player${sep}`)) || !(await stat(path)).isFile()) {
         response.writeHead(404).end();
         return;
       }
-      response.writeHead(200, { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store' });
+      response.writeHead(200, { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
       if (request.method === 'HEAD') response.end();
       else createReadStream(path).on('error', () => response.destroy()).pipe(response);
     } catch {
@@ -30,7 +33,19 @@ export function labServer() {
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
-  const host = process.env.LAB_HOST || '127.0.0.1';
   const port = Number(process.env.LAB_PORT || 8080);
-  labServer().listen(port, host, () => console.log(`http://${host}:${port}/${entry}`));
+  const route = process.argv.includes('--player') ? 'player/' : entry;
+  const lan = process.argv.includes('--lan') || process.env.LAB_HOST === '0.0.0.0';
+  const adapter = process.argv.find(arg => arg.startsWith('--lan='))?.slice(6)
+    ?? (process.env.LAB_HOST && !['0.0.0.0', '127.0.0.1', 'localhost'].includes(process.env.LAB_HOST) ? process.env.LAB_HOST : null);
+  const local = Object.values(networkInterfaces()).flat().filter(item => item.family === 'IPv4' && !item.internal
+    && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(item.address)).map(item => item.address);
+  if (adapter && !local.includes(adapter)) throw new Error('現在のPCに割り当てられたプライベートIPv4アドレスを指定してください。');
+  const hosts = new Set(['127.0.0.1', ...(adapter ? [adapter] : lan ? local : [])]);
+  if (lan && hosts.size === 1) console.log('プライベートIPv4アドレスが見つからないため、localhostで待ち受けます。');
+  for (const host of hosts) {
+    const server = labServer();
+    server.on('error', error => { console.error(`${host} · ${error.message}`); process.exitCode = 1; });
+    server.listen(port, host, () => console.log(`http://${host}:${server.address().port}/${route}`));
+  }
 }

@@ -2,6 +2,13 @@ using System.Text.Json;
 using NAudio.Wave;
 using RhythmAudioLab;
 
+if (args is ["--player-demo", var output])
+{
+    var result = PlayerTests.ExportDemo(output);
+    Console.WriteLine($"PLAYER_PACKAGE={result.Path}");
+    return 0;
+}
+
 (string Name, Action Test)[] testCases =
 [
     ("gain, subtraction and reconstruction", Subtraction),
@@ -14,6 +21,9 @@ using RhythmAudioLab;
     ("eight-second stereo demo max/RMS comparison", Demo),
     .. StudyTests.Cases,
     .. MultiStemTests.Cases,
+    .. PlayerTests.Cases,
+    .. WebReplayTests.Cases,
+    .. TakeQualityTests.Cases,
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)

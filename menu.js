@@ -5,12 +5,12 @@
     {
       number: "039",
       title: "RHYTHM AUDIO LAB",
-      genre: "Rhythm / Audio Tool",
-      description: "原曲・背景音・オート演奏・手動演奏を聴き比べるリズムゲーム用の音源実験室。波形にノートを置いて、切り抜きやフェードで再演奏の聴こえ方がどう変わるか確認できます。",
-      href: "./039_ビーマニ/phase0_rhythm_audio_test.html",
+      genre: "Rhythm / 5 Keys + Scratch",
+      description: "Windows編集ツールで書き出した曲フォルダを読み込み、5鍵とスクラッチで演奏できます。10秒の自作デモでも試遊できます。",
+      href: "./039_ビーマニ/player/index.html",
       icon: "./039_ビーマニ/menu-icon.svg",
       alt: "鍵盤と波形を描いたアイコン",
-      cta: "音源実験室を開く",
+      cta: "演奏画面を開く",
       ariaLabel: "RHYTHM AUDIO LABを開く"
     },
     {

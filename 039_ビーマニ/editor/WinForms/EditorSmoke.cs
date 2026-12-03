@@ -70,7 +70,8 @@ internal sealed partial class EditorForm
                 if (!found) throw new InvalidOperationException($"波形またはノートの描画色 {color} が見つかりません。");
             }
         }
-        var export = await ExportAsync(directory);
+        var export = await ExportAsync(directory, true);
+        if (PlayerPackage.ReadAndValidate(export.Path).Notes.Length != 2) throw new InvalidOperationException("Web曲パッケージ再読込に失敗しました。");
         if (!File.Exists(Path.Combine(export.Path, "chart.json")) || WaveFiles.Read(Path.Combine(export.Path, "auto.wav")).Frames != original!.Frames)
             throw new InvalidOperationException("WAVまたは譜面を書き出せませんでした。");
 

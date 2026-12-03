@@ -1,0 +1,140 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { importSong, parseSong, pcm16 } from '../player/song.js';
+import { AudioTransport, estimateInput, plannedEvents, segment } from '../player/audio.js';
+import { Game, laneForKey, noteY, scratchDistance } from '../player/game.js';
+
+function fixture(overrides = {}) {
+  return { format: 'rhythm-audio-lab-song', version: 2, title: 'test', bpm: 120, sampleRate: 8000, channels: 1,
+    durationSamples: 1600, chartOffsetSamples: 8, background: 'background.wav',
+    keySounds: [{ id: 'key', file: 'notes/key.wav', frames: 400 }],
+    notes: [{ id: 1, lane: 1, judgeSample: 800, playbackSample: 804, keySoundId: 'key', sliceStartSample: 30, sliceLengthSamples: 120,
+      sourceCutStartSample: 100, sourceCutLengthSamples: 120, gain: 0.5 }], ...overrides };
+}
+
+function wav(frames, sample = 4096) {
+  const buffer = new ArrayBuffer(44 + 2 * frames);
+  const view = new DataView(buffer);
+  for (const [at, value] of [[0, 'RIFF'], [8, 'WAVEfmt '], [36, 'data']]) [...value].forEach((c, i) => view.setUint8(at + i, c.charCodeAt(0)));
+  for (const [at, value] of [[4, 36 + 2 * frames], [16, 16], [24, 8000], [28, 16000], [40, 2 * frames]]) view.setUint32(at, value, true);
+  for (const [at, value] of [[20, 1], [22, 1], [32, 2], [34, 16]]) view.setUint16(at, value, true);
+  for (let i = 0; i < frames; i++) view.setInt16(44 + 2 * i, sample, true);
+  return buffer;
+}
+
+test('v2 preserves judgment, playback, source-cut and asset slice frames', () => {
+  const song = parseSong(fixture());
+  const [note] = song.notes;
+  assert.deepEqual([note.judge, note.playback, note.sourceCutStartSample, note.start], [808, 812, 100, 30]);
+  assert.deepEqual(plannedEvents(song, 'auto')[1], { noteId: 1, frame: 812, file: 'notes/key.wav', start: 30, length: 120, gain: 0.5 });
+  assert.equal(noteY(note.judge, note.judge, song.rate, 250), 250);
+  assert.equal(noteY(note.judge, note.judge - song.rate * 1.7, song.rate, 250), 0);
+});
+
+test('legacy chart keeps its sample-based trigger and judgment (or uses the trigger as fallback)', () => {
+  const legacy = { schema: 'rhythm-audio-lab-preview', schemaVersion: 1, title: 'legacy', bpm: 120, channels: 1,
+    timeline: { sampleRate: 8000, durationSamples: 1600, originSample: 0 }, audio: { background: 'background.wav' },
+    notes: [{ id: 1, lane: 6, startSample: 800, noteStartSample: 780, frames: 100, audioFile: 'notes/a.wav', gain: 1 },
+      { id: 2, lane: 1, startSample: 600, frames: 50, audioFile: 'notes/b.wav', gain: 1 }] };
+  const chart = parseSong(legacy);
+  assert.equal(chart.version, 1);
+  assert.deepEqual(chart.notes.map(note => [note.judge, note.playback, note.lane]), [[600, 600, 0], [780, 800, 5]]);
+});
+
+test('rejects unsupported versions, duplicated notes, traversal paths and invalid ranges', () => {
+  const base = fixture();
+  for (const [input, reason] of [
+    [fixture({ version: 9 }), /バージョン/], [fixture({ background: '../x.wav' }), /参照/], [fixture({ bpm: 0 }), /BPM/],
+    [fixture({ notes: [...base.notes, ...base.notes] }), /重複/], [fixture({ chartOffsetSamples: -1000 }), /範囲外/],
+    [fixture({ notes: [{ ...base.notes[0], keySoundId: 'missing' }] }), /キー音がありません/],
+    [fixture({ notes: [{ ...base.notes[0], sliceLengthSamples: 401 }] }), /キー音の長さ/],
+  ]) assert.throws(() => parseSong(input), reason);
+});
+
+test('local folder and flat picker validate references and exact WAV shape', async () => {
+  const json = new File([JSON.stringify(fixture())], 'song.json');
+  const bed = new File([wav(1600)], 'background.wav');
+  const key = new File([wav(400)], 'key.wav');
+  assert.equal((await importSong([json, bed, key])).audio.get('notes/key.wav')[0][5], 0.125);
+  Object.defineProperties(json, { webkitRelativePath: { value: 'Demo/song.json' } });
+  Object.defineProperties(bed, { webkitRelativePath: { value: 'Demo/background.wav' } });
+  Object.defineProperties(key, { webkitRelativePath: { value: 'Demo/notes/key.wav' } });
+  assert.equal((await importSong([json, bed, key])).notes.length, 1);
+  await assert.rejects(importSong([json, bed]), /必要なWAV/);
+  assert.throws(() => pcm16(wav(400), 44100, 1, 400), /一致/);
+  assert.throws(() => pcm16(wav(400).slice(0, 100), 8000, 1, 400), /切れています/);
+});
+
+test('manual timing, chords, same-lane layers, miss and scratch mapping', () => {
+  const base = fixture();
+  const second = { ...base.notes[0], id: 2 };
+  const third = { ...base.notes[0], id: 3, lane: 3 };
+  const fourth = { ...base.notes[0], id: 4, lane: 6, judgeSample: 1200 };
+  const game = new Game(parseSong(fixture({ notes: [...base.notes, second, third, fourth] })));
+  assert.deepEqual(game.hit(0, 768).notes.map(note => note.id), [1, 2]);
+  assert.equal(game.hit(2, 808).grade, 'PERFECT');
+  assert.equal(game.hit(0, 808), null);
+  assert.equal(game.score, 3000);
+  assert.equal(game.combo, 3);
+  assert.equal(game.advance(1600, 'manual', true)[0].id, 4);
+  assert.equal(game.counts.MISS, 1);
+  assert.equal(laneForKey('Space'), 5);
+  assert.equal(laneForKey('KeyQ', ['KeyQ']), 0);
+  assert.ok(scratchDistance({ x: 0, y: 0 }, { x: 1, y: 25 }));
+  assert.ok(!scratchDistance({ x: 0, y: 0 }, { x: 19, y: 1 }));
+});
+
+test('timestamp and scheduling diagnostics distinguish event delivery from chart-time error', () => {
+  assert.deepEqual(estimateInput(1000, 988, 808, 8000), { frame: 712, handlerDelayMs: 12 });
+  assert.deepEqual(estimateInput(1000, 1770000000000, 808, 8000), { frame: 808, handlerDelayMs: null });
+  assert.deepEqual(segment({ frame: 8, start: 5, length: 10 }, 10, 16), { frame: 10, start: 7, length: 6 });
+});
+
+function fakeContext() {
+  return {
+    currentTime: 1, sampleRate: 8000, state: 'running', destination: {}, scheduled: [], stops: 0,
+    createGain: () => ({ gain: {}, connect() {}, disconnect() {} }),
+    createBufferSource() {
+      return { connect() {}, disconnect() {}, start: (...args) => this.scheduled.push(args), stop: () => this.stops++ };
+    },
+    addEventListener(_, fn) { this.changed = fn; }, removeEventListener() {},
+    async resume() { this.state = 'running'; },
+  };
+}
+
+test('auto schedules sample-accurately, pause/interruption reschedule tails, retry starts at zero', async () => {
+  const context = fakeContext();
+  const song = parseSong(fixture());
+  const engine = new AudioTransport(context, song, () => {}, new Map());
+  await engine.play('auto');
+  const anchor = engine.anchor;
+  assert.equal(context.scheduled[1][0], anchor + 812 / 8000);
+  assert.deepEqual(context.scheduled[1].slice(1), [30 / 8000, 120 / 8000]);
+  context.currentTime = anchor + 850 / 8000;
+  context.state = 'suspended';
+  context.changed();
+  assert.equal(engine.state, 'interrupted');
+  assert.equal(engine.frame, 850);
+  await engine.play('auto');
+  assert.deepEqual(context.scheduled.at(-1), [engine.anchor, 68 / 8000, 82 / 8000]);
+  engine.reset();
+  assert.equal(engine.frame, 0);
+  assert.equal(context.stops, 4);
+});
+
+test('manual input uses the live clock and unsounded notes are absent from the schedule', async () => {
+  const context = fakeContext();
+  const song = parseSong(fixture());
+  const engine = new AudioTransport(context, song, () => {}, new Map());
+  await engine.play('manual');
+  assert.equal(context.scheduled.length, 1);
+  context.currentTime = engine.anchor + 800 / 8000;
+  const [sound] = engine.hit(song.notes);
+  assert.ok(sound.scheduledFrame >= 824 && sound.scheduledFrame <= 825);
+  assert.ok(sound.schedulingLeadMs >= 2.99);
+  context.currentTime = engine.anchor + 870 / 8000;
+  engine.pause();
+  await engine.play('manual');
+  assert.equal(context.scheduled.length, 4);
+  assert.equal(context.scheduled.at(-1)[0], engine.anchor);
+});

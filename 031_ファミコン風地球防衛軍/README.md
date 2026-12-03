@@ -1,5 +1,17 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-D — CLASS WIRE SYSTEM
+
+`?debug=1` → TEST LAB → ステージ → CLASS WIRE LAB。COMMON、CLASS SPECIFIC、CUSTOMを選び、3方式×3兵科を比較できます。コース11〜14と兵科別設定表を追加しました。[操作・設定](docs/CLASS_WIRE_SYSTEM.md)／[検証記録](reports/class-wire-system/README.md)
+
+## 1.3.0-C — WIRE TECHNIQUE
+
+`?debug=1` → TEST LAB → ステージ → WIRE TECHNIQUE LAB。足場の乗り越え、壁登り、再射出、振り子解除、伸縮射撃、落下復帰をコース06〜10で試せます。HYBRIDが初期選択です。[操作と設定](docs/WIRE_TECHNIQUE.md)／[自動検証結果](reports/wire-technique/README.md)
+
+## 1.3.0-B — WIRE PHYSICS LAB
+
+LAB専用でCLASSIC／PHYSICS／HYBRID（初期）とA-BASELINEを比較できます。ステージタブの方式・5コース選択、パラメータ調整、条件付き比較表・結果JSONを追加。[仕様](docs/WIRE_PHYSICS_MODES.md)／[検証・未確認事項](reports/wire-physics-lab/README.md)。通常キャンペーン・C5公開候補は維持。天井渡り・谷越え18ケースを実更新で完走、実機操作感は未評価です。
+
 ## 1.3.0-A — WIRE ACTION LAB（開発試作）
 
 `?debug=1` → TEST LAB → ステージ → WIRE ACTION LAB。通常／debug=2には適用しません。3地上兵科で上／斜め上射出、上下伸縮、左右振り子、JUMP解除。タッチは既存左右領域をスライド8方向へ置換します。[操作・調整・未確認事項](docs/WIRE_ACTION_LAB.md)。C5公開候補は上書きせず維持。以下は完成候補C5の履歴です。

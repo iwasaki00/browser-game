@@ -1,5 +1,9 @@
 # RHYTHM AUDIO LAB v0.1.1
 
+Windows Formsで編集した曲の演奏、ZIP読み込み、機器別のタイミング調整、演奏品質のテイク比較は [Webプレイツール v0.6.0](player/README.md) と [Windows編集ツール](editor/README.md) を参照してください。
+
+[v0.6.0の負荷試験とスクリーンショット](reports/v0.6.0/README.md)
+
 Windows Forms版の音源・譜面編集ツールは [editor/README.md](editor/README.md) を参照してください。このページはブラウザ検証版の説明です。
 
 5鍵＋スクラッチ型リズムゲームの Phase 0 として、原曲から演奏対象音を取り除き、ノート入力で戻したときの聴感を調べるツールです。原曲と分離済み音源はブラウザ内で処理します。

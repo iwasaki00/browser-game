@@ -66,7 +66,7 @@ export function runtime(seed=null,{recordDraw=true,debug=false,search=debug?'?de
   return {run,json,storage,writes,timers,drawCalls,get,rafCount:()=>rafCount,
     click(action,mission,playerClass,slot,extra={}){const target={dataset:{action,mission,playerClass,slot,...extra},closest(){return this}};for(const fn of listeners.get("click")||[])fn({target})},
     density(value){for(const fn of listeners.get("change")||[])fn({target:{id:"densitySelect",value}})},
-    change(id,value,checked){for(const fn of listeners.get("change")||[])fn({target:{id,value,checked}})},
+    change(id,value,checked,dataset){for(const fn of listeners.get("change")||[])fn({target:{id,value,checked,dataset}})},
     input(id,value){get(id).value=value;for(const fn of get(id).listeners.input||[])fn({target:get(id)});for(const fn of listeners.get('input')||[])fn({target:get(id)})},
     key(event,key){for(const fn of listeners.get(`window:${event}`)||[])fn({key,preventDefault(){}})},
     pointer(id,event,values={}){for(const fn of get(id).listeners[event]||[])fn({preventDefault(){},pointerId:Math.max(0,touchButtons.findIndex(b=>b.id===id))+2,clientX:160,clientY:90,buttons:1,...values})},

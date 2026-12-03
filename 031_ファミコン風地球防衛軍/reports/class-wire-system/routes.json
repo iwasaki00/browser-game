@@ -1,0 +1,347 @@
+{
+  "version": "1.3.0-D",
+  "results": [
+    {
+      "course": "02",
+      "mode": "CLASSIC",
+      "classId": "RANGER",
+      "status": "PASS",
+      "seconds": 8.908333333333415,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 37,
+      "aerialConnections": 36,
+      "releases": 37,
+      "final": {
+        "x": 2135.4532961153454,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "CLASSIC",
+      "classId": "SCOUT",
+      "status": "PASS",
+      "seconds": 8.908333333333415,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 37,
+      "aerialConnections": 36,
+      "releases": 37,
+      "final": {
+        "x": 2135.4532961153454,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "CLASSIC",
+      "classId": "GUARDIAN",
+      "status": "PASS",
+      "seconds": 8.908333333333415,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 37,
+      "aerialConnections": 36,
+      "releases": 37,
+      "final": {
+        "x": 2135.4532961153454,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "PHYSICS",
+      "classId": "RANGER",
+      "status": "PASS",
+      "seconds": 12.172222222222343,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 39,
+      "aerialConnections": 38,
+      "releases": 39,
+      "final": {
+        "x": 2109.974538299622,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "PHYSICS",
+      "classId": "SCOUT",
+      "status": "PASS",
+      "seconds": 12.172222222222343,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 39,
+      "aerialConnections": 38,
+      "releases": 39,
+      "final": {
+        "x": 2109.974538299622,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "PHYSICS",
+      "classId": "GUARDIAN",
+      "status": "PASS",
+      "seconds": 12.172222222222343,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 39,
+      "aerialConnections": 38,
+      "releases": 39,
+      "final": {
+        "x": 2109.974538299622,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "HYBRID",
+      "classId": "RANGER",
+      "status": "PASS",
+      "seconds": 10.540277777777874,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 38,
+      "aerialConnections": 37,
+      "releases": 38,
+      "final": {
+        "x": 2188.9779997428936,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "HYBRID",
+      "classId": "SCOUT",
+      "status": "PASS",
+      "seconds": 10.540277777777874,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 38,
+      "aerialConnections": 37,
+      "releases": 38,
+      "final": {
+        "x": 2189.214110854005,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "02",
+      "mode": "HYBRID",
+      "classId": "GUARDIAN",
+      "status": "PASS",
+      "seconds": 10.540277777777874,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 38,
+      "aerialConnections": 37,
+      "releases": 38,
+      "final": {
+        "x": 2188.8946664095606,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "CLASSIC",
+      "classId": "RANGER",
+      "status": "PASS",
+      "seconds": 8.908333333333415,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 37,
+      "aerialConnections": 36,
+      "releases": 37,
+      "final": {
+        "x": 2135.4532961153454,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "CLASSIC",
+      "classId": "SCOUT",
+      "status": "PASS",
+      "seconds": 8.908333333333415,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 37,
+      "aerialConnections": 36,
+      "releases": 37,
+      "final": {
+        "x": 2135.4532961153454,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "CLASSIC",
+      "classId": "GUARDIAN",
+      "status": "PASS",
+      "seconds": 8.908333333333415,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 37,
+      "aerialConnections": 36,
+      "releases": 37,
+      "final": {
+        "x": 2135.4532961153454,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "PHYSICS",
+      "classId": "RANGER",
+      "status": "PASS",
+      "seconds": 12.172222222222343,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 39,
+      "aerialConnections": 38,
+      "releases": 39,
+      "final": {
+        "x": 2109.974538299622,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "PHYSICS",
+      "classId": "SCOUT",
+      "status": "PASS",
+      "seconds": 12.172222222222343,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 39,
+      "aerialConnections": 38,
+      "releases": 39,
+      "final": {
+        "x": 2109.974538299622,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "PHYSICS",
+      "classId": "GUARDIAN",
+      "status": "PASS",
+      "seconds": 12.172222222222343,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 39,
+      "aerialConnections": 38,
+      "releases": 39,
+      "final": {
+        "x": 2109.974538299622,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "HYBRID",
+      "classId": "RANGER",
+      "status": "PASS",
+      "seconds": 10.540277777777874,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 38,
+      "aerialConnections": 37,
+      "releases": 38,
+      "final": {
+        "x": 2188.9779997428936,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "HYBRID",
+      "classId": "SCOUT",
+      "status": "PASS",
+      "seconds": 10.540277777777874,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 38,
+      "aerialConnections": 37,
+      "releases": 38,
+      "final": {
+        "x": 2189.214110854005,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    },
+    {
+      "course": "03",
+      "mode": "HYBRID",
+      "classId": "GUARDIAN",
+      "status": "PASS",
+      "seconds": 10.540277777777874,
+      "landings": 1,
+      "fall": false,
+      "penetrations": 0,
+      "numericFaults": 0,
+      "connections": 38,
+      "aerialConnections": 37,
+      "releases": 38,
+      "final": {
+        "x": 2188.8946664095606,
+        "y": 96
+      },
+      "inputPolicy": "Up vertically for first 0.5s; then right/up to reel to <25px. Jump/release at +5px (HYBRID) or +7px from anchor; release up for >=.02s then retry. No position/anchor/state writes after initialization."
+    }
+  ]
+}

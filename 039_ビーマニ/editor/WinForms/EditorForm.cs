@@ -13,6 +13,7 @@ internal sealed partial class EditorForm : Form
     private bool busy, refreshingList, selectingNote, settingsDirty;
     private int nextNoteId = 1;
     private ChartNote? selectedNote;
+    private readonly Button exportPlayer = ButtonFor("Webプレイ用に書き出し");
 
     private sealed record AppliedSettings(bool UseFullMix, TrackLevels Levels);
 
@@ -52,6 +53,9 @@ internal sealed partial class EditorForm : Form
             SetStatus("選択範囲の比較が完了しました。測定はPCMサンプルに基づきます。");
         });
         export.Click += async (_, _) => await ChooseExportAsync();
+        exportPlayer.Click += async (_, _) => await ChooseExportAsync(true);
+        webReplay.Click += async (_, _) => await OpenWebReplayAsync();
+        qualityLab.Click += async (_, _) => await OpenQualityLabAsync();
         previewOriginal.Click += (_, _) => Play(PreviewMode.Original);
         previewBed.Click += (_, _) => Play(PreviewMode.Background);
         previewAuto.Click += (_, _) => Play(PreviewMode.Auto);
@@ -367,24 +371,24 @@ internal sealed partial class EditorForm : Form
         metrics.Text += $"\n別音源の重なり（曲全体）{mix.CrossStemOverlapFrames:N0}フレーム\n同一PCMの統合 {mix.IdenticalStemsMerged}音源";
     }
 
-    private async Task ChooseExportAsync()
+    private async Task ChooseExportAsync(bool forPlayer = false)
     {
         using var picker = new FolderBrowserDialog { Description = "出力サブフォルダを作成する場所を選択", UseDescriptionForTitle = true };
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         await WorkAsync("WAVと譜面データを書き出しています。", async () =>
         {
-            var package = await ExportAsync(picker.SelectedPath);
+            var package = await ExportAsync(picker.SelectedPath, forPlayer);
             lastExport = package;
             lastPcm16 = package.Verification;
             SetStatus($"出力先　{package.Path}\n共通ゲイン {package.Gain:P1} ／ ノート {package.Notes} 件 ／ 曲外で省略 {package.OmittedNotes} 件");
         });
     }
 
-    private Task<ExportResult> ExportAsync(string path)
+    private Task<ExportResult> ExportAsync(string path, bool forPlayer = false)
     {
         var title = song.Text.Trim();
         var tempo = bpm.Value;
-        return Task.Run(() => ChartExport.Write(path, title.Length == 0 ? "無題" : title, tempo, mix!, stems.Select(stem => stem.Spec).ToArray()));
+        return Task.Run(() => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo, mix!, stems.Select(stem => stem.Spec).ToArray(), forPlayer));
     }
 
     private void Play(PreviewMode mode)
@@ -488,6 +492,7 @@ internal sealed partial class EditorForm : Form
         var reconstruct = ready && !settingsDirty && (applied.UseFullMix || stems.Length > 0 || notes.Any(note => note.SourceId == StemLibrary.OriginalId));
         previewOriginal.Enabled = previewMonitor.Enabled = ready;
         previewBed.Enabled = previewAuto.Enabled = previewManual.Enabled = compare.Enabled = export.Enabled = reconstruct;
+        exportPlayer.Enabled = reconstruct;
         add.Enabled = reconstruct && notes.Length < Reconstructor.MaxNotes && wave.Selection.Length > 0;
         update.Enabled = reconstruct && selectedNote is not null;
         delete.Enabled = ready && selectedNote is not null;

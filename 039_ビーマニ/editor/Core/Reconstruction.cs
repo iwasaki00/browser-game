@@ -7,7 +7,7 @@ public sealed record ChartNote(int Id, int Lane, int Start, int Length, int Fade
     public FrameRange Cut => new(CutStart ?? Start, (CutStart ?? Start) + Length);
 }
 
-public sealed record NoteClip(ChartNote Note, AudioTrack Audio, string? ResolvedSourceId = null)
+public sealed record NoteClip(ChartNote Note, AudioTrack Audio, string? ResolvedSourceId = null, bool HasAssignedAudio = true)
 {
     public FrameRange At(int start) => new(start, start + Audio.Frames);
     public FrameRange Playback => At(Note.PlaybackStart);
@@ -44,7 +44,7 @@ public sealed record Reconstruction(AudioTrack Original, AudioTrack Background, 
 
 public static class Reconstructor
 {
-    public const int MaxNotes = 300;
+    public const int MaxNotes = 2000;
 
     public static Reconstruction Build(AudioTrack original, AlignedTarget? target, IReadOnlyList<ChartNote> notes, TrackLevels levels)
         => BuildParts(original, notes, levels, _ => new("legacy", target, 1));
@@ -79,7 +79,7 @@ public static class Reconstructor
         Func<ChartNote, MixPart> resolve)
     {
         if (notes.Count > MaxNotes || notes.Sum(note => (long)note.Length) > original.Rate * 90L)
-            throw new ArgumentException("ノートは300件、切り抜き長の合計は90秒以下にしてください。");
+            throw new ArgumentException($"ノートは{MaxNotes}件、切り抜き長の合計は90秒以下にしてください。");
         if (notes.Select(note => note.Id).Distinct().Count() != notes.Count)
             throw new ArgumentException("ノートIDが重複しています。");
         var rate = original.Rate;
@@ -153,7 +153,8 @@ public static class Reconstructor
                         if (i == 0 || i == note.Length - 1) edge = Math.Max(edge, Math.Abs(value));
                     }
                 }
-                clips.Add(new(note, new($"note-{note.Id:D4}", rate, channels, samples), source.Id == "legacy" ? null : source.Id));
+                clips.Add(new(note, new($"note-{note.Id:D4}", rate, channels, samples), source.Id == "legacy" ? null : source.Id,
+                    source.Target is { } assigned && assigned.Coverage.Intersect(note.Cut).Length > 0));
             }
         }
 

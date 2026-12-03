@@ -1,0 +1,788 @@
+{
+  "version": "1.3.0-B",
+  "results": [
+    {
+      "course": "02",
+      "mode": "CLASSIC",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8666666666666654,
+        "x": 373.2185088143688,
+        "y": 180.04354394214192
+      },
+      "connections": 292,
+      "releases": 292,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.011250854746315042,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "CLASSIC",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8666666666666654,
+        "x": 352.9919481160231,
+        "y": 180.7861787446821
+      },
+      "connections": 296,
+      "releases": 296,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.0110226870540302,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "CLASSIC",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9708333333333317,
+        "x": 442.96549791204376,
+        "y": 180.1280534598079
+      },
+      "connections": 290,
+      "releases": 290,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.05170476154842163,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "PHYSICS",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.859722222222221,
+        "x": 324.7450937007524,
+        "y": 181.56327200433688
+      },
+      "connections": 292,
+      "releases": 292,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "PHYSICS",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.7069444444444437,
+        "x": 232.1775329032191,
+        "y": 181.73111875641854
+      },
+      "connections": 295,
+      "releases": 295,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.013482733343749942,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "PHYSICS",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9638888888888872,
+        "x": 376.7704785431029,
+        "y": 180.3624621720829
+      },
+      "connections": 289,
+      "releases": 289,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "HYBRID",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8319444444444433,
+        "x": 346.0907914569334,
+        "y": 180.9205298375263
+      },
+      "connections": 292,
+      "releases": 292,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "HYBRID",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.762499999999999,
+        "x": 269.8931124721927,
+        "y": 181.8925793795252
+      },
+      "connections": 296,
+      "releases": 296,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.051653556360292896,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "02",
+      "mode": "HYBRID",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9013888888888875,
+        "x": 393.00809444471264,
+        "y": 180.07614005132933
+      },
+      "connections": 289,
+      "releases": 289,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "CLASSIC",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8666666666666654,
+        "x": 373.2185088143688,
+        "y": 180.04354394214192
+      },
+      "connections": 298,
+      "releases": 298,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.011250854746315042,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "CLASSIC",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8666666666666654,
+        "x": 352.9919481160231,
+        "y": 180.7861787446821
+      },
+      "connections": 299,
+      "releases": 299,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.0110226870540302,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "CLASSIC",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9708333333333317,
+        "x": 442.96549791204376,
+        "y": 180.1280534598079
+      },
+      "connections": 298,
+      "releases": 298,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 1.4210854715202004e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "PHYSICS",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.859722222222221,
+        "x": 324.7450937007524,
+        "y": 181.56327200433688
+      },
+      "connections": 298,
+      "releases": 298,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "PHYSICS",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.7069444444444437,
+        "x": 232.1775329032191,
+        "y": 181.73111875641854
+      },
+      "connections": 299,
+      "releases": 299,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.013482733343749942,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "PHYSICS",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9638888888888872,
+        "x": 376.7704785431029,
+        "y": 180.3624621720829
+      },
+      "connections": 298,
+      "releases": 298,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "HYBRID",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8319444444444433,
+        "x": 346.0907914569334,
+        "y": 180.9205298375263
+      },
+      "connections": 298,
+      "releases": 298,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "HYBRID",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.762499999999999,
+        "x": 269.8931124721927,
+        "y": 181.8925793795252
+      },
+      "connections": 299,
+      "releases": 299,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.012098144897002783,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "03",
+      "mode": "HYBRID",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9013888888888875,
+        "x": 393.00809444471264,
+        "y": 180.07614005132933
+      },
+      "connections": 298,
+      "releases": 298,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 643,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "CLASSIC",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8666666666666654,
+        "x": 373.2185088143688,
+        "y": 180.04354394214192
+      },
+      "connections": 292,
+      "releases": 292,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.011250854746315042,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "CLASSIC",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8666666666666654,
+        "x": 352.9919481160231,
+        "y": 180.7861787446821
+      },
+      "connections": 296,
+      "releases": 296,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.0110226870540302,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "CLASSIC",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9708333333333317,
+        "x": 442.61748387393175,
+        "y": 180.1280534598079
+      },
+      "connections": 290,
+      "releases": 290,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.048219117618558016,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "PHYSICS",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.859722222222221,
+        "x": 324.7450937007524,
+        "y": 181.56327200433688
+      },
+      "connections": 293,
+      "releases": 293,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "PHYSICS",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.7069444444444437,
+        "x": 232.1775329032191,
+        "y": 181.73111875641854
+      },
+      "connections": 295,
+      "releases": 295,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.013482733343749942,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "PHYSICS",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9638888888888872,
+        "x": 376.7704785431029,
+        "y": 180.3624621720829
+      },
+      "connections": 289,
+      "releases": 289,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "HYBRID",
+      "classId": "RANGER",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.8319444444444433,
+        "x": 346.0907914569334,
+        "y": 180.9205298375263
+      },
+      "connections": 293,
+      "releases": 293,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 3.197442310920451e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "HYBRID",
+      "classId": "SCOUT",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.762499999999999,
+        "x": 269.8931124721927,
+        "y": 181.8925793795252
+      },
+      "connections": 296,
+      "releases": 296,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 0.012098144897002783,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    },
+    {
+      "course": "05",
+      "mode": "HYBRID",
+      "classId": "GUARDIAN",
+      "seconds": 600,
+      "cleared": false,
+      "status": "NOT_CLEARED",
+      "classification": "UNRESOLVED: controller/course/physics not distinguished",
+      "firstFall": {
+        "seconds": 1.9013888888888875,
+        "x": 393.00809444471264,
+        "y": 180.07614005132933
+      },
+      "connections": 289,
+      "releases": 289,
+      "shots": 300,
+      "maxSpeed": 320.00000000000006,
+      "maxError": 2.842170943040401e-14,
+      "penetrationSamples": 0,
+      "finite": true,
+      "numericFaults": 0,
+      "resets": 0,
+      "final": {
+        "x": 1793,
+        "y": 188,
+        "state": "RELEASED"
+      },
+      "note": "No renderer, weapons or real browser. Simulated fallback ground is below the playable fall threshold; remaining there is not a clear. Completion does not imply five aerial reconnects."
+    }
+  ]
+}

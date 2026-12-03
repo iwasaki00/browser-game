@@ -1,12 +1,15 @@
 {
   "name": "rhythm-audio-lab",
-  "version": "0.1.1",
+  "version": "0.6.0",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
     "start": "node tools/serve.js",
+    "start:player": "node tools/serve.js --player",
     "test": "node --test tests/*.test.js",
-    "test:browser": "node tests/browser-check.js"
+    "test:browser": "node tests/browser-check.js",
+    "test:player:browser": "node tests/browser-check.js --player",
+    "test:quality:browser": "node tests/browser-check.js --quality"
   }
 }

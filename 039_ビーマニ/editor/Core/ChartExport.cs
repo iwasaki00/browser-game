@@ -4,8 +4,9 @@ namespace RhythmAudioLab;
 
 public static class ChartExport
 {
-    public static ExportResult Write(string parentDirectory, string title, decimal bpm, Reconstruction mix, IReadOnlyList<StemSpec>? stems = null)
+    public static ExportResult Write(string parentDirectory, string title, decimal bpm, Reconstruction mix, IReadOnlyList<StemSpec>? stems = null, bool forPlayer = false)
     {
+        if (forPlayer) PlayerPackage.CheckMix(title, bpm, mix);
         var folderName = $"rhythm-lab-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid().ToString("N")[..6]}";
         var final = Path.Combine(parentDirectory, folderName);
         var pending = final + ".writing";
@@ -50,7 +51,7 @@ public static class ChartExport
             }
             var chart = new
             {
-                schema = "rhythm-audio-lab-preview", schemaVersion = 1, editorVersion = "0.3.0", title, bpm,
+                schema = "rhythm-audio-lab-preview", schemaVersion = 1, editorVersion = "0.6.0", title, bpm,
                 timeline = new { sampleRate = mix.Original.Rate, originSample = 0, originMs = 0, durationSamples = extent.End },
                 channels = mix.Original.Channels, encoding = "pcm16", exportGain = scale,
                 audio = new { original = "original.wav", background = "background.wav", auto = "auto.wav" },
@@ -59,6 +60,7 @@ public static class ChartExport
             };
             File.WriteAllText(Path.Combine(pending, "chart.json"), JsonSerializer.Serialize(chart, new JsonSerializerOptions { WriteIndented = true }) + "\n");
             var verification = Verify(pending, mix, writtenClips);
+            if (forPlayer) PlayerPackage.WriteAndVerify(pending, title, bpm, mix);
             Directory.Move(pending, final);
             return new(final, scale, chartNotes.Count, omitted, verification);
         }
