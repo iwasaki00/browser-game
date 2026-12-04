@@ -1,6 +1,6 @@
-# CAMPAIGN INTEGRATION QA / 1.3.0-E1
+# CAMPAIGN INTEGRATION QA / 1.3.0-E2
 
-実行日時：2026-12-03T19:02:49.134Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-03T19:05:31.136Z。Node v25.9.0 / win32。対象HEAD：0faf809075dda4016477cf2c2b7d0d79157b9569＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
+実行日時：2026-12-03T19:18:31.161Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-03T19:21:11.547Z。Node v25.9.0 / win32。対象HEAD：ba5abd6a01a23af6baaa3b3cff2d8f337521edd2＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
 
 ## 集計
 
@@ -17,7 +17,7 @@
 | M01 | PASS 80.68秒 | 実射撃→正式リザルト→保存→reload |
 | M02 | PASS 81.48秒 | 実射撃→正式リザルト→保存→reload |
 | M03 | PASS 98.42秒 | 実射撃→正式リザルト→保存→reload |
-| M04 | PASS 155.02秒 | 実射撃→正式リザルト→保存→reload |
+| M04 | PASS 154.48秒 | 実射撃→正式リザルト→保存→reload |
 | M05 | PASS 277.78秒 | 実射撃→正式リザルト→保存→reload |
 | M06 | PASS 168.82秒 | 実射撃→正式リザルト→保存→reload |
 | M07 | PASS 172.87秒 | 実射撃→正式リザルト→保存→reload |

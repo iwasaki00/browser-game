@@ -1,5 +1,9 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-E2 — COAST & SKY WIRE ACTION
+
+M03・M04の全10エリアで、RANGER／SCOUT／GUARDIANが固定構造物にワイヤーを接続できます。M03では岸壁の隙間を振り子で越え、M04では輸送区間の固定梁へ空中でかけ直せます。TEST LABの「ステージ」で対象エリアを選び、本編ワイヤーを有効にして開始すると個別に試せます。[接続地形と操作](docs/WIRE_CAMPAIGN_M03_M04.md)／[検証記録](reports/wire-campaign-e2/README.md)
+
 ## 1.3.0-E1 — WIRE CAMPAIGN INTEGRATION
 
 M01・M02のRANGER／SCOUT／GUARDIANは最初からワイヤーを使用できます。↑／斜め上で射出、接続中の↑／↓で巻き取り／繰り出し、JUMPで解除します。FIREは従来の照準を使います。[対象地形と操作](docs/WIRE_CAMPAIGN_M01_M02.md)／[検証記録](reports/wire-campaign-e1/README.md)

@@ -301,7 +301,9 @@ internal sealed partial class EditorForm
                 ("拍", editor.workflow.Reached(WorkflowStep.Grid)), ("候補", editor.assist.Candidates.Length > 0),
                 ("採用", editor.notes.Length > 0), ("比較", editor.workflow.Reached(WorkflowStep.Compared)), ("Web出力", editor.workflow.Reached(WorkflowStep.Exported))
             };
-            stage.Text = string.Join("    ", steps.Select((step, i) => $"{(step.Done ? "✓" : "○")} {i + 1} {step.Label}"));
+            var missing = Array.FindIndex(steps, step => !step.Done);
+            stage.Text = string.Join("    ", steps.Select((step, i) => $"{(step.Done ? "✓" : "○")} {i + 1} {step.Label}"))
+                + (missing < 0 ? "    ｜ 完了" : $"    ｜ 次は {missing + 1} {steps[missing].Label}");
             songLabel.Text = ready ? $"{editor.original!.Name}\n{editor.original.Format}" : "原曲が未選択です。";
         }
 
@@ -317,7 +319,7 @@ internal sealed partial class EditorForm
             {
                 var spec = item.Spec;
                 if (!levelCache.TryGetValue(item.Raw, out var level)) levelCache[item.Raw] = level = SignalStats.Of(item.Raw, item.Raw.Extent);
-                var index = grid.Rows.Add(staged.Length != 0 ? !uncheckedIds.Contains(spec.Id) : null, spec.Name,
+                var index = grid.Rows.Add(staged.Length != 0 && !uncheckedIds.Contains(spec.Id), spec.Name,
                     $"{(string.IsNullOrEmpty(spec.Category) ? "要確認" : spec.Category)} / {spec.Group}", spec.Origin?.Format ?? "WAV",
                     $"{item.Raw.Frames / (double)item.Raw.Rate:F2}s", $"{item.Raw.Rate} / {item.Raw.Channels}ch",
                     $"{level.Rms:F3} / {level.Peak:F3}", spec.Method, $"{spec.OffsetMs:+0.000;-0.000;0.000}",
@@ -452,26 +454,109 @@ internal sealed partial class EditorForm
         private Task GoAssist(bool gridTab)
         {
             var selected = Selected?.Spec.Id;
-            var usable = editor.stems.FirstOrDefault(item => item.Spec.Id == selected && item.Spec.Active && item.Spec.IncludeInBackground)
-                ?? editor.stems.FirstOrDefault(item => item.Spec.Active && item.Spec.IncludeInBackground);
+            if (selected is not null && staged.Any(item => item.Spec.Id == selected))
+                return Call(() => throw new InvalidOperationException("選択した分離WAVを登録してから進んでください。"));
+            var chosen = editor.stems.FirstOrDefault(item => item.Spec.Id == selected);
+            if (chosen is not null && (!chosen.Spec.Active || !chosen.Spec.IncludeInBackground))
+                return Call(() => throw new InvalidOperationException("選択音源を解析するには、メイン画面で採用し、背景生成の対象にしてください。"));
+            var usable = chosen ?? editor.stems.FirstOrDefault(item => item.Spec.Active && item.Spec.IncludeInBackground);
             if (editor.original is null || usable is null)
                 return Call(() => throw new InvalidOperationException("原曲を読み込み、背景生成に使う分離音源を登録してください。"));
-            return Leave(() => { editor.ShowAssistDialog(stemId: usable.Spec.Id, showGrid: gridTab); return Task.CompletedTask; });
+            return CloseAndContinue(() => { editor.ShowAssistDialog(stemId: usable.Spec.Id, showGrid: gridTab); return Task.CompletedTask; });
         }
 
         private Task GoMainCompare() => editor.original is null || editor.notes.Length == 0 || editor.settingsDirty
             ? Call(() => throw new InvalidOperationException("原曲とノートを用意し、メイン画面の処理設定を反映してください。"))
-            : Leave(editor.OpenComparisonAsync);
+            : CloseAndContinue(editor.OpenComparisonAsync);
         private Task GoExport() => editor.original is null || editor.notes.Length == 0 || editor.settingsDirty
             ? Call(() => throw new InvalidOperationException("書き出すノートを採用し、メイン画面で処理設定を反映してください。"))
-            : Leave(() => editor.ChooseExportAsync(true));
+            : CloseAndContinue(() => editor.ChooseExportAsync(true));
 
-        private Task Leave(Func<Task> next)
+        private Task CloseAndContinue(Func<Task> next)
         {
             PersistDetails();
             Next = next;
             Close();
             return Task.CompletedTask;
         }
+
+        internal async Task<string> ExerciseAsync(string directory)
+        {
+            method.Text = "自作4パート";
+            model.Text = "合成による検証素材";
+            softwareTerms.Text = "合成試験用ツール";
+            modelTerms.Text = "外部モデルなし";
+            expected.SelectedIndex = 1;
+            await LoadOriginal(Path.Combine(directory, "fixture-original.wav"));
+            await Stage(FindWavs(Path.Combine(directory, "results")));
+            var drums = staged.Single(item => item.Spec.Category == "ドラム");
+            RefreshRows(drums.Spec.Id);
+            await UpdateReview();
+            if (review!.IncludedIds.Length != 4 || review.SumStats.RmsDifference > 0.001) throw new InvalidOperationException("分離結果の合計が不正です。");
+            using (var audio = new AudioOutput())
+            {
+                var raw = editor.original!;
+                Audition[] choices = [new("原曲", raw), new("合計", review.Sum), new("差分", review.Residual)];
+                var stream = new ComparePlayback(choices, raw.Extent, 0, 0, false, false, .75f);
+                audio.StartComparison(stream);
+                await Task.Delay(170);
+                if (audio.Frame is not > 0) throw new InvalidOperationException("同期比較の音声が開始しませんでした。");
+                stream.Switch(1);
+                stream.Switch(2);
+                audio.Stop();
+            }
+            CaptureControl(this, Path.Combine(directory, "stem-workflow.png"));
+            await Register();
+            if (editor.stems.Length != 4 || editor.stems.Any(item => item.Spec.Origin?.Separation.Method != "自作4パート")
+                || editor.workflow.Conversions.Length != 4 || !editor.workflow.Reached(WorkflowStep.Registered))
+                throw new InvalidOperationException("登録した音源の設定・履歴を確認できませんでした。");
+            return drums.Spec.Id;
+        }
+    }
+
+    internal async Task RunStemWorkflowSmokeAsync(string directory)
+    {
+        string? selected = null;
+        Exception? failure = null;
+        using (var dialog = new StemWorkflowDialog(this))
+        {
+            dialog.Shown += async (_, _) =>
+            {
+                try { selected = await dialog.ExerciseAsync(directory); }
+                catch (Exception error) { failure = error; }
+                finally { dialog.Close(); }
+            };
+            dialog.ShowDialog(this);
+        }
+        if (failure is not null) throw new InvalidOperationException("分離画面の試験が失敗しました。", failure);
+        wave.Select(original!.Extent);
+        using (var dialog = new ChartAssistDialog(this, sourceId: selected))
+        {
+            dialog.Shown += async (_, _) =>
+            {
+                try { await dialog.ExerciseAsync(directory); }
+                catch (Exception error) { failure = error; }
+                finally { dialog.Close(); }
+            };
+            dialog.ShowDialog(this);
+        }
+        if (failure is not null || notes.Length == 0 || notes.Any(note => note.SourceId != selected))
+            throw new InvalidOperationException("登録したドラムから候補を採用できませんでした。", failure);
+        song.Text = "STEM WORKFLOW 自作デモ";
+        wave.Fit();
+        wave.RevealStem(selected);
+        if (notes.Length > 0) SelectList(notes[0].Id);
+        SetStatus($"分離WAV {stems.Length}件を登録し、ドラムから {notes.Length}ノートを採用しました。");
+        CaptureControl(this, Path.Combine(directory, "registered-editor.png"));
+        var package = await ExportAsync(directory, true);
+        workflow = workflow.Advance(WorkflowStep.Exported);
+        var projectPath = Path.Combine(directory, "workflow-project.json");
+        StudyJson.Save(projectPath, StudyJson.RelativePaths(projectPath, CaptureProject()));
+        var count = notes.Length;
+        await RestoreProjectAsync(projectPath);
+        if (stems.Length != 4 || notes.Length != count || !workflow.Reached(WorkflowStep.Exported) || workflow.Conversions.Length != 4
+            || assist.Runs.Any(run => run.SourceId != selected))
+            throw new InvalidOperationException("分離情報と候補条件を復元できませんでした。");
+        StudyJson.Save(Path.Combine(directory, "workflow-result.json"), new { stems = stems.Length, candidates = assist.Candidates.Length, notes = count, package });
     }
 }

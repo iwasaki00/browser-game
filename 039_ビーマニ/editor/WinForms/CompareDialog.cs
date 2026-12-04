@@ -216,7 +216,7 @@ internal sealed class CompareDialog : Form
 
     private System.Text.Json.JsonElement Evaluation(ListeningRating listening) => System.Text.Json.JsonSerializer.SerializeToElement(new
     {
-        schemaVersion = 2, editorVersion = "0.3.0", recordedAt = DateTimeOffset.Now, project, originalName, sourceName, variantContext,
+        schemaVersion = 2, editorVersion = typeof(EditorForm).Assembly.GetName().Version?.ToString(3), recordedAt = DateTimeOffset.Now, project, originalName, sourceName, variantContext,
         selected = choices[selected].Name, auditioned = used.Select(item => new { item.Name, item.Normalized }).ToArray(), normalizedByRms = normalize.Checked, loop = loop.Checked,
         auditionGains = ComparePlayback.MatchLevels(choices, project.Range, normalize.Checked, project.PreviewGain),
         auditionChoices = choices.Select(choice => choice.Name).ToArray(), previousSettings = previous,

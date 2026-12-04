@@ -1,0 +1,1691 @@
+{
+  "version": "1.3.0-E2",
+  "results": [
+    {
+      "mission": "M03",
+      "classId": "RANGER",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 101.74999999999551,
+      "frames": 6107,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5987.820833333143,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 44,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 900,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": 0
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 36,
+          "attachment": "coast-loading-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            649.8333333333342,
+            114.75
+          ],
+          "anchorFrame": 11,
+          "initialLength": 62.75000000000001,
+          "paidLength": 81.08333333333334,
+          "releaseRequested": true,
+          "exit": [
+            649.8333333333342,
+            110.85763888888872
+          ]
+        },
+        "1": {
+          "frames": 30,
+          "attachment": "M03-1600-120",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1592.6041666666667,
+            116
+          ],
+          "anchorFrame": 5,
+          "initialLength": 24,
+          "paidLength": 44,
+          "releaseRequested": true,
+          "exit": [
+            1597.1458333333323,
+            84.50555555555556
+          ]
+        },
+        "2": {
+          "frames": 35,
+          "attachment": "coast-defense-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            2760.895833333379,
+            114.75
+          ],
+          "anchorFrame": 10,
+          "initialLength": 52.75000000000001,
+          "paidLength": 71.08333333333334,
+          "releaseRequested": true,
+          "exit": [
+            2760.895833333379,
+            110.85763888888889
+          ]
+        },
+        "3": {
+          "frames": 36,
+          "attachment": "coast-quay-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4026.229166666833,
+            115.58333333333333
+          ],
+          "anchorFrame": 11,
+          "initialLength": 69.58333333333333,
+          "paidLength": 87.91666666666664,
+          "releaseRequested": true,
+          "exit": [
+            4026.229166666833,
+            111.69097222222193
+          ]
+        },
+        "4": {
+          "frames": 35,
+          "attachment": "coast-arena-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            5534.274999999898,
+            115.58333333333334
+          ],
+          "anchorFrame": 10,
+          "initialLength": 59.583333333333336,
+          "paidLength": 77.91666666666669,
+          "releaseRequested": true,
+          "exit": [
+            5534.274999999898,
+            111.69097222222211
+          ]
+        }
+      },
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": true,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "RANGER",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 98.41666666666237,
+      "frames": 5905,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5987.249999999794,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 42,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 900,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": -4
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": true,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "RANGER",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 98.41666666666237,
+      "frames": 5905,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5987.249999999794,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 42,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 900,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": -4
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "SCOUT",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 74.54999999999706,
+      "frames": 4473,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5988.876875,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 17,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 919,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": 0
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 34,
+          "attachment": "coast-loading-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            649,
+            114.66666666666667
+          ],
+          "anchorFrame": 9,
+          "initialLength": 62.66666666666667,
+          "paidLength": 90.00000000000001,
+          "releaseRequested": true,
+          "exit": [
+            649,
+            106.7743055555554
+          ]
+        },
+        "1": {
+          "frames": 30,
+          "attachment": "M03-1600-120",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1592,
+            116
+          ],
+          "anchorFrame": 5,
+          "initialLength": 20,
+          "paidLength": 50,
+          "releaseRequested": true,
+          "exit": [
+            1606.4083333333338,
+            83.95555555555555
+          ]
+        },
+        "2": {
+          "frames": 33,
+          "attachment": "coast-defense-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            2760,
+            115.33333333333334
+          ],
+          "anchorFrame": 8,
+          "initialLength": 53.333333333333336,
+          "paidLength": 80.66666666666669,
+          "releaseRequested": true,
+          "exit": [
+            2760,
+            107.44097222222217
+          ]
+        },
+        "3": {
+          "frames": 34,
+          "attachment": "coast-quay-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4025,
+            115.33333333333333
+          ],
+          "anchorFrame": 9,
+          "initialLength": 69.33333333333333,
+          "paidLength": 96.66666666666664,
+          "releaseRequested": true,
+          "exit": [
+            4025,
+            107.44097222222196
+          ]
+        },
+        "4": {
+          "frames": 34,
+          "attachment": "coast-arena-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            5534,
+            113.33333333333334
+          ],
+          "anchorFrame": 9,
+          "initialLength": 57.33333333333334,
+          "paidLength": 84.66666666666669,
+          "releaseRequested": true,
+          "exit": [
+            5534,
+            105.44097222222213
+          ]
+        }
+      },
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": true,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "SCOUT",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 71.21666666666391,
+      "frames": 4273,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5987,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 15,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 900,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": -4
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": true,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "SCOUT",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 71.21666666666391,
+      "frames": 4273,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5987,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 15,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 900,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": -4
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "GUARDIAN",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 128.54999999999444,
+      "frames": 7713,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5988.076333333059,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 64,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 1140,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": -4
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 37,
+          "attachment": "coast-loading-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            649.0000000000011,
+            115.45833333333333
+          ],
+          "anchorFrame": 12,
+          "initialLength": 63.45833333333333,
+          "paidLength": 75.70833333333316,
+          "releaseRequested": true,
+          "exit": [
+            649.0000000000011,
+            113.0659722222222
+          ]
+        },
+        "1": {
+          "frames": 31,
+          "attachment": "M03-1600-120",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1592,
+            116
+          ],
+          "anchorFrame": 6,
+          "initialLength": 30,
+          "paidLength": 43.33333333333341,
+          "releaseRequested": true,
+          "exit": [
+            1592,
+            89.12166758451747
+          ]
+        },
+        "2": {
+          "frames": 36,
+          "attachment": "coast-defense-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            2760.620500000068,
+            115.1875
+          ],
+          "anchorFrame": 11,
+          "initialLength": 53.18749999999999,
+          "paidLength": 65.43750000000004,
+          "releaseRequested": true,
+          "exit": [
+            2760.620500000068,
+            112.79513888888883
+          ]
+        },
+        "3": {
+          "frames": 38,
+          "attachment": "coast-quay-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4025.3700833335783,
+            115.18750000000001
+          ],
+          "anchorFrame": 13,
+          "initialLength": 69.18750000000001,
+          "paidLength": 81.43749999999984,
+          "releaseRequested": true,
+          "exit": [
+            4025.3700833335783,
+            112.79513888888896
+          ]
+        },
+        "4": {
+          "frames": 37,
+          "attachment": "coast-arena-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            5533.869666666519,
+            114.91666666666666
+          ],
+          "anchorFrame": 12,
+          "initialLength": 58.91666666666666,
+          "paidLength": 71.16666666666659,
+          "releaseRequested": true,
+          "exit": [
+            5533.869666666519,
+            112.52430555555551
+          ]
+        }
+      },
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": true,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "GUARDIAN",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 125.74999999999415,
+      "frames": 7545,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5987.666666666366,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 66,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 963,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": -4
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": true,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "GUARDIAN",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 125.74999999999415,
+      "frames": 7545,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5987.666666666366,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 66,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 963,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": -4
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M03",
+      "classId": "WING",
+      "mode": "FLIGHT",
+      "kind": "ASSISTED",
+      "seconds": 90.14999999999617,
+      "frames": 5409,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 5988.333333333136,
+      "y": 116,
+      "maxHp": 65,
+      "hp": 65,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 33,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 900,
+      "parts": [],
+      "bosses": [
+        {
+          "type": "leviathan",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M04",
+        "wire": false,
+        "x": 140.99999999999991,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "RANGER",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 156.75000000001688,
+      "frames": 9405,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577.262499999615,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 45,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 8067,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 33,
+          "attachment": "sky-rooftop-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            586.104166666666,
+            85.57499999999996
+          ],
+          "anchorFrame": 8,
+          "initialLength": 31.577481043106893,
+          "paidLength": 51.63696770701078,
+          "releaseRequested": true,
+          "exit": [
+            595.48427614175,
+            82.03308119019249
+          ]
+        },
+        "1": {
+          "frames": 33,
+          "attachment": "sky-defense-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1574.3534532989452,
+            77.52395833333337
+          ],
+          "anchorFrame": 8,
+          "initialLength": 31.52395833333337,
+          "paidLength": 49.8572916666667,
+          "releaseRequested": true,
+          "exit": [
+            1574.3534532989452,
+            73.63159722222233
+          ]
+        },
+        "2": {
+          "frames": 37,
+          "attachment": "sky-transfer-west",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            2868.324286632335,
+            114.33333333333331
+          ],
+          "anchorFrame": 12,
+          "initialLength": 69.33333333333331,
+          "paidLength": 87.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            2868.324286632335,
+            110.44097222222192
+          ]
+        },
+        "3": {
+          "frames": 35,
+          "attachment": "sky-approach-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4271.200000000057,
+            115.16666666666667
+          ],
+          "anchorFrame": 10,
+          "initialLength": 55.16666666666667,
+          "paidLength": 73.50000000000001,
+          "releaseRequested": true,
+          "exit": [
+            4271.200000000057,
+            111.27430555555551
+          ]
+        },
+        "4": {
+          "frames": 36,
+          "attachment": "sky-arena-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            6254.012499999677,
+            114.75
+          ],
+          "anchorFrame": 11,
+          "initialLength": 61.75000000000001,
+          "paidLength": 80.08333333333334,
+          "releaseRequested": true,
+          "exit": [
+            6254.012499999677,
+            110.85763888888873
+          ]
+        }
+      },
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "RANGER",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 154.4833333333484,
+      "frames": 9269,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577.583333332942,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 42,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 7444,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "RANGER",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 155.01666666668217,
+      "frames": 9301,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577.583333332942,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 43,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 7461,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "SCOUT",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 121.9333333333277,
+      "frames": 7316,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6579.19625,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 11,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 5025,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 32,
+          "attachment": "sky-rooftop-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            585.4854166666667,
+            86.27291666666663
+          ],
+          "anchorFrame": 7,
+          "initialLength": 32.277018855225045,
+          "paidLength": 62.37531544784113,
+          "releaseRequested": true,
+          "exit": [
+            605.3935487868837,
+            73.23582547438937
+          ]
+        },
+        "1": {
+          "frames": 32,
+          "attachment": "sky-defense-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1573,
+            76.32812500000003
+          ],
+          "anchorFrame": 7,
+          "initialLength": 30.328125000000036,
+          "paidLength": 57.661458333333364,
+          "releaseRequested": true,
+          "exit": [
+            1573,
+            68.43576388888897
+          ]
+        },
+        "2": {
+          "frames": 35,
+          "attachment": "sky-transfer-west",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            2868.90625,
+            113.33333333333331
+          ],
+          "anchorFrame": 10,
+          "initialLength": 68.33333333333331,
+          "paidLength": 95.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            2868.90625,
+            105.44097222222194
+          ]
+        },
+        "3": {
+          "frames": 33,
+          "attachment": "sky-approach-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4272.800000000002,
+            115.33333333333334
+          ],
+          "anchorFrame": 8,
+          "initialLength": 55.333333333333336,
+          "paidLength": 82.66666666666667,
+          "releaseRequested": true,
+          "exit": [
+            4272.800000000002,
+            107.44097222222214
+          ]
+        },
+        "4": {
+          "frames": 34,
+          "attachment": "sky-arena-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            6253,
+            114
+          ],
+          "anchorFrame": 9,
+          "initialLength": 61.00000000000001,
+          "paidLength": 88.33333333333334,
+          "releaseRequested": true,
+          "exit": [
+            6253,
+            106.10763888888874
+          ]
+        }
+      },
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "SCOUT",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 118.08333333332791,
+      "frames": 7085,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 11,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 4825,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "SCOUT",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 118.08333333332791,
+      "frames": 7085,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 11,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 4825,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "GUARDIAN",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 191.68333333337802,
+      "frames": 11501,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6578.005166666123,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 69,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 13941,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 34,
+          "attachment": "sky-rooftop-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            586.0594118666431,
+            84.80022627268416
+          ],
+          "anchorFrame": 9,
+          "initialLength": 30.815688662623355,
+          "paidLength": 44.134930368418964,
+          "releaseRequested": true,
+          "exit": [
+            588.0303873562041,
+            85.81049121245886
+          ]
+        },
+        "1": {
+          "frames": 34,
+          "attachment": "sky-defense-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1573.067554022848,
+            84.03437499999995
+          ],
+          "anchorFrame": 9,
+          "initialLength": 38.03437499999995,
+          "paidLength": 50.28437500000003,
+          "releaseRequested": true,
+          "exit": [
+            1573.067554022848,
+            81.64201388888878
+          ]
+        },
+        "2": {
+          "frames": 38,
+          "attachment": "sky-transfer-west",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            2867.717637356263,
+            115.45833333333334
+          ],
+          "anchorFrame": 13,
+          "initialLength": 70.45833333333334,
+          "paidLength": 82.70833333333317,
+          "releaseRequested": true,
+          "exit": [
+            2867.717637356263,
+            113.06597222222229
+          ]
+        },
+        "3": {
+          "frames": 36,
+          "attachment": "sky-approach-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4271.250000000103,
+            115.45833333333333
+          ],
+          "anchorFrame": 11,
+          "initialLength": 55.45833333333333,
+          "paidLength": 67.70833333333333,
+          "releaseRequested": true,
+          "exit": [
+            4271.250000000103,
+            113.06597222222217
+          ]
+        },
+        "4": {
+          "frames": 37,
+          "attachment": "sky-arena-beam",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            6253.377583332881,
+            115.45833333333333
+          ],
+          "anchorFrame": 12,
+          "initialLength": 62.45833333333333,
+          "paidLength": 74.70833333333319,
+          "releaseRequested": true,
+          "exit": [
+            6253.377583332881,
+            113.0659722222222
+          ]
+        }
+      },
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "GUARDIAN",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 185.68333333337324,
+      "frames": 11141,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577.766666665974,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 73,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 13845,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "GUARDIAN",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 186.08333333337356,
+      "frames": 11167,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577.766666665974,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 73,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 13806,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M04",
+      "classId": "WING",
+      "mode": "FLIGHT",
+      "kind": "ASSISTED",
+      "seconds": 143.15000000000606,
+      "frames": 8589,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 6577.499999999728,
+      "y": 116,
+      "maxHp": 65,
+      "hp": 65,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 37,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 6718,
+      "parts": [
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "turret",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        },
+        {
+          "type": "skydevice",
+          "kind": "generator",
+          "hp": -4,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "fortress",
+          "hp": 0
+        }
+      ],
+      "evidence": {},
+      "saved": true,
+      "next": {
+        "mission": "M05",
+        "wire": false,
+        "x": 140.99999999999991,
+        "shots": 6
+      }
+    }
+  ]
+}

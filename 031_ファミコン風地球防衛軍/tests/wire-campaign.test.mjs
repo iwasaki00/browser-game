@@ -12,10 +12,10 @@ const launch=(mission,classId,options={})=>{
  return r;
 };
 
-test('normal sorties enable HYBRID class settings only on M01 and M02',()=>{
+test('normal sorties enable HYBRID class settings only on M01 through M04',()=>{
  for(const mission of missions)for(const id of ['RANGER','SCOUT','GUARDIAN','WING']){
   const r=launch(mission,id);
-  const enabled=['M01','M02'].includes(mission)&&id!=='WING';
+  const enabled=['M01','M02','M03','M04'].includes(mission)&&id!=='WING';
   assert.equal(r.run('!!game.campaignWire'),enabled,`${mission} ${id}`);
   assert.equal(r.get('gameShell').dataset.wire,String(enabled));
   if(enabled)assert.equal(r.run('game.campaignWire.settings.max'),{RANGER:180,SCOUT:240,GUARDIAN:140}[id]);
@@ -187,7 +187,7 @@ for(const scenario of killCases)test(`boss defeat and next live sortie with wire
  r.run('completeMission()');assert.equal(r.storage.get(SAVE_KEY),saved);
  r.click('mission-select');r.click('select-mission',next);r.click('deploy');
  assert.equal(r.run('game.missionId'),next);
- assert.equal(r.run('!!game.campaignWire'),next==='M02');
+ assert.equal(r.run('!!game.campaignWire'),['M02','M03'].includes(next));
  if(scenario==='mine')r.key('keydown','q');
  r.key('keydown','ArrowRight');
  r.pointer('aimPad','pointerdown',{clientX:280,clientY:90});

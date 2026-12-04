@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0-E1",
-  "startedAt": "2026-12-03T19:02:49.134Z",
+  "version": "1.3.0-E2",
+  "startedAt": "2026-12-03T19:18:31.161Z",
   "timezone": "Asia/Tokyo",
   "environment": {
     "node": "v25.9.0",
@@ -9,8 +9,8 @@
     "seed": 11001008,
     "dt": 0.016666666666666666,
     "storage": "isolated per-runtime Map only; no browser/user storage",
-    "commit": "0faf809075dda4016477cf2c2b7d0d79157b9569",
-    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/campaign-integration.test.mjs\n M tests/helpers/runtime.mjs\n M tools/campaign-integration.mjs\n?? reports/wire-campaign-e1/\n?? tests/wire-campaign.test.mjs\n?? tools/wire-campaign-qa.mjs"
+    "commit": "ba5abd6a01a23af6baaa3b3cff2d8f337521edd2",
+    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M tests/campaign-integration.test.mjs\n M tests/wire-campaign.test.mjs"
   },
   "cases": [
     {
@@ -201,8 +201,8 @@
         "S-02"
       ],
       "aid": "player.invuln=3600; no warp, HP edits or direct clear",
-      "seconds": 155.01666666668217,
-      "frames": 9301,
+      "seconds": 154.4833333333484,
+      "frames": 9269,
       "area": 4,
       "areas": [
         0,
@@ -218,11 +218,11 @@
       "damage": 0,
       "hits": 0,
       "lastHit": null,
-      "kills": 43,
+      "kills": 42,
       "bossReached": true,
       "bossDefeated": true,
       "outcome": "result",
-      "warningsObserved": 7461,
+      "warningsObserved": 7444,
       "parts": [
         {
           "type": "skydevice",
@@ -270,9 +270,10 @@
         "S-17",
         "G-14",
         "M-20",
-        "D-19",
-        "T-06",
-        "X-11"
+        "M-18",
+        "X-11",
+        "R-10",
+        "D-19"
       ],
       "storedClear": [
         "M01",
@@ -352,12 +353,12 @@
         "S-17",
         "G-14",
         "M-20",
-        "D-19",
-        "T-06",
-        "X-11",
         "M-18",
+        "X-11",
+        "R-10",
+        "D-19",
         "H-08",
-        "R-10"
+        "T-06"
       ],
       "storedClear": [
         "M01",
@@ -438,12 +439,12 @@
         "S-17",
         "G-14",
         "M-20",
-        "D-19",
-        "T-06",
-        "X-11",
         "M-18",
+        "X-11",
+        "R-10",
+        "D-19",
         "H-08",
-        "R-10"
+        "T-06"
       ],
       "storedClear": [
         "M01",
@@ -531,12 +532,12 @@
         "S-17",
         "G-14",
         "M-20",
-        "D-19",
-        "T-06",
-        "X-11",
         "M-18",
+        "X-11",
+        "R-10",
+        "D-19",
         "H-08",
-        "R-10"
+        "T-06"
       ],
       "storedClear": [
         "M01",
@@ -607,12 +608,12 @@
         "S-17",
         "G-14",
         "M-20",
-        "D-19",
-        "T-06",
-        "X-11",
         "M-18",
+        "X-11",
+        "R-10",
+        "D-19",
         "H-08",
-        "R-10"
+        "T-06"
       ],
       "storedClear": [
         "M01",
@@ -5885,7 +5886,7 @@
     "HUMAN: all eight normal-difficulty manual clears",
     "iPhone Safari device / tap positions / FPS / art final review (1.2.0)"
   ],
-  "finishedAt": "2026-12-03T19:05:31.136Z",
+  "finishedAt": "2026-12-03T19:21:11.547Z",
   "summary": {
     "total": 156,
     "pass": 140,

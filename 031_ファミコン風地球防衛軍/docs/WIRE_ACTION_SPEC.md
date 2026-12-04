@@ -1,5 +1,7 @@
 # WIRE ACTION試作仕様
 
+1.3.0-E2では本編ワイヤーをM03・M04に拡張した。地上3兵科を対象に、既存の8方向入力、独立した武器照準、兵科別物理を使用する。[固定梁、岸壁、輸送区間](WIRE_CAMPAIGN_M03_M04.md)。
+
 1.3.0-E1でM01・M02の地上3兵科へ適用した。[通常キャンペーンの仕様](WIRE_CAMPAIGN_M01_M02.md)。
 
 1.3.0-Dの兵科補正と計測は[CLASS WIRE SYSTEM](CLASS_WIRE_SYSTEM.md)を参照。

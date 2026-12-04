@@ -171,7 +171,7 @@ public static class LocalStemTool
         var copy = Path.Combine(workspace, "input.wav");
         await using (var source = File.OpenRead(input))
         await using (var staged = File.Create(copy))
-            await source.CopyToAsync(staged, token);
+            await source.CopyToAsync(staged, token).ConfigureAwait(false);
         token.ThrowIfCancellationRequested();
         start.CreateNoWindow = true;
         start.RedirectStandardOutput = start.RedirectStandardError = true;
@@ -182,22 +182,22 @@ public static class LocalStemTool
         var stderr = DrainAsync(process.StandardError, "エラー", log);
         try
         {
-            await process.WaitForExitAsync(token);
-            await Task.WhenAll(stdout, stderr).WaitAsync(token);
+            await process.WaitForExitAsync(token).ConfigureAwait(false);
+            await Task.WhenAll(stdout, stderr).WaitAsync(token).ConfigureAwait(false);
             return new(process.ExitCode, destination);
         }
         catch (OperationCanceledException)
         {
             try { process.Kill(entireProcessTree: true); }
             catch (InvalidOperationException) when (process.HasExited) { }
-            await process.WaitForExitAsync();
-            await Task.WhenAll(stdout, stderr).WaitAsync(TimeSpan.FromSeconds(5));
+            await process.WaitForExitAsync().ConfigureAwait(false);
+            await Task.WhenAll(stdout, stderr).WaitAsync(TimeSpan.FromSeconds(5)).ConfigureAwait(false);
             throw;
         }
     }
 
     private static async Task DrainAsync(StreamReader channel, string name, IProgress<string>? log)
     {
-        while (await channel.ReadLineAsync() is { } line) log?.Report($"[{name}] {line}");
+        while (await channel.ReadLineAsync().ConfigureAwait(false) is { } line) log?.Report($"[{name}] {line}");
     }
 }

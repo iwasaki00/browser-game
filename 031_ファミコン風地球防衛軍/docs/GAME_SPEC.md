@@ -1,5 +1,9 @@
 # ドット防衛戦線 — Game Spec
 
+## 1.3.0-E2 / COAST & SKY WIRE ACTION
+
+HYBRID／CLASS SPECIFICをM01〜M04の全20エリアで使用できる。地上3兵科は回数無制限、エネルギー消費なし。M03の岸壁とM04の輸送区間には、ワイヤー用の実体を持つ固定梁を配置する。水面・動く足場・敵・ボスは接続対象外。通常の落下復帰を使った際は古いロープを破棄する。[地形・落下・ボス進行の詳細](WIRE_CAMPAIGN_M03_M04.md)
+
 ## 1.3.0-E1 / WIRE CAMPAIGN INTEGRATION
 
 M01・M02の全10エリアにHYBRID／CLASS SPECIFICのワイヤーを適用する。RANGER、SCOUT、GUARDIANが対象で、出撃直後から使用できる。既存の方向領域を8方向パッドとして使用する。通常キャンペーンのクリア・武器報酬・戦績・実績は同じ保存経路を使用する。詳細は[地形と進行仕様](WIRE_CAMPAIGN_M01_M02.md)。

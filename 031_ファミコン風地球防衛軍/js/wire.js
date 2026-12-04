@@ -16,7 +16,7 @@ const techniqueProfiles={
 export const CLASS_WIRE_KEY='pixel-defense-front-lab-wire-v1';
 export const CLASS_WIRE_CLASSES=Object.freeze(['RANGER','SCOUT','GUARDIAN']);
 export const CLASS_WIRE_PROFILES=Object.freeze(['COMMON','CLASS SPECIFIC','CUSTOM']);
-export const CAMPAIGN_WIRE_MISSIONS=Object.freeze(['M01','M02']);
+export const CAMPAIGN_WIRE_MISSIONS=Object.freeze(['M01','M02','M03','M04']);
 export const CAMPAIGN_WIRE_CLASSES=Object.freeze({
  RANGER:'万能ワイヤー',SCOUT:'高速・長距離ワイヤー',GUARDIAN:'安定型ワイヤー'
 });
@@ -24,6 +24,26 @@ const cityArenaAnchors=[
  {wireId:'city-arena-west',x:4205,y:66,w:90,h:8},
  {wireId:'city-arena-east',x:4480,y:54,w:112,h:8}
 ];
+const coastalAndSkyStructures={
+ M03:[
+  {wireId:'coast-loading-beam',x:620,y:54,w:112,h:10},
+  {wireId:'coast-defense-beam',x:2736,y:64,w:96,h:10},
+  {wireId:'coast-quay-gantry',x:4012,y:48,w:114,h:10},
+  {wireId:'coast-arena-beam',x:5504,y:58,w:112,h:10}
+ ],
+ M04:[
+  {wireId:'sky-rooftop-beam',x:570,y:56,w:94,h:10},
+  {wireId:'sky-defense-beam',x:1548,y:48,w:104,h:10},
+  {wireId:'sky-transfer-west',x:2848,y:47,w:92,h:10},
+  {wireId:'sky-transfer-east',x:3014,y:41,w:126,h:12},
+  {wireId:'sky-approach-beam',x:4240,y:62,w:104,h:10},
+  {wireId:'sky-arena-beam',x:6230,y:55,w:116,h:10}
+ ]
+};
+const coastalAndSkyAnchors={
+ M03:['container','defense','wreck'],
+ M04:['defense','shell']
+};
 
 export function campaignWireAvailable(mission,classId){
  return CAMPAIGN_WIRE_MISSIONS.includes(mission)&&Object.hasOwn(CAMPAIGN_WIRE_CLASSES,classId);
@@ -34,9 +54,28 @@ export function setupCampaignWire(game){
  for(const tile of game.platforms){
   tile.h??=8;
   tile.wireId??=`${game.missionId}-${tile.x}-${tile.y}`;
-  tile.wire=!tile.moving&&!tile.gate&&tile.kind!=='barrier';
+  const allowed=coastalAndSkyAnchors[game.missionId];
+  tile.wire=tile.wire!==false&&!tile.moving&&!tile.gate&&tile.kind!=='barrier'&&(!allowed||allowed.includes(tile.kind));
+ }
+ // Overhead beams are solid for the wire player. Keep them out of enemy
+ // routes, attack traces, weapon placement and the original rescue surfaces.
+ if(coastalAndSkyStructures[game.missionId]){
+  game.wireStructures=coastalAndSkyStructures[game.missionId].map(tile=>({...tile,wire:true,solid:true}));
+  game.wireGeometry=[...game.platforms,...game.wireStructures];
  }
  game.campaignWire=freshCampaignWire(game.player.classId);
+}
+export function drawCampaignWireStructures(ctx,tiles,bounds){
+ for(const t of tiles??[]){
+  if(t.x+t.w<bounds.left||t.x>bounds.right)continue;
+  ctx.fillStyle='#152734';ctx.fillRect(t.x,t.y,t.w,t.h);
+  ctx.fillStyle='#719699';ctx.fillRect(t.x,t.y,t.w,2);
+  ctx.fillStyle='#a1b5a7';ctx.fillRect(t.x,t.y+t.h-2,t.w,2);
+  for(let x=t.x+4;x<t.x+t.w-4;x+=14){
+   ctx.fillStyle='#456574';ctx.fillRect(x,t.y+2,3,t.h-4);
+   ctx.fillStyle='#e2b455';ctx.fillRect(x,t.y+t.h-3,3,2);
+  }
+ }
 }
 export function freshCampaignWire(classId){
  const w=createClassWire('HYBRID',classId,'CLASS SPECIFIC');

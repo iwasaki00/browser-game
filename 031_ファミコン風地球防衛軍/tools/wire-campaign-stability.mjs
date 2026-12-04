@@ -54,6 +54,7 @@ for(const id of classes){
  continuous.push({id,...r.json('({seconds:t,peakObjects,nan,penetrations,velocity,stats:w.stats})')});
 }
 const out={version:VERSION,repeated,continuous};
-mkdirSync('reports/wire-campaign-e1',{recursive:true});
-writeFileSync('reports/wire-campaign-e1/stability.json',JSON.stringify(out,null,2)+'\n');
+const output=process.argv.includes('--e2')?'reports/wire-campaign-e2/e1-stability-regression.json':'reports/wire-campaign-e1/stability.json';
+mkdirSync(output.slice(0,output.lastIndexOf('/')),{recursive:true});
+writeFileSync(output,JSON.stringify(out,null,2)+'\n');
 console.log(JSON.stringify({repeated,continuous:continuous.map(r=>[r.id,r.stats.attached,r.stats.releases,r.stats.reHits,r.stats.recoveries,r.penetrations,r.nan,r.peakObjects])}));

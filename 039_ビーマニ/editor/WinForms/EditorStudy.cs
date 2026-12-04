@@ -62,8 +62,7 @@ internal sealed partial class EditorForm
         applied.UseFullMix, 0, applied.Levels, wave.Selection, notes, (double)manualOffset.Value,
         Gain(previewGain), "", originalMute.Checked, originalSolo.Checked, sourceMute.Checked, sourceSolo.Checked,
         stems.Select(stem => stem.Spec).ToArray(), FocusedStem?.Spec.Id, includeResults ? evaluations.ToArray() : null,
-        includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null,
-        includeResults ? assist : null, includeResults ? workflow : null);
+        includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null, assist, workflow);
 
     private async Task ChooseSaveProjectAsync()
     {
@@ -261,10 +260,7 @@ internal sealed partial class EditorForm
 
     private void ArchiveEvaluation(JsonElement evaluation)
     {
-        var entry = JsonSerializer.SerializeToNode(evaluation)!.AsObject();
-        entry["stemWorkflow"] = JsonSerializer.SerializeToNode(workflow);
-        entry["chartAssist"] = JsonSerializer.SerializeToNode(new { assist.Grid, assist.Runs });
-        evaluations.Add(JsonSerializer.SerializeToElement(entry));
+        evaluations.Add(evaluation);
         SynchronizeButtons();
     }
 

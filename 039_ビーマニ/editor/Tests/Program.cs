@@ -2,6 +2,15 @@ using System.Text.Json;
 using NAudio.Wave;
 using RhythmAudioLab;
 
+if (args is ["--input", var input, "--output", var cliOutput, "--model", var model]) return StemWorkflowTests.CliFixture(input, cliOutput, model);
+if (args.Length == 0 && Environment.GetEnvironmentVariable("RHYTHM_TEST_GUI_MARKER") is { } guiMarker)
+{
+    File.WriteAllText(guiMarker, "GUI launch fixture");
+    return 0;
+}
+if (args is ["--fixture-child"]) { Thread.Sleep(20000); return 0; }
+if (args is ["--stem-fixture", var stemDirectory]) { StemWorkflowTests.WriteFixture(stemDirectory); return 0; }
+
 if (args is ["--assist-fixture", var fixtureDirectory])
 {
     ChartAssistTests.WriteFixture(fixtureDirectory);
@@ -31,6 +40,7 @@ if (args is ["--player-demo", var output])
     .. WebReplayTests.Cases,
     .. TakeQualityTests.Cases,
     .. ChartAssistTests.Cases,
+    .. StemWorkflowTests.Cases,
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)
