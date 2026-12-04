@@ -43,18 +43,14 @@ public static class WaveFiles
     public static AudioTrack Read(string path)
     {
         using var reader = new WaveFileReader(path);
+        var format = ValidateFormat(reader);
         var native = reader.WaveFormat;
         var channels = native.Channels;
         var rate = native.SampleRate;
-        if (channels is < 1 or > 2 || rate is < 8000 or > 192000 || native.BlockAlign <= 0)
-            throw new NotSupportedException("モノラル／ステレオの8～192 kHz WAVを選んでください。");
         var frames = reader.Length / native.BlockAlign;
-        if (reader.Length % native.BlockAlign != 0 || frames < 1 || frames > rate * (long)AudioTrack.MaxSeconds || frames * channels > AudioTrack.MaxSamples)
-            throw new InvalidDataException("WAVが空・不完全か、180秒または1,800万チャンネルサンプルの上限を超えています。");
+        if (frames > rate * (long)AudioTrack.MaxSeconds || frames * channels > AudioTrack.MaxSamples)
+            throw new InvalidDataException("WAVが180秒または1,800万チャンネルサンプルの上限を超えています。「音源分離・作成ガイド → 15～30秒の実験区間を作る」を使ってください。");
 
-        var format = ToPcmFormat(native);
-        if (format.Encoding is not (WaveFormatEncoding.Pcm or WaveFormatEncoding.IeeeFloat) || native.BlockAlign != channels * (format.BitsPerSample / 8))
-            throw new NotSupportedException("非圧縮PCMまたはIEEE FloatのWAVを選んでください。");
         IWaveProvider bytes = new PcmWaveProvider(reader, format);
         var provider = bytes.ToSampleProvider();
         var samples = new float[(int)frames * channels];
@@ -68,6 +64,22 @@ public static class WaveFiles
         foreach (var sample in samples)
             if (!float.IsFinite(sample) || Math.Abs(sample) > 256) throw new InvalidDataException("WAVに無効な浮動小数点振幅が含まれています。");
         return new(Path.GetFileName(path), rate, channels, samples);
+    }
+
+    internal static WaveFormat ValidateFormat(WaveFileReader reader)
+    {
+        var native = reader.WaveFormat;
+        if (native.Channels is < 1 or > 2 || native.SampleRate is < 8000 or > 192000 || native.BlockAlign <= 0)
+            throw new NotSupportedException("モノラル／ステレオの8～192 kHz WAVを選んでください。");
+        var format = ToPcmFormat(native);
+        if (format.Encoding == WaveFormatEncoding.Pcm && format.BitsPerSample is not (8 or 16 or 24 or 32)
+            || format.Encoding == WaveFormatEncoding.IeeeFloat && format.BitsPerSample != 32
+            || format.Encoding is not (WaveFormatEncoding.Pcm or WaveFormatEncoding.IeeeFloat)
+            || native.BlockAlign != native.Channels * (format.BitsPerSample / 8))
+            throw new NotSupportedException("非圧縮PCMまたは32ビット IEEE FloatのWAVを選んでください。");
+        if (reader.Length < native.BlockAlign || reader.Length % native.BlockAlign != 0)
+            throw new InvalidDataException("WAVに完全な音声フレームがありません。元のソフトからWAVを再出力してください。");
+        return format;
     }
 
     private static WaveFormat ToPcmFormat(WaveFormat format)

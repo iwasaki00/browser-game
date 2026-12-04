@@ -1,6 +1,6 @@
 {
   "version": "1.3.0-E2",
-  "startedAt": "2026-12-03T19:18:31.161Z",
+  "startedAt": "2026-12-04T13:09:05.298Z",
   "timezone": "Asia/Tokyo",
   "environment": {
     "node": "v25.9.0",
@@ -10,7 +10,7 @@
     "dt": 0.016666666666666666,
     "storage": "isolated per-runtime Map only; no browser/user storage",
     "commit": "ba5abd6a01a23af6baaa3b3cff2d8f337521edd2",
-    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M tests/campaign-integration.test.mjs\n M tests/wire-campaign.test.mjs"
+    "worktree": "M README.md\n M docs/GAME_SPEC.md\n M docs/WIRE_ACTION_SPEC.md\n M docs/WIRE_CAMPAIGN_INTEGRATION_PLAN.md\n M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/campaign-integration.test.mjs\n M tests/wire-campaign.test.mjs\n M tools/wire-campaign-stability.mjs\n?? docs/WIRE_CAMPAIGN_M03_M04.md\n?? reports/wire-campaign-e2/\n?? tests/wire-campaign-e2.test.mjs\n?? tools/wire-campaign-e2-qa.mjs\n?? tools/wire-campaign-e2-stability.mjs"
   },
   "cases": [
     {
@@ -5886,7 +5886,7 @@
     "HUMAN: all eight normal-difficulty manual clears",
     "iPhone Safari device / tap positions / FPS / art final review (1.2.0)"
   ],
-  "finishedAt": "2026-12-03T19:21:11.547Z",
+  "finishedAt": "2026-12-04T13:11:58.670Z",
   "summary": {
     "total": 156,
     "pass": 140,

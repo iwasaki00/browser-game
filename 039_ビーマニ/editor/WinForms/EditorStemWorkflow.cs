@@ -84,6 +84,7 @@ internal sealed partial class EditorForm
             var controls = Stack();
             AddRow(controls, Heading("原曲・分離方式"));
             AddRow(controls, Button("原曲WAVを選ぶ", PickOriginal));
+            AddRow(controls, Button("15～30秒の実験区間を作る", MakeExcerpt));
             AddRow(controls, songLabel);
             AddRow(controls, Field("方式", mode)); AddRow(controls, Field("分離方式名", method));
             AddRow(controls, Field("モデル名", model)); AddRow(controls, Field("ソフトの利用条件", softwareTerms)); AddRow(controls, Field("モデルの利用条件", modelTerms));
@@ -133,6 +134,7 @@ internal sealed partial class EditorForm
             AddRow(guide, Buttons(Button("BPM・拍位置を設定", () => GoAssist(true)), Button("候補を生成・試聴・採用", () => GoAssist(false)),
                 Button("背景・再構成を比較", () => GoMainCompare()), Button("Webプレイ用に書き出す", () => GoExport())));
             AddRow(guide, Info("比較では分離音への混入、切り抜き境界、背景の欠落、オートと手動の自然さを記録できます。実楽曲では弱い音や強い音の直後も試してください。", 760));
+            AddRow(guide, Info("長い曲は実験区間を作り、原曲と分離済みWAVを同じ開始秒から切り出せます。書き出したフォルダはWebプレイヤーの「曲フォルダ」で読み込みます。", 760));
             AddRow(guide, Info("「設定を保存」で曲・分離情報・変換履歴・候補解析条件・評価・進行をプロジェクトJSONに保持できます。", 760));
             AddTab("6–8  作成ガイド", ScrollPane(guide));
             RefreshRows();
@@ -189,6 +191,40 @@ internal sealed partial class EditorForm
             if (editor.original is not null && (editor.stems.Length != 0 || editor.notes.Length != 0)
                 && MessageBox.Show(this, "新しい曲を開くと、現在の編集内容から切り替わります。続けますか？", "原曲を変更", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
             await LoadOriginal(picker.FileName);
+        });
+
+        private Task MakeExcerpt() => Guard(async () =>
+        {
+            const string filter = "WAV (*.wav)|*.wav";
+            using var original = new OpenFileDialog { Title = "実験区間の元になる原曲WAVを選ぶ", Filter = filter };
+            if (original.ShowDialog(this) != DialogResult.OK) return;
+            using var stems = new OpenFileDialog { Title = "対応する分離WAVをまとめて選ぶ（原曲だけならキャンセル）", Filter = filter, Multiselect = true };
+            var sources = stems.ShowDialog(this) == DialogResult.OK ? stems.FileNames : [];
+            using var range = new Form { Text = "実験区間の指定", ClientSize = new(580, 160), StartPosition = FormStartPosition.CenterParent };
+            var start = Number(0, 100000, 0, 3);
+            var length = Number(15, 30, 24);
+            var fields = Stack();
+            AddRow(fields, Info("元WAVの先頭を0秒として指定します。既知の位置ずれは登録後に補正してください。", 530));
+            AddRow(fields, Field("開始（秒）", start));
+            AddRow(fields, Field("長さ（秒）", length));
+            var next = ButtonFor("保存先を選ぶ");
+            next.DialogResult = DialogResult.OK;
+            AddRow(fields, next);
+            range.Controls.Add(fields);
+            range.AcceptButton = next;
+            if (range.ShowDialog(this) != DialogResult.OK) return;
+            using var folderPicker = new FolderBrowserDialog { Description = "実験区間の新しいサブフォルダを作る場所" };
+            if (folderPicker.ShowDialog(this) != DialogResult.OK) return;
+            var startSeconds = start.Value;
+            var seconds = (int)length.Value;
+            state.Text = "指定した区間のWAVをコピーしています。";
+            var result = await Task.Run(() => ExperimentExcerpt.Write(folderPicker.SelectedPath, original.FileName, sources, startSeconds, seconds));
+            state.Text = $"実験用WAVを作成しました。{result.Folder}";
+            if (MessageBox.Show(this, $"作成先\n{result.Folder}\n\n実験用WAVを開きますか？ 現在の編集内容から切り替わります。",
+                "実験区間を作成しました", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+            expected.SelectedIndex = sources.Length switch { 4 => 1, 6 => 2, _ => 0 };
+            await LoadOriginal(result.Original);
+            if (result.Stems.Length > 0) await Stage(result.Stems);
         });
 
         private async Task LoadOriginal(string path)
