@@ -98,6 +98,32 @@ public sealed record StudyProject(int SchemaVersion, string Title, decimal Bpm, 
     Comparison? LastComparison = null, FrameRange? MeasurementRange = null, PcmVerification? LastPcm16 = null,
     AssistState? ChartAssist = null, StemWorkflowState? Workflow = null);
 
+public sealed record EvaluationLocation(int Sample, int? NoteId)
+{
+    public static (FrameRange Range, int? NoteId)? Read(JsonElement entry, AudioTrack audio, string? currentPath, int? priorFrames = null)
+    {
+        if (entry.ValueKind != JsonValueKind.Object || !entry.TryGetProperty("project", out var snapshot)
+            || snapshot.ValueKind != JsonValueKind.Object) return null;
+        StudyProject? project;
+        try { project = snapshot.Deserialize<StudyProject>(); }
+        catch (JsonException) { return null; }
+        var frames = priorFrames ?? audio.Frames;
+        if (project is null || project.Rate != audio.Rate || project.Channels != audio.Channels || project.Frames != frames
+            || !entry.TryGetProperty("originalName", out var originalName) || originalName.ValueKind != JsonValueKind.String
+            || originalName.GetString() != audio.Name
+            || currentPath is not null && project.OriginalPath is not null
+                && !Path.GetFileName(currentPath).Equals(Path.GetFileName(project.OriginalPath), StringComparison.OrdinalIgnoreCase)
+            || project.Range.Start < 0 || project.Range.End > frames || project.Range.Length <= 0) return null;
+        if (!entry.TryGetProperty("location", out var location) || location.ValueKind != JsonValueKind.Object) return (project.Range, null);
+        EvaluationLocation? point;
+        try { point = location.Deserialize<EvaluationLocation>(); }
+        catch (JsonException) { return null; }
+        if (point is null || point.Sample < project.Range.Start || point.Sample >= project.Range.End) return null;
+        var span = new FrameRange(Math.Max(0, point.Sample - audio.Rate), Math.Min(frames, point.Sample + audio.Rate * 2));
+        return (span, point.NoteId);
+    }
+}
+
 public static class StudyJson
 {
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };

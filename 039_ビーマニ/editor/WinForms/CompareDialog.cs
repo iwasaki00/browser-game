@@ -15,6 +15,7 @@ internal sealed class CompareDialog : Form
     private readonly Action<System.Text.Json.JsonElement>? archive;
     private readonly object? variantContext;
     private readonly PcmVerification? savedPcm;
+    private readonly int? evaluationNoteId;
     private readonly Button play = new() { Text = "再生", AutoSize = true };
     private readonly CheckBox loop = new() { Text = "選択区間を繰り返す", Checked = true, AutoSize = true };
     private readonly CheckBox normalize = new() { Text = "区間RMSで音量をそろえる", AutoSize = true };
@@ -30,7 +31,8 @@ internal sealed class CompareDialog : Form
 
     public CompareDialog(IReadOnlyList<Audition> choices, StudyProject project, Comparison internalPcm, ExportResult? export,
         StudyProject? previous, ManualInput[] inputs, FrameRange takeRange, string sourceName, string originalName,
-        Action<System.Text.Json.JsonElement>? archive = null, string? variantCaption = null, object? variantContext = null, PcmVerification? savedPcm = null)
+        Action<System.Text.Json.JsonElement>? archive = null, string? variantCaption = null, object? variantContext = null, PcmVerification? savedPcm = null,
+        int? evaluationNoteId = null)
     {
         this.choices = choices;
         this.project = project;
@@ -44,6 +46,7 @@ internal sealed class CompareDialog : Form
         this.archive = archive;
         this.variantContext = variantContext;
         this.savedPcm = savedPcm;
+        this.evaluationNoteId = evaluationNoteId;
         normalize.Checked = variantContext is not null;
         position = project.Range.Start;
 
@@ -177,13 +180,15 @@ internal sealed class CompareDialog : Form
     private void Record()
     {
         Stop();
-        using var dialog = new RatingDialog();
+        var frame = Math.Clamp(position, project.Range.Start, project.Range.End - 1);
+        using var dialog = new RatingDialog($"{frame / (double)project.Rate:F3} 秒", evaluationNoteId);
         if (dialog.ShowDialog(this) != DialogResult.OK) return;
         var rating = new ListeningRating(dialog.Sound, dialog.Natural, dialog.ClickNoise, dialog.MissingInstruments, dialog.Comment,
-            dialog.BackgroundNatural, dialog.ManualNatural, dialog.Contamination, dialog.Noise);
-        var entry = Evaluation(rating);
+            dialog.BackgroundNatural, dialog.ManualNatural, dialog.Contamination, dialog.Noise, dialog.Issues);
+        var entry = Evaluation(rating, new EvaluationLocation(frame, dialog.IncludeNote ? evaluationNoteId : null));
         archive?.Invoke(entry);
         feedback.Text = "評価をプロジェクトに記録しました。「設定を保存」で保持できます。";
+        if (!dialog.ExportJson && archive is not null) return;
         using var picker = new SaveFileDialog { Filter = "評価 JSON (*.json)|*.json", FileName = $"evaluation-{DateTime.Now:yyyyMMdd-HHmmss}.json" };
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         try
@@ -204,8 +209,8 @@ internal sealed class CompareDialog : Form
         MessageBox.Show(this, "選択区間・浮動小数点PCM・試聴ゲイン適用前\n\n" + string.Join("\n\n", lines), "比較の数値");
     }
 
-    internal sealed record ListeningRating(int Sound, int Natural, string ClickNoise, string MissingInstruments, string Comment,
-        int? BackgroundNatural = null, int? ManualNatural = null, string Contamination = "未確認", string Noise = "未確認");
+    internal sealed record ListeningRating(int? Sound, int? Natural, string ClickNoise, string MissingInstruments, string Comment,
+        int? BackgroundNatural = null, int? ManualNatural = null, string Contamination = "未確認", string Noise = "未確認", string[]? Issues = null);
 
     internal void SaveEvaluation(string path, ListeningRating listening)
     {
@@ -214,7 +219,7 @@ internal sealed class CompareDialog : Form
         archive?.Invoke(entry);
     }
 
-    private System.Text.Json.JsonElement Evaluation(ListeningRating listening) => System.Text.Json.JsonSerializer.SerializeToElement(new
+    private System.Text.Json.JsonElement Evaluation(ListeningRating listening, EvaluationLocation? location = null) => System.Text.Json.JsonSerializer.SerializeToElement(new
     {
         schemaVersion = 2, editorVersion = typeof(EditorForm).Assembly.GetName().Version?.ToString(3), recordedAt = DateTimeOffset.Now, project, originalName, sourceName, variantContext,
         selected = choices[selected].Name, auditioned = used.Select(item => new { item.Name, item.Normalized }).ToArray(), normalizedByRms = normalize.Checked, loop = loop.Checked,
@@ -222,7 +227,7 @@ internal sealed class CompareDialog : Form
         auditionChoices = choices.Select(choice => choice.Name).ToArray(), previousSettings = previous,
         internalPcm, auditionPcm = Measurements().Select(item => new { item.Name, item.Stats }).ToArray(),
         pcm16WholeSong = export, pcm16Measurement = savedPcm ?? export?.Verification,
-        manualTakeRange = takeRange.Length <= 0 ? null : (FrameRange?)takeRange, manualInputs = inputs, listening,
+        manualTakeRange = takeRange.Length <= 0 ? null : (FrameRange?)takeRange, manualInputs = inputs, location, listening,
     });
 
     internal async Task ExerciseTransportAsync()
@@ -257,17 +262,22 @@ internal sealed class CompareDialog : Form
 
 internal sealed class RatingDialog : Form
 {
-    private readonly ComboBox sound = Choice(["1", "2", "3", "4", "5"], -1);
-    private readonly ComboBox natural = Choice(["1", "2", "3", "4", "5"], -1);
+    private readonly ComboBox sound = Choice(["未確認", "1", "2", "3", "4", "5"], 0);
+    private readonly ComboBox natural = Choice(["未確認", "1", "2", "3", "4", "5"], 0);
     private readonly ComboBox background = Choice(["未確認", "1", "2", "3", "4", "5"], 0);
     private readonly ComboBox manual = Choice(["未確認", "1", "2", "3", "4", "5"], 0);
     private readonly ComboBox click = Choice(["未確認", "あり", "なし"], 0);
     private readonly ComboBox missing = Choice(["未確認", "あり", "なし"], 0);
     private readonly ComboBox contamination = Choice(["未確認", "あり", "なし"], 0);
     private readonly ComboBox noise = Choice(["未確認", "あり", "なし"], 0);
+    private readonly CheckedListBox issues = new() { Dock = DockStyle.Fill, Height = 105, CheckOnClick = true, IntegralHeight = false };
     private readonly TextBox comment = new() { Multiline = true, ScrollBars = ScrollBars.Vertical, Dock = DockStyle.Fill, MaxLength = 8000 };
-    public int Sound => sound.SelectedIndex + 1;
-    public int Natural => natural.SelectedIndex + 1;
+    private readonly CheckBox exportJson = new() { Text = "個別のJSONにも書き出す", AutoSize = true };
+    private readonly CheckBox includeNote = new() { AutoSize = true };
+    public int? Sound => sound.SelectedIndex > 0 ? sound.SelectedIndex : null;
+    public int? Natural => natural.SelectedIndex > 0 ? natural.SelectedIndex : null;
+    public bool ExportJson => exportJson.Checked;
+    public bool IncludeNote => includeNote.Checked;
     public string ClickNoise => click.Text;
     public string MissingInstruments => missing.Text;
     public int? BackgroundNatural => background.SelectedIndex > 0 ? background.SelectedIndex : null;
@@ -275,18 +285,23 @@ internal sealed class RatingDialog : Form
     public string Contamination => contamination.Text;
     public string Noise => noise.Text;
     public string Comment => comment.Text;
+    public string[] Issues => issues.CheckedItems.Cast<string>().ToArray();
 
-    public RatingDialog()
+    public RatingDialog(string location, int? noteId)
     {
         Text = "比較区間の聴感評価";
-        ClientSize = new(540, 420);
+        ClientSize = new(600, 550);
         StartPosition = FormStartPosition.CenterParent;
         var body = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, Padding = new(10) };
         body.ColumnStyles.Add(new(SizeType.AutoSize));
         body.ColumnStyles.Add(new(SizeType.Percent, 100));
-        var rows = new (string Name, Control Field)[] { ("音質（5が良い）", sound), ("再構成の自然さ（5が自然）", natural),
+        includeNote.Text = noteId is int id ? $"ノート #{id} に関連付ける" : "関連付けるノートを選択できます";
+        includeNote.Checked = noteId is not null;
+        includeNote.Visible = noteId is not null;
+        issues.Items.AddRange(["他楽器の混入", "音の欠落", "発音の検出漏れ", "過検出", "切り抜き境界のクリック音", "余韻の切断", "手動演奏時の違和感"]);
+        var rows = new (string Name, Control Field)[] { ("記録位置", new Label { Text = location, AutoSize = true }), ("音質（5が良い）", sound), ("再構成の自然さ（5が自然）", natural),
             ("背景の自然さ", background), ("手動演奏の自然さ", manual), ("クリックノイズ", click), ("他楽器の欠損", missing),
-            ("対象音への他楽器の混入", contamination), ("その他のノイズ", noise), ("コメント・出力機器", comment) };
+            ("対象音への他楽器の混入", contamination), ("その他のノイズ", noise), ("確認した問題（複数可）", issues), ("コメント・出力機器", comment) };
         foreach (var (name, field) in rows)
         {
             var i = body.RowCount++;
@@ -295,10 +310,11 @@ internal sealed class RatingDialog : Form
             field.AccessibleName = name;
             body.Controls.Add(field, 1, i);
         }
-        var ok = new Button { Text = "書き出す", DialogResult = DialogResult.OK, AutoSize = true, Enabled = false };
-        sound.SelectedIndexChanged += (_, _) => ok.Enabled = Sound > 0 && Natural > 0;
-        natural.SelectedIndexChanged += (_, _) => ok.Enabled = Sound > 0 && Natural > 0;
-        body.Controls.Add(ok, 1, body.RowCount++);
+        var ok = new Button { Text = "記録する", DialogResult = DialogResult.OK, AutoSize = true };
+        var footer = new FlowLayoutPanel { AutoSize = true, Dock = DockStyle.Fill };
+        footer.Controls.AddRange([ok, exportJson, includeNote]);
+        body.RowStyles.Add(new(SizeType.AutoSize));
+        body.Controls.Add(footer, 1, body.RowCount++);
         AcceptButton = ok;
         Controls.Add(body);
     }

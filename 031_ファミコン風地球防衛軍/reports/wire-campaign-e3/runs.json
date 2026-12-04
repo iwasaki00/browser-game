@@ -1,0 +1,3381 @@
+{
+  "version": "1.3.0-E3",
+  "results": [
+    {
+      "mission": "M05",
+      "classId": "RANGER",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 282.18333333340536,
+      "frames": 16931,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.41666666421,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 87,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 17293,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 36,
+          "attachment": "mobile-chase-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            649.8333333333342,
+            115.16666666666666
+          ],
+          "anchorFrame": 11,
+          "initialLength": 65.16666666666666,
+          "paidLength": 83.49999999999999,
+          "releaseRequested": true,
+          "exit": [
+            649.8333333333342,
+            111.27430555555532
+          ]
+        },
+        "1": {
+          "frames": 34,
+          "attachment": "mobile-deck-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1519.5624999999861,
+            90.33333333333334
+          ],
+          "anchorFrame": 9,
+          "initialLength": 40.33333333333334,
+          "paidLength": 58.666666666666686,
+          "releaseRequested": true,
+          "exit": [
+            1519.5624999999861,
+            86.44097222222234
+          ]
+        },
+        "2": {
+          "frames": 39,
+          "attachment": "M05-3000-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            3199.504166666738,
+            114.33333333333331
+          ],
+          "anchorFrame": 14,
+          "initialLength": 90.33333333333331,
+          "paidLength": 108.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            3199.504166666738,
+            110.44097222222192
+          ]
+        },
+        "3": {
+          "frames": 39,
+          "attachment": "M05-3000-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4720.429166664728,
+            114.33333333333331
+          ],
+          "anchorFrame": 14,
+          "initialLength": 90.33333333333331,
+          "paidLength": 108.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            4720.429166664728,
+            110.44097222222192
+          ]
+        },
+        "4": {
+          "frames": 35,
+          "attachment": "mobile-reactor-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            6919.704166664306,
+            115.58333333333334
+          ],
+          "anchorFrame": 10,
+          "initialLength": 59.583333333333336,
+          "paidLength": 77.91666666666669,
+          "releaseRequested": true,
+          "exit": [
+            6919.704166664306,
+            111.69097222222211
+          ]
+        }
+      },
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2425.254166666664,
+            "time": 99.06666666666233
+          },
+          {
+            "key": "drive",
+            "x": 3676.1125000001166,
+            "time": 169.73333333336055
+          },
+          {
+            "key": "control",
+            "x": 5445.620833331255,
+            "time": 191.73333333337806
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 210.53333333339302,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 220.66666666673441,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": true,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "RANGER",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 277.78333333340936,
+      "frames": 16667,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.733333332886,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 87,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 16886,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2426.3333333333303,
+            "time": 98.79999999999568
+          },
+          {
+            "key": "drive",
+            "x": 3675.58333333345,
+            "time": 169.06666666669335
+          },
+          {
+            "key": "control",
+            "x": 5380.149999999942,
+            "time": 186.633333333374
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 206.13333333338952,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 216.2666666667309,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": true,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "RANGER",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 277.78333333340936,
+      "frames": 16667,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.733333332886,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 87,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 16886,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2426.3333333333303,
+            "time": 98.79999999999568
+          },
+          {
+            "key": "drive",
+            "x": 3675.58333333345,
+            "time": 169.06666666669335
+          },
+          {
+            "key": "control",
+            "x": 5380.149999999942,
+            "time": 186.633333333374
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 206.13333333338952,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 216.2666666667309,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "SCOUT",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 256.85000000009506,
+      "frames": 15411,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.876875,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 83,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 16932,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 34,
+          "attachment": "mobile-chase-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            649,
+            114.66666666666666
+          ],
+          "anchorFrame": 9,
+          "initialLength": 64.66666666666666,
+          "paidLength": 92,
+          "releaseRequested": true,
+          "exit": [
+            649,
+            106.77430555555537
+          ]
+        },
+        "1": {
+          "frames": 32,
+          "attachment": "mobile-deck-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1521,
+            91.33333333333334
+          ],
+          "anchorFrame": 7,
+          "initialLength": 41.333333333333336,
+          "paidLength": 68.66666666666669,
+          "releaseRequested": true,
+          "exit": [
+            1521,
+            83.4409722222223
+          ]
+        },
+        "2": {
+          "frames": 36,
+          "attachment": "M05-3000-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            3199,
+            113.99999999999999
+          ],
+          "anchorFrame": 11,
+          "initialLength": 89.99999999999999,
+          "paidLength": 117.3333333333333,
+          "releaseRequested": true,
+          "exit": [
+            3199,
+            106.10763888888859
+          ]
+        },
+        "3": {
+          "frames": 36,
+          "attachment": "M05-3000-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4720.26666666585,
+            113.99999999999999
+          ],
+          "anchorFrame": 11,
+          "initialLength": 89.99999999999999,
+          "paidLength": 117.3333333333333,
+          "releaseRequested": true,
+          "exit": [
+            4720.26666666585,
+            106.10763888888859
+          ]
+        },
+        "4": {
+          "frames": 34,
+          "attachment": "mobile-reactor-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            6921,
+            113.33333333333334
+          ],
+          "anchorFrame": 9,
+          "initialLength": 57.33333333333334,
+          "paidLength": 84.66666666666669,
+          "releaseRequested": true,
+          "exit": [
+            6921,
+            105.44097222222213
+          ]
+        }
+      },
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2425,
+            "time": 98.933333333329
+          },
+          {
+            "key": "drive",
+            "x": 3675.19625,
+            "time": 165.73333333335736
+          },
+          {
+            "key": "control",
+            "x": 5445,
+            "time": 176.80000000003284
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 188.66666666670895,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 195.06666666671404,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": true,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "SCOUT",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 250.18333333342457,
+      "frames": 15011,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.933333333339,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 81,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 16495,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2425,
+            "time": 97.99999999999572
+          },
+          {
+            "key": "drive",
+            "x": 3676,
+            "time": 160.00000000001947
+          },
+          {
+            "key": "control",
+            "x": 5446.933333333339,
+            "time": 170.13333333336087
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 182.00000000003698,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 188.40000000004207,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": true,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "SCOUT",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 250.18333333342457,
+      "frames": 15011,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.933333333339,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 81,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 16495,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2425,
+            "time": 97.99999999999572
+          },
+          {
+            "key": "drive",
+            "x": 3676,
+            "time": 160.00000000001947
+          },
+          {
+            "key": "control",
+            "x": 5446.933333333339,
+            "time": 170.13333333336087
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 182.00000000003698,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 188.40000000004207,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "GUARDIAN",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 308.58333333338135,
+      "frames": 18515,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7413.950666665928,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 93,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 17789,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 37,
+          "attachment": "mobile-chase-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            649.0000000000011,
+            115.72916666666667
+          ],
+          "anchorFrame": 12,
+          "initialLength": 65.72916666666667,
+          "paidLength": 77.9791666666665,
+          "releaseRequested": true,
+          "exit": [
+            649.0000000000011,
+            113.3368055555556
+          ]
+        },
+        "1": {
+          "frames": 35,
+          "attachment": "mobile-deck-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1519.8406666666463,
+            90.91666666666666
+          ],
+          "anchorFrame": 10,
+          "initialLength": 40.91666666666666,
+          "paidLength": 53.16666666666674,
+          "releaseRequested": true,
+          "exit": [
+            1519.8406666666463,
+            88.52430555555549
+          ]
+        },
+        "2": {
+          "frames": 41,
+          "attachment": "M05-3000-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            3199.297333333437,
+            114.91666666666669
+          ],
+          "anchorFrame": 16,
+          "initialLength": 90.91666666666669,
+          "paidLength": 103.16666666666652,
+          "releaseRequested": true,
+          "exit": [
+            3199.297333333437,
+            112.52430555555563
+          ]
+        },
+        "3": {
+          "frames": 41,
+          "attachment": "M05-3000-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4719.120666666682,
+            114.91666666666669
+          ],
+          "anchorFrame": 16,
+          "initialLength": 90.91666666666669,
+          "paidLength": 103.16666666666652,
+          "releaseRequested": true,
+          "exit": [
+            4719.120666666682,
+            112.52430555555563
+          ]
+        },
+        "4": {
+          "frames": 37,
+          "attachment": "mobile-reactor-gantry",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            6919.660666666066,
+            114.91666666666666
+          ],
+          "anchorFrame": 12,
+          "initialLength": 58.91666666666666,
+          "paidLength": 71.16666666666659,
+          "releaseRequested": true,
+          "exit": [
+            6919.660666666066,
+            112.52430555555551
+          ]
+        }
+      },
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2391.1306666666574,
+            "time": 99.23333333332899
+          },
+          {
+            "key": "drive",
+            "x": 3675.170666666837,
+            "time": 180.26666666670226
+          },
+          {
+            "key": "control",
+            "x": 5445.243999999812,
+            "time": 209.08333333339186
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 234.7166666667456,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 245.46666666675415,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": true,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "GUARDIAN",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 301.2500000000547,
+      "frames": 18075,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.000000000219,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 91,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 17241,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2398.583333333325,
+            "time": 97.74999999999574
+          },
+          {
+            "key": "drive",
+            "x": 3675.8333333335036,
+            "time": 174.13333333336405
+          },
+          {
+            "key": "control",
+            "x": 5445.583333334103,
+            "time": 202.0000000000529
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 227.46666666673983,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 238.13333333341498,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": true,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "GUARDIAN",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 301.2500000000547,
+      "frames": 18075,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.000000000219,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 91,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 17241,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2398.583333333325,
+            "time": 97.74999999999574
+          },
+          {
+            "key": "drive",
+            "x": 3675.8333333335036,
+            "time": 174.13333333336405
+          },
+          {
+            "key": "control",
+            "x": 5445.583333334103,
+            "time": 202.0000000000529
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 227.46666666673983,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 238.13333333341498,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M05",
+      "classId": "WING",
+      "mode": "FLIGHT",
+      "kind": "ASSISTED",
+      "seconds": 272.7166666667473,
+      "frames": 16363,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7414.166666666389,
+      "y": 116,
+      "maxHp": 65,
+      "hp": 65,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 86,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 16503,
+      "parts": [
+        {
+          "type": "basedevice",
+          "kind": "left",
+          "hp": 0,
+          "dead": true
+        },
+        {
+          "type": "basedevice",
+          "kind": "right",
+          "hp": 0,
+          "dead": true
+        }
+      ],
+      "bosses": [
+        {
+          "type": "reactor",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [
+          {
+            "key": "turrets",
+            "x": 2425.3333333333308,
+            "time": 99.59999999999563
+          },
+          {
+            "key": "drive",
+            "x": 3675.6666666666933,
+            "time": 168.9333333333599
+          },
+          {
+            "key": "control",
+            "x": 5403.166666666572,
+            "time": 184.41666666670557
+          }
+        ],
+        "wetFrames": 0,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 201.60000000005257,
+          "event": "leftDestroyed"
+        },
+        {
+          "time": 209.60000000005894,
+          "event": "rightDestroyed"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M06",
+        "wire": false,
+        "x": 140.99999999999991,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "RANGER",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 173.95000000003057,
+      "frames": 10437,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7366.6807721874175,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 24,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 8822,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 39,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            350.5833333333328,
+            115.58333333333333
+          ],
+          "anchorFrame": 14,
+          "initialLength": 99.58333333333333,
+          "paidLength": 117.91666666666664,
+          "releaseRequested": true,
+          "exit": [
+            350.5833333333328,
+            111.69097222222193
+          ]
+        },
+        "1": {
+          "frames": 39,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1549.8791666666511,
+            115.58333333333333
+          ],
+          "anchorFrame": 14,
+          "initialLength": 99.58333333333333,
+          "paidLength": 117.91666666666664,
+          "releaseRequested": true,
+          "exit": [
+            1549.8791666666511,
+            111.69097222222193
+          ]
+        },
+        "2": {
+          "frames": 69,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            3254.441522233381,
+            115.5797224993369
+          ],
+          "anchorFrame": 14,
+          "initialLength": 99.65935443729197,
+          "paidLength": 117.99268777062528,
+          "releaseRequested": true,
+          "exit": [
+            3250.6613114419333,
+            61.76889858790781
+          ]
+        },
+        "3": {
+          "frames": 39,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4999.755772187873,
+            115.58333333333333
+          ],
+          "anchorFrame": 14,
+          "initialLength": 99.58333333333333,
+          "paidLength": 117.91666666666664,
+          "releaseRequested": true,
+          "exit": [
+            4999.755772187873,
+            111.69097222222193
+          ]
+        },
+        "4": {
+          "frames": 39,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            7069.884938854142,
+            115.58333333333333
+          ],
+          "anchorFrame": 14,
+          "initialLength": 99.58333333333333,
+          "paidLength": 117.91666666666664,
+          "releaseRequested": true,
+          "exit": [
+            7069.884938854142,
+            111.69097222222193
+          ]
+        }
+      },
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 658,
+        "wiredExits": 1
+      },
+      "events": [
+        {
+          "time": 94.71666666666258,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 95.56666666666253,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 97.48333333332909,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 97.48333333332909,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 105.4999999999953,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 106.36666666666191,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 108.29999999999514,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 108.29999999999514,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 116.31666666666135,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 117.1666666666613,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 119.08333333332786,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 119.08333333332786,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 127.09999999999407,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 127.96666666666069,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 129.89999999999552,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 129.89999999999552,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 137.90000000000188,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 138.76666666666924,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 140.7000000000041,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 140.7000000000041,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 148.70000000001048,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 149.56666666667783,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 151.5000000000127,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 151.5000000000127,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 159.50000000001907,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 160.36666666668643,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 162.3000000000213,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 162.3000000000213,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 170.30000000002767,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 171.16666666669502,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 173.1000000000299,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 173.1000000000299,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "RANGER",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 168.81666666669315,
+      "frames": 10129,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7399.116666666267,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 18,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 8685,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 628,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 89.91666666666285,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 90.7666666666628,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 92.68333333332936,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 92.68333333332936,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 100.69999999999557,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 101.56666666666219,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 103.49999999999541,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 103.49999999999541,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 111.51666666666162,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 112.36666666666157,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 114.28333333332813,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 114.28333333332813,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 122.29999999999434,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 123.16666666666096,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 125.09999999999418,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 125.09999999999418,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 133.09999999999806,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 133.96666666666542,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 135.9000000000003,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 135.9000000000003,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 143.90000000000666,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 144.766666666674,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 146.70000000000888,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 146.70000000000888,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 154.70000000001525,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 155.5666666666826,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 157.50000000001748,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 157.50000000001748,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 165.50000000002385,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 166.3666666666912,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 168.30000000002607,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 168.30000000002607,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "RANGER",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 168.81666666669315,
+      "frames": 10129,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7399.116666666267,
+      "y": 116,
+      "maxHp": 100,
+      "hp": 100,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 18,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 8685,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 628,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 89.91666666666285,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 90.7666666666628,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 92.68333333332936,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 92.68333333332936,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 100.69999999999557,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 101.56666666666219,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 103.49999999999541,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 103.49999999999541,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 111.51666666666162,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 112.36666666666157,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 114.28333333332813,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 114.28333333332813,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 122.29999999999434,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 123.16666666666096,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 125.09999999999418,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 125.09999999999418,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 133.09999999999806,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 133.96666666666542,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 135.9000000000003,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 135.9000000000003,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 143.90000000000666,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 144.766666666674,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 146.70000000000888,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 146.70000000000888,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 154.70000000001525,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 155.5666666666826,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 157.50000000001748,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 157.50000000001748,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 165.50000000002385,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 166.3666666666912,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 168.30000000002607,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 168.30000000002607,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 130.49999999999983,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "SCOUT",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 127.53333333332738,
+      "frames": 7652,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7350.3427281611275,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 4,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 6163,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 37,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            349,
+            113.33333333333331
+          ],
+          "anchorFrame": 12,
+          "initialLength": 97.33333333333331,
+          "paidLength": 124.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            349,
+            105.44097222222192
+          ]
+        },
+        "1": {
+          "frames": 37,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1550.876875,
+            113.33333333333331
+          ],
+          "anchorFrame": 12,
+          "initialLength": 97.33333333333331,
+          "paidLength": 124.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            1550.876875,
+            105.44097222222192
+          ]
+        },
+        "2": {
+          "frames": 67,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            3254.7163397938593,
+            113.32264473575165
+          ],
+          "anchorFrame": 12,
+          "initialLength": 97.37252565314358,
+          "paidLength": 124.7058589864769,
+          "releaseRequested": true,
+          "exit": [
+            3249.2827603446362,
+            35.308463361517354
+          ]
+        },
+        "3": {
+          "frames": 37,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            5000.588978161128,
+            113.33333333333331
+          ],
+          "anchorFrame": 12,
+          "initialLength": 97.33333333333331,
+          "paidLength": 124.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            5000.588978161128,
+            105.44097222222192
+          ]
+        },
+        "4": {
+          "frames": 37,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            7069.465853161128,
+            113.33333333333331
+          ],
+          "anchorFrame": 12,
+          "initialLength": 97.33333333333331,
+          "paidLength": 124.66666666666663,
+          "releaseRequested": true,
+          "exit": [
+            7069.465853161128,
+            105.44097222222192
+          ]
+        }
+      },
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 287,
+        "wiredExits": 1
+      },
+      "events": [
+        {
+          "time": 45.76666666666535,
+          "event": "BOSS_RESET_SHIELDED"
+        },
+        {
+          "time": 46.73333333333196,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 49.19999999999849,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 49.19999999999849,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 57.2166666666647,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 58.049999999997986,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 59.33333333333125,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 59.33333333333125,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 67.34999999999746,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 68.18333333333075,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 69.46666666666401,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 69.46666666666401,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 77.48333333333022,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 78.31666666666351,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 79.59999999999677,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 79.59999999999677,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 87.61666666666298,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 88.44999999999627,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 89.73333333332953,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 89.73333333332953,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 97.74999999999574,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 98.58333333332902,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 99.86666666666228,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 99.86666666666228,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 107.8833333333285,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 108.71666666666178,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 109.99999999999504,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 109.99999999999504,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 118.01666666666125,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 118.84999999999454,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 120.1333333333278,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 120.1333333333278,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "SCOUT",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 124.33333333332756,
+      "frames": 7460,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7350.466666666699,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 5,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 6182,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 322,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 43.43333333333215,
+          "event": "BOSS_RESET_SHIELDED"
+        },
+        {
+          "time": 44.36666666666543,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 46.01666666666534,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 46.01666666666534,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 54.03333333333155,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 54.84999999999817,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 56.13333333333143,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 56.13333333333143,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 64.14999999999765,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 64.98333333333093,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 66.2666666666642,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 66.2666666666642,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 74.2833333333304,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 75.11666666666369,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 76.39999999999695,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 76.39999999999695,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 84.41666666666316,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 85.24999999999645,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 86.53333333332971,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 86.53333333332971,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 94.54999999999592,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 95.3833333333292,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 96.66666666666246,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 96.66666666666246,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 104.68333333332868,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 105.51666666666196,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 106.79999999999522,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 106.79999999999522,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 114.81666666666143,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 115.64999999999472,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 116.93333333332798,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 116.93333333332798,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "SCOUT",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 124.33333333332756,
+      "frames": 7460,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7350.466666666699,
+      "y": 116,
+      "maxHp": 75,
+      "hp": 75,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 5,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 6182,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 322,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 43.43333333333215,
+          "event": "BOSS_RESET_SHIELDED"
+        },
+        {
+          "time": 44.36666666666543,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 46.01666666666534,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 46.01666666666534,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 54.03333333333155,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 54.84999999999817,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 56.13333333333143,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 56.13333333333143,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 64.14999999999765,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 64.98333333333093,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 66.2666666666642,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 66.2666666666642,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 74.2833333333304,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 75.11666666666369,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 76.39999999999695,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 76.39999999999695,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 84.41666666666316,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 85.24999999999645,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 86.53333333332971,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 86.53333333332971,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 94.54999999999592,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 95.3833333333292,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 96.66666666666246,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 96.66666666666246,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 104.68333333332868,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 105.51666666666196,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 106.79999999999522,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 106.79999999999522,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 114.81666666666143,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 115.64999999999472,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 116.93333333332798,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 116.93333333332798,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 190,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "GUARDIAN",
+      "mode": "WIRE",
+      "kind": "ASSISTED",
+      "seconds": 214.55000000006288,
+      "frames": 12873,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7421.604303727396,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 38,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 10846,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {
+        "0": {
+          "frames": 42,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            349.9999999999992,
+            114.91666666666669
+          ],
+          "anchorFrame": 17,
+          "initialLength": 98.91666666666669,
+          "paidLength": 111.16666666666652,
+          "releaseRequested": true,
+          "exit": [
+            349.9999999999992,
+            112.52430555555563
+          ]
+        },
+        "1": {
+          "frames": 42,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            1549.5399999999775,
+            114.91666666666669
+          ],
+          "anchorFrame": 17,
+          "initialLength": 98.91666666666669,
+          "paidLength": 111.16666666666652,
+          "releaseRequested": true,
+          "exit": [
+            1549.5399999999775,
+            112.52430555555563
+          ]
+        },
+        "2": {
+          "frames": 72,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            3255.641128586388,
+            114.89826229468231
+          ],
+          "anchorFrame": 17,
+          "initialLength": 99.03180038779776,
+          "paidLength": 111.28180038779759,
+          "releaseRequested": true,
+          "exit": [
+            3256.677317307907,
+            79.84459628428998
+          ]
+        },
+        "3": {
+          "frames": 42,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            4999.774303728073,
+            114.91666666666669
+          ],
+          "anchorFrame": 17,
+          "initialLength": 98.91666666666669,
+          "paidLength": 111.16666666666652,
+          "releaseRequested": true,
+          "exit": [
+            4999.774303728073,
+            112.52430555555563
+          ]
+        },
+        "4": {
+          "frames": 42,
+          "attachment": "M06-0-0",
+          "reel": true,
+          "payout": true,
+          "released": true,
+          "anchorAt": [
+            7069.230970394161,
+            114.91666666666669
+          ],
+          "anchorFrame": 17,
+          "initialLength": 98.91666666666669,
+          "paidLength": 111.16666666666652,
+          "releaseRequested": true,
+          "exit": [
+            7069.230970394161,
+            112.52430555555563
+          ]
+        }
+      },
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 1076,
+        "wiredExits": 1
+      },
+      "events": [
+        {
+          "time": 132.53333333333094,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 133.36666666666494,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 135.75000000000017,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 135.75000000000017,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 143.75000000000654,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 144.58333333334053,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 146.95000000000908,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 146.95000000000908,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 154.95000000001545,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 155.78333333334945,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 158.150000000018,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 158.150000000018,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 166.15000000002436,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 166.98333333335836,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 169.3500000000269,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 169.3500000000269,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 177.35000000003328,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 178.18333333336727,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 180.55000000003582,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 180.55000000003582,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 188.5500000000422,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 189.38333333337619,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 191.75000000004474,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 191.75000000004474,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 199.7500000000511,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 200.5833333333851,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 202.95000000005365,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 202.95000000005365,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 210.95000000006002,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 211.783333333394,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 214.15000000006256,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 214.15000000006256,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "GUARDIAN",
+      "mode": "GROUND",
+      "kind": "ASSISTED",
+      "seconds": 214.55000000006288,
+      "frames": 12873,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7387.399999999356,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 34,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 11676,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 950,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 129.88333333332884,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 130.86666666666295,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 133.34999999999826,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 133.34999999999826,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 141.35000000000463,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 142.33333333333874,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 144.81666666667405,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 144.81666666667405,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 152.81666666668042,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 153.80000000001453,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 156.28333333334984,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 156.28333333334984,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 164.2833333333562,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 165.26666666669033,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 167.75000000002564,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 167.75000000002564,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 175.750000000032,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 176.73333333336612,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 179.21666666670143,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 179.21666666670143,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 187.2166666667078,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 188.2000000000419,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 190.68333333337722,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 190.68333333337722,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 198.6833333333836,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 199.6666666667177,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 202.150000000053,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 202.150000000053,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 210.15000000005938,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 211.1333333333935,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 213.6166666667288,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 213.6166666667288,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "GUARDIAN",
+      "mode": "OFF",
+      "kind": "ASSISTED",
+      "seconds": 214.55000000006288,
+      "frames": 12873,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7387.399999999356,
+      "y": 116,
+      "maxHp": 200,
+      "hp": 200,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 34,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 11676,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 950,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 129.88333333332884,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 130.86666666666295,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 133.34999999999826,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 133.34999999999826,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 141.35000000000463,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 142.33333333333874,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 144.81666666667405,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 144.81666666667405,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 152.81666666668042,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 153.80000000001453,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 156.28333333334984,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 156.28333333334984,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 164.2833333333562,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 165.26666666669033,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 167.75000000002564,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 167.75000000002564,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 175.750000000032,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 176.73333333336612,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 179.21666666670143,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 179.21666666670143,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 187.2166666667078,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 188.2000000000419,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 190.68333333337722,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 190.68333333337722,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 198.6833333333836,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 199.6666666667177,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 202.150000000053,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 202.150000000053,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 210.15000000005938,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 211.1333333333935,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 213.6166666667288,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 213.6166666667288,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 109.4999999999998,
+        "shots": 6
+      }
+    },
+    {
+      "mission": "M06",
+      "classId": "WING",
+      "mode": "FLIGHT",
+      "kind": "ASSISTED",
+      "seconds": 154.68333333334857,
+      "frames": 9281,
+      "area": 4,
+      "areas": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "x": 7445.999999999619,
+      "y": 116,
+      "maxHp": 65,
+      "hp": 65,
+      "damage": 0,
+      "hits": 0,
+      "lastHit": null,
+      "kills": 9,
+      "bossReached": true,
+      "bossDefeated": true,
+      "outcome": "result",
+      "warningsObserved": 7892,
+      "parts": [
+        {
+          "type": "neuralnode",
+          "kind": "left",
+          "hp": 1,
+          "dead": false
+        },
+        {
+          "type": "neuralnode",
+          "kind": "right",
+          "hp": 1,
+          "dead": false
+        }
+      ],
+      "bosses": [
+        {
+          "type": "neuralheart",
+          "hp": 0,
+          "shielded": false
+        }
+      ],
+      "evidence": {},
+      "route": {
+        "routeEvents": [],
+        "wetFrames": 539,
+        "wiredExits": 0
+      },
+      "events": [
+        {
+          "time": 77.11666666666358,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 77.99999999999686,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 79.86666666666342,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 79.86666666666342,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 87.88333333332963,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 88.81666666666291,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 90.68333333332947,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 90.68333333332947,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 98.69999999999568,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 99.59999999999563,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 101.46666666666219,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 101.46666666666219,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 109.4833333333284,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 110.41666666666168,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 112.28333333332824,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 112.28333333332824,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 120.29999999999445,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 121.1999999999944,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 123.06666666666096,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 123.06666666666096,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 131.0666666666631,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 131.8333333333304,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 133.59999999999846,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 133.59999999999846,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 141.60000000000483,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 142.3666666666721,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 144.13333333334018,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 144.13333333334018,
+          "event": "CORE_OPEN"
+        },
+        {
+          "time": 152.13333333334654,
+          "event": "CORE_SHIELDED"
+        },
+        {
+          "time": 152.90000000001382,
+          "event": "LEFT_STOPPED"
+        },
+        {
+          "time": 154.6666666666819,
+          "event": "RIGHT_STOPPED"
+        },
+        {
+          "time": 154.6666666666819,
+          "event": "CORE_OPEN"
+        }
+      ],
+      "saved": true,
+      "next": {
+        "mission": "M07",
+        "wire": false,
+        "x": 140.99999999999991,
+        "shots": 6
+      }
+    }
+  ]
+}

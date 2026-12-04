@@ -12,10 +12,10 @@ const launch=(mission,classId,options={})=>{
  return r;
 };
 
-test('normal sorties enable HYBRID class settings only on M01 through M04',()=>{
+test('normal sorties enable HYBRID class settings in all eight missions for ground classes',()=>{
  for(const mission of missions)for(const id of ['RANGER','SCOUT','GUARDIAN','WING']){
   const r=launch(mission,id);
-  const enabled=['M01','M02','M03','M04'].includes(mission)&&id!=='WING';
+  const enabled=id!=='WING';
   assert.equal(r.run('!!game.campaignWire'),enabled,`${mission} ${id}`);
   assert.equal(r.get('gameShell').dataset.wire,String(enabled));
   if(enabled)assert.equal(r.run('game.campaignWire.settings.max'),{RANGER:180,SCOUT:240,GUARDIAN:140}[id]);
@@ -89,19 +89,19 @@ test('M02 barriers remain colliders and cannot act as anchors',()=>{
  assert.equal(r.run("game.campaignWire.target?.kind==='barrier'"),false);
 });
 
-test('all ten campaign areas have a reachable real collision anchor',()=>{
+test('all ten M01/M02 areas have reachable real collision anchors for each ground class',()=>{
  const positions={
   M01:[[513,116,true,520],[1201,116,true,1220],[2689,116,true,2700],[3476,116,true,3500],[4235,116,false,4205]],
   M02:[[100,116,false,0],[950,116,false,0],[2175,40,false,0],[3450,116,false,0],[4650,116,false,4500]]
  };
  for(const [mission,areas] of Object.entries(positions)){
-  for(const [area,[x,y,diagonal,targetX]] of areas.entries()){
-   const r=launch(mission,'RANGER');
+  for(const id of ['RANGER','SCOUT','GUARDIAN'])for(const [area,[x,y,diagonal,targetX]] of areas.entries()){
+   const r=launch(mission,id);
    r.run(`game.area=${area};game.director.stopped=true;Object.assign(game.player,{x:${x},y:${y}});
     if(game.missionId==='M01'&&game.area===4){startBoss();update(1/60)}
     input.up=true;input.right=${diagonal};
     for(let i=0;i<35&&!game.campaignWire.stats.attached;i++)update(1/60)`);
-   assert.equal(r.run('game.campaignWire.target?.x'),targetX,`${mission} AREA ${area+1}`);
+   assert.equal(r.run('game.campaignWire.target?.x'),targetX,`${mission} ${id} AREA ${area+1}`);
    assert.ok(r.run('game.campaignWire.target.wireId'));
   }
  }

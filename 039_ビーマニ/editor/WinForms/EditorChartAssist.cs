@@ -216,6 +216,14 @@ internal sealed partial class EditorForm
             AddRow(scan, Info("採用中の分離WAVを解析します。発音の検出結果から楽器名は判定しません。", 260));
             AddRow(scan, Field("範囲 開始 (ms)", from)); AddRow(scan, Field("終了 (ms)", to));
             AddRow(scan, Field("感度", sensitivity)); AddRow(scan, Field("最小間隔 (ms)", gap)); AddRow(scan, Field("ノイズ下限 (dBFS)", noise));
+            AddRow(scan, Info("強い音の直後や連打は最小間隔を短く、弱い発音や子音は感度・ノイズ下限を調整してください。同じ区間で一項目ずつ比較できます。", 260));
+            AddRow(scan, ActionButton("この音源の前回条件に戻す", () => Call(() =>
+            {
+                RestoreSourceOptions();
+                var prior = editor.assist.Runs.LastOrDefault(run => run.SourceId == SelectedSource.Spec.Id);
+                feedback.Text = prior is null ? "保存済みの解析条件がないため、音源分類の初期値を表示しました。"
+                    : $"解析 #{prior.Id} の検出・切り抜き・レーン条件を表示しました。前回の検出は {prior.Options.Range.Length * 1000d / raw.Rate:F0} ms の区間です。現在の区間と拍グリッドは保持しています。";
+            })));
             AddRow(scan, Field("レーン方式", policy)); AddRow(scan, Field("指定レーン", chosenLane)); AddRow(scan, Field("順番 (1〜6)", cycle));
             AddRow(scan, Buttons(ActionButton("発音を解析", AnalyzeAsync), ActionButton("範囲を拡大", () => Call(ZoomToRange)),
                 ActionButton("全体表示", () => Call(waveform.Fit))));

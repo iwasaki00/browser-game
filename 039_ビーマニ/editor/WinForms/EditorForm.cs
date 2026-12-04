@@ -25,6 +25,7 @@ internal sealed partial class EditorForm : Form
         BindStemActions();
         BindAssistActions();
         BindWorkflowActions();
+        sectionManager.Click += async (_, _) => await ShowSectionsAsync();
         RefreshStemControls(null);
         SynchronizeButtons();
     }
@@ -32,6 +33,7 @@ internal sealed partial class EditorForm : Form
     private void BindActions()
     {
         wave.RangeChanged += OnRangeChanged;
+        wave.RangeChanged += ShowAbsoluteSelection;
         wave.ViewChanged += () =>
         {
             scroll.Maximum = Math.Max(0, wave.ScrollLimit);
@@ -160,6 +162,12 @@ internal sealed partial class EditorForm : Form
 
     private async Task ChooseWavAsync(bool isSource)
     {
+        if (sectionProject is not null)
+        {
+            if (isSource) await AddSharedStemsAsync();
+            else SetStatus("原曲を変更するときは、区間一覧から新しいプロジェクトを作成してください。", true);
+            return;
+        }
         using var picker = new OpenFileDialog { Title = isSource ? "分離済み音源を選択" : "原曲を選択", Filter = "WAV ファイル (*.wav)|*.wav", CheckFileExists = true, Multiselect = isSource };
         if (picker.ShowDialog(this) == DialogResult.OK)
             await WorkAsync("WAVを読み込んでいます。", () => isSource ? RegisterWavsAsync(picker.FileNames) : LoadWavAsync(picker.FileName, false));
@@ -184,6 +192,7 @@ internal sealed partial class EditorForm : Form
 
     private Task UseDemoAsync() => WorkAsync("デモを準備しています。", async () =>
     {
+        if (sectionProject is not null) throw new InvalidOperationException("区間編集中です。既存の編集を保存してから、別のウィンドウでデモを開いてください。");
         var demo = await Task.Run(DemoAudio.Create);
         await InstallProjectAsync(demo.Original, [new(new("demo", "対象音", "デモ分離音", "人工音源", null, Demo: true), demo.Target)],
             demo.Notes.Select(note => note with { SourceId = "demo" }).ToArray(), new(false, new()), true);
@@ -199,15 +208,27 @@ internal sealed partial class EditorForm : Form
     });
 
     private async Task InstallProjectAsync(AudioTrack nextOriginal, LoadedStem[] nextStems, ChartNote[] nextNotes,
-        AppliedSettings settings, bool reset, int? selectId = null, string? focusId = null, bool recordAssistUndo = true)
+        AppliedSettings settings, bool reset, int? selectId = null, string? focusId = null, bool recordAssistUndo = true,
+        bool prealigned = false, CancellationToken token = default, IProgress<string>? progress = null)
     {
         var sameGrid = original == nextOriginal;
         var result = await Task.Run(() =>
         {
-            var prepared = StemLibrary.Prepare(nextOriginal, sameGrid ? nextStems : nextStems.Select(stem => stem with { Aligned = null }).ToArray());
+            token.ThrowIfCancellationRequested();
+            var prepared = StemLibrary.Prepare(nextOriginal, prealigned || sameGrid ? nextStems : nextStems.Select(stem => stem with { Aligned = null }).ToArray());
+            progress?.Report("波形の表示データを作っています。");
+            var start = System.Diagnostics.Stopwatch.GetTimestamp();
             var bands = WaveTimeline.BuildBands(nextOriginal, prepared);
-            return (Stems: prepared, Bands: bands, Mix: Reconstructor.BuildStems(nextOriginal, prepared, settings.UseFullMix, nextNotes, settings.Levels));
-        });
+            var waveMs = System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds;
+            token.ThrowIfCancellationRequested();
+            progress?.Report("背景音とオートを再構成しています。");
+            start = System.Diagnostics.Stopwatch.GetTimestamp();
+            var reconstruction = Reconstructor.BuildStems(nextOriginal, prepared, settings.UseFullMix, nextNotes, settings.Levels);
+            return (Stems: prepared, Bands: bands, Mix: reconstruction, WaveMs: waveMs,
+                MixMs: System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds);
+        }, token);
+        token.ThrowIfCancellationRequested();
+        if (prealigned) sectionCompute = (result.WaveMs, result.MixMs);
         beforeEdit = !reset && mix is not null && sameGrid ? new(mix.Background, mix.Auto, CaptureProject(false)) : null;
         if (reset)
         {
@@ -390,6 +411,9 @@ internal sealed partial class EditorForm : Form
 
     private async Task ChooseExportAsync(bool forPlayer = false)
     {
+        if (sectionProject is { } sections && notes.Any(note => note.PlaybackStart < 0 || (long)note.PlaybackStart + note.Length > original!.Frames)
+            && MessageBox.Show(this, $"「{sections.Find(sections.Active).Name}」の境界を越える発音があります。区間外の音は書き出し時に切れます。続けますか？",
+                "区間境界と余韻", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
         using var picker = new FolderBrowserDialog { Description = "出力サブフォルダを作成する場所を選択", UseDescriptionForTitle = true };
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         await WorkAsync("WAVと譜面データを書き出しています。", async () =>
@@ -406,7 +430,10 @@ internal sealed partial class EditorForm : Form
     {
         var title = song.Text.Trim();
         var tempo = bpm.Value;
-        return Task.Run(() => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo, mix!, stems.Select(stem => stem.Spec).ToArray(), forPlayer));
+        var section = sectionProject is { } sections ? sections.Metadata(sections.Find(sections.Active)) : null;
+        if (section is not null) title = $"{title} / {section.Name}";
+        title = title[..Math.Min(200, title.Length)];
+        return Task.Run(() => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo, mix!, stems.Select(stem => stem.Spec).ToArray(), forPlayer, section));
     }
 
     private void Play(PreviewMode mode)
@@ -520,7 +547,8 @@ internal sealed partial class EditorForm : Form
         foreach (var pad in pads) pad.Enabled = output.Active && output.Mode == PreviewMode.Manual && !output.Paused;
         UpdateStudyButtons(ready, reconstruct);
         UpdateAssistButtons();
-        stemWorkflow.Enabled = !busy;
+        stemWorkflow.Enabled = !busy && sectionProject is null;
+        sectionManager.Enabled = !busy;
     }
 
     private void SetStatus(string message, bool error = false)

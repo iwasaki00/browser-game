@@ -114,7 +114,17 @@ internal sealed partial class EditorForm
             stems = next;
             RefreshStemControls(focus);
         }
-        else await InstallProjectAsync(original, next, notes, applied, false, selectedNote?.Id, focus);
+        else
+        {
+            if (sectionProject is { } sections)
+            {
+                var raw = original;
+                var start = sections.Find(sections.Active).Start;
+                next = await Task.Run(() => next.Select(item => item.Aligned?.OffsetFrames == raw.FramesFromMs(item.Spec.OffsetMs) ? item
+                    : sectionCache.LoadStem(raw, start, item.Spec, item.Spec.Demo ? DemoAudio.Create().Target : null)).ToArray());
+            }
+            await InstallProjectAsync(original, next, notes, applied, false, selectedNote?.Id, focus);
+        }
     }
 
     private async Task EditStemAsync()

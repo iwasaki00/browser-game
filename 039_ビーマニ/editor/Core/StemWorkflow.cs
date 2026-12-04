@@ -78,8 +78,8 @@ public static class StemWorkflow
             token.ThrowIfCancellationRequested();
             var wav = WaveFiles.Read(path);
             decoded += wav.Samples.Length;
-            if (decoded > 128_000_000) throw new InvalidDataException("分離音源がメモリ上限を超えます。");
-            using var reader = new WaveFileReader(path);
+            if (decoded > 128_000_000) throw new InvalidDataException("分離音源がメモリ上限を超えます。不要なパートを外すか、15～30秒の実験区間を作ってから取り込んでください。");
+            using var reader = WaveFiles.Open(path);
             var format = $"WAV {reader.WaveFormat.Encoding} {reader.WaveFormat.BitsPerSample} bit";
             var name = Path.GetFileNameWithoutExtension(path);
             var category = Guess(path);

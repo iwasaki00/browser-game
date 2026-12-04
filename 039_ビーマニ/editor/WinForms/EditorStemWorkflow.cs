@@ -579,6 +579,18 @@ internal sealed partial class EditorForm
         if (failure is not null || notes.Length == 0 || notes.Any(note => note.SourceId != selected))
             throw new InvalidOperationException("登録したドラムから候補を採用できませんでした。", failure);
         song.Text = "STEM WORKFLOW 自作デモ";
+        if (original.Frames == 24 * original.Rate)
+        {
+            var first = notes[0];
+            var second = notes[1];
+            var rehearsal = (ChartNote[])notes.Clone();
+            // Put two judgments together while preserving both authored key-sound positions.
+            rehearsal[1] = second with { Lane = first.Lane == 2 ? 3 : 2, Start = first.Start,
+                CutStart = second.Cut.Start, TimingOffset = second.PlaybackStart - first.Start };
+            rehearsal[2] = rehearsal[2] with { Lane = 6 };
+            await InstallProjectAsync(original, stems, rehearsal, applied, false);
+            song.Text = "REAL SONG VALIDATION 自作デモ";
+        }
         wave.Fit();
         wave.RevealStem(selected);
         if (notes.Length > 0) SelectList(notes[0].Id);

@@ -31,6 +31,15 @@ test('v2 preserves judgment, playback, source-cut and asset slice frames', () =>
   assert.equal(noteY(note.judge, note.judge - song.rate * 1.7, song.rate, 250), 0);
 });
 
+test('section packages retain local timing regardless of their original-song position', () => {
+  const base = fixture();
+  const earlier = parseSong({ ...base, section: { id: 'A', name: 'A', startSample: 80000, endSample: 81600, sampleRate: 8000 } });
+  const later = parseSong({ ...base, section: { id: 'B', name: 'B', startSample: 720000, endSample: 721600, sampleRate: 8000 } });
+  assert.deepEqual(plannedEvents(earlier, 'auto'), plannedEvents(later, 'auto'));
+  assert.equal(later.notes[0].judge, 808);
+  assert.equal(later.notes[0].playback, 812);
+});
+
 test('legacy chart keeps its sample-based trigger and judgment (or uses the trigger as fallback)', () => {
   const legacy = { schema: 'rhythm-audio-lab-preview', schemaVersion: 1, title: 'legacy', bpm: 120, channels: 1,
     timeline: { sampleRate: 8000, durationSamples: 1600, originSample: 0 }, audio: { background: 'background.wav' },
@@ -49,6 +58,17 @@ test('rejects unsupported versions, duplicated notes, traversal paths and invali
     [fixture({ notes: [{ ...base.notes[0], keySoundId: 'missing' }] }), /キー音がありません/],
     [fixture({ notes: [{ ...base.notes[0], sliceLengthSamples: 401 }] }), /キー音の長さ/],
   ]) assert.throws(() => parseSong(input), reason);
+});
+
+test('checks duration, channel samples and aggregate PCM capacity before opening WAVs', () => {
+  const full = fixture({ sampleRate: 48000, channels: 2, durationSamples: 8_640_000, autoReference: 'auto.wav', original: 'original.wav' });
+  assert.equal(parseSong(full).duration, 8_640_000);
+  assert.throws(() => parseSong({ ...full, durationSamples: 8_640_001 }), /曲の長さ/);
+  assert.throws(() => parseSong({ ...full, sampleRate: 96000, durationSamples: 9_000_001 }), /曲の長さ/);
+  const keys = Array.from({ length: 17 }, (_, i) => ({ id: `key-${i}`, file: `notes/${i}.wav`, frames: 1_000_000 }));
+  const chart = { ...full, notes: [{ ...full.notes[0], keySoundId: keys[0].id }], keySounds: keys };
+  assert.equal(parseSong({ ...chart, keySounds: keys.slice(0, 15) }).files.size, 18);
+  assert.throws(() => parseSong(chart), /PCM16の合計サイズ/);
 });
 
 test('local folder and flat picker validate references and exact WAV shape', async () => {

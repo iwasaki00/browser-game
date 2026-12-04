@@ -16,15 +16,25 @@ internal static class StemWorkflowTests
         ("workflow CLI preserves literal args, drains both channels and returns the exit code", () => Temp(External)),
         ("workflow cancels the CLI tree and preserves the original WAV", () => Temp(CancelExternal)),
         ("workflow presets transfer from registered stems to candidate generation and Web export", () => Temp(AssistExport)),
+        ("24 second song goes from four stems through candidates, PCM16 package and project restore", () => Temp(RealSongWorkflow)),
+        ("long WAV excerpt preserves frames and rejects invalid, missing, and short media", () => Temp(Excerpt)),
+        ("evaluation locations and legacy ranges survive project save and restore", () => Temp(EvaluationHistory)),
+        ("Web PCM preflight enforces package capacity", PackageCapacity),
     ];
 
     private static readonly SeparationDetails Method = new("自作分離", "WAV取り込み", "test model", "software terms", "model terms");
 
-    internal static void WriteFixture(string directory)
+    internal static void WriteFixture(string directory, int repeats = 1)
     {
         ChartAssistTests.WriteFixture(directory);
         var input = WaveFiles.Read(Path.Combine(directory, "fixture-original.wav"));
         var drums = WaveFiles.Read(Path.Combine(directory, "fixture-stem.wav"));
+        if (repeats > 1)
+        {
+            input = input with { Samples = Enumerable.Range(0, repeats).SelectMany(_ => input.Samples).ToArray() };
+            drums = drums with { Samples = Enumerable.Range(0, repeats).SelectMany(_ => drums.Samples).ToArray() };
+            WaveFiles.WritePcm16(Original(directory), input, 1);
+        }
         var backing = input.Samples.Select((value, i) => value - drums.Samples[i]).ToArray();
         var result = Path.Combine(directory, "results");
         Directory.CreateDirectory(result);
@@ -241,6 +251,87 @@ internal static class StemWorkflowTests
         var mix = Reconstructor.BuildStems(original, stems, false, notes, new());
         var package = ChartExport.Write(root, "Workflow test", 120, mix, stems.Select(item => item.Spec).ToArray(), true);
         Check(PlayerPackage.ReadAndValidate(package.Path).Notes.Length == 6 && package.Verification.Clipped == 0, "Web export");
+    }
+
+    private static void RealSongWorkflow(string root)
+    {
+        WriteFixture(root, 4);
+        var path = Original(root);
+        var original = WaveFiles.Read(path);
+        var stems = StemLibrary.Prepare(original, StemWorkflow.ReadBatch(original, path, Files(root), Method, [], 4));
+        var drums = stems.Single(item => item.Spec.Category == "ドラム");
+        var options = StemWorkflow.Preset(drums.Spec.Category, original.Extent);
+        var found = ChartAssist.Detect(drums.Aligned!, drums.Spec.Id, options, new(), 120);
+        Check(original.Frames == 24 * original.Rate && found.Length >= 40 && found.Any(item => item.Onset > 20 * original.Rate), "duration or candidates");
+        var run = new AnalysisRun(1, drums.Spec.Id, 0, options, DateTimeOffset.Now, found.Length);
+        var state = ChartAssist.Merge(AssistState.Empty, run, found, original.Rate);
+        var adopted = ChartAssist.Adopt(state, [], state.Candidates.Skip(1).Select(item => item.Id).ToHashSet(), 1,
+            new Dictionary<string, AlignedTarget> { [drums.Spec.Id] = drums.Aligned! }, original);
+        var project = new StudyProject(2, "24秒の自作曲", 120, path, null, false, false, original.Rate, original.Channels,
+            original.Frames, false, 0, new(), original.Extent, adopted.Notes, 0, 0.75f, Stems: stems.Select(stem => stem.Spec).ToArray(), ChartAssist: adopted.State);
+        var projectPath = Path.Combine(root, "project.json");
+        StudyJson.Save(projectPath, StudyJson.RelativePaths(projectPath, project));
+        var saved = StudyJson.ReadProject(projectPath);
+        Check(saved.Notes.Length == found.Length - 1 && saved.Stems!.Length == 4 && saved.ChartAssist!.Runs.Single().Options == options, "restored project");
+        var mix = Reconstructor.BuildStems(original, stems, false, saved.Notes, new());
+        var package = ChartExport.Write(root, saved.Title, saved.Bpm, mix, saved.Stems, true);
+        var returned = PlayerPackage.ReadAndValidate(package.Path);
+        Check(returned.DurationSamples == original.Frames && returned.Notes.Length == saved.Notes.Length, "package timeline");
+        Check(package.Verification.MaxVsAuto <= 2d / 32768 && package.Verification.Clipped == 0, "PCM16 reconstruction");
+        var metrics = mix.Compare(original.Extent);
+        Console.WriteLine($"  24s float max={metrics.MaxAbsoluteError:E6} RMS={metrics.RmsError:E6}; PCM16 max={package.Verification.MaxVsAuto:E6} RMS={package.Verification.RmsVsAuto:E6}");
+        File.Delete(Path.Combine(package.Path, "background.wav"));
+        Reject<FileNotFoundException>(() => PlayerPackage.ReadAndValidate(package.Path));
+    }
+
+    private static void Excerpt(string root)
+    {
+        var original = Path.Combine(root, "long.wav");
+        var stem = Path.Combine(root, "long_bass.wav");
+        static AudioTrack LongTrack(int rate) => new("long", rate, 1,
+            Enumerable.Range(0, rate * 210).Select(index => (index % 997 - 498) / 32768f).ToArray());
+        var a = LongTrack(8000);
+        var b = LongTrack(16000);
+        WaveFiles.WritePcm16(original, a, 1);
+        WaveFiles.WritePcm16(stem, b, 1);
+        var before = System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(original));
+        Reject<InvalidDataException>(() => WaveFiles.Read(original));
+        var excerpt = ExperimentExcerpt.Write(root, original, [stem], 185.125m, 24);
+        var result = WaveFiles.Read(excerpt.Original);
+        var bass = WaveFiles.Read(excerpt.Stems.Single());
+        Check(result.Samples.SequenceEqual(a.Samples.Skip(1481000).Take(192000))
+            && bass.Samples.SequenceEqual(b.Samples.Skip(2962000).Take(384000)), "native grids and PCM");
+        Check(File.Exists(Path.Combine(excerpt.Folder, "excerpt.json"))
+            && before.SequenceEqual(System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(original))), "original and metadata");
+        Reject<InvalidDataException>(() => ExperimentExcerpt.Write(root, original, [stem], 193, 24));
+        Reject<InvalidDataException>(() => ExperimentExcerpt.Write(root, original, [Path.Combine(root, "missing.wav")], 1, 24));
+        var invalid = Path.Combine(root, "invalid.wav");
+        File.WriteAllText(invalid, "broken");
+        Reject<InvalidDataException>(() => ExperimentExcerpt.Write(root, original, [invalid], 0, 24));
+        Check(Directory.GetDirectories(root, "experiment-*").Length == 1, "failed job left partial output");
+    }
+
+    private static void EvaluationHistory(string root)
+    {
+        var audio = new AudioTrack("fixture.wav", 8000, 1, new float[40000]);
+        var project = new StudyProject(2, "fixture", 120, null, null, true, false, 8000, 1, audio.Frames, false, 0,
+            new(), new(4000, 28000), [], 0, 1, Stems: []);
+        var legacy = System.Text.Json.JsonSerializer.SerializeToElement(new { project, originalName = audio.Name });
+        var entry = System.Text.Json.JsonSerializer.SerializeToElement(new { project, originalName = audio.Name, location = new EvaluationLocation(12000, 4) });
+        var file = Path.Combine(root, "project.json");
+        StudyJson.Save(file, project with { Evaluations = [legacy, entry] });
+        var saved = StudyJson.ReadProject(file).Evaluations!;
+        Check(EvaluationLocation.Read(saved[0], audio, null) == (project.Range, null), "legacy range");
+        Check(EvaluationLocation.Read(saved[1], audio, null) == (new FrameRange(4000, 28000), 4), "marked range");
+        Check(EvaluationLocation.Read(saved[1], audio with { Name = "another.wav" }, null) is null, "wrong media");
+    }
+
+    private static void PackageCapacity()
+    {
+        const int frames = 9_000_000;
+        PlayerPackage.CheckPcmCapacity(frames, 2, 0);
+        Reject<InvalidDataException>(() => PlayerPackage.CheckPcmCapacity(frames, 2, 16_000_000));
+        Reject<InvalidDataException>(() => PlayerPackage.CheckPcmCapacity(11_000_000, 2, 0));
     }
 
     private static void Temp(Action<string> action)

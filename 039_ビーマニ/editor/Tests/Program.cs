@@ -10,6 +10,8 @@ if (args.Length == 0 && Environment.GetEnvironmentVariable("RHYTHM_TEST_GUI_MARK
 }
 if (args is ["--fixture-child"]) { Thread.Sleep(20000); return 0; }
 if (args is ["--stem-fixture", var stemDirectory]) { StemWorkflowTests.WriteFixture(stemDirectory); return 0; }
+if (args is ["--real-song-fixture", var songDirectory]) { StemWorkflowTests.WriteFixture(songDirectory, 4); return 0; }
+if (args is ["--section-fixture", var sectionDirectory]) { SectionTests.WriteBenchmarkFixtures(sectionDirectory); return 0; }
 
 if (args is ["--assist-fixture", var fixtureDirectory])
 {
@@ -41,6 +43,7 @@ if (args is ["--player-demo", var output])
     .. TakeQualityTests.Cases,
     .. ChartAssistTests.Cases,
     .. StemWorkflowTests.Cases,
+    .. SectionTests.Cases,
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)

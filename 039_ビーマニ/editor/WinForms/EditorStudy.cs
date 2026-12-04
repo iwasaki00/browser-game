@@ -67,11 +67,17 @@ internal sealed partial class EditorForm
     private async Task ChooseSaveProjectAsync()
     {
         if (original is null) return;
-        using var picker = new SaveFileDialog { Filter = "編集設定 JSON (*.json)|*.json", FileName = "rhythm-project.json" };
+        using var picker = new SaveFileDialog { Filter = "編集設定 JSON (*.json)|*.json", FileName = sectionProject is null ? "rhythm-project.json" : "section-project.json" };
         if (picker.ShowDialog(this) == DialogResult.OK) await WorkAsync("設定を保存しています。", async () =>
         {
-            var project = StudyJson.RelativePaths(picker.FileName, CaptureProject());
-            await Task.Run(() => StudyJson.Save(picker.FileName, project));
+            var state = CaptureProject();
+            if (sectionProject is { } active)
+            {
+                var saved = active.Capture(state);
+                await Task.Run(() => saved.Save(picker.FileName));
+                sectionProject = saved;
+            }
+            else await Task.Run(() => StudyJson.Save(picker.FileName, StudyJson.RelativePaths(picker.FileName, state)));
             SetStatus($"設定を保存しました。{picker.FileName}");
         });
     }
@@ -79,11 +85,23 @@ internal sealed partial class EditorForm
     private async Task ChooseOpenProjectAsync()
     {
         using var picker = new OpenFileDialog { Filter = "編集設定 JSON (*.json)|*.json" };
-        if (picker.ShowDialog(this) == DialogResult.OK) await WorkAsync("設定を読み込んでいます。", () => RestoreProjectAsync(picker.FileName));
+        if (picker.ShowDialog(this) != DialogResult.OK) return;
+        if (sectionProject is not null && MessageBox.Show(this, "現在の区間編集から開くプロジェクトに切り替わります。続けますか？", "プロジェクトを開く",
+            MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK) return;
+        await WorkAsync("設定を読み込んでいます。", () => RestoreProjectAsync(picker.FileName));
     }
 
     private async Task RestoreProjectAsync(string path)
     {
+        if (await Task.Run(() => SectionProject.IsSectionFile(path)))
+        {
+            var sections = await Task.Run(() => SectionProject.Read(path));
+            var source = sections.DemoOriginal ? null : ResolveMedia(path, sections.OriginalPath, "原曲");
+            var mediaList = sections.Media.Select(stem => stem.Demo ? stem : stem with { Path = ResolveMedia(path, stem.Path, $"分離音源 {Path.GetFileName(stem.Path)}") }).ToArray();
+            await WithSectionProgressAsync("区間プロジェクトを読み込む", (progress, token) =>
+                OpenSectionAsync(sections with { OriginalPath = source, Media = mediaList }, progress, token));
+            return;
+        }
         var data = await Task.Run(() => StudyJson.Migrate(StudyJson.ReadProject(path)));
         string? media = data.DemoOriginal ? null : ResolveMedia(path, data.OriginalPath, "原曲");
         var specs = data.Stems!.Select(spec => spec.Demo ? spec : spec with { Path = ResolveMedia(path, spec.Path, spec.Name) }).ToArray();
@@ -104,8 +122,18 @@ internal sealed partial class EditorForm
             }
             return (raw, list.ToArray());
         });
-        await InstallProjectAsync(raw, loaded, data.Notes, new(data.UseFullMix, data.Levels), true, focusId: data.FocusStemId);
-        originalPath = media;
+        await RestoreSectionStateAsync(data with { OriginalPath = media }, raw, loaded, false);
+        sectionProject = null;
+        sectionCache.Clear();
+        ShowActiveSection();
+    }
+
+    private async Task RestoreSectionStateAsync(StudyProject data, AudioTrack raw, LoadedStem[] loaded, bool partial,
+        CancellationToken token = default, IProgress<string>? progress = null)
+    {
+        await InstallProjectAsync(raw, loaded, data.Notes, new(data.UseFullMix, data.Levels), true, focusId: data.FocusStemId,
+            prealigned: partial, token: token, progress: progress);
+        originalPath = data.OriginalPath;
         originalDemo = data.DemoOriginal;
         song.Text = data.Title;
         SetAssistTempo(data.Bpm);
@@ -147,10 +175,12 @@ internal sealed partial class EditorForm
     {
         var raw = original!;
         var focused = FocusedStem!;
-        var stem = focused.Raw;
+        var partial = sectionProject is not null;
+        var stem = partial ? focused.Aligned!.Track : focused.Raw;
         var range = wave.Selection;
         var center = raw.FramesFromMs(focused.Spec.OffsetMs);
-        var estimate = await Task.Run(() => AlignmentAnalysis.Estimate(raw, stem, range, center, raw.FramesFromMs(250)));
+        var estimate = await Task.Run(() => AlignmentAnalysis.Estimate(raw, stem, range, partial ? 0 : center, raw.FramesFromMs(250)));
+        if (partial) estimate = estimate with { FrameOffset = estimate.FrameOffset + center };
         var offset = raw.MsFromFrames(estimate.FrameOffset);
         var reliable = estimate.Correlation > 0.25 && estimate.Correlation - estimate.RivalCorrelation > 0.035;
         alignmentResult.Text = $"位置候補 {offset:+0.000;-0.000;0.000} ms ({estimate.FrameOffset}フレーム)\n相関 {estimate.Correlation:F3} / 別候補 {estimate.RivalCorrelation:F3}\n"
@@ -178,7 +208,7 @@ internal sealed partial class EditorForm
             lastComparison = reference;
             measurementRange = project.Range;
             dialog = new(choices, project, reference, lastExport, baseline?.Settings, inputs, takeRange, FocusedStem?.Spec.Name ?? "未登録", original!.Name,
-                ArchiveEvaluation, savedPcm: lastPcm16);
+                ArchiveEvaluation, savedPcm: lastPcm16, evaluationNoteId: selectedNote?.Id);
         });
         if (dialog is null) return;
         using (dialog) dialog.ShowDialog(this);
@@ -269,19 +299,34 @@ internal sealed partial class EditorForm
         using var dialog = new Form { Text = "評価・測定履歴", Width = 850, Height = 620, StartPosition = FormStartPosition.CenterParent };
         var picker = new ComboBox { Dock = DockStyle.Top, DropDownStyle = ComboBoxStyle.DropDownList };
         var details = new TextBox { Dock = DockStyle.Fill, Multiline = true, ScrollBars = ScrollBars.Both, WordWrap = false, ReadOnly = true };
+        var revisit = ButtonFor("評価位置へ戻って比較");
+        var commands = Buttons(revisit);
+        commands.Dock = DockStyle.Bottom;
+        (FrameRange Range, int? NoteId)? target = null;
         picker.Items.Add("直近のPCM測定");
         for (var i = 0; i < evaluations.Count; i++)
         {
             var item = evaluations[i];
             picker.Items.Add($"評価 {i + 1} · {(item.ValueKind == JsonValueKind.Object && item.TryGetProperty("selected", out var label) ? label.GetString() : "比較")}");
         }
-        picker.SelectedIndexChanged += (_, _) => details.Text = picker.SelectedIndex <= 0
-            ? JsonSerializer.Serialize(new { measurementRange, lastComparison, lastPcm16 }, new JsonSerializerOptions { WriteIndented = true })
-            : JsonSerializer.Serialize(evaluations[picker.SelectedIndex - 1], new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        picker.SelectedIndexChanged += (_, _) =>
+        {
+            var index = picker.SelectedIndex - 1;
+            target = index >= 0 && original is { } audio ? ReadSectionEvaluation(evaluations[index], audio) : null;
+            revisit.Enabled = target is not null && openCompare.Enabled;
+            details.Text = index < 0
+                ? JsonSerializer.Serialize(new { measurementRange, lastComparison, lastPcm16 }, new JsonSerializerOptions { WriteIndented = true })
+                : JsonSerializer.Serialize(evaluations[index], new JsonSerializerOptions { WriteIndented = true, Encoder = System.Text.Encodings.Web.JavaScriptEncoder.UnsafeRelaxedJsonEscaping });
+        };
+        revisit.Click += (_, _) => dialog.DialogResult = DialogResult.OK;
         dialog.Controls.Add(details);
+        dialog.Controls.Add(commands);
         dialog.Controls.Add(picker);
         picker.SelectedIndex = 0;
-        dialog.ShowDialog(this);
+        if (dialog.ShowDialog(this) != DialogResult.OK || target is not { } hit) return;
+        if (hit.NoteId is int id && notes.Any(note => note.Id == id)) SelectList(id);
+        wave.Select(hit.Range, true);
+        openCompare.PerformClick();
     }
 
     private void ShowTiming()

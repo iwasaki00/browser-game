@@ -2,12 +2,14 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {runtime} from '../tests/helpers/runtime.mjs';
 import {VERSION,SAVE_KEY} from '../js/data.js';
 
-const results=[];
-for(const [mission,cx] of [['M03',675],['M04',4280]])for(const id of ['RANGER','SCOUT','GUARDIAN']){
+const results=[],e3=process.argv.includes('--e3'),e4=process.argv.includes('--e4');
+const reportDir=`reports/wire-campaign-${e4?'e4':e3?'e3':'e2'}`;
+const sites=e4?[['M07',2820,1],['M08',3320,1]]:e3?[['M05',672,0],['M06',3250,2]]:[['M03',675,0],['M04',4280,3]];
+for(const [mission,cx,area] of sites)for(const id of ['RANGER','SCOUT','GUARDIAN']){
  const r=runtime(null,{debug:true,recordDraw:false}),normal=r.storage.get(SAVE_KEY),writes=r.writes.length;
  r.click('test-lab');r.change('labPreset',id);r.change('labValidation','C');
  r.change('labStageMission',mission);
- if(mission==='M04')r.change('labStageArea','3');
+ r.change('labStageArea',String(area));
  r.change('labCampaignWire','',true);
  r.click('lab-stage-start');
  r.run(`
@@ -16,7 +18,7 @@ for(const [mission,cx] of [['M03',675],['M04',4280]])for(const id of ['RANGER','
   const cx=${cx},p=game.player,w=game.campaignWire;
   p.x=cx;update(1/60);
   input.aimMode='touch';input.touchDx=1;input.touchDy=0;input.fire=true;
-  var nextSwap=2,extrema=[p.x,p.x],payFrames=0,reelFrames=0;
+  var nextSwap=2,extrema=[p.x,p.x],payFrames=0,reelFrames=0,wetFrames=0,exits=0,wasWet=false;
   while(t<600){
    const dt=Math.min(600-t,t%1<.5?1/30:1/144),phase=t%1.8;
    input.left=p.x>cx+14;
@@ -27,6 +29,10 @@ for(const [mission,cx] of [['M03',675],['M04',4280]])for(const id of ['RANGER','
    if(t>=nextSwap){const slot=p.weaponSlot;switchWeapon();if(p.weaponSlot!==slot)swaps++;nextSwap+=2}
    if(w.state==='ATTACHED'){if(input.up)reelFrames++;if(input.down)payFrames++}
    update(dt);t+=dt;frames++;
+   const wet=p.y+32>=128&&!!game.living?.flows.some(f=>f.active&&p.x>=f.x&&p.x<f.x+f.w);
+   if(wet)wetFrames++;
+   if(wasWet&&!wet)exits++;
+   wasWet=wet;
    if(game.campaignWire!==w)throw Error('trial or wire unexpectedly replaced');
    if(!Number.isFinite(p.x+p.y+p.vx+p.vy))throw Error('nonfinite position or velocity');
    maxSpeed=Math.max(maxSpeed,Math.hypot(p.vx,p.vy));
@@ -43,10 +49,11 @@ for(const [mission,cx] of [['M03',675],['M04',4280]])for(const id of ['RANGER','
   var beforePauseStats={...w.stats};
  `);
  r.click('pause-game');
- const sample=r.json('({t,frames,extrema,maxSpeed,penetrations,peak,swaps,payFrames,reelFrames,leftOutside,rightOutside,topOutside,bottomOutside,stats:beforePauseStats,pendingAfterPause:!!w.pending})');
+ const sample=r.json('({t,frames,extrema,maxSpeed,penetrations,peak,swaps,payFrames,reelFrames,wetFrames,exits,leftOutside,rightOutside,topOutside,bottomOutside,stats:beforePauseStats,pendingAfterPause:!!w.pending})');
  results.push({id,mission,...sample,normalSaveUnchanged:r.storage.get(SAVE_KEY)===normal&&r.writes.length===writes});
  console.log(mission,id,JSON.stringify([sample.stats.attached,sample.stats.releases,sample.stats.reHits,sample.stats.recoveries,sample.penetrations,sample.maxSpeed,sample.stats.numericFaults,sample.peak]));
 }
-mkdirSync('reports/wire-campaign-e2',{recursive:true});
-writeFileSync('reports/wire-campaign-e2/stability.json',JSON.stringify({version:VERSION,results},null,2)+'\n');
-if(results.some(r=>r.penetrations||r.stats.numericFaults||!r.normalSaveUnchanged||r.pendingAfterPause||r.stats.attached<100))process.exitCode=1;
+mkdirSync(reportDir,{recursive:true});
+writeFileSync(reportDir+'/stability.json',JSON.stringify({version:VERSION,results},null,2)+'\n');
+if(results.some(r=>r.penetrations||r.stats.numericFaults||!r.normalSaveUnchanged||r.pendingAfterPause||r.stats.attached<100||
+ r.mission==='M06'&&(!r.wetFrames||!r.exits)))process.exitCode=1;

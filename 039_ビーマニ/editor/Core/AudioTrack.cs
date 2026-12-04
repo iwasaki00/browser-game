@@ -42,7 +42,7 @@ public static class WaveFiles
 {
     public static AudioTrack Read(string path)
     {
-        using var reader = new WaveFileReader(path);
+        using var reader = Open(path);
         var format = ValidateFormat(reader);
         var native = reader.WaveFormat;
         var channels = native.Channels;
@@ -51,19 +51,63 @@ public static class WaveFiles
         if (frames > rate * (long)AudioTrack.MaxSeconds || frames * channels > AudioTrack.MaxSamples)
             throw new InvalidDataException("WAVが180秒または1,800万チャンネルサンプルの上限を超えています。「音源分離・作成ガイド → 15～30秒の実験区間を作る」を使ってください。");
 
+        return Decode(path, reader, format, 0, (int)frames, default);
+    }
+
+    public sealed record Header(int Rate, int Channels, long Frames);
+
+    public static Header Inspect(string path)
+    {
+        using var reader = Open(path);
+        var format = ValidateFormat(reader);
+        return new(format.SampleRate, format.Channels, reader.Length / format.BlockAlign);
+    }
+
+    internal static AudioTrack ReadFrames(string path, long first, int frames, CancellationToken token)
+    {
+        using var reader = Open(path);
+        var format = ValidateFormat(reader);
+        if (first < 0 || frames <= 0 || (long)frames * format.Channels > AudioTrack.MaxSamples
+            || first > reader.Length / format.BlockAlign - frames)
+            throw new InvalidDataException($"{Path.GetFileName(path)} の指定区間を読み込めません。WAVの長さを確認してください。");
+        return Decode(path, reader, format, first, frames, token);
+    }
+
+    private static AudioTrack Decode(string path, WaveFileReader reader, WaveFormat format, long first, int frames, CancellationToken token)
+    {
+        reader.Position = first * format.BlockAlign;
+        var channels = format.Channels;
         IWaveProvider bytes = new PcmWaveProvider(reader, format);
         var provider = bytes.ToSampleProvider();
         var samples = new float[(int)frames * channels];
         var completed = 0;
         while (completed < samples.Length)
         {
+            token.ThrowIfCancellationRequested();
             var read = provider.Read(samples, completed, Math.Min(samples.Length - completed, 8192));
             if (read <= 0) throw new EndOfStreamException("宣言された長さより前でWAVが途切れています。");
             completed += read;
         }
         foreach (var sample in samples)
             if (!float.IsFinite(sample) || Math.Abs(sample) > 256) throw new InvalidDataException("WAVに無効な浮動小数点振幅が含まれています。");
-        return new(Path.GetFileName(path), rate, channels, samples);
+        return new(Path.GetFileName(path), format.SampleRate, channels, samples);
+    }
+
+    internal static WaveFileReader Open(string path)
+    {
+        try { return new WaveFileReader(path); }
+        catch (FileNotFoundException error)
+        {
+            throw new FileNotFoundException($"WAVが見つかりません。ファイルを選び直してください。{Path.GetFileName(path)}", path, error);
+        }
+        catch (FormatException error)
+        {
+            throw new FormatException($"{Path.GetFileName(path)} はWAVとして開けません。元のソフトから非圧縮WAVを再出力してください。", error);
+        }
+        catch (Exception error) when (error is InvalidDataException or EndOfStreamException)
+        {
+            throw new InvalidDataException($"{Path.GetFileName(path)} はWAVとして開けません。元のソフトから非圧縮WAVを再出力してください。", error);
+        }
     }
 
     internal static WaveFormat ValidateFormat(WaveFileReader reader)
@@ -123,7 +167,7 @@ public static class WaveFiles
 
 public static class Alignment
 {
-    public static AlignedTarget Fit(AudioTrack original, AudioTrack source, int offset)
+    public static AlignedTarget Fit(AudioTrack original, AudioTrack source, int offset, CancellationToken token = default)
     {
         if (offset == 0 && original.Rate == source.Rate && original.Channels == source.Channels && original.Frames == source.Frames)
             return new(source, original.Extent, 0);
@@ -140,6 +184,7 @@ public static class Alignment
         var scratch = new float[4096];
         while (framesToSkip > 0)
         {
+            token.ThrowIfCancellationRequested();
             var needed = Math.Min(scratch.Length, framesToSkip * original.Channels);
             if (reader.Read(scratch, 0, needed) != needed) throw new InvalidDataException("リサンプリング中に音源が途切れました。");
             framesToSkip -= needed / original.Channels;
@@ -148,6 +193,7 @@ public static class Alignment
         var position = first * original.Channels;
         while (position < end * original.Channels)
         {
+            token.ThrowIfCancellationRequested();
             var needed = Math.Min(4096, end * original.Channels - position);
             var read = reader.Read(data, position, needed);
             if (read <= 0) throw new InvalidDataException("リサンプリング中に音源が途切れました。");

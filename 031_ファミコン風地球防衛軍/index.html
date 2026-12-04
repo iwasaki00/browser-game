@@ -7,13 +7,13 @@
   <meta name="description" content="ドット防衛戦線 — 8bit風横スクロール防衛アクションシューティング">
   <title>ドット防衛戦線 | PIXEL DEFENSE FRONT</title>
   <link rel="icon" href="assets/game-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1.3.0-E2">
+  <link rel="stylesheet" href="styles.css?v=1.3.0-E4">
 </head>
 <body>
   <main id="app" aria-label="ドット防衛戦線">
     <header class="site-bar">
       <button id="titleButton" class="title-button" type="button" data-action="title" aria-label="ゲームのタイトル画面へ戻る">← TITLE</button>
-      <span>PIXEL DEFENSE FRONT <b>v1.3.0-E2</b></span>
+      <span>PIXEL DEFENSE FRONT <b>v1.3.0-E4</b></span>
       <output id="acceptanceHUD" class="acceptance-hud" aria-label="実機診断HUD" aria-live="off" hidden></output>
       <small class="orientation-note">横向き推奨</small>
       <button id="pauseButton" type="button" data-action="pause-game" aria-label="一時停止（再開できます）" hidden>Ⅱ PAUSE</button>
@@ -64,7 +64,7 @@
         <div class="button-row"><button class="menu-button" data-action="back-mission">戻る</button><button class="menu-button menu-button--primary" data-action="deploy">出撃</button></div>
       </div>
       <div id="screenHowto" class="screen screen--panel">
-        <p class="eyebrow">CONTROLS</p><h2>操作方法</h2><p>M01〜M04の地上3兵科は ↑／斜め上で射出。接続中は ↑で巻取、↓で繰出。JUMP（PCはSpace）で解除、FIREでぶら下がり射撃。</p>
+        <p class="eyebrow">CONTROLS</p><h2>操作方法</h2><p>M01〜M08の地上3兵科は ↑／斜め上で射出。接続中は ↑で巻取、↓で繰出。JUMP（PCはSpace）で解除、FIREでぶら下がり射撃。</p>
         <div class="howto-grid"><div><b>移動</b><span>A / D・← / →</span></div><div><b>ジャンプ</b><span>W / ↑ / SPACE</span></div><div><b>照準・射撃</b><span>マウス</span></div><div><b>武器切替</b><span>Q / E / SHIFT</span></div><div><b>ポーズ</b><span>ESC / P</span></div><div><b>スマホ：横向き推奨</b><span>左：移動・JUMP／右：SW・FIRE<br>FIREを押して射撃、ドラッグで照準。縦向きも操作可能</span></div></div>
         <button class="menu-button menu-button--primary" data-action="close-howto">了解</button>
         <p class="class-help">SCOUT：C / DASHで短距離ダッシュ（無敵なし）<br>WING：W / ↑ / FLY長押しで上昇、離すと緩やかに下降<br>Space / HOLDでホバー、S / ↓で下降。着地で飛行EN回復</p>
@@ -117,7 +117,7 @@
               <label>エリア<select id="labStageArea"></select></label>
               <label>M02 AREA03ルート<select id="labStageRoute"><option value="LOWER">下ルート</option><option value="UPPER">上ルート</option></select></label>
               <label>検証区分（無敵も連動）<select id="labValidation"><option value="A">A 地形到達性（攻撃なし）</option><option value="B">B 戦闘QA（無敵なし）</option><option value="C" selected>C 無敵QA</option><option value="D">D 通常プレイ条件</option></select></label>
-              <label><input id="labCampaignWire" type="checkbox"> M01〜M04のチェックポイントで本編ワイヤーを使用</label><label>開始時の敵密度<select id="labStageDensity"><option>LIGHT</option><option selected>STANDARD</option><option>MASSIVE</option></select></label>
+              <label><input id="labCampaignWire" type="checkbox"> M01〜M08のチェックポイントで本編ワイヤーを使用</label><label>開始時の敵密度<select id="labStageDensity"><option>LIGHT</option><option selected>STANDARD</option><option>MASSIVE</option></select></label>
             </div><output id="labStageStatus" role="status">候補を選び、下の「選択地点から開始」を押してください。</output></fieldset>
             <fieldset class="lab-card"><legend>ボス直前 / 全8ミッション <span>実行操作・NO SAVE</span></legend><p>上のミッション・密度と、兵科・武器タブの装備・無敵を使用。入口から歩いて開始。ボスの必須部位は未破壊です。</p><div class="lab-action-stack"><button class="lab-primary" data-action="lab-preboss-start">ボス直前から開始</button><button data-action="lab-approach-battle">この入口でボス戦開始</button><button data-action="lab-reset">同じチェックポイントから再挑戦</button></div><details class="result-diagnostics"><summary>遷移診断</summary><button class="menu-button" data-action="result-diagnostics-copy">診断を表示・コピー</button><output id="labFlowStatus" role="status"></output><textarea id="labFlowOutput" readonly hidden rows="4" aria-label="遷移診断JSON"></textarea><pre id="labFlowLog"></pre></details></fieldset>
             <fieldset class="lab-card"><legend>ボス戦 <span>実行操作</span></legend><div class="lab-action-stack"><button data-action="lab-boss-1">M01 / B-01直接開始</button><button data-action="lab-boss-2">M02 / B-02直接開始</button>
@@ -249,6 +249,6 @@
     </section>
     <footer class="help-line"><span>MOVE <b>WASD</b></span><span>AIM / FIRE <b>MOUSE</b></span><span>SWITCH <b>Q / E</b></span><span>PAUSE <b>ESC</b></span></footer>
   </main>
-  <script type="module" src="js/game.js?v=1.3.0-E2"></script>
+  <script type="module" src="js/game.js?v=1.3.0-E4"></script>
 </body>
 </html>

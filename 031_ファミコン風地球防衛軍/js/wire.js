@@ -16,7 +16,7 @@ const techniqueProfiles={
 export const CLASS_WIRE_KEY='pixel-defense-front-lab-wire-v1';
 export const CLASS_WIRE_CLASSES=Object.freeze(['RANGER','SCOUT','GUARDIAN']);
 export const CLASS_WIRE_PROFILES=Object.freeze(['COMMON','CLASS SPECIFIC','CUSTOM']);
-export const CAMPAIGN_WIRE_MISSIONS=Object.freeze(['M01','M02','M03','M04']);
+export const CAMPAIGN_WIRE_MISSIONS=Object.freeze(['M01','M02','M03','M04','M05','M06','M07','M08']);
 export const CAMPAIGN_WIRE_CLASSES=Object.freeze({
  RANGER:'万能ワイヤー',SCOUT:'高速・長距離ワイヤー',GUARDIAN:'安定型ワイヤー'
 });
@@ -24,7 +24,7 @@ const cityArenaAnchors=[
  {wireId:'city-arena-west',x:4205,y:66,w:90,h:8},
  {wireId:'city-arena-east',x:4480,y:54,w:112,h:8}
 ];
-const coastalAndSkyStructures={
+const campaignWireStructures={
  M03:[
   {wireId:'coast-loading-beam',x:620,y:54,w:112,h:10},
   {wireId:'coast-defense-beam',x:2736,y:64,w:96,h:10},
@@ -38,11 +38,27 @@ const coastalAndSkyStructures={
   {wireId:'sky-transfer-east',x:3014,y:41,w:126,h:12},
   {wireId:'sky-approach-beam',x:4240,y:62,w:104,h:10},
   {wireId:'sky-arena-beam',x:6230,y:55,w:116,h:10}
- ]
+ ],
+ M05:[
+  {wireId:'mobile-chase-gantry',x:620,y:52,w:104,h:10},
+  {wireId:'mobile-deck-gantry',x:1490,y:50,w:128,h:12},
+  {wireId:'mobile-deck-crossbeam',x:1690,y:47,w:92,h:12},
+  {wireId:'mobile-reactor-gantry',x:6890,y:56,w:126,h:12}
+ ],
+ M07:[
+  {wireId:'mothership-support-west',x:560,y:69,w:40,h:34},
+  {wireId:'mothership-support-east',x:647,y:40,w:52,h:54},
+  {wireId:'mothership-core-beam',x:7820,y:64,w:104,h:10}
+ ],
+ M08:[{wireId:'final-arena-beam',x:8450,y:56,w:112,h:10}]
 };
-const coastalAndSkyAnchors={
+const campaignAnchorKinds={
  M03:['container','defense','wreck'],
- M04:['defense','shell']
+ M04:['defense','shell'],
+ M05:['boarding','deck','ceiling','machine'],
+ M06:['bioceiling','biorib'],
+ M07:['ceiling','container'],
+ M08:['ceiling','container']
 };
 
 export function campaignWireAvailable(mission,classId){
@@ -54,13 +70,13 @@ export function setupCampaignWire(game){
  for(const tile of game.platforms){
   tile.h??=8;
   tile.wireId??=`${game.missionId}-${tile.x}-${tile.y}`;
-  const allowed=coastalAndSkyAnchors[game.missionId];
+  const allowed=campaignAnchorKinds[game.missionId];
   tile.wire=tile.wire!==false&&!tile.moving&&!tile.gate&&tile.kind!=='barrier'&&(!allowed||allowed.includes(tile.kind));
  }
  // Overhead beams are solid for the wire player. Keep them out of enemy
  // routes, attack traces, weapon placement and the original rescue surfaces.
- if(coastalAndSkyStructures[game.missionId]){
-  game.wireStructures=coastalAndSkyStructures[game.missionId].map(tile=>({...tile,wire:true,solid:true}));
+ if(campaignWireStructures[game.missionId]){
+  game.wireStructures=campaignWireStructures[game.missionId].map(tile=>({...tile,wire:true,solid:true}));
   game.wireGeometry=[...game.platforms,...game.wireStructures];
  }
  game.campaignWire=freshCampaignWire(game.player.classId);
@@ -264,7 +280,7 @@ function advanceClimb(p,w,platforms,step){
  w.climb=null;w.state='READY';w.target=null;w.anchor=null;w.tension=false;
  p.vx=p.vy=0;
 }
-export function moveWire(p,input,platforms,w,dt){
+export function moveWire(p,input,platforms,w,dt,applyDrift){
  if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);
  if(p.dead){w.state='READY';w.target=null;w.climb=null;clearWireInput(w);return}
  const s=w.settings,up=!!input.up,jump=!!input.jump,side=Number(!!input.right)-Number(!!input.left);
@@ -306,6 +322,7 @@ export function moveWire(p,input,platforms,w,dt){
  if(w.campaign&&(w.state==='READY'||w.state==='RELEASED'&&p.onGround)){
   w.state='READY';w.chain=0;w.releasedAt=null;w.jumpOrigin=null;
   moveClassPlayer(p,input,platforms,dt);
+  applyDrift?.(dt);
   return;
  }
  if(w.campaign){
@@ -346,7 +363,7 @@ export function moveWire(p,input,platforms,w,dt){
     if(candidate?.blocked){if(w.blockedClimb!==w.target){w.stats.climbFailures++;w.blockedClimb=w.target}}
     else if(candidate){w.climb=candidate;w.stats.assists++}
    }
-   if(w.climb){advanceClimb(p,w,platforms,step);continue}
+   if(w.climb){applyDrift?.(step);advanceClimb(p,w,platforms,step);continue}
    w.reelHold=up?(w.reelHold??0)+step:0;
    const multiplier=1+((s.reelMultiplier??1)-1)*clamp((w.reelHold-(s.reelDelay??.4))/.25,0,1);
    if(up&&!input.down&&!baseline){w.reelOrigin??=w.length;w.reelElapsed+=step}
@@ -378,6 +395,7 @@ export function moveWire(p,input,platforms,w,dt){
   }
   const previousY=p.y;
   if(side)p.face=side;p.vy=Math.min(s.speed,p.vy+WORLD.gravity*step);if(w.mode!=='A-BASELINE'){const v=Math.hypot(p.vx,p.vy);if(v>s.speed){p.vx*=s.speed/v;p.vy*=s.speed/v}}movePlayerBody(p,platforms,step,true);
+  applyDrift?.(step);
   if(attached){const o=origin(p),dx=o.x-w.anchor.x,dy=o.y-w.anchor.y,d=Math.hypot(dx,dy)||1;w.distance=d;w.tension=d>=w.length-.5;
    if(d>w.length){const nx=dx/d,ny=dy/d,excess=d-w.length,oldVx=p.vx,oldVy=p.vy;p.vx=-nx*excess/step;p.vy=-ny*excess/step;movePlayerBody(p,platforms,step,true);p.vx=oldVx;p.vy=oldVy;const outward=p.vx*nx+p.vy*ny;if(outward>0){p.vx-=outward*nx;p.vy-=outward*ny}}
    const o2=origin(p),near={x:w.anchor.x+(o2.x-w.anchor.x)*.002,y:w.anchor.y+(o2.y-w.anchor.y)*.002};w.error=Math.max(0,Math.hypot(o2.x-w.anchor.x,o2.y-w.anchor.y)-w.length);w.radial=(p.vx*dx+p.vy*dy)/d;w.tangent=(p.vx*dy-p.vy*dx)/d;

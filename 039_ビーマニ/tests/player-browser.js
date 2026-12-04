@@ -79,10 +79,12 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
     const { measureOffline } = await import('./audio.js');
     const song = await importSong(window.qaFiles);
     const testNotes = [...new Map([...song.notes.slice(0, 3), song.notes.find(note => note.lane === 5)]
-      .filter(Boolean).map(note => [note.judge, { frame: note.judge, lane: note.lane }])).values()].sort((a, b) => a.frame - b.frame);
+      .filter(Boolean).map(note => [note.judge + ':' + note.lane, { frame: note.judge, lane: note.lane, id: note.id }])).values()].sort((a, b) => a.frame - b.frame);
     const replayNotes = testNotes.filter(note => note.frame < song.rate * 4);
+    const validation = song.title === 'REAL SONG VALIDATION 自作デモ';
+    const skipped = validation ? song.notes.find(note => note.judge > replayNotes.at(-1).frame && note.judge < song.rate * 4) : null;
     return { frames: [song.notes[0].judge, song.notes[0].playback], duration: song.duration, rate: song.rate,
-      replayNotes: replayNotes.length ? replayNotes : testNotes.slice(0, 1),
+      replayNotes: replayNotes.length ? replayNotes : testNotes.slice(0, 1), validation, skipped: skipped && { id: skipped.id, frame: skipped.judge },
       same: await measureOffline(song), resampled: await measureOffline(song, 44100) };
   })()`);
   assert.ok(measured.same.maximum <= 0.0001 && measured.same.clipped === 0, JSON.stringify(measured));
@@ -157,7 +159,9 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
     await send('Input.dispatchKeyEvent', { type: 'keyDown', code, key });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', code, key });
   }
-  await untilFrame(Math.min(measured.duration, measured.replayNotes.at(-1).frame + Math.round(measured.rate * (lateTest ? 0.25 : 0.08))));
+  const finishFrame = measured.skipped?.frame ?? measured.replayNotes.at(-1).frame;
+  const missWait = measured.skipped ? 0.45 : lateTest ? 0.25 : 0.08;
+  await untilFrame(Math.min(measured.duration, finishFrame + Math.round(measured.rate * missWait)));
   await click('#pause');
   await click('#save-log');
   const packageLog = await evaluate('window.qaLog');
@@ -176,6 +180,16 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
   assert.equal(hand.inputFrame - hand.correctedInputFrame, Math.round(packageLog.sourceSampleRate * inputMs / 1000));
   assert.equal(hand.lastDraw.displayFrame - hand.lastDraw.songFrame, Math.round(packageLog.sourceSampleRate * 0.035));
   assert.ok(hand.sounds[0].scheduledContextTime > 0);
+  if (measured.validation) {
+    const [first, second, scratch] = measured.replayNotes;
+    assert.equal(first.frame, second.frame, 'WinForms chord time');
+    assert.notEqual(first.lane, second.lane, 'WinForms chord lanes');
+    assert.equal(scratch.lane, 5, 'WinForms scratch lane');
+    assert.ok(measured.skipped && packageLog.misses.some(note => note.noteId === measured.skipped.id), 'WinForms chart MISS');
+    const sounded = new Set(packageLog.inputs.flatMap(input => input.sounds.map(sound => sound.noteId)));
+    assert.ok([first, second, scratch].every(note => sounded.has(note.id)), 'WinForms chart chord and scratch sounded');
+    assert.ok(!sounded.has(measured.skipped.id), 'WinForms chart MISS did not sound');
+  }
   if (reportFolder) {
     await writeFile(join(reportFolder, `${artifactName}-replay.json`), JSON.stringify(packageLog, null, 2) + '\n');
     await screenshot('player');
@@ -207,11 +221,22 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
   await click('#demo');
   await wait('document.querySelector("#song").textContent.includes("LAB DEMO")', '10秒の内蔵自作曲');
   await value('#mode', 'manual');
-  await play();
-  await untilFrame(47520);
-  for (const [code, key] of [['KeyA', 'a'], ['KeyD', 'd']]) await send('Input.dispatchKeyEvent', { type: 'keyDown', code, key });
-  for (const [code, key] of [['KeyA', 'a'], ['KeyD', 'd']]) await send('Input.dispatchKeyEvent', { type: 'keyUp', code, key });
-  assert.ok(Number(await evaluate('document.querySelector("#score").textContent')) >= 1000, 'keyboard chord');
+  await send('Emulation.setFocusEmulationEnabled', { enabled: true });
+  let chord;
+  for (let attempt = 0; attempt < 3; attempt++) {
+    await play();
+    await untilFrame(46800);
+    await evaluate('document.querySelector("#play").focus()');
+    for (const [code, key] of [['KeyA', 'a'], ['KeyD', 'd']]) await send('Input.dispatchKeyEvent', { type: 'keyDown', code, key });
+    for (const [code, key] of [['KeyA', 'a'], ['KeyD', 'd']]) await send('Input.dispatchKeyEvent', { type: 'keyUp', code, key });
+    await click('#save-log');
+    chord = await evaluate('window.qaLog');
+    const matched = chord.inputs.filter(input => input.kind === 'keyboard').flatMap(input => input.sounds.map(sound => sound.noteId));
+    if (matched.includes(1) && matched.includes(2) && chord.summary.score >= 1000) break;
+    await click('#stop');
+  }
+  assert.deepEqual(chord.inputs.filter(input => input.kind === 'keyboard').flatMap(input => input.sounds.map(sound => sound.noteId)), [1, 2], 'keyboard chord key sounds');
+  assert.ok(chord.summary.score >= 1000, 'keyboard chord score');
   await click('#stop');
 
   await send('Emulation.setDeviceMetricsOverride', { width: 844, height: 390, deviceScaleFactor: 2, mobile: true });

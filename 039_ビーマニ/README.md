@@ -1,12 +1,16 @@
 # RHYTHM AUDIO LAB v0.1.1
 
-Windows Forms v0.8.0の「音源分離・作成ガイド」から、分離WAVの取り込み、WAVの位置合わせと比較、発音候補生成、Web書き出しまで進められます。操作は [Windows編集ツール](editor/README.md)、演奏とZIP読み込みは [Webプレイツール](player/README.md) を参照してください。
+Windows Forms v0.9.0の「区間一覧」では、原曲と分離WAVを共通登録し、1曲の複数区間を個別に編集・保存・Web出力できます。「音源分離・作成ガイド」は通常の編集で利用できます。操作は [Windows編集ツール](editor/README.md)、演奏とZIP読み込みは [Webプレイツール](player/README.md) を参照してください。
 
 [v0.6.0の負荷試験とスクリーンショット](reports/v0.6.0/README.md)
 
 [v0.7.0の検出試験とスクリーンショット](reports/v0.7.0/README.md)
 
 [v0.8.0の分離ワークフロー検証とスクリーンショット](reports/v0.8.0/README.md)
+
+[v0.8.1の実楽曲検証手順と容量制限](reports/v0.8.1/README.md)
+
+[v0.9.0の長時間WAV検証とスクリーンショット](reports/v0.9.0/README.md)
 
 Windows Forms版の音源・譜面編集ツールは [editor/README.md](editor/README.md) を参照してください。このページはブラウザ検証版の説明です。
 

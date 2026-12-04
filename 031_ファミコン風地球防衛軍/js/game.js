@@ -3,11 +3,11 @@ import {ACHIEVEMENT_BY_ID} from "./achievement-master.js?v=0.8.0";
 import {CampaignRun} from "./campaign-stats.js?v=0.8.0";
 import {CampaignCommand,CAMPAIGN_TABS} from "./campaign.js?v=0.8.0";
 import {READABILITY,playerOpacity,drawEnemyShotAccent,drawDangerAccents,crowdedVisuals} from "./readability.js?v=1.2.0-B1";
-import {VERSION,SAVE_KEY,WORLD,VIEW,BATTLE_CAMERA,DENSITY_MODES,INVASION,MISSIONS,WEAPONS,WEAPON_BY_ID,WEAPON_CATEGORIES,ENEMY_TYPES,MISSION_AREAS,DEFAULT_SAVE,DESTRUCTION_LEVELS,PLAYER_CLASSES,normalizeClass,normalizeDestructionLevel,clamp,distance,sanitizeSave,pickReward,missionStatus,canPlayMission,recordMissionClear} from "./data.js?v=1.3.0-E2";
+import {VERSION,SAVE_KEY,WORLD,VIEW,BATTLE_CAMERA,DENSITY_MODES,INVASION,MISSIONS,WEAPONS,WEAPON_BY_ID,WEAPON_CATEGORIES,ENEMY_TYPES,MISSION_AREAS,DEFAULT_SAVE,DESTRUCTION_LEVELS,PLAYER_CLASSES,normalizeClass,normalizeDestructionLevel,clamp,distance,sanitizeSave,pickReward,missionStatus,canPlayMission,recordMissionClear} from "./data.js?v=1.3.0-E4";
 import {WEAPON_LIMITS,createArsenal,clearArsenal,mineCount,fireExpanded,detonateMines,updateExpanded,drawExpanded,terrainContact,segmentEntry} from "./weapons.js?v=1.2.0-C5";
 import {ArtPreview,artStyleLabel,drawStudyIcon,drawStudyProjectile,drawStudyPlayer,drawStudyEnemy,drawStudyTile,drawUnifiedTile,studyTileVariant,studyEffectWeapon,drawStudyEffect,drawStudyLightning,drawUnifiedSpecial,drawUnifiedEnvironmentalEffect,drawUnifiedTrail} from "./art-preview.js?v=0.2.3-C";
 import {applyPlayerClass,moveClassPlayer,movePlayerBody,classPlayerFrame} from "./player.js?v=0.2.2";
-import {CAMPAIGN_WIRE_CLASSES,campaignWireAvailable,setupCampaignWire,freshCampaignWire,drawCampaignWireStructures,CLASS_WIRE_KEY,CLASS_WIRE_CLASSES,CLASS_WIRE_LIMITS,CLASS_WIRE_PROFILES,createClassWire,sanitizeWireEdits,clearWireInput,WIRE_MODES,wireCourse,moveWire,drawWire,drawWireTargets,padDirection} from './wire.js?v=1.3.0-E2';
+import {CAMPAIGN_WIRE_CLASSES,campaignWireAvailable,setupCampaignWire,freshCampaignWire,drawCampaignWireStructures,CLASS_WIRE_KEY,CLASS_WIRE_CLASSES,CLASS_WIRE_LIMITS,CLASS_WIRE_PROFILES,createClassWire,sanitizeWireEdits,clearWireInput,WIRE_MODES,wireCourse,moveWire,drawWire,drawWireTargets,padDirection} from './wire.js?v=1.3.0-E4';
 import {worldToScreen,clientToScreen,viewBounds,aimTarget,createBattleCamera,updateBattleCamera} from "./camera.js?v=1.2.0-B1";
 import {SpawnDirector,SpatialGrid,AttackDirector,prepareSeparation,nearestEnemy,isMob,variation} from "./invasion.js?v=0.6.0";
 import {FrameProfiler,LiveProfiler,RunProfiler} from "./profiler.js?v=0.6.0";
@@ -85,7 +85,8 @@ const deferredMissionCallbacks=[];
 const DEBUG=debugValue==='1';
 const activeWire=()=>game?.campaignWire??game?.lab?.wire;
 let campaignWireEnabled=true,labCampaignWireEnabled=false;
-const campaignWireArena={M01:[4100,Infinity],M02:[M02.bossX,Infinity],M03:[M03.bossX,6350],M04:[M04.bossX,7050]};
+const campaignWireArena={M01:[4100,Infinity],M02:[M02.bossX,Infinity],M03:[M03.bossX,6350],M04:[M04.bossX,7050],M05:[M05.bossX,7950],M06:[M06.bossX,8350],M07:[M07.bossX,8950],M08:[M08.bossX,9950]};
+const applyCampaignLivingDrift=dt=>applyLivingFlow(game,dt);
 function resetCampaignWire(){
  const w=game?.campaignWire;
  if(!w)return;
@@ -584,7 +585,7 @@ function update(dt){if(state==="ending"){endingPlayer?.tick(dt,!document.hidden&
   if(g.living)updateLivingTerrain(g,dt);
   if(g.sky)advanceSkyPlatforms(g,dt);if(g.mobile)advanceMobilePlatforms(g,dt);
   if(g.campaignWire){
-    moveWire(p,input,g.wireGeometry??g.platforms,g.campaignWire,dt);
+    moveWire(p,input,g.wireGeometry??g.platforms,g.campaignWire,dt,g.living?applyCampaignLivingDrift:undefined);
     restrictCampaignWireProgress(g);
   }else if(g.lab?.wire&&p.classId!=='WING'){const begin=performance.now();moveWire(p,input,g.platforms,g.lab.wire,dt);g.lab.wire.cpu=performance.now()-begin;p.hitPose=Math.max(0,p.hitPose-dt);if(g.lab.wire.course==='04'&&p.onGround&&p.y>=158)hurtPlayer(10,p.x)}
   else if(formalClass()){const grounded=p.onGround;moveClassPlayer(p,input,g.wireGeometry??g.platforms,dt);if(grounded&&!p.onGround&&p.vy<0&&p.classId!=="WING")tone(330,.06)}
@@ -596,10 +597,20 @@ function update(dt){if(state==="ending"){endingPlayer?.tick(dt,!document.hidden&
   let floor=WORLD.ground-32;for(const pl of g.platforms){if(p.x+7>pl.x&&p.x-7<pl.x+pl.w&&p.y+32<=pl.y+8&&p.y+32+p.vy*dt>=pl.y)floor=Math.min(floor,pl.y-32)}if(p.y>=floor){p.y=floor;p.vy=0;p.onGround=true}else p.onGround=false;
   }
   }
-  if(g.finalDefense)recoverFinalPlayer(g);
-  if(g.mothership)recoverMothershipPlayer(g,dt,hurtPlayer,pushEffect);
-  if(g.living){applyLivingFlow(g,dt);recoverLivingPlayer(g,dt,hurtPlayer,pushEffect)}
-  if(g.sky&&recoverSkyPlayer(g,dt,hurtPlayer,pushEffect))resetCampaignWire();if(g.mobile)recoverMobilePlayer(g,dt,hurtPlayer,pushEffect);
+  if(g.finalDefense&&recoverFinalPlayer(g))resetCampaignWire();
+  if(g.mothership&&recoverMothershipPlayer(g,dt,hurtPlayer,pushEffect))resetCampaignWire();
+  if(g.living){
+    if(!g.campaignWire)applyLivingFlow(g,dt);
+    const rescues=g.living.rescues;
+    recoverLivingPlayer(g,dt,hurtPlayer,pushEffect);
+    if(g.living.rescues!==rescues)resetCampaignWire();
+  }
+  if(g.sky&&recoverSkyPlayer(g,dt,hurtPlayer,pushEffect))resetCampaignWire();
+  if(g.mobile){
+    const rescues=g.mobile.rescues;
+    recoverMobilePlayer(g,dt,hurtPlayer,pushEffect);
+    if(g.mobile.rescues!==rescues)resetCampaignWire();
+  }
   if(g.coast&&recoverCoastalPlayer(g,dt,hurtPlayer,pushEffect))resetCampaignWire();
   if(progression){if(g.missionId==='M01'&&g.midbossAlive&&p.x>2150)p.x=2150;if(g.bossStarted)p.x=g.missionId==='M08'?clamp(p.x,M08.bossX,9950):g.missionId==='M07'?clamp(p.x,M07.bossX,8950):g.missionId==='M06'?clamp(p.x,M06.bossX,8350):g.missionId==='M05'?clamp(p.x,M05.bossX,7950):g.missionId==='M04'?clamp(p.x,M04.bossX,7050):g.missionId==='M03'?clamp(p.x,5480,6350):g.missionId==='M02'?clamp(p.x,M02.bossX,5560):clamp(p.x,4100,4760)}
   if(g.lab?.cameraMode==="FIXED")fixedLabCamera(g.battleCamera,p,g.lab.fixedZoom);else updateBattleCamera(g.battleCamera,p,g.enemies,g,dt);syncCameraView();p.anim+=dt*(Math.abs(p.vx)>0?10:4);
@@ -826,10 +837,10 @@ function drawBackdrop(g){
 }
 function drawWorld(g){
   const bounds=viewBounds(g.camera,view.zoom),study=activeStudy();
-  if(g.finalDefense){drawFinalWorld(ctx,finalArt,g,bounds);return}
-  if(g.mothership){drawMothershipWorld(ctx,mothershipArt,g,bounds);return}
+  if(g.finalDefense){drawFinalWorld(ctx,finalArt,g,bounds);drawCampaignWireStructures(ctx,g.wireStructures,bounds);return}
+  if(g.mothership){drawMothershipWorld(ctx,mothershipArt,g,bounds);drawCampaignWireStructures(ctx,g.wireStructures,bounds);return}
   if(g.living){drawLivingWorld(ctx,livingArt,g,bounds);return}
-  if(g.mobile){drawMobileWorld(ctx,mobileArt,g,bounds);return}
+  if(g.mobile){drawMobileWorld(ctx,mobileArt,g,bounds);drawCampaignWireStructures(ctx,g.wireStructures,bounds);return}
   if(g.sky){drawSkyWorld(ctx,skyArt,g,bounds);drawCampaignWireStructures(ctx,g.wireStructures,bounds);return}
   if(g.missionId==='M03'){drawCoastalWorld(ctx,coastalArt,g,bounds);drawCampaignWireStructures(ctx,g.wireStructures,bounds);return}
   if(g.missionId==='M02'){drawUnderground(g,bounds);return}

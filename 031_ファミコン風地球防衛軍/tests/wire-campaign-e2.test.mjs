@@ -198,7 +198,7 @@ function bossFixture(mission,scenario,id='RANGER'){
  r.run('completeMission()');assert.equal(r.storage.get(SAVE_KEY),saved);
  r.click('mission-select');r.click('select-mission',next);r.click('deploy');
  assert.equal(r.run('game.missionId'),next);
- assert.equal(r.run('!!game.campaignWire'),next==='M04'&&id!=='WING');
+ assert.equal(r.run('!!game.campaignWire'),id!=='WING');
  if(scenario==='mine')r.key('keydown','q');
  r.key('keydown','ArrowRight');r.pointer('aimPad','pointerdown',{clientX:280,clientY:90});
  const raf=r.rafCount();

@@ -1,6 +1,6 @@
-# CAMPAIGN INTEGRATION QA / 1.3.0-E2
+# CAMPAIGN INTEGRATION QA / 1.3.0-E4
 
-実行日時：2026-12-04T13:09:05.298Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-04T13:11:58.670Z。Node v25.9.0 / win32。対象HEAD：ba5abd6a01a23af6baaa3b3cff2d8f337521edd2＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
+実行日時：2026-12-04T13:46:13.736Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-04T13:48:39.615Z。Node v25.9.0 / win32。対象HEAD：3a13ed963ce22bc5597e0373426d96b6068f98f5＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
 
 ## 集計
 
@@ -131,7 +131,7 @@ STRUCTURALの攻撃成立性検証。ボス地点開始、LAB無敵、実際の�
 | M04 | WING | NOT_CLEARED | 65/0 | 4/65.0 | 2 | 3 | NO |
 | M05 | RANGER | NOT_CLEARED | 100/0 | 14/162.0 | 2 | 6 | NO |
 | M06 | GUARDIAN | NOT_CLEARED | 200/0 | 23/231.5 | 3 | 20 | NO |
-| M07 | SCOUT | NOT_CLEARED | 75/0 | 4/75.0 | 2 | 1 | NO |
+| M07 | SCOUT | NOT_CLEARED | 75/0 | 5/75.0 | 2 | 0 | NO |
 | M08 | WING | NOT_CLEARED | 65/0 | 4/65.0 | 1 | 0 | NO |
 
 無敵なし・通常HP・初期装備・STANDARD。死亡原因候補のsourceX／致死量／位置／時刻、観測予兆フレーム数をJSON収録。全般的な予兆回避方策を持たないcontrollerのため、未クリアはE（自動操作能力不足）の暫定分類。A〜Dの進行・当たり判定不具合や理論的回避不能をこの結果から断定せず、難易度を下げていない。HUMAN全8件は未実施。

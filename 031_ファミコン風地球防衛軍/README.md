@@ -1,5 +1,13 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-E4 — MOTHERSHIP & FINAL WIRE ACTION
+
+RANGER／SCOUT／GUARDIANの本編ワイヤーが全8ミッション・全40エリアに対応しました。M07では母艦外殻の固定支持材をつないで上面へ移動でき、M08では最終ボスの形態切替をまたいで有効な固定地形に接続できます。操作は↑／斜め上で射出、↑／↓で伸縮、JUMPで解除です。[地形と最終戦の仕様](docs/WIRE_CAMPAIGN_M07_M08.md)／[検証記録](reports/wire-campaign-e4/README.md)
+
+## 1.3.0-E3 — FORTRESS & ORGANIC WIRE ACTION
+
+M05・M06の全10エリアを追加し、本編ワイヤーの対象はM01〜M06の全30エリアになりました。M05では固定甲板・梁・天井を利用でき、M06では固定天井を巻き取って体液流から離脱できます。`?debug=1` のTEST LABでは「ステージ」から対象エリアを選び、「本編ワイヤーを使用」をオンにして試せます。[地形と操作](docs/WIRE_CAMPAIGN_M05_M06.md)／[検証記録](reports/wire-campaign-e3/README.md)
+
 ## 1.3.0-E2 — COAST & SKY WIRE ACTION
 
 M03・M04の全10エリアで、RANGER／SCOUT／GUARDIANが固定構造物にワイヤーを接続できます。M03では岸壁の隙間を振り子で越え、M04では輸送区間の固定梁へ空中でかけ直せます。TEST LABの「ステージ」で対象エリアを選び、本編ワイヤーを有効にして開始すると個別に試せます。[接続地形と操作](docs/WIRE_CAMPAIGN_M03_M04.md)／[検証記録](reports/wire-campaign-e2/README.md)

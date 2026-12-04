@@ -12,6 +12,19 @@ internal static class Program
             return TestWebReplay(replayDirectory, package, log);
         using var window = new EditorForm();
         var exitCode = 0;
+        if (args is ["--section-test", var sectionDirectory])
+        {
+            window.Shown += async (_, _) =>
+            {
+                try { await window.RunSectionsSmokeAsync(sectionDirectory); }
+                catch (Exception error)
+                {
+                    File.WriteAllText(Path.Combine(sectionDirectory, "section-error.txt"), error.ToString());
+                    exitCode = 1;
+                }
+                window.Close();
+            };
+        }
         if (args is ["--workflow-test", var workflowDirectory])
         {
             window.Shown += async (_, _) =>

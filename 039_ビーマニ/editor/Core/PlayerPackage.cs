@@ -6,6 +6,8 @@ namespace RhythmAudioLab;
 public static class PlayerPackage
 {
     public const int MaxNotes = 2000;
+    public const long MaxPcmBytes = 160L * 1024 * 1024;
+    private const long MaxZipEntryBytes = 40L * 1024 * 1024;
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true };
     public sealed record KeySound(string Id, string File, int Frames);
     public sealed record PlayNote(int Id, int Lane, int JudgeSample, int PlaybackSample, string KeySoundId,
@@ -13,7 +15,7 @@ public static class PlayerPackage
         string? SourceId, string? ResolvedSourceId);
     public sealed record Manifest(string Format, int Version, string Title, decimal Bpm, int SampleRate, int Channels,
         int DurationSamples, int ChartOffsetSamples, string Background, string AutoReference, KeySound[] KeySounds, PlayNote[] Notes,
-        string? Original = null);
+        string? Original = null, SectionMetadata? Section = null);
     private sealed record LegacyTrack(int SampleRate, int OriginSample, int DurationSamples);
     private sealed record LegacyFiles(string Original, string Background, string Auto);
     private sealed record LegacyNote(int Id, int Lane, int StartSample, int? NoteStartSample, string AudioFile, int Frames,
@@ -27,6 +29,8 @@ public static class PlayerPackage
             throw new InvalidDataException("曲名、BPM（1〜999）、1件以上のノートを確認してください。");
         if (mix.Clips.Select(clip => clip.Note.Id).Distinct().Count() != mix.Clips.Count)
             throw new InvalidDataException("ノートIDが重複しています。");
+        CheckPcmCapacity(mix.Original.Frames, mix.Original.Channels,
+            mix.Clips.Sum(clip => (long)Math.Max(0, clip.Playback.Intersect(mix.Original.Extent).Length)));
         foreach (var clip in mix.Clips)
         {
             var note = clip.Note;
@@ -38,7 +42,14 @@ public static class PlayerPackage
         }
     }
 
-    internal static void WriteAndVerify(string directory, string title, decimal bpm, Reconstruction mix)
+    public static void CheckPcmCapacity(int durationFrames, int channels, long keyFrames)
+    {
+        var songBytes = (long)durationFrames * channels * 2;
+        if (songBytes + 44 > MaxZipEntryBytes || songBytes * 3 + keyFrames * channels * 2 > MaxPcmBytes)
+            throw new InvalidDataException("Web曲データの音声容量を超えます。15～30秒の実験区間を作るか、ノート数・切り抜き長さを減らしてから書き出してください。");
+    }
+
+    internal static void WriteAndVerify(string directory, string title, decimal bpm, Reconstruction mix, SectionMetadata? section = null)
     {
         var assets = new List<KeySound>();
         var notes = new List<PlayNote>();
@@ -52,7 +63,7 @@ public static class PlayerPackage
                 note.Cut.Start, note.Length, note.SourceId, clip.ResolvedSourceId));
         }
         var manifest = new Manifest("rhythm-audio-lab-song", 2, title, bpm, mix.Original.Rate, mix.Original.Channels,
-            mix.Original.Frames, 0, "background.wav", "auto.wav", assets.ToArray(), notes.ToArray(), "original.wav");
+            mix.Original.Frames, 0, "background.wav", "auto.wav", assets.ToArray(), notes.ToArray(), "original.wav", section);
         File.WriteAllText(Path.Combine(directory, "song.json"), JsonSerializer.Serialize(manifest, Json) + "\n");
         ReadAndValidate(directory);
     }
@@ -72,7 +83,11 @@ public static class PlayerPackage
             || song.DurationSamples > song.SampleRate * AudioTrack.MaxSeconds || song.DurationSamples > AudioTrack.MaxSamples / song.Channels)
             throw new InvalidDataException("song.json の形式、曲名、BPMまたはノートが不正です。");
         var assets = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        if (song.Section is { } section && (section.Id == Guid.Empty || string.IsNullOrWhiteSpace(section.Name) || section.StartSample < 0
+            || section.EndSample <= section.StartSample || section.EndSample - section.StartSample != song.DurationSamples || section.SampleRate != song.SampleRate))
+            throw new InvalidDataException("区間の原曲位置が曲データと一致しません。");
         long bytes = 0;
+        long pcmBytes = 0;
         void CheckWave(string file, int frames)
         {
             if (string.IsNullOrWhiteSpace(file) || file.Length > 240 || file.Any(char.IsControl) || file.IndexOfAny(['\\', ':', '%', '?', '#']) >= 0
@@ -85,10 +100,12 @@ public static class PlayerPackage
             }
             assets.Add(file, frames);
             var path = Path.Combine(directory, file);
+            if (!File.Exists(path)) throw new FileNotFoundException($"必要なWAVが見つかりません。再書き出しするか不足したWAVを戻してください。{file}", path);
             var length = new FileInfo(path).Length;
             bytes += length;
-            if (length > (long)frames * song.Channels * 2 + 1024 * 1024 || bytes > 165 * 1024 * 1024)
-                throw new InvalidDataException("WAVのサイズが上限を超えています。");
+            pcmBytes += (long)frames * song.Channels * 2;
+            if (length > (long)frames * song.Channels * 2 + 1024 * 1024 || bytes > 165 * 1024 * 1024 || pcmBytes > MaxPcmBytes)
+                throw new InvalidDataException("WAVのサイズが上限を超えています。曲の区間または切り抜き長さを短くして書き出してください。");
             using var wav = new WaveFileReader(path);
             var format = wav.WaveFormat;
             if (format.Encoding != WaveFormatEncoding.Pcm || format.BitsPerSample != 16 || format.SampleRate != song.SampleRate

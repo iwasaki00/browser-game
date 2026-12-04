@@ -17,8 +17,8 @@ public static class ExperimentExcerpt
         if (startSeconds is < 0 or > 100_000 || seconds is < 15 or > 30)
             throw new ArgumentOutOfRangeException(nameof(seconds), "開始秒と15～30秒の長さを指定してください。");
         var paths = new[] { original }.Concat(stems).Select(Path.GetFullPath).ToArray();
-        if (paths.Length > 13 || paths.Distinct(StringComparer.OrdinalIgnoreCase).Count() != paths.Length)
-            throw new InvalidDataException("原曲と異なる分離WAVを最大12個選んでください。同じファイルは一度だけ選べます。");
+        if (paths.Length > StemLibrary.MaxStems + 1 || paths.Distinct(StringComparer.OrdinalIgnoreCase).Count() != paths.Length)
+            throw new InvalidDataException($"原曲と異なる分離WAVを最大{StemLibrary.MaxStems}個選んでください。同じファイルは一度だけ選べます。");
         var folder = Path.Combine(parent, $"experiment-{Guid.NewGuid():N}");
         var sources = new List<Source>();
         var created = new List<string>();
@@ -32,7 +32,7 @@ public static class ExperimentExcerpt
                 var name = $"{index:D2}-{Path.GetFileName(path)}";
                 try
                 {
-                    using var reader = new WaveFileReader(path);
+                    using var reader = WaveFiles.Open(path);
                     var format = WaveFiles.ValidateFormat(reader);
                     var start = checked((long)Math.Round(startSeconds * format.SampleRate, MidpointRounding.AwayFromZero));
                     var frames = seconds * format.SampleRate;

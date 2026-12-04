@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0-E2",
-  "startedAt": "2026-12-04T13:09:05.298Z",
+  "version": "1.3.0-E4",
+  "startedAt": "2026-12-04T13:46:13.736Z",
   "timezone": "Asia/Tokyo",
   "environment": {
     "node": "v25.9.0",
@@ -9,8 +9,8 @@
     "seed": 11001008,
     "dt": 0.016666666666666666,
     "storage": "isolated per-runtime Map only; no browser/user storage",
-    "commit": "ba5abd6a01a23af6baaa3b3cff2d8f337521edd2",
-    "worktree": "M README.md\n M docs/GAME_SPEC.md\n M docs/WIRE_ACTION_SPEC.md\n M docs/WIRE_CAMPAIGN_INTEGRATION_PLAN.md\n M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/campaign-integration.test.mjs\n M tests/wire-campaign.test.mjs\n M tools/wire-campaign-stability.mjs\n?? docs/WIRE_CAMPAIGN_M03_M04.md\n?? reports/wire-campaign-e2/\n?? tests/wire-campaign-e2.test.mjs\n?? tools/wire-campaign-e2-qa.mjs\n?? tools/wire-campaign-e2-stability.mjs"
+    "commit": "3a13ed963ce22bc5597e0373426d96b6068f98f5",
+    "worktree": "M README.md\n M docs/GAME_SPEC.md\n M docs/WIRE_ACTION_SPEC.md\n M docs/WIRE_CAMPAIGN_INTEGRATION_PLAN.md\n M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/campaign-integration.test.mjs\n M tests/wire-campaign-e2.test.mjs\n M tests/wire-campaign.test.mjs\n M tools/wire-campaign-e2-qa.mjs\n M tools/wire-campaign-e2-stability.mjs\n M tools/wire-campaign-stability.mjs\n?? docs/WIRE_CAMPAIGN_M05_M06.md\n?? reports/wire-campaign-e3/\n?? reports/wire-campaign-e4/\n?? tests/wire-campaign-e3.test.mjs\n?? tests/wire-campaign-e4.test.mjs"
   },
   "cases": [
     {
@@ -5294,32 +5294,32 @@
         "S-02"
       ],
       "aid": "none: normal HP, damage and death active",
-      "seconds": 10.716666666666779,
-      "frames": 643,
+      "seconds": 13.150000000000233,
+      "frames": 789,
       "area": 1,
       "areas": [
         0,
         1
       ],
-      "x": 1828,
+      "x": 1858,
       "y": 116,
       "maxHp": 75,
       "hp": 0,
       "damage": 75,
-      "hits": 4,
+      "hits": 5,
       "lastHit": {
-        "amount": 15,
-        "sourceX": 1854.2532851486772,
-        "x": 1828,
+        "amount": 5,
+        "sourceX": 1857.223256738739,
+        "x": 1858,
         "y": 116,
-        "time": 10.716666666666779,
+        "time": 13.150000000000233,
         "area": 1
       },
-      "kills": 1,
+      "kills": 0,
       "bossReached": false,
       "bossDefeated": false,
       "outcome": "gameover",
-      "warningsObserved": 350,
+      "warningsObserved": 473,
       "parts": [
         {
           "type": "commanddevice",
@@ -5886,7 +5886,7 @@
     "HUMAN: all eight normal-difficulty manual clears",
     "iPhone Safari device / tap positions / FPS / art final review (1.2.0)"
   ],
-  "finishedAt": "2026-12-04T13:11:58.670Z",
+  "finishedAt": "2026-12-04T13:48:39.615Z",
   "summary": {
     "total": 156,
     "pass": 140,

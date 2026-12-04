@@ -28,7 +28,7 @@ internal sealed partial class EditorForm
 
     private void BuildLayout()
     {
-        Text = "RHYTHM AUDIO LAB v0.8.0 | 音源・譜面編集";
+        Text = $"RHYTHM AUDIO LAB v{typeof(EditorForm).Assembly.GetName().Version?.ToString(3)} | 音源・譜面編集";
         AccessibleName = "RHYTHM AUDIO LAB 音源・譜面編集";
         MinimumSize = new(1050, 690);
         ClientSize = new(1340, 850);
@@ -60,7 +60,7 @@ internal sealed partial class EditorForm
         transport.Dock = DockStyle.Fill;
         AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, openCompare, export, exportPlayer));
         AddRow(transport, Buttons([.. pads, webReplay, qualityLab]));
-        AddRow(transport, Buttons(stemWorkflow, openAssist, undoAssist, redoAssist));
+        AddRow(transport, Buttons(sectionManager, stemWorkflow, openAssist, undoAssist, redoAssist));
         AddRow(transport, manualFeedback);
         layout.Controls.Add(transport, 0, 1);
         layout.SetColumnSpan(transport, 3);
@@ -113,7 +113,9 @@ internal sealed partial class EditorForm
         zoomFit.Click += (_, _) => wave.Fit();
         applyRange.Click += (_, _) => SetRangeFromFields();
         panel.Controls.Add(Buttons(zoomIn, zoomOut, zoomFit, previewMonitor, listeningHelp), 0, 0);
-        panel.Controls.Add(selectionInfo, 0, 1);
+        selectionInfo.MaximumSize = new(335, 0);
+        sectionPosition.MaximumSize = new(370, 0);
+        panel.Controls.Add(Buttons(selectionInfo, sectionPosition), 0, 1);
         panel.Controls.Add(wave, 0, 2);
         panel.Controls.Add(scroll, 0, 3);
         panel.Controls.Add(Buttons(Field("開始 (ms)", rangeFrom), Field("終了 (ms)", rangeTo), applyRange), 0, 4);

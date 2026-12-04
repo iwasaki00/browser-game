@@ -4,9 +4,11 @@ namespace RhythmAudioLab;
 
 public static class ChartExport
 {
-    public static ExportResult Write(string parentDirectory, string title, decimal bpm, Reconstruction mix, IReadOnlyList<StemSpec>? stems = null, bool forPlayer = false)
+    public static ExportResult Write(string parentDirectory, string title, decimal bpm, Reconstruction mix, IReadOnlyList<StemSpec>? stems = null,
+        bool forPlayer = false, SectionMetadata? section = null, CancellationToken token = default)
     {
         if (forPlayer) PlayerPackage.CheckMix(title, bpm, mix);
+        token.ThrowIfCancellationRequested();
         var folderName = $"rhythm-lab-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid().ToString("N")[..6]}";
         var final = Path.Combine(parentDirectory, folderName);
         var pending = final + ".writing";
@@ -25,6 +27,7 @@ public static class ChartExport
             WaveFiles.WritePcm16(Path.Combine(pending, "auto.wav"), mix.Auto, scale);
             foreach (var clip in mix.Clips.OrderBy(clip => clip.Note.PlaybackStart).ThenBy(clip => clip.Note.Id))
             {
+                token.ThrowIfCancellationRequested();
                 var span = clip.Playback.Intersect(extent);
                 if (span.Length <= 0)
                 {
@@ -51,16 +54,17 @@ public static class ChartExport
             }
             var chart = new
             {
-                schema = "rhythm-audio-lab-preview", schemaVersion = 1, editorVersion = "0.8.0", title, bpm,
+                schema = "rhythm-audio-lab-preview", schemaVersion = 1, editorVersion = typeof(ChartExport).Assembly.GetName().Version?.ToString(3), title, bpm,
                 timeline = new { sampleRate = mix.Original.Rate, originSample = 0, originMs = 0, durationSamples = extent.End },
                 channels = mix.Original.Channels, encoding = "pcm16", exportGain = scale,
                 audio = new { original = "original.wav", background = "background.wav", auto = "auto.wav" },
-                notes = chartNotes, omittedNotes = omitted,
+                notes = chartNotes, omittedNotes = omitted, section,
                 sources = stems?.Select(stem => new { stem.Id, stem.Name, stem.Group, stem.Method, stem.Active }),
             };
             File.WriteAllText(Path.Combine(pending, "chart.json"), JsonSerializer.Serialize(chart, new JsonSerializerOptions { WriteIndented = true }) + "\n");
             var verification = Verify(pending, mix, writtenClips);
-            if (forPlayer) PlayerPackage.WriteAndVerify(pending, title, bpm, mix);
+            if (forPlayer) PlayerPackage.WriteAndVerify(pending, title, bpm, mix, section);
+            token.ThrowIfCancellationRequested();
             Directory.Move(pending, final);
             return new(final, scale, chartNotes.Count, omitted, verification);
         }
