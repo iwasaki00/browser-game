@@ -4,24 +4,30 @@ import {routeFor} from '../tests/helpers/campaign-routes.mjs';
 import {deploy,drive} from './campaign-integration.mjs';
 import {MISSIONS,SAVE_KEY,VERSION} from '../js/data.js';
 
-const e3=process.argv.includes('--e3'),e4=process.argv.includes('--e4');
-const reportDir=`reports/wire-campaign-${e4?'e4':e3?'e3':'e2'}`;
-const opportunities=e4?{
+const e3=process.argv.includes('--e3'),e4=process.argv.includes('--e4'),e5=process.argv.includes('--e5');
+const reportDir=`reports/wire-campaign-${e5?'e5':e4?'e4':e3?'e3':'e2'}`;
+const late={
  M07:[575,1810,3530,5420,7850],
  M08:[380,1830,3775,5820,8480]
-}:e3?{
+};
+const middle={
  M05:[650,1520,3200,4720,6920],
  M06:[350,1550,3250,5000,7070]
-}:{
+};
+const coast={
  M03:[650,1593,2761,4026,5534],
  M04:[586,1574,2868,4272,6254]
 };
-const wireController=mission=>routeFor(mission)+`
+const opportunities=e5?{M01:[513,1201,2689,3476,4235],M02:[100,950,2250,3450,4650],...coast,...middle,...late}:
+ e4?late:e3?middle:coast;
+const route=mission=>e5&&mission==='M01'?routeFor(mission).replace("e.type==='armored'","e.type==='beetle'"):routeFor(mission);
+const wireController=mission=>route(mission)+`
 const wire=game.campaignWire,slot=game.area,place=positions[slot];
-if(wire&&game.missionId==='M03'&&slot===1&&!checked[slot]&&p.x>1548&&p.x<=place)input.jump=false;
+const diagonal=(game.missionId==='M03'&&slot===1)||(game.missionId==='M01'&&slot<4);
+if(wire&&diagonal&&!checked[slot]&&p.x>place-45&&p.x<=place)input.jump=false;
 if(wire&&!checked[slot]&&p.x>=place-1&&p.x<place+55){
  const entry=evidence[slot]??={frames:0,attachment:null,reel:false,payout:false,released:false};
- const side=game.missionId==='M03'&&slot===1;
+ const side=diagonal;
  entry.frames++;
  if(entry.frames>135)checked[slot]=true;
  else if(!entry.attachment){
@@ -68,13 +74,15 @@ function run(mission,classId,mode){
   r.get('campaignWireSwitch').listeners.change[0]({target:{checked:false}});r.click('deploy');
  }else deploy(r,mission,classId);
  r.run(`var positions=${JSON.stringify(opportunities[mission])},evidence={},checked={},routeEvents=[],wetFrames=0,wiredExits=0,wasWet=false;`);
- const controller=mode==='WIRE'?wireController(mission):routeFor(mission);
- const result=drive(r,mission,{assist:true,maxSeconds:700,controller:controller+(e3||e4?trackRoute:'')});
+ const controller=mode==='WIRE'?wireController(mission):route(mission);
+ const started=performance.now();
+ const result=drive(r,mission,{assist:true,maxSeconds:700,controller:controller+(e3||e4||e5?trackRoute:'')});
  const nextId=mission==='M08'?'M01':MISSIONS[missionIndex+1].id;
  const out={mission,classId,mode,kind:'ASSISTED',...result,
   evidence:r.json('evidence'),route:r.json('({routeEvents,wetFrames,wiredExits})'),
   events:r.json('game.finalDefense?.events??game.mothership?.events??game.mobile?.events??game.living?.events??[]'),
-  saved:JSON.parse(r.storage.get(SAVE_KEY)).clearedMissions.includes(mission)};
+  saved:JSON.parse(r.storage.get(SAVE_KEY)).clearedMissions.includes(mission),
+  testId:`ASSISTED-${mission}-${classId}-${mode}`,seed:11001008,elapsedMs:Math.round(performance.now()-started)};
  if(result.bossDefeated){
   if(mission==='M08'){
    out.ending=[];
@@ -91,14 +99,17 @@ function run(mission,classId,mode){
  return out;
 }
 const results=[];
-for(const mission of Object.keys(opportunities)){
+mkdirSync(reportDir,{recursive:true});
+const saveResults=()=>writeFileSync(reportDir+'/runs.json',JSON.stringify({version:VERSION,environment:`Node ${process.version} / ${process.platform}`,results},null,2)+'\n');
+const selection=process.argv.find(arg=>arg.startsWith('--mission='))?.slice(10);
+for(const mission of Object.keys(opportunities).filter(id=>!selection||selection===id)){
  for(const id of ['RANGER','SCOUT','GUARDIAN','WING'])for(const mode of id==='WING'?['FLIGHT']:['WIRE','GROUND','OFF']){
   const row=run(mission,id,mode);results.push(row);
   console.log(mission,id,mode,row.outcome,row.seconds.toFixed(2),JSON.stringify(Object.values(row.evidence).map(a=>a.attachment)));
+  saveResults();
  }
 }
-mkdirSync(reportDir,{recursive:true});
-writeFileSync(reportDir+'/runs.json',JSON.stringify({version:VERSION,results},null,2)+'\n');
+saveResults();
 if(results.some(r=>{
  const areas=Object.values(r.evidence);
  return !r.bossDefeated||!r.saved||r.areas.join(',')!=='0,1,2,3,4'||r.next?.x<=64||!r.next?.shots||

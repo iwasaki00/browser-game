@@ -54,7 +54,8 @@ for(const id of classes){
  continuous.push({id,...r.json('({seconds:t,peakObjects,nan,penetrations,velocity,stats:w.stats})')});
 }
 const out={version:VERSION,repeated,continuous};
-const output=process.argv.includes('--e4')?'reports/wire-campaign-e4/e1-stability-regression.json':
+const output=process.argv.includes('--e5')?'reports/wire-campaign-e5/e1-stability-regression.json':
+ process.argv.includes('--e4')?'reports/wire-campaign-e4/e1-stability-regression.json':
  process.argv.includes('--e3')?'reports/wire-campaign-e3/e1-stability-regression.json':
  process.argv.includes('--e2')?'reports/wire-campaign-e2/e1-stability-regression.json':'reports/wire-campaign-e1/stability.json';
 mkdirSync(output.slice(0,output.lastIndexOf('/')),{recursive:true});

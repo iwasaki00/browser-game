@@ -159,7 +159,8 @@ internal sealed partial class EditorForm
             root.RowStyles.Add(new(SizeType.Percent, 100));
             root.Controls.Add(rows, 0, table);
             AddRow(root, report);
-            AddRow(root, Buttons(Action("選択区間をWebへ出力", () => Export(false)), Action("全区間を一括Web出力", () => Export(true))));
+            AddRow(root, Buttons(Action("選択区間をWebへ出力", () => Export(false)), Action("全区間を一括Web出力", () => Export(true)),
+                Action("全曲プレイ用に書き出し", () => CallFullSong())));
             rows.CellDoubleClick += async (_, args) => { if (args.RowIndex >= 0) await Run(Switch); };
             rows.SelectionChanged += (_, _) => UpdateStatus();
             Controls.Add(root);
@@ -209,6 +210,12 @@ internal sealed partial class EditorForm
         }
 
         private SectionProject Required() => Project ?? throw new InvalidOperationException("区間プロジェクトを作成するか、今の編集を区間化してください。");
+        private Task CallFullSong()
+        {
+            using var dialog = new FullSongDialog(editor, Required());
+            dialog.ShowDialog(this);
+            return Task.CompletedTask;
+        }
         private Guid Picked() => Selected ?? throw new InvalidOperationException("一覧から対象区間を選んでください。");
 
         private async Task Open(SectionProject next)

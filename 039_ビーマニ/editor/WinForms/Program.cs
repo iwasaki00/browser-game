@@ -12,6 +12,15 @@ internal static class Program
             return TestWebReplay(replayDirectory, package, log);
         using var window = new EditorForm();
         var exitCode = 0;
+        if (args is ["--full-test", var fullDirectory])
+        {
+            window.Shown += async (_, _) =>
+            {
+                try { await window.RunFullSongSmokeAsync(fullDirectory); }
+                catch (Exception error) { File.WriteAllText(Path.Combine(fullDirectory, "full-error.txt"), error.ToString()); exitCode = 1; }
+                window.Close();
+            };
+        }
         if (args is ["--section-test", var sectionDirectory])
         {
             window.Shown += async (_, _) =>

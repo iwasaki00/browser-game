@@ -10,12 +10,14 @@ public static class PlayerPackage
     private const long MaxZipEntryBytes = 40L * 1024 * 1024;
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true };
     public sealed record KeySound(string Id, string File, int Frames);
+    public sealed record BackgroundChunk(string File, int StartSample, int Frames);
     public sealed record PlayNote(int Id, int Lane, int JudgeSample, int PlaybackSample, string KeySoundId,
         int SliceStartSample, int SliceLengthSamples, float Gain, int SourceCutStartSample, int SourceCutLengthSamples,
         string? SourceId, string? ResolvedSourceId);
     public sealed record Manifest(string Format, int Version, string Title, decimal Bpm, int SampleRate, int Channels,
         int DurationSamples, int ChartOffsetSamples, string Background, string AutoReference, KeySound[] KeySounds, PlayNote[] Notes,
-        string? Original = null, SectionMetadata? Section = null);
+        string? Original = null, SectionMetadata? Section = null, BackgroundChunk[]? BackgroundChunks = null, SectionMetadata[]? Sections = null,
+        string? SourceFingerprint = null);
     private sealed record LegacyTrack(int SampleRate, int OriginSample, int DurationSamples);
     private sealed record LegacyFiles(string Original, string Background, string Auto);
     private sealed record LegacyNote(int Id, int Lane, int StartSample, int? NoteStartSample, string AudioFile, int Frames,
@@ -64,6 +66,11 @@ public static class PlayerPackage
         }
         var manifest = new Manifest("rhythm-audio-lab-song", 2, title, bpm, mix.Original.Rate, mix.Original.Channels,
             mix.Original.Frames, 0, "background.wav", "auto.wav", assets.ToArray(), notes.ToArray(), "original.wav", section);
+        WriteManifest(directory, manifest);
+    }
+
+    internal static void WriteManifest(string directory, Manifest manifest)
+    {
         File.WriteAllText(Path.Combine(directory, "song.json"), JsonSerializer.Serialize(manifest, Json) + "\n");
         ReadAndValidate(directory);
     }
@@ -75,12 +82,13 @@ public static class PlayerPackage
         if (new FileInfo(filePath).Length > 2 * 1024 * 1024) throw new InvalidDataException("曲データJSONが大きすぎます。");
         var json = File.ReadAllText(filePath);
         var song = manifest == "song.json" ? JsonSerializer.Deserialize<Manifest>(json, Json) : UpgradeLegacy(json);
-        if (song is null || song.Format != "rhythm-audio-lab-song" || song.Version != (manifest == "song.json" ? 2 : 1) || song.Bpm is < 1 or > 999
+        if (song is null || song.Format != "rhythm-audio-lab-song" || (manifest == "song.json" ? song.Version is not (2 or 3) : song.Version != 1) || song.Bpm is < 1 or > 999
             || string.IsNullOrWhiteSpace(song.Title) || song.Notes is null || song.KeySounds is null
             || song.Notes.Length > MaxNotes || song.KeySounds.Length > MaxNotes
-            || song.Version == 2 && (song.Notes.Length == 0 || song.KeySounds.Length == 0)
+            || song.Version >= 2 && (song.Notes.Length == 0 || song.KeySounds.Length == 0)
             || song.SampleRate is < 8000 or > 192000 || song.Channels is < 1 or > 2 || song.DurationSamples < 1
-            || song.DurationSamples > song.SampleRate * AudioTrack.MaxSeconds || song.DurationSamples > AudioTrack.MaxSamples / song.Channels)
+            || (song.Version == 3 ? song.DurationSamples > (long)song.SampleRate * 300 || song.ChartOffsetSamples != 0
+                : song.DurationSamples > song.SampleRate * AudioTrack.MaxSeconds || song.DurationSamples > AudioTrack.MaxSamples / song.Channels))
             throw new InvalidDataException("song.json の形式、曲名、BPMまたはノートが不正です。");
         var assets = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
         if (song.Section is { } section && (section.Id == Guid.Empty || string.IsNullOrWhiteSpace(section.Name) || section.StartSample < 0
@@ -104,7 +112,8 @@ public static class PlayerPackage
             var length = new FileInfo(path).Length;
             bytes += length;
             pcmBytes += (long)frames * song.Channels * 2;
-            if (length > (long)frames * song.Channels * 2 + 1024 * 1024 || bytes > 165 * 1024 * 1024 || pcmBytes > MaxPcmBytes)
+            if (length > (long)frames * song.Channels * 2 + 1024 * 1024 || bytes > 165 * 1024 * 1024 || pcmBytes > MaxPcmBytes
+                || song.Version == 3 && length > MaxZipEntryBytes)
                 throw new InvalidDataException("WAVのサイズが上限を超えています。曲の区間または切り抜き長さを短くして書き出してください。");
             using var wav = new WaveFileReader(path);
             var format = wav.WaveFormat;
@@ -115,13 +124,37 @@ public static class PlayerPackage
             var tail = new byte[format.BlockAlign];
             if (wav.Read(tail, 0, tail.Length) != tail.Length) throw new InvalidDataException($"WAVが途中で切れています。{file}");
         }
-        CheckWave(song.Background, song.DurationSamples);
-        CheckWave(song.AutoReference, song.DurationSamples);
+        if (song.Version == 3)
+        {
+            var cursor = 0;
+            if (song.BackgroundChunks is not { Length: >= 1 and <= 300 }) throw new InvalidDataException("連続背景の一覧がありません。");
+            foreach (var chunk in song.BackgroundChunks)
+            {
+                if (chunk is null || chunk.StartSample != cursor || chunk.Frames < 1 || chunk.Frames > song.DurationSamples - cursor
+                    || string.IsNullOrWhiteSpace(chunk.File) || assets.ContainsKey(chunk.File))
+                    throw new InvalidDataException("連続背景に欠損、重複、または不正な長さがあります。");
+                CheckWave(chunk.File, chunk.Frames);
+                cursor += chunk.Frames;
+            }
+            if (cursor != song.DurationSamples || song.AutoReference is not null || song.Original is not null || song.Background is not null)
+                throw new InvalidDataException("連続背景の長さまたは参照が不正です。");
+            if (song.Sections is not { Length: >= 1 and <= SectionProject.MaxSections }
+                || song.Sections.Any(item => item is null || item.Id == Guid.Empty || item.SampleRate != song.SampleRate || item.StartSample < 0
+                    || item.StartSample >= item.EndSample || item.EndSample > song.DurationSamples))
+                throw new InvalidDataException("全曲の区間情報が不正です。");
+        }
+        else
+        {
+            CheckWave(song.Background, song.DurationSamples);
+            CheckWave(song.AutoReference, song.DurationSamples);
+        }
         if (song.Original is not null) CheckWave(song.Original, song.DurationSamples);
         var keys = new Dictionary<string, KeySound>(StringComparer.Ordinal);
+        var backgroundFiles = song.Version == 3 ? song.BackgroundChunks!.Select(chunk => chunk.File).ToHashSet(StringComparer.OrdinalIgnoreCase) : null;
         foreach (var key in song.KeySounds)
         {
             if (key is null || string.IsNullOrWhiteSpace(key.Id) || !keys.TryAdd(key.Id, key)) throw new InvalidDataException("キー音IDが不正または重複しています。");
+            if (song.Version == 3 && backgroundFiles!.Contains(key.File)) throw new InvalidDataException("背景WAVをキー音に指定できません。");
             CheckWave(key.File, key.Frames);
         }
         var ids = new HashSet<int>();

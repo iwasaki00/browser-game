@@ -1,0 +1,322 @@
+{
+  "version": "1.3.0-E5",
+  "seed": 11001008,
+  "environment": "Node v25.9.0 / win32",
+  "results": [
+    {
+      "testId": "STABILITY-RANGER-neutral",
+      "classId": "RANGER",
+      "inputKind": "neutral",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 5.7,
+      "maxTangent": 89.19350327516835,
+      "positionRms": 40.94196978958273,
+      "windows": [
+        {
+          "maxAngle": 29.61268239661794,
+          "lateralRms": 27.65945483612271
+        },
+        {
+          "maxAngle": 15.954036469166168,
+          "lateralRms": 17.191971533815682
+        },
+        {
+          "maxAngle": 8.668891709333643,
+          "lateralRms": 9.630083051187633
+        },
+        {
+          "maxAngle": 4.722923889893893,
+          "lateralRms": 5.124854652689052
+        },
+        {
+          "maxAngle": 2.9976637038767353,
+          "lateralRms": 2.870321883705472
+        }
+      ],
+      "shots": 0,
+      "hp": 100
+    },
+    {
+      "testId": "STABILITY-RANGER-shoot",
+      "classId": "RANGER",
+      "inputKind": "shoot",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 5.7,
+      "maxTangent": 89.19350327516835,
+      "positionRms": 40.94196978958273,
+      "windows": [
+        {
+          "maxAngle": 29.61268239661794,
+          "lateralRms": 27.65945483612271
+        },
+        {
+          "maxAngle": 15.954036469166168,
+          "lateralRms": 17.191971533815682
+        },
+        {
+          "maxAngle": 8.668891709333643,
+          "lateralRms": 9.630083051187633
+        },
+        {
+          "maxAngle": 4.722923889893893,
+          "lateralRms": 5.124854652689052
+        },
+        {
+          "maxAngle": 2.9976637038767353,
+          "lateralRms": 2.870321883705472
+        }
+      ],
+      "shots": 75,
+      "hp": 100
+    },
+    {
+      "testId": "STABILITY-RANGER-hit",
+      "classId": "RANGER",
+      "inputKind": "hit",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 5.9,
+      "maxTangent": 107.84880146585347,
+      "positionRms": 41.12200411768611,
+      "windows": [
+        {
+          "maxAngle": 36.05341665964098,
+          "lateralRms": 36.210242414323005
+        },
+        {
+          "maxAngle": 19.306057055277673,
+          "lateralRms": 21.287071761326523
+        },
+        {
+          "maxAngle": 10.473628388702346,
+          "lateralRms": 11.410120695629955
+        },
+        {
+          "maxAngle": 5.748350663211713,
+          "lateralRms": 6.237395540380279
+        },
+        {
+          "maxAngle": 4.83920934128227,
+          "lateralRms": 3.851440441210633
+        }
+      ],
+      "shots": 0,
+      "hp": 90
+    },
+    {
+      "testId": "STABILITY-SCOUT-neutral",
+      "classId": "SCOUT",
+      "inputKind": "neutral",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 8,
+      "maxTangent": 95.99157901660928,
+      "positionRms": 41.431262586178605,
+      "windows": [
+        {
+          "maxAngle": 29.650929055147483,
+          "lateralRms": 27.79777477608336
+        },
+        {
+          "maxAngle": 19.174159584084265,
+          "lateralRms": 20.44148505964323
+        },
+        {
+          "maxAngle": 12.470097087763849,
+          "lateralRms": 13.824807630363427
+        },
+        {
+          "maxAngle": 8.130144181748939,
+          "lateralRms": 8.833170225405475
+        },
+        {
+          "maxAngle": 5.3056599993599605,
+          "lateralRms": 5.661165577889586
+        }
+      ],
+      "shots": 0,
+      "hp": 75
+    },
+    {
+      "testId": "STABILITY-SCOUT-shoot",
+      "classId": "SCOUT",
+      "inputKind": "shoot",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 8,
+      "maxTangent": 95.99157901660928,
+      "positionRms": 41.431262586178605,
+      "windows": [
+        {
+          "maxAngle": 29.650929055147483,
+          "lateralRms": 27.79777477608336
+        },
+        {
+          "maxAngle": 19.174159584084265,
+          "lateralRms": 20.44148505964323
+        },
+        {
+          "maxAngle": 12.470097087763849,
+          "lateralRms": 13.824807630363427
+        },
+        {
+          "maxAngle": 8.130144181748939,
+          "lateralRms": 8.833170225405475
+        },
+        {
+          "maxAngle": 5.3056599993599605,
+          "lateralRms": 5.661165577889586
+        }
+      ],
+      "shots": 75,
+      "hp": 75
+    },
+    {
+      "testId": "STABILITY-SCOUT-hit",
+      "classId": "SCOUT",
+      "inputKind": "hit",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 8.2,
+      "maxTangent": 117.11829716267485,
+      "positionRms": 41.834615158601345,
+      "windows": [
+        {
+          "maxAngle": 36.432054323622886,
+          "lateralRms": 36.543402103456444
+        },
+        {
+          "maxAngle": 23.431290774401013,
+          "lateralRms": 25.66438207650496
+        },
+        {
+          "maxAngle": 15.211090668366314,
+          "lateralRms": 16.54053183391765
+        },
+        {
+          "maxAngle": 9.907619912544238,
+          "lateralRms": 10.53630368090749
+        },
+        {
+          "maxAngle": 8.141749271474875,
+          "lateralRms": 7.195389818813497
+        }
+      ],
+      "shots": 0,
+      "hp": 65
+    },
+    {
+      "testId": "STABILITY-GUARDIAN-neutral",
+      "classId": "GUARDIAN",
+      "inputKind": "neutral",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 1.4666666666666666,
+      "maxTangent": 54.99180115410295,
+      "positionRms": 39.203424030198356,
+      "windows": [
+        {
+          "maxAngle": 29.335636991500547,
+          "lateralRms": 28.82627395345306
+        },
+        {
+          "maxAngle": 3.2759348601290803,
+          "lateralRms": 2.4430239213033
+        },
+        {
+          "maxAngle": 1.3316355544321814,
+          "lateralRms": 0.8600800550730017
+        },
+        {
+          "maxAngle": 0.13658394664797946,
+          "lateralRms": 0.143320429074902
+        },
+        {
+          "maxAngle": 0.018154656311294263,
+          "lateralRms": 0.0123209062461933
+        }
+      ],
+      "shots": 0,
+      "hp": 200
+    },
+    {
+      "testId": "STABILITY-GUARDIAN-shoot",
+      "classId": "GUARDIAN",
+      "inputKind": "shoot",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 1.4666666666666666,
+      "maxTangent": 54.99180115410295,
+      "positionRms": 39.203424030198356,
+      "windows": [
+        {
+          "maxAngle": 29.335636991500547,
+          "lateralRms": 28.82627395345306
+        },
+        {
+          "maxAngle": 3.2759348601290803,
+          "lateralRms": 2.4430239213033
+        },
+        {
+          "maxAngle": 1.3316355544321814,
+          "lateralRms": 0.8600800550730017
+        },
+        {
+          "maxAngle": 0.13658394664797946,
+          "lateralRms": 0.143320429074902
+        },
+        {
+          "maxAngle": 0.018154656311294263,
+          "lateralRms": 0.0123209062461933
+        }
+      ],
+      "shots": 75,
+      "hp": 200
+    },
+    {
+      "testId": "STABILITY-GUARDIAN-hit",
+      "classId": "GUARDIAN",
+      "inputKind": "hit",
+      "initialAngle": 28,
+      "initialTangentialSpeed": 40,
+      "ropeLength": 84,
+      "stableSeconds": 1.75,
+      "maxTangent": 57.09052233122109,
+      "positionRms": 39.103863907706916,
+      "windows": [
+        {
+          "maxAngle": 30.51192436914686,
+          "lateralRms": 30.950847943806693
+        },
+        {
+          "maxAngle": 4.329356520849108,
+          "lateralRms": 2.7751184481433677
+        },
+        {
+          "maxAngle": 1.490893708286741,
+          "lateralRms": 0.9926841769920011
+        },
+        {
+          "maxAngle": 0.14168068564056127,
+          "lateralRms": 0.15308971389968343
+        },
+        {
+          "maxAngle": 0.023546895484615245,
+          "lateralRms": 0.014231507304682266
+        }
+      ],
+      "shots": 0,
+      "hp": 192.5
+    }
+  ]
+}

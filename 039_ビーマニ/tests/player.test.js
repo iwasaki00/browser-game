@@ -122,6 +122,88 @@ function fakeContext() {
   };
 }
 
+function longFixture() {
+  const size = 8_000 * 30;
+  return fixture({ version: 3, durationSamples: size * 10, chartOffsetSamples: 0, background: null,
+    backgroundChunks: Array.from({ length: 10 }, (_, i) => ({ file: `background-${i}.wav`, startSample: i * size, frames: size })) });
+}
+
+test('v3 requires a gap-free, non-overlapping background covering the absolute timeline', () => {
+  const doc = longFixture();
+  const song = parseSong(doc);
+  assert.deepEqual(plannedEvents(song, 'background').map(part => part.frame), doc.backgroundChunks.map(chunk => chunk.startSample));
+  assert.throws(() => parseSong({ ...doc, backgroundChunks: doc.backgroundChunks.slice(1) }), /欠損/);
+  assert.throws(() => parseSong({ ...doc, backgroundChunks: doc.backgroundChunks.slice(0, -1) }), /終端/);
+  assert.throws(() => parseSong({ ...doc, chartOffsetSamples: 5 }), /原点/);
+});
+
+test('v3 holds adjacent chunks on one audio clock at late seek and resume', async () => {
+  const context = fakeContext();
+  context.createBuffer = () => ({ copyToChannel() {} });
+  const song = parseSong(longFixture());
+  const loaded = [];
+  song.readChunk = async file => { loaded.push(file); return [new Float32Array(1)]; };
+  const transport = new AudioTransport(context, song, () => {}, new Map());
+  try {
+    transport.seek(269 * song.rate);
+    await transport.play('background');
+    const anchor = transport.anchor;
+    assert.deepEqual(loaded, ['background-8.wav', 'background-9.wav']);
+    assert.deepEqual(context.scheduled, [[anchor, 29, 1], [anchor + 1, 0, 30]]);
+    context.currentTime = anchor + 1.25;
+    transport.pause();
+    assert.equal(transport.frame, 270.25 * song.rate);
+    await transport.play('auto');
+    assert.deepEqual(context.scheduled.at(-1), [transport.anchor, .25, 29.75]);
+    assert.equal(transport.chunkUnderruns, 0);
+  } finally { transport.dispose(); }
+});
+
+test('v3 prefetches the third chunk without moving the clock anchor, and drops ended buffers', async () => {
+  const context = fakeContext();
+  context.createBuffer = () => ({ copyToChannel() {} });
+  const song = parseSong(longFixture());
+  song.readChunk = async () => [new Float32Array(1)];
+  const engine = new AudioTransport(context, song, () => {}, new Map());
+  try {
+    await engine.play('background');
+    const anchor = engine.anchor;
+    const firstNode = engine.chunkNodes.keys().next().value;
+    firstNode.onended();
+    assert.equal(engine.chunkNodes.size, 1);
+    context.currentTime = anchor + 56.5;
+    engine.pump();
+    await engine.chunkTask;
+    assert.deepEqual(context.scheduled.at(-1), [anchor + 60, 0, 30]);
+    assert.equal(engine.chunkNodes.size, 2);
+    assert.equal(engine.anchor, anchor);
+  } finally { engine.dispose(); }
+});
+
+test('v3 pauses at a missing chunk and discards an obsolete decode when restarted', async () => {
+  const context = fakeContext();
+  context.createBuffer = () => ({ copyToChannel() {} });
+  const song = parseSong(longFixture());
+  let complete;
+  song.readChunk = file => file === 'background-2.wav' ? new Promise(resolve => { complete = resolve; }) : Promise.resolve([new Float32Array(1)]);
+  const engine = new AudioTransport(context, song, () => {}, new Map());
+  try {
+    await engine.play('background');
+    context.currentTime = engine.anchor + 59.5;
+    engine.pump();
+    const pending = engine.chunkTask;
+    context.currentTime = engine.anchor + 60.1;
+    engine.pump();
+    assert.equal(engine.state, 'interrupted');
+    assert.equal(engine.chunkUnderruns, 1);
+    engine.seek(269 * song.rate);
+    await engine.play('background');
+    complete([new Float32Array(1)]);
+    await pending;
+    assert.equal(context.scheduled.length, 4);
+  } finally { engine.dispose(); }
+});
+
 test('auto schedules sample-accurately, pause/interruption reschedule tails, retry starts at zero', async () => {
   const context = fakeContext();
   const song = parseSong(fixture());

@@ -1,5 +1,9 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-E5 — WIRE INTEGRATION QA
+
+全40エリアの固定地形ワイヤーを再検証しました。エリア別120接続、補助付き通し攻略80件、異なるアンカーを巡回する600秒試験、兵科の揺れの減衰を計測しました。[受入判定と検証記録](reports/wire-campaign-e5/README.md)／[F1移動アンカー設計](docs/WIRE_MOVING_ANCHOR_DESIGN_PLAN.md)
+
 ## 1.3.0-E4 — MOTHERSHIP & FINAL WIRE ACTION
 
 RANGER／SCOUT／GUARDIANの本編ワイヤーが全8ミッション・全40エリアに対応しました。M07では母艦外殻の固定支持材をつないで上面へ移動でき、M08では最終ボスの形態切替をまたいで有効な固定地形に接続できます。操作は↑／斜め上で射出、↑／↓で伸縮、JUMPで解除です。[地形と最終戦の仕様](docs/WIRE_CAMPAIGN_M07_M08.md)／[検証記録](reports/wire-campaign-e4/README.md)

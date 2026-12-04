@@ -12,7 +12,7 @@
   <main class="shell">
     <header>
       <div><h1>RHYTHM AUDIO LAB</h1><p class="song" id="song">曲を選択してください</p></div>
-      <div class="links"><span>PLAYER v0.6.0</span><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
+      <div class="links"><span>PLAYER v0.9.1</span><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
     </header>
     <div class="stage">
       <aside class="panel">
@@ -56,6 +56,8 @@
         <button id="save-log" type="button" disabled>入力ログを保存</button>
         <button id="diagnostics-open" type="button">診断</button>
         <output id="position" data-frame="0">0.00 / 0.00 秒</output>
+        <label id="seek-control" hidden>位置（秒） <input id="seek-seconds" type="number" min="0" step="0.1" value="0" inputmode="decimal"></label>
+        <button id="seek" type="button" hidden>位置へ移動</button>
       </div>
       <p id="status" role="status">自作デモか、Windows編集ツールで出力した曲を読み込んでください。スマートフォンは横画面を推奨します。</p>
     </footer>

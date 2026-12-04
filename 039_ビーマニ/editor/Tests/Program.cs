@@ -12,6 +12,15 @@ if (args is ["--fixture-child"]) { Thread.Sleep(20000); return 0; }
 if (args is ["--stem-fixture", var stemDirectory]) { StemWorkflowTests.WriteFixture(stemDirectory); return 0; }
 if (args is ["--real-song-fixture", var songDirectory]) { StemWorkflowTests.WriteFixture(songDirectory, 4); return 0; }
 if (args is ["--section-fixture", var sectionDirectory]) { SectionTests.WriteBenchmarkFixtures(sectionDirectory); return 0; }
+if (args is ["--full-fixture", var fullDirectory]) { FullSongTests.Fixtures(fullDirectory); return 0; }
+if (args is ["--verify-full-take", var takePath, var fullPackage])
+{
+    var inspection = WebReplay.Inspect(takePath, fullPackage);
+    var sounded = inspection.Rows.Count(row => row.ScheduledFrame is not null);
+    if (inspection.Song.Version != 3 || sounded == 0) throw new InvalidDataException("全曲の手動発音をログで照合できませんでした。");
+    Console.WriteLine($"Verified v3 browser take: {inspection.Take.StartFrame}–{inspection.Limit}, {sounded} sounded notes");
+    return 0;
+}
 
 if (args is ["--assist-fixture", var fixtureDirectory])
 {
@@ -44,6 +53,7 @@ if (args is ["--player-demo", var output])
     .. ChartAssistTests.Cases,
     .. StemWorkflowTests.Cases,
     .. SectionTests.Cases,
+    .. FullSongTests.Cases,
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)

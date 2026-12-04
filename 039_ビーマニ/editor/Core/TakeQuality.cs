@@ -19,6 +19,7 @@ public static class TakeQuality
         var package = new WebReplay.PackageSession(directory);
         var entries = paths.Select((path, i) => new Entry(path, package.Inspect(path), $"T{i + 1}")).ToArray();
         var first = entries[0].Review;
+        if (first.Song.Version == 3) throw new InvalidDataException("全曲の演奏ログは区間一覧の「全曲プレイ用に書き出し」から試聴比較できます。複数テイク比較には区間別のパッケージを選んでください。");
         if (first.Rows.Length == 0) throw new InvalidDataException("比較できるノートがありません。");
         var chart = Chart(first.Song);
         var ids = new HashSet<string>(StringComparer.Ordinal);

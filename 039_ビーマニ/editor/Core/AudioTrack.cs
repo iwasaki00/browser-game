@@ -144,6 +144,11 @@ public static class WaveFiles
     public static void WritePcm16(string path, AudioTrack track, double gain)
     {
         using var writer = new WaveFileWriter(path, new WaveFormat(track.Rate, 16, track.Channels));
+        WritePcm16(writer, track, gain);
+    }
+
+    internal static void WritePcm16(WaveFileWriter writer, AudioTrack track, double gain)
+    {
         var bytes = new byte[8192];
         for (var i = 0; i < track.Samples.Length;)
         {

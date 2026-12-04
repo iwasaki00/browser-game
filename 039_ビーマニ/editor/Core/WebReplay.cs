@@ -26,7 +26,7 @@ public static class WebReplay
     public sealed record Take(string Format, int Version, string Title, string Mode, int ChartFormatVersion, int SourceSampleRate,
         int DurationSamples, int ChartOffsetSamples, PackageId? Package, ChartPosition[] ChartNotes, Input[] Inputs,
         Transition[] Transitions, int? CapturedThroughFrame, Miss[]? Misses = null, string? TakeId = null, DateTimeOffset? StartedAt = null,
-        Timing? InitialTiming = null, string[]? InputDevices = null, TakeScore? Summary = null);
+        Timing? InitialTiming = null, string[]? InputDevices = null, TakeScore? Summary = null, int StartFrame = 0);
     public sealed record Row(int Id, string Lane, string Result, int JudgeFrame, int? InputFrame, int? ScheduledFrame,
         int? CorrectedFrame, double? RawDeltaMs, double? CorrectedDeltaMs, string? Judgment = null);
     public sealed record Result(string Title, AudioTrack Original, AudioTrack Recorded, AudioTrack Corrected, AudioTrack Auto,
@@ -59,20 +59,21 @@ public static class WebReplay
         if (new FileInfo(logPath).Length > 32 * 1024 * 1024) throw new InvalidDataException("演奏ログが32 MiBを超えています。");
         var take = JsonSerializer.Deserialize<Take>(File.ReadAllText(logPath), Json)
             ?? throw new InvalidDataException("演奏ログが空です。");
-        if (take is not { Format: "rhythm-audio-lab-input", Version: 1 or 2, Mode: "manual", ChartFormatVersion: 1 or 2 }
+        if (take is not { Format: "rhythm-audio-lab-input", Version: 1 or 2, Mode: "manual", ChartFormatVersion: 1 or 2 or 3 }
             || take.Inputs is null || take.Inputs.Length > 20000 || take.Transitions is null)
             throw new InvalidDataException("対応する形式の手動演奏ログを選んでください。");
-        var manifest = take.ChartFormatVersion == 2 ? "song.json" : "chart.json";
+        var manifest = take.ChartFormatVersion >= 2 ? "song.json" : "chart.json";
         if (take.Version == 2 && take.Package is null)
             throw new InvalidDataException("曲フォルダ由来の照合情報がありません。内蔵デモはWindowsの曲パッケージを使った演奏で代替してください。");
         var song = readSong(manifest);
-        if (song.Title != take.Title || song.SampleRate != take.SourceSampleRate || song.DurationSamples != take.DurationSamples
+        if (song.Version != take.ChartFormatVersion || song.Title != take.Title || song.SampleRate != take.SourceSampleRate || song.DurationSamples != take.DurationSamples
             || song.ChartOffsetSamples != take.ChartOffsetSamples || take.ChartNotes is null || take.ChartNotes.Length != song.Notes.Length)
             throw new InvalidDataException("選んだ曲パッケージとログの譜面が一致しません。");
 
         var keys = song.KeySounds.ToDictionary(key => key.Id);
         var notes = song.Notes.ToDictionary(note => note.Id);
-        var files = keys.Values.Select(item => item.File).Append(song.Background).Append(song.AutoReference).ToHashSet(StringComparer.Ordinal);
+        var files = keys.Values.Select(item => item.File).Concat(song.Version == 3 ? song.BackgroundChunks!.Select(chunk => chunk.File)
+            : [song.Background, song.AutoReference]).ToHashSet(StringComparer.Ordinal);
         if (song.Version == 2 && song.Original is not null) files.Add(song.Original);
         if (take.Package is { } identity)
         {
@@ -95,7 +96,7 @@ public static class WebReplay
 
         var lastStop = take.Transitions.LastOrDefault(transition => transition?.State == "stopped");
         var limit = take.CapturedThroughFrame ?? lastStop?.Frame ?? song.DurationSamples;
-        if (limit < 0 || limit > song.DurationSamples) throw new InvalidDataException("ログの記録終了位置が範囲外です。");
+        if (take.StartFrame < 0 || limit < take.StartFrame || limit > song.DurationSamples) throw new InvalidDataException("ログの記録範囲が不正です。");
         var hits = new Dictionary<int, Row>();
         foreach (var input in take.Inputs)
         {
@@ -144,6 +145,7 @@ public static class WebReplay
     {
         var review = Inspect(logPath, directory);
         var (take, song, rows, limit, description) = review;
+        if (song.Version == 3) throw new InvalidDataException("全曲のログは区間一覧の「全曲プレイ用に書き出し」から比較してください。");
         AudioTrack ReadWave(string file) => WaveFiles.Read(Path.Combine(directory, file));
         var original = ReadWave(song.Original ?? "original.wav");
         var background = ReadWave(song.Background);

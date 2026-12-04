@@ -8,9 +8,11 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { labServer } from '../tools/serve.js';
 import { runPlayerScenario } from './player-browser.js';
 import { runQualityBenchmark } from './quality-browser.js';
+import { runFullSongScenario } from './full-browser.js';
 
 const playerOnly = process.argv[2] === '--player';
 const qualityOnly = process.argv[2] === '--quality';
+const fullOnly = process.argv[2] === '--full';
 const playerPackage = process.argv[3];
 if (playerOnly && !playerPackage) throw new Error('npm run test:player:browser -- <WinFormsで書き出した曲フォルダ>');
 
@@ -43,7 +45,7 @@ async function runBrowser(name, executable, url) {
   const profile = await mkdtemp(join(tempRoot, 'rhythm-lab-cdp-'));
   const browser = spawn(executable, ['--headless=new', '--remote-debugging-port=0', '--no-first-run', '--mute-audio',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
-    ...(playerOnly ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    ...(playerOnly || fullOnly ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
   let processError;
   browser.on('error', error => { processError = error; });
   let socket;
@@ -96,6 +98,11 @@ async function runBrowser(name, executable, url) {
     }`);
     const position = () => evaluate('parseFloat(document.querySelector("#position").textContent)');
     await send('Runtime.enable');
+    if (fullOnly) {
+      await runFullSongScenario({ send, evaluate, wait, click, value, url: new URL('player/', url).href, packages: process.argv.slice(3), browser: name });
+      assert.deepEqual(exceptions, []);
+      return;
+    }
     if (qualityOnly) {
       await runQualityBenchmark({ send, evaluate, wait, url: new URL('player/', url).href, browser: `${name} (${version.Browser})` });
       assert.deepEqual(exceptions, []);
@@ -228,9 +235,17 @@ async function runBrowser(name, executable, url) {
 const server = labServer().listen(0, '127.0.0.1');
 await once(server, 'listening');
 try {
-  const browsers = await browserPaths();
+  const requestedBrowser = process.env.LAB_TEST_BROWSER || (fullOnly ? process.env.LAB_FULL_BROWSER : null);
+  const browsers = (await browserPaths()).filter(([name]) => !requestedBrowser || name === requestedBrowser);
   assert.ok(browsers.length, 'Chrome／Edge のパスを LAB_CHROME または LAB_EDGE に指定してください。');
-  for (const [name, path] of browsers) await runBrowser(name, path, `http://127.0.0.1:${server.address().port}/`);
+  const run = ([name, path]) => runBrowser(name, path, `http://127.0.0.1:${server.address().port}/`);
+  if (fullOnly) {
+    const results = await Promise.allSettled(browsers.map(browser => run(browser).catch(error => {
+      console.error(`${browser[0]} full song`, error.message);
+      throw error;
+    })));
+    for (const result of results) if (result.status === 'rejected') throw result.reason;
+  } else for (const browser of browsers) await run(browser);
 } finally {
   server.close();
 }

@@ -23,7 +23,7 @@ internal static class SectionTests
         }
     }
 
-    private static SectionProject WritePair(string root, int length = 5, int rate = 16000, int stemRate = 11025, int channels = 1)
+    internal static SectionProject WritePair(string root, int length = 5, int rate = 16000, int stemRate = 11025, int channels = 1)
     {
         var raw = Path.Combine(root, "original.wav");
         var stem = Path.Combine(root, "test_drums.wav");

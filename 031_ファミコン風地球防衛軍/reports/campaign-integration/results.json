@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0-E4",
-  "startedAt": "2026-12-04T13:46:13.736Z",
+  "version": "1.3.0-E5",
+  "startedAt": "2026-12-04T23:17:09.142Z",
   "timezone": "Asia/Tokyo",
   "environment": {
     "node": "v25.9.0",
@@ -9,8 +9,8 @@
     "seed": 11001008,
     "dt": 0.016666666666666666,
     "storage": "isolated per-runtime Map only; no browser/user storage",
-    "commit": "3a13ed963ce22bc5597e0373426d96b6068f98f5",
-    "worktree": "M README.md\n M docs/GAME_SPEC.md\n M docs/WIRE_ACTION_SPEC.md\n M docs/WIRE_CAMPAIGN_INTEGRATION_PLAN.md\n M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/campaign-integration.test.mjs\n M tests/wire-campaign-e2.test.mjs\n M tests/wire-campaign.test.mjs\n M tools/wire-campaign-e2-qa.mjs\n M tools/wire-campaign-e2-stability.mjs\n M tools/wire-campaign-stability.mjs\n?? docs/WIRE_CAMPAIGN_M05_M06.md\n?? reports/wire-campaign-e3/\n?? reports/wire-campaign-e4/\n?? tests/wire-campaign-e3.test.mjs\n?? tests/wire-campaign-e4.test.mjs"
+    "commit": "48bc15c500e2020c8655e4873a2488679cf948d0",
+    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M package.json\n M tests/campaign-integration.test.mjs\n M tools/wire-campaign-e2-qa.mjs\n?? reports/wire-campaign-e5/\n?? tools/wire-campaign-e5-browser.mjs\n?? tools/wire-campaign-e5-normal.mjs\n?? tools/wire-campaign-e5-physics.mjs"
   },
   "cases": [
     {
@@ -5886,7 +5886,7 @@
     "HUMAN: all eight normal-difficulty manual clears",
     "iPhone Safari device / tap positions / FPS / art final review (1.2.0)"
   ],
-  "finishedAt": "2026-12-04T13:48:39.615Z",
+  "finishedAt": "2026-12-04T23:19:41.408Z",
   "summary": {
     "total": 156,
     "pass": 140,

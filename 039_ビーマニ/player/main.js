@@ -21,6 +21,7 @@ let measuring = false;
 let observedOutput = null, previousRaf, fps, lastDiagnostic = -Infinity;
 let deviceScratch = null, deviceTouches = 0;
 let rebuildContext = false, observedContextTime, lastClockAdvance;
+let contextRateRequest = null;
 const deviceEvents = [];
 const MISS_DELIVERY_GRACE_MS = 75;
 const browserInfo = () => ({ userAgent: navigator.userAgent || null, platform: navigator.userAgentData?.platform || navigator.platform || null });
@@ -51,6 +52,8 @@ function refresh() {
   $('mode').disabled = !available || ['playing', 'starting', 'paused', 'interrupted'].includes(state);
   $('verify').disabled = !available || !song.autoReference || ['playing', 'starting'].includes(state);
   $('save-log').disabled = !log;
+  $('seek').hidden = $('seek-control').hidden = song?.version !== 3;
+  $('seek').disabled = !available || state === 'starting';
   const active = state === 'playing' && mode() === 'manual';
   if (!active) clearInputs();
   $('timing-open').disabled = ['playing', 'starting'].includes(state);
@@ -62,7 +65,8 @@ function stateChanged(state, reason) {
     ready: '開始ボタンで演奏できます。', starting: '音声を開始しています。', playing: '再生中', paused: '一時停止しました。',
     interrupted: '画面切り替えまたは音声中断で停止しました。再開を押してください。', ended: '曲が終了しました。',
   };
-  status(labels[state], state);
+  status(reason === 'background-buffer-underrun' || reason === 'background-read-error'
+    ? '次の背景音を準備できなかったため一時停止しました。再開してください。' : labels[state], state);
   deviceEvent(state, reason);
   if (log) log.transitions.push({ state, frame: transport?.frame ?? 0, performanceMs: performance.now(),
     contextTime: context?.currentTime ?? null, contextSampleRate: context?.sampleRate ?? null,
@@ -79,6 +83,8 @@ function install(next) {
   log = null;
   drawSample = lastFeedback = observedOutput = null;
   $('song').textContent = `${song.title} · BPM ${song.bpm} · ${song.notes.length} ノート`;
+  $('seek-seconds').max = Math.max(0, Math.floor((song.duration - 1) * 10 / song.rate) / 10);
+  $('seek-seconds').value = 0;
   $('feedback').textContent = `${(song.duration / song.rate).toFixed(2)} 秒 · 曲データ v${song.version}`
     + (song.omittedNotes ? ` · 旧形式で省略されたノート ${song.omittedNotes} 件` : '');
   $('timing').textContent = '';
@@ -105,8 +111,8 @@ async function load(loader) {
   }
 }
 
-function newRun() {
-  game = new Game(song);
+function newRun(startFrame = 0) {
+  game = new Game(song, startFrame);
   drawSample = lastFeedback = observedOutput = null;
   $('judgment').textContent = '';
   $('feedback').textContent = 'A / S / D / J / K、スクラッチは Space または専用パッドをスワイプ';
@@ -130,7 +136,7 @@ function newRun() {
     sourceSampleRate: song.rate, contextSampleRate: context.sampleRate, durationSamples: song.duration, chartOffsetSamples: song.shift,
     chartNotes: song.notes.map(note => ({ id: note.id, lane: LANES[note.lane], judgeSample: note.judge, playbackSample: note.playback,
       keySoundId: note.key.id, sliceStartSample: note.start, sliceLengthSamples: note.length, gain: note.gain })),
-    transitions: [], inputs: [], misses: [],
+    transitions: [], inputs: [], misses: [], startFrame,
   };
 }
 
@@ -158,11 +164,15 @@ function ensureContext() {
   // Create/resume the context directly in the user's activation handler for WebKit.
   const Context = globalThis.AudioContext ?? globalThis.webkitAudioContext;
   if (!Context) throw new Error('このブラウザでは Web Audio API を利用できません。');
-  if (!context || context.state === 'closed' || rebuildContext) {
+  const requestedRate = song?.version === 3 ? song.rate : null;
+  if (!context || context.state === 'closed' || rebuildContext || requestedRate !== contextRateRequest) {
     const previous = context;
-    const replacement = new Context();
+    let replacement;
+    try { replacement = requestedRate === null ? new Context() : new Context({ sampleRate: requestedRate }); }
+    catch (error) { if (requestedRate === null) throw error; replacement = new Context(); }
     transport?.replaceContext(replacement);
     context = replacement;
+    contextRateRequest = requestedRate;
     rebuildContext = false;
     if (previous && previous.state !== 'closed') previous.close().catch(() => {});
   }
@@ -401,6 +411,21 @@ $('play').addEventListener('click', () => { if (matchMedia('(orientation: landsc
 $('pause').addEventListener('click', () => transport?.pause());
 $('stop').addEventListener('click', stop);
 $('retry').addEventListener('click', () => start(true));
+$('seek').addEventListener('click', () => {
+  if (song?.version !== 3 || !Number.isFinite($('seek-seconds').valueAsNumber)) return;
+  try {
+    ensureContext();
+    transport ??= new AudioTransport(context, song, stateChanged);
+    const frame = Math.max(0, Math.min(song.duration - 1, Math.round($('seek-seconds').valueAsNumber * song.rate)));
+    log = null;
+    transport.seek(frame);
+    newRun(frame);
+    log.transitions.push({ state: 'seek', frame, performanceMs: performance.now() });
+    refreshNumbers();
+    status('位置を移動しました。ここからの演奏は新しい記録になります。「再開」を押してください。', 'paused');
+    refresh();
+  } catch (error) { status(error.message, 'error'); }
+});
 $('volume').addEventListener('input', event => transport?.setVolume(Number(event.target.value)));
 $('verify').addEventListener('click', async () => {
   const current = song;
@@ -421,7 +446,8 @@ function diagnostics() {
     browser: browserInfo(), deviceReport: $('device-report').value.trim(), takeId: log?.takeId ?? null,
     touches: { total: deviceTouches, active: [...pointerStarts.values()].filter(pointer => pointer.type === 'touch').length },
     scratch: { active: [...pointerStarts.values()].some(pointer => pointer.index === 5), last: deviceScratch },
-    autoSchedule: transport ? { reservations: transport.scheduled, late: transport.late, peakQueuedAndPlayingNodes: transport.peakNodes } : null,
+    autoSchedule: transport ? { reservations: transport.scheduled, late: transport.late, peakQueuedAndPlayingNodes: transport.peakNodes,
+      chunkUnderruns: transport.chunkUnderruns, peakChunkAudioBufferBytes: transport.peakChunkBytes } : null,
     sampleRate: context?.sampleRate ?? null, contextTime: context?.currentTime ?? null, frame,
     drawDifferenceMs: frame != null && drawSample && song ? (frame - drawSample.songFrame) * 1000 / song.rate : null,
     correction: timing(), fps: fps ?? null,

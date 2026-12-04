@@ -1,6 +1,6 @@
-# CAMPAIGN INTEGRATION QA / 1.3.0-E4
+# CAMPAIGN INTEGRATION QA / 1.3.0-E5
 
-実行日時：2026-12-04T13:46:13.736Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-04T13:48:39.615Z。Node v25.9.0 / win32。対象HEAD：3a13ed963ce22bc5597e0373426d96b6068f98f5＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
+実行日時：2026-12-04T23:17:09.142Z（UTC、利用者TZ Asia/Tokyo）。終了：2026-12-04T23:19:41.408Z。Node v25.9.0 / win32。対象HEAD：48bc15c500e2020c8655e4873a2488679cf948d0＋ローカル変更（詳細JSON）。公開・commit・push・デプロイなし。
 
 ## 集計
 

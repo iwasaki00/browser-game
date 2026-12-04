@@ -22,9 +22,9 @@ export function segment(event, from, end) {
 }
 
 export function plannedEvents(song, mode, manual = []) {
-  const background = { frame: 0, file: song.background, start: 0, length: song.duration, gain: 1 };
-  if (mode === 'auto') return [background, ...song.notes.map(note => keyEvent(note, note.playback))];
-  return mode === 'manual' ? [background, ...manual] : [background];
+  const background = song.backgroundChunks ?? [{ frame: 0, file: song.background, start: 0, length: song.duration, gain: 1 }];
+  if (mode === 'auto') return [...background, ...song.notes.map(note => keyEvent(note, note.playback))];
+  return mode === 'manual' ? [...background, ...manual] : background;
 }
 
 function keyEvent(note, frame) {
@@ -75,6 +75,9 @@ export class AudioTransport {
     this.scheduled = 0;
     this.late = 0;
     this.peakNodes = 0;
+    this.chunkUnderruns = 0;
+    this.peakChunkBytes = 0;
+    this.chunkNodes = new Map();
     this.volume = 0.75;
     this.contextChange = () => {
       if (this.context.state !== 'running' && this.state === 'playing') this.pause('interrupted', `audio-${this.context.state}`);
@@ -98,8 +101,56 @@ export class AudioTransport {
     this.peakNodes = Math.max(this.peakNodes, this.nodes.size);
   }
 
+  async readBackground(event, token) {
+    const context = this.context;
+    const channels = await this.song.readChunk(event.file);
+    if (token !== this.generation) return;
+    const buffer = context.createBuffer(this.song.channels, event.length, this.song.rate);
+    channels.forEach((samples, channel) => buffer.copyToChannel(samples, channel));
+    return buffer;
+  }
+
+  reserveBackground(event, buffer) {
+    const clip = segment(event, this.offset, this.song.duration);
+    if (!clip) return;
+    this.buffers.set(event.file, buffer);
+    this.reserve(event, clip);
+    this.buffers.delete(event.file);
+    const node = [...this.nodes.keys()].at(-1);
+    this.chunkNodes.set(node, event.length * this.song.channels * 4);
+    this.peakChunkBytes = Math.max(this.peakChunkBytes, [...this.chunkNodes.values()].reduce((sum, bytes) => sum + bytes, 0));
+    const ended = node.onended;
+    node.onended = () => { this.chunkNodes.delete(node); ended?.(); };
+  }
+
+  pumpBackground() {
+    const event = this.song.backgroundChunks?.[this.chunkCursor];
+    if (!event) return;
+    const when = this.anchor + (event.frame - this.offset) / this.song.rate;
+    if (this.context.currentTime >= when) {
+      this.chunkUnderruns++;
+      this.pause('interrupted', 'background-buffer-underrun');
+    } else if (when - this.context.currentTime <= 4 && !this.chunkTask) {
+      const token = this.generation;
+      this.chunkTask = this.readBackground(event, token).then(buffer => {
+        if (!buffer) return;
+        if (this.context.currentTime >= when) {
+          this.chunkUnderruns++;
+          this.pause('interrupted', 'background-buffer-underrun');
+          return;
+        }
+        this.reserveBackground(event, buffer);
+        this.chunkCursor++;
+      }).catch(() => {
+        if (token === this.generation) this.pause('interrupted', 'background-read-error');
+      }).finally(() => { if (token === this.generation) this.chunkTask = null; });
+    }
+  }
+
   pump() {
     if (this.context.state !== 'running' || !this.master) return;
+    this.pumpBackground();
+    if (!this.master || this.mode !== 'auto') return;
     const relative = this.context.currentTime - this.anchor;
     const rate = this.song.rate;
     const horizon = this.offset + Math.floor((relative + LOOKAHEAD_SECONDS) * rate);
@@ -124,20 +175,36 @@ export class AudioTransport {
       if (this.generation !== token) return;
       if (this.context.state !== 'running') { this.setState('interrupted'); return; }
       this.mode = mode;
+      const chunks = this.song.backgroundChunks;
+      let initial = [];
+      if (chunks) {
+        const first = lowerBound(chunks, this.offset + 1, event => event.frame + event.length);
+        initial = chunks.slice(first, first + 2);
+        this.chunkCursor = first + initial.length;
+        const buffers = [];
+        for (const event of initial) {
+          buffers.push(await this.readBackground(event, token));
+          if (this.generation !== token) return;
+        }
+        initial = initial.map((event, index) => [event, buffers[index]]);
+      }
+      if (this.context.state !== 'running') { this.setState('interrupted'); return; }
       this.master = this.context.createGain();
       this.master.gain.value = this.volume;
       this.master.connect(this.context.destination);
       const rate = this.context.sampleRate;
       this.anchor = Math.ceil((this.context.currentTime + LEAD_SECONDS) * rate) / rate;
-      for (const event of plannedEvents(this.song, mode === 'auto' ? 'background' : mode, this.manual)) {
+      for (const [event, buffer] of initial) this.reserveBackground(event, buffer);
+      const startingEvents = chunks ? (mode === 'manual' ? this.manual : []) : plannedEvents(this.song, mode === 'auto' ? 'background' : mode, this.manual);
+      for (const event of startingEvents) {
         const clip = segment(event, this.offset, this.song.duration);
         if (clip) this.reserve(event, clip);
       }
       if (mode === 'auto') {
         this.cursor = lowerBound(this.auto, this.offset - this.autoTail, event => event.frame);
         this.pump();
-        this.scheduleTimer = setInterval(() => this.pump(), 25);
       }
+      if (chunks || mode === 'auto') this.scheduleTimer = setInterval(() => this.pump(), 25);
       this.setState('playing');
     } catch (error) {
       if (this.generation !== token) return;
@@ -188,6 +255,8 @@ export class AudioTransport {
       gain?.disconnect();
     }
     this.nodes.clear();
+    this.chunkNodes.clear();
+    this.chunkTask = null;
     this.master?.disconnect();
     this.master = null;
   }
@@ -197,11 +266,19 @@ export class AudioTransport {
     this.clear();
     this.manual = [];
     this.scheduled = this.late = this.peakNodes = 0;
+    this.chunkUnderruns = this.peakChunkBytes = 0;
     this.offset = 0;
     this.setState('ready');
   }
 
+  seek(frame) {
+    this.reset();
+    this.offset = Math.min(this.song.duration - 1, Math.max(0, frame));
+    this.setState('paused', 'seek');
+  }
+
   finish() {
+    ++this.generation;
     this.clear();
     this.offset = this.song.duration;
     this.setState('ended');

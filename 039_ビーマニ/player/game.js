@@ -18,12 +18,13 @@ export function drawWindow(notes, frame, rate) {
 }
 
 export class Game {
-  constructor(song) {
+  constructor(song, startFrame = 0) {
     this.song = song;
     this.used = new Map();
     this.lanes = Array.from({ length: 6 }, () => []);
     for (const note of song.notes) this.lanes[note.lane].push(note);
-    this.cursor = 0;
+    this.cursor = lowerBound(song.notes, startFrame);
+    this.startFrame = startFrame;
     this.score = 0;
     this.combo = 0;
     this.maxCombo = 0;
@@ -67,7 +68,7 @@ export class Game {
     const edge = look * this.song.rate / 1000;
     const candidates = [];
     for (let i = lowerBound(notesInLane, frame - edge); i < notesInLane.length && notesInLane[i].judge <= frame + edge; i++) {
-      if (!this.used.has(notesInLane[i].id)) candidates.push(notesInLane[i]);
+      if (notesInLane[i].judge >= this.startFrame && !this.used.has(notesInLane[i].id)) candidates.push(notesInLane[i]);
     }
     if (!candidates.length) return null;
     const nearest = candidates.reduce((a, b) => Math.abs(frame - a.judge) <= Math.abs(frame - b.judge) ? a : b);
