@@ -21,9 +21,10 @@ export function saveBindings(storage, values) {
 }
 
 export const keyLabel = code => code.replace(/^Key|^Digit/, '');
+export const currentKeyText = (values, lanes) => lanes.map((lane, index) => `${lane}：${keyLabel(values[index])}`).join(' / ');
 export const textInput = target => Boolean(target?.closest?.('input, select, textarea, [contenteditable], [role="textbox"]'));
 
-export function bindKeySettings({ dialog, open, rows, message, reset, save, lanes, applied, storage, beforeOpen, onChange }) {
+export function bindKeySettings({ dialog, open, rows, message, current, reset, save, lanes, applied, storage, beforeOpen, onChange }) {
   let draft, selected = -1;
   const buttons = lanes.map((lane, index) => {
     const button = document.createElement('button');
@@ -41,6 +42,7 @@ export function bindKeySettings({ dialog, open, rows, message, reset, save, lane
       button.textContent = `${lanes[index]}　${keyLabel(draft[index])}`;
       button.setAttribute('aria-pressed', String(index === selected));
     });
+    if (current) current.textContent = currentKeyText(draft, lanes);
   }
   open.addEventListener('click', () => {
     beforeOpen();
@@ -63,10 +65,12 @@ export function bindKeySettings({ dialog, open, rows, message, reset, save, lane
       message.textContent = 'そのキーは別のレーンで使用中です。';
       return;
     }
+    const lane = lanes[selected];
     draft[selected] = event.code;
+    const label = keyLabel(event.code);
     selected = -1;
     update();
-    message.textContent = '変更を反映するには「保存」を押してください。';
+    message.textContent = `${lane} = ${label} に設定しました。変更を反映するには「保存」を押してください。`;
   });
   reset.addEventListener('click', () => { draft = [...DEFAULT_KEYS]; selected = -1; update(); message.textContent = '初期配置を選びました。「保存」で反映します。'; });
   save.addEventListener('click', () => {

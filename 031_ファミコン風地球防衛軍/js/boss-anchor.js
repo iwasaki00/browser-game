@@ -1,0 +1,139 @@
+import {MOVING_DEFAULTS,movingPose,partWorld} from './moving-anchor.js?v=1.3.0-F2';
+
+export const BOSS_COURSES=Object.freeze({
+ '23':'BOSS BASIC','24':'BOSS MOVEMENT','25':'BOSS PARTS','26':'BOSS ROTATION','27':'BOSS COMBAT',
+ '28':'PART BREAK','29':'PHASE CHANGE','30':'BOSS DEFEAT','31':'BOSS COMBINED'
+});
+export const REAL_BOSS_ANCHORS=Object.freeze({
+ M01:{type:'boss',rings:[[-20,32],[20,32]],core:null},
+ M02:{type:'queen',rings:[[-30,43],[32,43]],core:[4,60]},
+ M03:{type:'leviathan',rings:[[-42,41],[42,41]],core:[0,58]},
+ M08:{type:'overmind',rings:[[-46,24],[46,24]],core:[0,32]}
+});
+export const BOSS_DEFAULTS=Object.freeze({enabled:true,speed:40,pattern:'COURSE',angular:90,rotation:'CONSTANT',phase:1,change:'KEEP',event:'MANUAL'});
+
+export function bossCourse(id){
+ const floor={x:0,y:148,w:id==='31'?530:1100,h:72,wire:false,solid:true};
+ const platforms=[floor];
+ if(id==='25'||id==='31'){
+  platforms.push({id:'boss-lab-beam',x:235,y:52,w:74,h:8,wire:true,solid:true},
+   {id:'boss-lab-deck',x:340,y:74,w:72,h:10,wire:true,moving:true,solid:true});
+ }
+ if(id==='31')platforms.push({id:'boss-lab-beam-east',x:457,y:51,w:56,h:8,wire:true,solid:true},
+  {id:'boss-lab-deck-east',x:380,y:34,w:46,h:9,wire:true,moving:true,solid:true});
+ if(id==='31')platforms.push({x:600,y:148,w:500,h:72,wire:false,solid:true});
+ return {platforms,start:{x:64,y:116},ground:220,fallY:176,goal:Infinity,
+  movers:platforms.filter(p=>p.moving).map(target=>({target,x:target.x,y:target.y,pattern:'HORIZONTAL',loss:'NEVER'}))};
+}
+
+function partOf(actor,bossId,id,dx,dy,w,h,wire=true,entity=null){
+ return {actor,bossId,partId:id,id:`${bossId}:${actor.uid}:${id}`,dx,dy,x:actor.x+dx,y:actor.y+dy,
+  angle:0,w,h,wire,bossPart:true,moving:true,active:true,entity};
+}
+
+export function createBossTrial(lab,actor,course,options,mission,trialPart){
+ const real=REAL_BOSS_ANCHORS[mission],bossId=real?'B-0'+Number(mission.slice(1)):'LAB BOSS';
+ const armor=real?real.rings.map(([x,y],i)=>partOf(actor,bossId,i?'EAST':'WEST',x,y,14,10)):
+  [partOf(actor,bossId,'WEST',-56,8,course==='26'?48:44,12,true,trialPart),partOf(actor,bossId,'EAST',48,18,42,12)];
+ if(course==='31')armor.push(partOf(actor,bossId,'AFT',104,5,36,12));
+ const core=real?.core??(!real?[14,23]:null);
+ const parts=core?[...armor,partOf(actor,bossId,'CORE',...core,real?.type==='overmind'?40:26,20,false)]:armor;
+ const boss=lab.boss={id:bossId,actor,real:!!real,course,options,parts,phase:actor.form??1,defeated:false,origin:[actor.x,actor.y],
+  phaseChanges:0,destroyed:0,contactDamage:0,bulletHits:0,lastPhaseChange:null,automatic:false};
+ for(const part of parts){lab.targets.set(part.id,part);lab.generations.set(part,1)}
+ return boss;
+}
+
+export function changeBossTrial(lab,event,time){
+ const b=lab.boss;
+ if(!b||b.real||b.defeated)return;
+ b.phase++;b.phaseChanges++;b.lastPhaseChange=event;
+ const part=b.parts[0];
+ if(event==='LOST'){part.active=false;part.invalidReason='BOSS_PHASE_INVALIDATED'}
+ if(event==='REPLACE'){
+  replaceTrialArmor(lab,part.entity,part.dx+8);
+ }
+ if(event==='SHIFT')part.dx+=90;
+ if(event==='MORPH')part.turnStart=time;
+}
+
+export function replaceTrialArmor(lab,entity,dx=lab.boss.parts[0].dx){
+ const old=lab.boss.parts[0],replacement={...old,entity,active:true,invalidReason:null,physics:null,dx};
+ lab.boss.parts[0]=replacement;old.active=false;old.invalidReason='BOSS_PART_REPLACED';
+ lab.targets.set(old.id,replacement);
+ lab.generations.set(replacement,lab.generations.get(old)+1);
+ lab.generations.delete(old);
+}
+
+export function refreshBossTrial(lab,g,dt,afterCombat=false){
+ const b=lab?.boss;
+ if(!b||b.defeated)return;
+ const e=b.actor;
+ if(e.dead||!g.enemies.includes(e)){
+  b.defeated=true;b.endPending=!b.real;
+  for(const part of b.parts){
+   lab.targets.delete(part.id);lab.generations.delete(part);lab.frames.delete(part);lab.lastVelocity?.delete(part);
+  }
+  if(lab.lastTarget?.bossPart)lab.lastTarget=null;
+  b.actor=null;b.parts.length=0;
+  return 'BOSS_DEFEATED';
+ }
+ if(b.real){
+  if(e.form&&e.form!==b.phase){b.phase=e.form;b.phaseChanges++;for(const p of b.parts)lab.generations.set(p,lab.generations.get(p)+1)}
+ }else if(!afterCombat){
+  if(!b.automatic&&b.options.event==='TIMED'&&g.time>=3){
+   b.automatic=true;
+   if(b.course==='29')changeBossTrial(lab,b.options.change,g.time);
+  }
+  const pattern=b.options.pattern==='COURSE'?(b.course==='24'?'RAMP':b.course==='31'?'PERIODIC':null):b.options.pattern;
+  if(pattern)Object.assign(e,movingPose({x:b.origin[0],y:b.origin[1],pattern},{...MOVING_DEFAULTS,speed:b.options.speed,travel:35},g.time));
+ }
+ for(const part of b.parts){
+  if(part.entity?.dead&&!part.invalidReason){part.active=false;part.invalidReason='BOSS_PART_DESTROYED';b.destroyed++}
+  if(!part.active)continue;
+  if(afterCombat&&!b.real)continue;
+  const offset=!b.real&&(b.course==='25'||b.course==='31')&&part.partId==='EAST'?Math.sin(g.time*2)*14:0;
+  part.x=e.x+part.dx;part.y=e.y+part.dy+offset;
+  if(!b.real){
+   let spin=b.course==='26'?g.time:part.turnStart==null?0:g.time-part.turnStart;
+   if(b.options.rotation==='ALTERNATE'){
+    const t=spin%6;spin=t<3?Math.min(t,2):Math.max(0,5-t);
+   }
+   const rotation=spin*b.options.angular;
+   part.angle=(rotation%360)*Math.PI/180;
+   if(part.entity)Object.assign(part.entity,{x:part.x,y:part.y-part.h/2});
+  }
+  if(b.real&&e.transitionLeft>0)part.invalidReason='BOSS_PHASE_INVALIDATED';
+  else if(b.real)part.invalidReason=null;
+ }
+ return null;
+}
+
+export function bossPartReason(lab,target){
+ const b=lab.boss;
+ if(!b||b.defeated||target.actor.dead)return 'BOSS_DEFEATED';
+ if(target.invalidReason)return target.invalidReason;
+ if(lab.targets.get(target.id)!==target)return 'BOSS_PART_REPLACED';
+ if(!target.active)return 'BOSS_PART_LOST';
+ if(!target.wire)return 'TARGET_INVALID';
+ return null;
+}
+
+export function drawBossAnchorSurfaces(c,lab,debug){
+ const b=lab?.boss;
+ if(!b||b.defeated||(b.real&&!debug))return;
+ c.save();
+ for(const part of b.parts){
+  if(!part.active||part.invalidReason)continue;
+  c.save();c.translate(Math.round(part.x),Math.round(part.y));c.rotate(part.angle);
+  if(!b.real){c.fillStyle=part.wire?'#244c5b':'#713b32';c.fillRect(-part.w/2,-part.h/2,part.w,part.h)}
+  c.strokeStyle=part.wire?'#76dbca':'#f5a063';
+  c.strokeRect(-part.w/2+.5,-part.h/2+.5,part.w-1,part.h-1);c.restore();
+ }
+ c.restore();
+}
+
+export function bossRenderEndpoint(w){
+ const p=w.target,a=w.anchor;
+ return a?.type==='BOSS_PART'&&p?.active&&!p.invalidReason?partWorld(p,a.localX,a.localY):null;
+}

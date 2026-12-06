@@ -3,7 +3,7 @@ import test from 'node:test';
 import { importSong, parseSong, pcm16 } from '../player/song.js';
 import { AudioTransport, estimateInput, plannedEvents, segment } from '../player/audio.js';
 import { Game, laneForKey, noteY, scratchDistance } from '../player/game.js';
-import { DEFAULT_KEYS, loadBindings, saveBindings, textInput } from '../player/keys.js';
+import { currentKeyText, DEFAULT_KEYS, loadBindings, saveBindings, textInput } from '../player/keys.js';
 import { demoSong, practiceComplete, practiceSong } from '../player/demo.js';
 
 function fixture(overrides = {}) {
@@ -152,6 +152,7 @@ test('new keyboard defaults, remap, restore, reset and duplicate protection', ()
   assert.deepEqual(loadBindings(storage), DEFAULT_KEYS);
   assert.equal(textInput({ closest: selectors => selectors.includes('textarea') ? {} : null }), true);
   assert.equal(textInput({ closest: () => null }), false);
+  assert.equal(currentKeyText(DEFAULT_KEYS, ['KEY1', 'KEY2', 'KEY3', 'KEY4', 'KEY5', 'SCRATCH']), 'KEY1：A / KEY2：S / KEY3：D / KEY4：F / KEY5：G / SCRATCH：Space');
 });
 
 test('cold and repeated starts reserve the initial samples only after audio is ready', async () => {

@@ -12,8 +12,13 @@
   <main class="shell">
     <header>
       <div><h1>RHYTHM AUDIO LAB</h1><p class="song" id="song">曲を選択してください</p></div>
-      <div class="links"><span>PLAYER v0.9.2.2</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
+      <div class="links"><span>PLAYER v0.9.2.3</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
     </header>
+    <section class="key-strip" aria-label="現在の操作キー">
+      <strong>現在のキー設定</strong>
+      <span id="current-keys"></span>
+      <small>Windows：判定ラインで対応キーを押す　／　タッチ：各レーン下のパッド、SCRATCHはスワイプ</small>
+    </section>
     <div class="stage">
       <aside class="panel">
         <section class="practice-guide" id="practice-guide" hidden aria-labelledby="practice-title">
@@ -75,6 +80,8 @@
   <dialog id="keys-dialog" aria-labelledby="keys-title">
     <form method="dialog"><button class="close-dialog">閉じる</button></form>
     <h2 id="keys-title">キー設定</h2>
+    <h3>現在のキー設定</h3>
+    <p id="keys-current"></p>
     <div id="keys-rows" class="keys-rows"></div>
     <p id="keys-message" role="status"></p>
     <button id="keys-reset" type="button">初期配置に戻す</button>

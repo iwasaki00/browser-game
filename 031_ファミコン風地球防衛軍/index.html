@@ -7,13 +7,13 @@
   <meta name="description" content="ドット防衛戦線 — 8bit風横スクロール防衛アクションシューティング">
   <title>ドット防衛戦線 | PIXEL DEFENSE FRONT</title>
   <link rel="icon" href="assets/game-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1.3.0-F1">
+  <link rel="stylesheet" href="styles.css?v=1.3.0-F2">
 </head>
 <body>
   <main id="app" aria-label="ドット防衛戦線">
     <header class="site-bar">
       <button id="titleButton" class="title-button" type="button" data-action="title" aria-label="ゲームのタイトル画面へ戻る">← TITLE</button>
-      <span>PIXEL DEFENSE FRONT <b>v1.3.0-F1</b></span>
+      <span>PIXEL DEFENSE FRONT <b>v1.3.0-F2</b></span>
       <output id="acceptanceHUD" class="acceptance-hud" aria-label="実機診断HUD" aria-live="off" hidden></output>
       <small class="orientation-note">横向き推奨</small>
       <button id="pauseButton" type="button" data-action="pause-game" aria-label="一時停止（再開できます）" hidden>Ⅱ PAUSE</button>
@@ -111,6 +111,34 @@
         <div class="lab-summary" aria-label="現在の設定と次の開始候補"><div id="labCurrentSummary"></div><div id="labVisualSummary"></div><div id="labNextSummary"></div></div>
         <div id="labContent" class="lab-content">
           <section id="labPanel-stage" class="lab-tab-panel" role="tabpanel" aria-labelledby="labTab-stage">
+            <fieldset class="lab-card"><legend>BOSS ANCHOR LAB</legend>
+              <p>兵科・物理方式・性能はCLASS WIRE LABで選択します。WINGとA-BASELINEは対象外です。</p>
+              <label>コース／実ボス<select id="bossAnchorCourse">
+                <option value="23">23 BOSS BASIC</option><option value="24">24 BOSS MOVEMENT</option>
+                <option value="25">25 BOSS PARTS</option><option value="26">26 BOSS ROTATION</option>
+                <option value="27">27 BOSS COMBAT</option><option value="28">28 PART BREAK</option>
+                <option value="29">29 PHASE CHANGE</option><option value="30">30 BOSS DEFEAT</option>
+                <option value="31">31 BOSS COMBINED</option>
+                <option value="M01">実ボス B-01</option><option value="M02">実ボス B-02</option>
+                <option value="M03">実ボス B-03</option><option value="M08">実ボス B-08</option>
+              </select></label>
+              <button id="bossAnchorStart" data-action="boss-anchor-start">ボスアンカー試験を開始／リトライ</button>
+              <details><summary>ボス条件・診断</summary>
+                <label>ボス移動<select data-boss-setting="pattern"><option value="COURSE">コース既定</option><option value="HORIZONTAL">水平</option><option value="VERTICAL">垂直</option><option value="DIAGONAL">斜め</option><option value="RAMP">加減速</option><option value="PERIODIC">周期</option></select></label>
+                <label>移動速度<select data-boss-setting="speed"><option value="0">0</option><option value="40" selected>40</option><option value="80">80</option><option value="120">120</option><option value="180">180</option></select> px/s</label>
+                <label>角速度<select data-boss-setting="angular"><option value="-180">−180</option><option value="-90">−90</option><option value="-30">−30</option><option value="0">0</option><option value="30">30</option><option value="90" selected>90</option><option value="180">180</option></select> °/s</label>
+                <label>回転<select data-boss-setting="rotation"><option value="CONSTANT">一定</option><option value="ALTERNATE">停止と反転</option></select></label>
+                <label>B-08開始形態<select data-boss-setting="phase"><option>1</option><option>2</option><option>3</option></select></label>
+                <label>COURSE29の変更<select data-boss-setting="change"><option value="KEEP">同じ部位を維持</option><option value="MORPH">連続回転</option><option value="LOST">消失</option><option value="REPLACE">同ID置換</option><option value="SHIFT">不連続移動</option></select></label>
+                <label>COURSE29の条件<select data-boss-setting="event"><option value="MANUAL">手動</option><option value="TIMED">開始3秒後</option></select></label>
+                <button data-action="boss-anchor-phase">COURSE29の試験切替を実行</button>
+                <button data-action="boss-anchor-replace">COURSE28の破壊済み装甲を再生成</button>
+                <label><input type="checkbox" data-boss-setting="enabled" checked>ボスアンカー（次回開始）</label>
+                <label><input type="checkbox" id="bossAnchorDebug">物理診断</label>
+                <button data-action="wire-copy">ボスアンカー診断JSONをコピー</button>
+                <textarea id="bossAnchorResults" readonly rows="4" aria-label="ボスアンカー診断JSON"></textarea>
+              </details>
+            </fieldset>
             <fieldset class="lab-card"><legend>MOVING ANCHOR LAB</legend>
               <p>兵科・方式・性能は下のCLASS WIRE LABで選択します。</p>
               <label>コース<select id="movingCourse">
@@ -276,6 +304,6 @@
     </section>
     <footer class="help-line"><span>MOVE <b>WASD</b></span><span>AIM / FIRE <b>MOUSE</b></span><span>SWITCH <b>Q / E</b></span><span>PAUSE <b>ESC</b></span></footer>
   </main>
-  <script type="module" src="js/game.js?v=1.3.0-F1"></script>
+  <script type="module" src="js/game.js?v=1.3.0-F2"></script>
 </body>
 </html>

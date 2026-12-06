@@ -1,7 +1,7 @@
 import { AudioTransport, estimateInput, measureOffline } from './audio.js';
 import { demoSong, practiceComplete, practiceLessons, practiceSong, qualityDemo, qualityZip } from './demo.js';
 import { drawWindow, Game, laneForKey, noteY, scratchDistance } from './game.js';
-import { bindKeySettings, keyLabel, loadBindings, textInput } from './keys.js';
+import { bindKeySettings, currentKeyText, keyLabel, loadBindings, textInput } from './keys.js';
 import { importSong, LANES } from './song.js';
 import { installTiming, judgmentFrame, shiftFrame } from './timing.js';
 import { zipFiles } from './zip.js';
@@ -380,10 +380,11 @@ function showKeys() {
   pads.forEach((pad, index) => {
     pad.querySelector('small').textContent = keyLabel(bindings[index]) + (index === 5 ? ' / スワイプ' : '');
   });
+  $('current-keys').textContent = currentKeyText(bindings, LANES);
 }
 showKeys();
 bindKeySettings({
-  dialog: $('keys-dialog'), open: $('keys-open'), rows: $('keys-rows'), message: $('keys-message'),
+  dialog: $('keys-dialog'), open: $('keys-open'), rows: $('keys-rows'), message: $('keys-message'), current: $('keys-current'),
   reset: $('keys-reset'), save: $('keys-save'), lanes: LANES, applied: () => bindings, storage: () => localStorage,
   beforeOpen: () => { transport?.pause(); clearInputs(); },
   onChange: values => { bindings = values; showKeys(); refreshPractice(); $('feedback').textContent = keyboardHelp(); },

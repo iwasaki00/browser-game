@@ -94,12 +94,12 @@ internal sealed partial class EditorForm
                     throw new InvalidOperationException($"出力デバイスの再生位置を確認できません。{status.Text}");
                 if (mode == PreviewMode.Manual)
                 {
-                    previewManual.Focus();
-                    var keyEvent = Message.Create(Handle, 0x0100, (nint)Keys.A, 1);
-                    if (!ProcessCmdKey(ref keyEvent, Keys.A) || !manualFeedback.Text.Contains("#1", StringComparison.Ordinal))
+                    previewOriginal.Focus();
+                    var keyEvent = Message.Create(Handle, 0x0100, (nint)laneKeys[0], 1);
+                    if (!ProcessCmdKey(ref keyEvent, laneKeys[0]) || !manualFeedback.Text.Contains("#1", StringComparison.Ordinal))
                         throw new InvalidOperationException("再生中に手動ノートを発音できませんでした。");
-                    var secondKey = Message.Create(Handle, 0x0100, (nint)Keys.S, 1);
-                    if (!ProcessCmdKey(ref secondKey, Keys.S) || !manualFeedback.Text.Contains("#2", StringComparison.Ordinal))
+                    var secondKey = Message.Create(Handle, 0x0100, (nint)laneKeys[1], 1);
+                    if (!ProcessCmdKey(ref secondKey, laneKeys[1]) || !manualFeedback.Text.Contains("#2", StringComparison.Ordinal))
                         throw new InvalidOperationException("別音源の手動ノートを発音できませんでした。");
                     await Task.Delay(150);
                 }
@@ -113,7 +113,7 @@ internal sealed partial class EditorForm
             finally { StopPlayback(); }
         }
         if (!manualInputs.Select(input => input.NoteId).SequenceEqual(new int?[] { 1, 2 }) || manualReached <= 96000)
-            throw new InvalidOperationException("手動ノートの記録がありません。");
+            throw new InvalidOperationException($"手動ノートの記録がありません。{deviceChecks.GetValueOrDefault(nameof(PreviewMode.Manual))}");
         wave.Select(new(96000, manualReached));
         manualOffset.Value = -25;
         var study = CaptureProject(false);

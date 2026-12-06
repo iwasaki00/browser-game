@@ -44,6 +44,7 @@ internal sealed partial class EditorForm
         lanes.SelectedIndex = selected;
         lanes.EndUpdate();
         manualFeedback.Text = $"手動再演奏の入力 {KeyHelp}";
+        keySummary.Text = $"現在のキー設定　KEY: {string.Join(" / ", laneKeys.Take(5).Select(KeyLabel))}　　SCR: {KeyLabel(laneKeys[5])}";
         UpdateTutorial();
     }
 
@@ -61,6 +62,7 @@ internal sealed partial class EditorForm
     {
         private readonly Button[] choices = new Button[6];
         private readonly Label message = Info("変更するレーンを押してください。", 470);
+        private readonly Label current = Info("", 470);
         private readonly Button save = ButtonFor("保存");
         private int capture = -1;
         internal Keys[] Bindings { get; private set; }
@@ -69,12 +71,14 @@ internal sealed partial class EditorForm
         {
             Bindings = [.. source];
             Text = "キー設定";
-            ClientSize = new(510, 285);
+            ClientSize = new(510, 365);
             AutoScaleMode = AutoScaleMode.Dpi;
             StartPosition = FormStartPosition.CenterParent;
             var panel = Stack();
             panel.Padding = new(12);
             AddRow(panel, Heading("キー設定"));
+            AddRow(panel, Heading("現在のキー設定"));
+            AddRow(panel, current);
             for (var i = 0; i < choices.Length; i++)
             {
                 var lane = i;
@@ -115,6 +119,7 @@ internal sealed partial class EditorForm
                 choices[i].Text = $"{LaneName(i)}  {KeyLabel(Bindings[i])}";
                 choices[i].BackColor = i == capture ? SystemColors.GradientActiveCaption : SystemColors.Control;
             }
+            current.Text = string.Join(Environment.NewLine, Bindings.Select((key, index) => $"• {LaneName(index)}：{KeyLabel(key)}"));
         }
 
         internal string CaptureKey(Keys key)
@@ -123,9 +128,10 @@ internal sealed partial class EditorForm
             if (!PlayableKey(key)) return "英数字、記号、矢印、Spaceのいずれかを単独で押してください。";
             if (Bindings.Contains(key) && Bindings[capture] != key) return "そのキーは別のレーンで使用中です。";
             Bindings[capture] = key;
+            var changed = capture;
             capture = -1;
             RefreshChoices();
-            return "変更を反映するには「保存」を押してください。";
+            return $"{LaneName(changed)} = {KeyLabel(key)} に設定しました。変更を反映するには「保存」を押してください。";
         }
 
         protected override bool ProcessCmdKey(ref Message msg, Keys keyData)

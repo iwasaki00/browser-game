@@ -85,8 +85,12 @@ export function completeMovingFrame(lab,dt){
  for(const [target,frame] of lab.frames){
   frame.endX=target.x;frame.endY=target.y;
   frame.dx=target.x-frame.x;frame.dy=target.y-frame.y;
-  frame.teleport=!Number.isFinite(frame.dx+frame.dy)||Math.hypot(frame.dx,frame.dy)>Math.max(12,dt*400);
+  frame.endAngle=target.angle??0;frame.angle??=0;
+  const angularDelta=frame.endAngle-frame.angle;
+  frame.turn=Math.atan2(Math.sin(angularDelta),Math.cos(angularDelta));
+  frame.teleport=!Number.isFinite(frame.dx+frame.dy+frame.turn)||Math.hypot(frame.dx,frame.dy)>Math.max(12,dt*400)||Math.abs(frame.turn)>.35;
   frame.vx=frame.teleport?0:frame.dx/dt;frame.vy=frame.teleport?0:frame.dy/dt;
+  frame.omega=frame.teleport?0:frame.turn/dt;
   const prior=lab.lastVelocity?.get(target);
   const speed=Math.hypot(frame.vx,frame.vy);
   if(prior?.moving&&speed<=.001)lab.counters.stops++;
@@ -98,6 +102,13 @@ export function completeMovingFrame(lab,dt){
 
 export function platformContact(a,b,target,frame,from,to){
  if(!frame||frame.teleport)return null;
+ if(target.bossPart){
+  const start=partLocal(a,frame,from),end=partLocal(b,frame,to);
+  const hit=segmentEntry(start.x,start.y,end.x,end.y,-target.w/2,-target.h/2,target.w/2,target.h/2);
+  if(!hit)return null;
+  return {...hit,target,x:a.x+(b.x-a.x)*hit.t,y:a.y+(b.y-a.y)*hit.t,
+   localX:start.x+(end.x-start.x)*hit.t,localY:start.y+(end.y-start.y)*hit.t};
+ }
  const x=frame.x+frame.dx*from,y=frame.y+frame.dy*from;
  const hit=segmentEntry(a.x,a.y,b.x-frame.dx*(to-from),b.y-frame.dy*(to-from),x,y,x+target.w,y+target.h);
  if(!hit)return null;
@@ -106,10 +117,27 @@ export function platformContact(a,b,target,frame,from,to){
   targetX:frame.x+frame.dx*at,targetY:frame.y+frame.dy*at};
 }
 
+function partLocal(point,frame,t){
+ const x=point.x-frame.x-frame.dx*t,y=point.y-frame.y-frame.dy*t;
+ const angle=frame.angle+frame.turn*t,c=Math.cos(angle),s=Math.sin(angle);
+ return {x:x*c+y*s,y:-x*s+y*c};
+}
+
+export function partWorld(part,localX,localY){
+ const c=Math.cos(part.angle),s=Math.sin(part.angle);
+ return {x:part.x+localX*c-localY*s,y:part.y+localX*s+localY*c};
+}
+
 export function anchorPosition(anchor,frame,fraction){
- anchor.x=frame.x+frame.dx*fraction+anchor.localX;
- anchor.y=frame.y+frame.dy*fraction+anchor.localY;
- anchor.vx=frame.vx;anchor.vy=frame.vy;
+ const x=frame.x+frame.dx*fraction,y=frame.y+frame.dy*fraction;
+ if(anchor.type==='BOSS_PART'){
+  const angle=frame.angle+frame.turn*fraction;
+  const point=partWorld({x,y,angle},anchor.localX,anchor.localY);
+  Object.assign(anchor,point,{angle,angularVelocity:frame.omega,vx:frame.vx-frame.omega*(point.y-y),vy:frame.vy+frame.omega*(point.x-x)});
+ }else{
+  anchor.x=x+anchor.localX;anchor.y=y+anchor.localY;
+  anchor.vx=frame.vx;anchor.vy=frame.vy;
+ }
 }
 
 const overlap=(p,t)=>p.x+7>t.x+1e-7&&p.x-7<t.x+t.w-1e-7&&p.y+32>t.y+1e-7&&p.y<t.y+t.h-1e-7;
@@ -140,8 +168,12 @@ export function movingDiagnostics(w,p){
  const lab=w?.movingLab, a=w?.anchor;
  if(!lab)return null;
  return {enabled:lab.enabled,type:w.state==='ATTACHED'?(a?.type??'STATIC'):null,id:a?.targetId??w.target?.id??null,
-  generation:a?.generation??null,local:a?.type==='MOVING_PLATFORM'?[a.localX,a.localY]:null,world:a?[a.x,a.y]:null,
-  previous:a?.type==='MOVING_PLATFORM'?[a.previousX,a.previousY]:null,anchorSpeed:[a?.vx??0,a?.vy??0],
+  generation:a?.generation??null,local:a?.localX!=null?[a.localX,a.localY]:null,world:a?[a.x,a.y]:null,
+  previous:a?.localX!=null?[a.previousX,a.previousY]:null,anchorSpeed:[a?.vx??0,a?.vy??0],
+  boss:lab.boss?{id:lab.boss.id,part:a?.type==='BOSS_PART'?w.target.partId:null,phase:lab.boss.phase,
+   origin:a?.type==='BOSS_PART'?[w.target.x,w.target.y]:null,angle:a?.angle,angularVelocity:a?.angularVelocity,
+   renderWorld:a?.type==='BOSS_PART'?partWorld(w.target,a.localX,a.localY):null,
+   phaseChanges:lab.boss.phaseChanges,destroyed:lab.boss.destroyed,contactDamage:lab.boss.contactDamage,bulletHits:lab.boss.bulletHits}:null,
   velocity:[p.vx,p.vy],relative:[p.vx-(a?.vx??0),p.vy-(a?.vy??0)],length:w.length,distance:w.distance,
   error:w.error,tension:w.tension,stats:{...w.stats,...lab.counters},lastRelease:lab.lastRelease,lastConstraint:lab.lastConstraint};
 }

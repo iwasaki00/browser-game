@@ -12,6 +12,8 @@ internal static class TutorialTests
     {
         Check(Tutorial.Read(folder, 1) is null, "first start");
         var state = TutorialProgress.Start(1).Record("audition").Move(1, true).Move(-1);
+        var retried = state.Retry("audition");
+        Check(!retried.Has("audition") && retried.Skipped.SequenceEqual(["demo"]) && retried.Session == state.Session, "retry clears only current evidence");
         Tutorial.Save(folder, state);
         var restored = Tutorial.Read(folder, 1)!;
         Check(restored.Step == 0 && restored.Has("audition") && restored.Skipped.SequenceEqual(["demo"]), "progress round trip");

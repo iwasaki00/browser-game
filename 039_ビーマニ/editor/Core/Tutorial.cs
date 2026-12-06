@@ -9,6 +9,7 @@ public sealed record TutorialProgress(int Course, int Step, Guid Session, string
     public static TutorialProgress Start(int course) => new(course, 0, Guid.NewGuid(), [], []);
     public bool Has(string id) => Evidence.Contains(id);
     public TutorialProgress Record(string id) => Has(id) ? this : this with { Evidence = [.. Evidence, id] };
+    public TutorialProgress Retry(string id) => this with { Evidence = Evidence.Where(item => item != id).ToArray(), Skipped = Skipped.Where(item => item != id).ToArray() };
     public TutorialProgress Move(int direction, bool skip = false)
     {
         var steps = Tutorial.Courses[Course];

@@ -23,7 +23,9 @@ internal sealed partial class EditorForm
     private readonly Button applyLevels = ButtonFor("処理設定を反映"), compare = ButtonFor("選択範囲を測定"), export = ButtonFor("WAV・譜面を書き出し");
     private readonly Button previewOriginal = ButtonFor("原曲再生"), previewBed = ButtonFor("背景音源"), previewAuto = ButtonFor("オート再構成"), previewManual = ButtonFor("手動再演奏");
     private readonly Button previewMonitor = ButtonFor("選択範囲を試聴"), pause = ButtonFor("一時停止"), stop = ButtonFor("停止");
+    private readonly Button loadOriginal = ButtonFor("原曲WAVを開く"), loadStem = ButtonFor("分離済みWAVを追加"), loadDemo = ButtonFor("デモを読み込む");
     private readonly Button[] pads = Enumerable.Range(1, 6).Select(_ => ButtonFor("")).ToArray();
+    private readonly Label keySummary = Info("", 1150);
     private readonly Panel workArea = new() { Dock = DockStyle.Fill };
     private readonly TabControl inspectorTabs = new() { Dock = DockStyle.Fill };
 
@@ -68,6 +70,7 @@ internal sealed partial class EditorForm
         AddRow(transport, Buttons([.. pads, Detailed(webReplay), Detailed(qualityLab)]));
         AddRow(transport, Buttons(Detailed(sectionManager), Detailed(stemWorkflow), openAssist, Detailed(undoAssist), Detailed(redoAssist), exportPlayer, openPlayerLink));
         AddRow(transport, Buttons(stepBack, stepNext));
+        AddRow(transport, keySummary);
         AddRow(transport, manualFeedback);
         layout.Controls.Add(transport, 0, 1);
         layout.SetColumnSpan(transport, 3);
@@ -77,14 +80,15 @@ internal sealed partial class EditorForm
     {
         var pane = Stack();
         originalGain.Width = sourceGain.Width = bpm.Width = 76;
-        var loadOriginal = ButtonFor("原曲WAVを開く");
-        var loadStem = ButtonFor("分離済みWAVを追加");
-        var demo = ButtonFor("デモを読み込む");
         loadOriginal.Click += async (_, _) => await ChooseWavAsync(false);
         loadStem.Click += async (_, _) => await ChooseWavAsync(true);
-        demo.Click += async (_, _) => await UseDemoAsync();
+        loadDemo.Click += async (_, _) =>
+        {
+            if (CurrentLesson?.Id == "demo") await TutorialActionAsync();
+            else await UseDemoAsync();
+        };
         AddRow(pane, Heading("トラック"));
-        AddRow(pane, Buttons(demo, loadOriginal));
+        AddRow(pane, Buttons(loadDemo, loadOriginal));
         AddRow(pane, originalInfo);
         AddRow(pane, Detailed(Field("原曲 音量 (%)", originalGain)));
         AddRow(pane, Detailed(Buttons(originalMute, originalSolo)));
@@ -99,7 +103,7 @@ internal sealed partial class EditorForm
         AddRow(pane, Field("BPM（書き出し用）", bpm));
         AddRow(pane, Detailed(Buttons(saveProject, openProject)));
         AddRow(pane, Detailed(history));
-        simpleControls[0] = demo.Parent!;
+        simpleControls[0] = loadDemo.Parent!;
         simpleControls[1] = loadStem;
         simpleControls[2] = openAssist;
         simpleControls[3] = openCompare;

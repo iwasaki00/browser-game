@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
 import {createServer} from 'node:http';
 import {mkdtemp,readFile,writeFile,rm,mkdir} from 'node:fs/promises';
-import {existsSync} from 'node:fs';
+import {existsSync,readdirSync} from 'node:fs';
 import {once} from 'node:events';
 import {tmpdir} from 'node:os';
 import {resolve,join,relative,sep,extname} from 'node:path';
@@ -10,17 +10,21 @@ import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {VERSION} from '../js/data.js';
 
-const f1=process.argv.includes('--f1');
-const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports',f1?'moving-anchor-f1':'wire-campaign-e5');
+const f2=process.argv.includes('--f2'),f1=process.argv.includes('--f1')||f2,websocket=process.argv.includes('--websocket');
+const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports',f2?'boss-anchor-f2':f1?'moving-anchor-f1':'wire-campaign-e5');
+const cache=join(process.env.LOCALAPPDATA??tmpdir(),'ms-playwright');
+const cachedShell=existsSync(cache)?readdirSync(cache).filter(name=>/^chromium_headless_shell-\d+$/.test(name)).sort().reverse()
+ .map(name=>join(cache,name,'chrome-headless-shell-win64','chrome-headless-shell.exe')):[];
 const vendors={
  chrome:[process.env.ProgramW6432,process.env['ProgramFiles(x86)']].filter(Boolean).map(path=>join(path,'Google','Chrome','Application','chrome.exe')),
- edge:[process.env['ProgramFiles(x86)'],process.env.ProgramW6432].filter(Boolean).map(path=>join(path,'Microsoft','Edge','Application','msedge.exe'))
+ edge:[process.env['ProgramFiles(x86)'],process.env.ProgramW6432].filter(Boolean).map(path=>join(path,'Microsoft','Edge','Application','msedge.exe')),
+ shell:cachedShell
 };
 const browser=process.argv[2]??'chrome',exe=vendors[browser]?.find(existsSync);
 if(!exe)throw Error('Installed '+browser+' executable not found');
 const temp=resolve(tmpdir()),profile=await mkdtemp(join(temp,'pfd-e5-'));
 const errors=[],checks=[];
-const report={version:VERSION,browser,headless:true,checks,errors};
+const report={version:VERSION,browser,headless:true,transport:websocket?'WebSocket':'pipe',checks,errors};
 const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.png':'image/png','.svg':'image/svg+xml','.json':'application/json'};
 const server=createServer(async(req,res)=>{
  try{
@@ -41,14 +45,15 @@ window.wireQaStatus=()=>({version:VERSION,state, classId:game?.player.classId,mi
   res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream','Cache-Control':'no-store'});res.end(body);
  }catch{res.writeHead(404).end()}
 });
-let child,enteredPage=false;
+let child,socket,enteredPage=false;
 await mkdir(output,{recursive:true});
 const timed=AbortSignal.timeout(70_000);
 try{
  server.listen(0,'127.0.0.1');await once(server,'listening', {signal:timed});
  const url='http://127.0.0.1:'+server.address().port+'/?debug=1';
  child=spawn(exe,['--headless=new','--disable-gpu','--disable-background-networking','--no-first-run','--no-default-browser-check',
-  '--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],{stdio:['ignore','ignore','ignore','pipe','pipe'],windowsHide:true});
+  websocket?'--remote-debugging-port=0':'--remote-debugging-pipe','--user-data-dir='+profile,'about:blank'],
+  {stdio:websocket?'ignore':['ignore','ignore','ignore','pipe','pipe'],windowsHide:true});
  const pending=new Map();let serial=0,buffer='',sessionId;
  const onMessage=msg=>{
   if(msg.id){const call=pending.get(msg.id);if(call){pending.delete(msg.id);msg.error?call.reject(Error(msg.error.message)):call.resolve(msg.result)}}
@@ -58,13 +63,28 @@ try{
     status:msg.params.response?.status,text:msg.params.entry?.text??msg.params.exceptionDetails?.exception?.description??msg.params.args?.map(a=>a.value).join(' ')});
   }
  };
- child.stdio[4].setEncoding('utf8');
- child.stdio[4].on('data',chunk=>{
-  const messages=(buffer+chunk).split('\0');
-  buffer=messages.pop();
-  for(const message of messages)if(message)onMessage(JSON.parse(message));
- });
- child.stdio[3].on('error',error=>{for(const call of pending.values())call.reject(error);pending.clear()});
+ const transportFailure=error=>{for(const call of pending.values())call.reject(error);pending.clear()};
+ if(websocket){
+  report.step='DevToolsActivePort';
+  let endpoint;
+  for(let i=0;i<80&&!endpoint;i++){
+   try{const [port,path]=(await readFile(join(profile,'DevToolsActivePort'),'utf8')).trim().split(/\r?\n/);endpoint='ws://127.0.0.1:'+port+path}
+   catch{await delay(100,undefined,{signal:timed})}
+  }
+  if(!endpoint)throw Error('Temporary browser did not expose a DevTools endpoint');
+  socket=new WebSocket(endpoint);
+  await once(socket,'open',{signal:AbortSignal.timeout(8000)});
+  socket.addEventListener('message',event=>onMessage(JSON.parse(event.data)));
+  socket.addEventListener('error',()=>transportFailure(Error('DevTools WebSocket error')));
+ }else{
+  child.stdio[4].setEncoding('utf8');
+  child.stdio[4].on('data',chunk=>{
+   const messages=(buffer+chunk).split('\0');
+   buffer=messages.pop();
+   for(const message of messages)if(message)onMessage(JSON.parse(message));
+  });
+  child.stdio[3].on('error',transportFailure);
+ }
  const cmd=(method,params={})=>new Promise((resolve,reject)=>{
   const signal=f1?AbortSignal.any([timed,AbortSignal.timeout(12_000)]):timed;
   if(signal.aborted)return reject(signal.reason);
@@ -72,7 +92,8 @@ try{
   const abort=()=>{pending.delete(id);reject(signal.reason)};
   signal.addEventListener('abort',abort,{once:true});
   pending.set(id,{resolve:value=>{signal.removeEventListener('abort',abort);resolve(value)},reject:error=>{signal.removeEventListener('abort',abort);reject(error)}});
-  child.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');
+  const payload=JSON.stringify({id,method,params,sessionId});
+  if(socket)socket.send(payload);else child.stdio[3].write(payload+'\0');
  });
  const stage=async(id,fn)=>{
   report.step=id;const start=performance.now();
@@ -109,31 +130,32 @@ try{
  if(f1){
   await stage('Game HTML and DOM',async()=>{
    await cmd('Emulation.setDeviceMetricsOverride',{width:1000,height:630,deviceScaleFactor:1,mobile:false});
-   await cmd('Page.navigate',{url});await wait('!!document.querySelector("#movingCourse")','moving controls');
+   await cmd('Page.navigate',{url});await wait(f2?'!!document.querySelector("#bossAnchorCourse")':'!!document.querySelector("#movingCourse")','wire controls');
   });
   await stage('Game startup',()=>wait('typeof wireQaStatus==="function"&&!document.querySelector(\'[data-action="start"]\').disabled','game initialized'));
   enteredPage=true;
   await stage('TEST LAB and courses',async()=>{
    await click('test-lab');await wait('wireQaStatus().state==="lab"','LAB');
-   assert.equal(await evaluate('document.querySelector("#movingCourse").options.length'),9);
+   const kind=f2?'bossAnchorCourse':'movingCourse';
+   assert.equal(await evaluate(`document.querySelector("#${kind}").options.length`),f2?13:9);
    const save=(await read()).save;
-   for(const id of ['22','21','20','19','18','17','16','15']){
-    await setting('movingCourse',id);await click('moving-start');await wait('wireQaStatus().course==='+JSON.stringify(id),'course '+id);
-    if(id!=='15')await click('lab-open');
+   for(const id of f2?['M08','31','30','29','28','27','26','25','24','23']:['22','21','20','19','18','17','16','15']){
+    await setting(kind,id);await click(f2?'boss-anchor-start':'moving-start');await wait('wireQaStatus().course==='+JSON.stringify(id),'course '+id);
+    if(!['15','23'].includes(id))await evaluate('document.querySelector("#labToggle").click()');
    }
    assert.equal((await read()).save,save);
   });
   await stage('Game Canvas',async()=>assert.ok((await read()).frame>0));
   await stage('Hook input and moving contact',async()=>{
-   await key('keyDown','ArrowUp',38);await wait('wireQaStatus().moving?.type==="MOVING_PLATFORM"','moving hit');
+   await key('keyDown','ArrowUp',38);await wait(`wireQaStatus().moving?.type==="${f2?'BOSS_PART':'MOVING_PLATFORM'}"`,'anchor hit');
    await key('keyUp','ArrowUp',38);
-   const a=(await read()).moving.world;
-   await key('keyDown','ArrowDown',40);await wait('wireQaStatus().moving?.world[0]!=='+a[0],'moving endpoint');
+   const length=(await read()).moving.length;
+   await key('keyDown','ArrowDown',40);await wait('wireQaStatus().moving?.length>'+length,'rope payout');
    await key('keyUp','ArrowDown',40);
   });
   await stage('Screenshot and frame intervals',async()=>{
    const image=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
-   await writeFile(join(output,browser+'-moving-anchor.png'),Buffer.from(image.data,'base64'));
+   await writeFile(join(output,browser+(f2?'-boss-anchor.png':'-moving-anchor.png')),Buffer.from(image.data,'base64'));
    report.frameIntervals=await evaluate(`new Promise(resolve=>{const samples=[];let last;function tick(t){if(last!=null)samples.push(t-last);last=t;if(samples.length<45)requestAnimationFrame(tick);else resolve({visible:!document.hidden,samples:samples.filter(n=>n>0&&n<100),excluded:samples.filter(n=>n>=100).length})}requestAnimationFrame(tick)})`);
   });
   report.status='CONDITIONAL';
@@ -193,6 +215,7 @@ try{
 }catch(error){
  report.status=enteredPage?'FAIL':'NOT RUN';report.error=error.message;process.exitCode=1;
 }finally{
+ socket?.close();
  if(child&&child.exitCode===null&&child.pid){child.kill();await Promise.race([once(child,'exit'),delay(2500)]);}
  await new Promise(resolve=>server.close(resolve));
  const safePath=relative(temp,profile);
@@ -200,6 +223,6 @@ try{
   try{await rm(profile,{recursive:true,force:true,maxRetries:6,retryDelay:250})}
   catch(error){report.cleanupError=error.code;process.exitCode=1;}
  }
- await writeFile(join(output,browser+'-browser.json'),JSON.stringify(report,null,2)+'\n');
+ await writeFile(join(output,browser+(websocket?'-websocket':'')+'-browser.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report));
 }

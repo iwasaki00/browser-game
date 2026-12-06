@@ -1,5 +1,7 @@
 # WIRE ACTION試作仕様
 
+1.3.0-F2ではTEST LABにボス装甲面を追加した。接続点は部位の座標変換に追従する。 [実装仕様](WIRE_BOSS_ANCHOR_SPEC.md) ／ [対象ボス](WIRE_BOSS_ANCHOR_MATRIX.md)
+
 1.3.0-F1では、TEST LABの移動足場で試験できる。[操作手順と対応方式](WIRE_MOVING_ANCHOR_LAB.md)
 
 1.3.0-E5で全40エリアの固定地形ワイヤーを再検証した。[試験の定義と手順](WIRE_INTEGRATION_QA.md)／[残課題](WIRE_KNOWN_ISSUES.md)。

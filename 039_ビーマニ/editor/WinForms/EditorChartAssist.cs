@@ -13,7 +13,7 @@ internal sealed partial class EditorForm
 
     private void BindAssistActions()
     {
-        openAssist.Click += (_, _) => ShowAssistDialog();
+        openAssist.Click += (_, _) => ShowAssistDialog(showGrid: CurrentLesson?.Id == "grid");
         undoAssist.Click += async (_, _) => await WorkAsync("譜面編集を元に戻しています。", () => TravelAssistAsync(true));
         redoAssist.Click += async (_, _) => await WorkAsync("譜面編集をやり直しています。", () => TravelAssistAsync(false));
         bpm.ValueChanged += (_, _) =>

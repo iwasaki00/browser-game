@@ -64,7 +64,11 @@ internal sealed partial class EditorForm : Form
         previewOriginal.Click += async (_, _) => await PlayAsync(PreviewMode.Original);
         previewBed.Click += async (_, _) => await PlayAsync(PreviewMode.Background);
         previewAuto.Click += async (_, _) => await PlayAsync(PreviewMode.Auto);
-        previewManual.Click += async (_, _) => await PlayAsync(PreviewMode.Manual);
+        previewManual.Click += async (_, _) =>
+        {
+            if (CurrentLesson?.Id == "miss") await TutorialActionAsync();
+            else await PlayAsync(PreviewMode.Manual);
+        };
         previewMonitor.Click += async (_, _) => await PlayAsync(PreviewMode.Monitor);
         pause.Click += (_, _) =>
         {

@@ -11,6 +11,7 @@ internal sealed class WaveTimeline : Control
     private BeatGrid? beatGrid;
     private decimal tempo = 120;
     private int? candidateFocus;
+    private bool tutorialConfirmation;
     private int viewStart, viewLength;
     private int? dragStart, playhead, noteId;
     private const int LabelWidth = 124;
@@ -26,6 +27,14 @@ internal sealed class WaveTimeline : Control
         ForeColor = Color.White;
         TabStop = false;
         AccessibleName = "原曲・対象音の波形とノートのタイムライン";
+    }
+
+    [System.ComponentModel.Browsable(false)]
+    [System.ComponentModel.DesignerSerializationVisibility(System.ComponentModel.DesignerSerializationVisibility.Hidden)]
+    internal bool TutorialConfirmation
+    {
+        get => tutorialConfirmation;
+        set { if (tutorialConfirmation != value) { tutorialConfirmation = value; Invalidate(); } }
     }
 
     public FrameRange Selection { get; private set; }
@@ -197,6 +206,7 @@ internal sealed class WaveTimeline : Control
         {
             TextRenderer.DrawText(g, "原曲WAVまたはデモを読み込むと、ここに波形が表示されます。", Font, ClientRectangle, Color.LightGray,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter);
+            DrawTutorialConfirmation(g);
             return;
         }
         var viewEnd = viewStart + viewLength;
@@ -260,6 +270,16 @@ internal sealed class WaveTimeline : Control
             using var cursor = new Pen(Color.FromArgb(252, 212, 114), 2);
             g.DrawLine(cursor, X(frame), 0, X(frame), Height);
         }
+        DrawTutorialConfirmation(g);
+    }
+
+    private void DrawTutorialConfirmation(Graphics graphics)
+    {
+        if (!tutorialConfirmation || Width < 6 || Height < 6) return;
+        var inset = Math.Max(2, LogicalToDeviceUnits(2));
+        if (Width <= inset * 2 || Height <= inset * 2) return;
+        using var pen = new Pen(Color.DeepSkyBlue, inset * 2);
+        graphics.DrawRectangle(pen, inset, inset, Width - 2 * inset - 1, Height - 2 * inset - 1);
     }
 
     private void DrawCandidates(Graphics g, int viewEnd)

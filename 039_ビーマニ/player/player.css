@@ -18,6 +18,9 @@ button:focus-visible, input:focus-visible, summary:focus-visible, select:focus-v
 a { color: var(--mint); }
 .shell { width: min(100%, 1040px); margin: auto; padding: max(.65rem, env(safe-area-inset-top)) max(.75rem, env(safe-area-inset-right)) max(.55rem, env(safe-area-inset-bottom)) max(.75rem, env(safe-area-inset-left)); }
 header, .links { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .8rem; }
+.key-strip { margin: .45rem 0 .2rem; padding: .5rem .65rem; border: 1px solid #3f7897; border-radius: .45rem; background: #172a37; display: flex; gap: .3rem .8rem; flex-wrap: wrap; align-items: baseline; }
+.key-strip span { color: #ccecff; font-variant-numeric: tabular-nums; }
+.key-strip small { width: 100%; color: var(--muted); }
 h1 { font-size: clamp(1.15rem, 3vw, 1.8rem); letter-spacing: -.023em; margin: 0; }
 .song, .feedback, .timing, #status { color: var(--muted); margin: .35rem 0; }
 .song, .links { font-size: .88rem; }
@@ -76,3 +79,4 @@ output { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-n
 .practice-guide button { margin: .2rem .15rem .2rem 0; }
 .keys-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
 .keys-rows [aria-pressed="true"] { outline: 2px solid #64c9ff; outline-offset: 1px; }
+#keys-current { padding: .55rem; border-radius: .4rem; background: #122231; color: #ccecff; }

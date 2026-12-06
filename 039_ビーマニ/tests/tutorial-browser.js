@@ -20,12 +20,15 @@ export async function runTutorialScenario({ send, evaluate, wait, click, url, pl
   }
   assert.equal(await evaluate('document.querySelectorAll(".pad small")[3].textContent'), 'F');
   assert.equal(await evaluate('document.querySelectorAll(".pad small")[4].textContent'), 'G');
+  assert.match(await evaluate('document.querySelector("#current-keys").textContent'), /KEY4：F.*SCRATCH：Space/);
   await click('#keys-open');
   await click('#keys-rows button:nth-child(4)');
   await press('KeyA');
   assert.match(await evaluate('document.querySelector("#keys-message").textContent'), /使用中/);
   await press('KeyH');
   assert.match(await evaluate('document.querySelector("#keys-rows button:nth-child(4)").textContent'), /H/);
+  assert.match(await evaluate('document.querySelector("#keys-current").textContent'), /KEY4：H/);
+  assert.match(await evaluate('document.querySelector("#keys-message").textContent'), /KEY4 = H/);
   if (process.env.LAB_TUTORIAL_ARTIFACTS) {
     await mkdir(process.env.LAB_TUTORIAL_ARTIFACTS, { recursive: true });
     const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
@@ -34,6 +37,7 @@ export async function runTutorialScenario({ send, evaluate, wait, click, url, pl
   await click('#keys-save');
   await send('Page.reload');
   await wait('document.querySelectorAll(".pad small")[3]?.textContent === "H"', 'restores remapped KEY4 after reload');
+  assert.match(await evaluate('document.querySelector("#current-keys").textContent'), /KEY4：H/);
   keyCodes[3] = 'KeyH';
   async function hit(at, lane, rate) {
     await wait(`${frame} >= ${Math.max(0, at - Math.round(rate * .06))}`, `lane ${lane + 1}`);
@@ -161,7 +165,13 @@ export async function runTutorialScenario({ send, evaluate, wait, click, url, pl
   }
   assert.equal(log.title, manifest.title);
   assert.ok(log.inputs.some(input => input.sounds.some(sound => sound.noteId === first.id)), JSON.stringify(log.inputs));
-  if (process.env.LAB_TUTORIAL_ARTIFACTS) await writeFile(join(process.env.LAB_TUTORIAL_ARTIFACTS, `${browser}-tutorial-take.json`), JSON.stringify(log, null, 2) + '\n');
+  assert.match(await evaluate('document.querySelector("#current-keys").textContent'), /KEY4：H.*SCRATCH：Space/);
+  if (process.env.LAB_TUTORIAL_ARTIFACTS) {
+    const folder = process.env.LAB_TUTORIAL_ARTIFACTS;
+    const shot = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+    await writeFile(join(folder, `${browser}-player.png`), Buffer.from(shot.data, 'base64'));
+    await writeFile(join(folder, `${browser}-tutorial-take.json`), JSON.stringify(log, null, 2) + '\n');
+  }
   await click('#keys-open');
   await click('#keys-reset');
   await click('#keys-save');

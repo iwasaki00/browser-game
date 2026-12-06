@@ -1,5 +1,9 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-F2 — BOSS ANCHOR LAB
+
+`?debug=1` → TEST LAB → ステージ → BOSS ANCHOR LAB。COURSE23〜31と実ボスB-01／B-02／B-03／B-08で、装甲への接続・伸縮・再射出を試せます。 [操作手順](docs/WIRE_BOSS_ANCHOR_LAB.md) ／ [F2検証結果](reports/boss-anchor-f2/README.md)
+
 ## 1.3.0-F1 — MOVING ANCHOR LAB
 
 `?debug=1` → TEST LAB → ステージ → MOVING ANCHOR LAB。地上3兵科でCOURSE15〜22とM04輸送足場を試せます。↑／斜め上で射出し、↑／↓で伸縮、JUMPで解除します。設定と診断はLAB内で使います。 [操作とコース](docs/WIRE_MOVING_ANCHOR_LAB.md) ／ [検証記録](reports/moving-anchor-f1/README.md)

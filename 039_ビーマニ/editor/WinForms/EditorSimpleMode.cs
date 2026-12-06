@@ -41,7 +41,11 @@ internal sealed partial class EditorForm
             ResumeLayout();
         };
         stepBack.Click += (_, _) => { simpleStep--; UpdateSimpleMode(); };
-        stepNext.Click += (_, _) => { simpleStep++; UpdateSimpleMode(); };
+        stepNext.Click += (_, _) =>
+        {
+            if (tutorial is not null) MoveTutorial(1);
+            else { simpleStep++; UpdateSimpleMode(); }
+        };
         openPlayerLink.Click += (_, _) => OpenLocalPlayer();
         editMode.SelectedIndex = 0;
     }
@@ -51,7 +55,9 @@ internal sealed partial class EditorForm
         stepSummary.Visible = stepGuide.Visible = Simple;
         foreach (var pad in pads) pad.Visible = !Simple || output.Active && output.Mode == PreviewMode.Manual;
         manualFeedback.Visible = !Simple || output.Active && output.Mode == PreviewMode.Manual;
-        stepBack.Visible = stepNext.Visible = Simple && tutorial is null;
+        stepBack.Visible = Simple && tutorial is null;
+        stepNext.Visible = Simple && (tutorial is null || CurrentLesson is not null);
+        stepNext.Text = tutorial is null ? "次の工程" : "次の学習ステップ";
         var maximum = original is null ? 0 : notes.Length > 0 ? 4 : stems.Any(stem => stem.Aligned is not null) ? 2 : 1;
         simpleStep = Math.Min(simpleStep, maximum);
         var stage = CurrentLesson?.Id switch
@@ -68,9 +74,17 @@ internal sealed partial class EditorForm
         previewOriginal.Visible = !Simple || original is not null;
         previewBed.Visible = previewAuto.Visible = !Simple || stage >= 3;
         previewManual.Visible = !Simple || tutorial is not null && stage == 3;
+        sectionManager.Visible = !Simple || CurrentLesson?.Id == "sections";
+        if (Simple) sectionManager.Enabled = !busy && CurrentLesson?.Id == "sections" && original is not null;
         pause.Visible = stop.Visible = !Simple || original is not null;
         if (!Simple) return;
-        stepSummary.Text = $"{stage + 1} / 5　{StepTitles[stage]}";
+        stepSummary.Text = $"{(tutorial is null ? "" : "編集工程 ")}{stage + 1} / 5　{StepTitles[stage]}";
+        if (tutorial is not null)
+        {
+            stepGuide.Text = "チュートリアルガイドの説明に沿って、色枠の箇所を操作・確認します。";
+            stepNext.Enabled = !busy && CurrentLesson is { } lesson && LessonReady(lesson.Id);
+            return;
+        }
         var text = stage switch
         {
             0 => original is null ? "「デモを読み込む」で練習するか、原曲WAVを開きます。" : "曲を読み込みました。「次の工程」で分離音源を確認します。",
