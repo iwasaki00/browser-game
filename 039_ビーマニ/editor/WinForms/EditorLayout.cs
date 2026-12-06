@@ -27,6 +27,7 @@ internal sealed partial class EditorForm
     private readonly Button[] pads = Enumerable.Range(1, 6).Select(_ => ButtonFor("")).ToArray();
     private readonly Label keySummary = Info("", 1150);
     private readonly Panel workArea = new() { Dock = DockStyle.Fill };
+    private readonly SplitContainer candidateSplit = new() { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, Panel2Collapsed = true };
     private readonly Button selectSongStart = ButtonFor("曲全体を選択"), savePlaybackDiagnostics = ButtonFor("再生診断を保存");
     private readonly Panel tutorialStemField = new() { Dock = DockStyle.Fill, AutoSize = true, Padding = new(3) };
     private readonly TabControl inspectorTabs = new() { Dock = DockStyle.Fill };
@@ -51,13 +52,17 @@ internal sealed partial class EditorForm
         root.Controls.Add(status, 0, 2);
         Controls.Add(root);
 
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 3 };
+        var shell = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1 };
+        shell.RowStyles.Add(new(SizeType.Percent, 100));
+        shell.RowStyles.Add(new(SizeType.AutoSize));
+        shell.Controls.Add(candidateSplit, 0, 0);
+        workArea.Controls.Add(shell);
+        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 1, ColumnCount = 3 };
         layout.ColumnStyles.Add(new(SizeType.Absolute, 225));
         layout.ColumnStyles.Add(new(SizeType.Percent, 100));
         layout.ColumnStyles.Add(new(SizeType.Absolute, 278));
         layout.RowStyles.Add(new(SizeType.Percent, 100));
-        layout.RowStyles.Add(new(SizeType.AutoSize));
-        workArea.Controls.Add(layout);
+        candidateSplit.Panel1.Controls.Add(layout);
         layout.Controls.Add(ScrollPane(BuildTracks()), 0, 0);
         layout.Controls.Add(BuildTimeline(), 1, 0);
         var right = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
@@ -74,8 +79,7 @@ internal sealed partial class EditorForm
         AddRow(transport, Buttons(stepBack, stepNext));
         AddRow(transport, keySummary);
         AddRow(transport, manualFeedback);
-        layout.Controls.Add(transport, 0, 1);
-        layout.SetColumnSpan(transport, 3);
+        shell.Controls.Add(transport, 0, 1);
     }
 
     private TableLayoutPanel BuildTracks()
