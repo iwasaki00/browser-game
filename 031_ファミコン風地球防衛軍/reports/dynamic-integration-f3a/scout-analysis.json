@@ -1,0 +1,588 @@
+{
+  "version": "1.3.0-F3A",
+  "environment": "v25.9.0",
+  "dt": 0.016666666666666666,
+  "cases": [
+    {
+      "class": "RANGER",
+      "mode": "HYBRID",
+      "pass": true,
+      "seconds": 599.999999999783,
+      "stats": {
+        "time": 599.999999999783,
+        "shots": 258,
+        "attached": 258,
+        "failed": 0,
+        "releases": 258,
+        "airAttached": 0,
+        "maxSpeed": 255.91636624507012,
+        "highest": 58.73611808546868,
+        "airTime": 0,
+        "maxAirTime": 0.9166666666666679,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 0,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 0,
+        "reShots": 0,
+        "reHits": 0,
+        "reattachTime": null,
+        "maxAirDistance": 45.21255296906942,
+        "maxJumpDistance": 17.75703784744114,
+        "releaseSpeed": 9.251839324747362,
+        "recoveries": 0,
+        "wireShots": 166,
+        "assists": 0,
+        "collisionAborts": 3,
+        "flightTime": 0.12303921571172327,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 98.14111874017766,
+        "quietTime": 0.08749999999999998,
+        "shotDrift": 28.31513617972666
+      },
+      "anchorIds": [
+        "f1-22-1",
+        "f1-22-2",
+        "f1-22-3",
+        "static"
+      ],
+      "transferKinds": {
+        "MOVING → MOVING": 183,
+        "MOVING → STATIC": 10,
+        "STATIC → MOVING": 10
+      },
+      "releaseCounts": {
+        "USER_RELEASE": 255,
+        "ROPE_OBSTRUCTED": 3
+      },
+      "releaseCount": 258,
+      "maxAirConnections": 0,
+      "maxError": 2.1316282072803006e-14,
+      "anchorSpeed": 80.00000000006409,
+      "relativeSpeed": 153.7305041480465,
+      "overlaps": 0,
+      "outside": 0,
+      "peakObjects": 12,
+      "switches": 255,
+      "fireWhileAttached": 166,
+      "fault": false,
+      "counters": {
+        "transfers": 203,
+        "stops": 1389,
+        "turns": 1386,
+        "crushes": 0
+      },
+      "maxGap": 236,
+      "groundWait": 2636,
+      "airWait": 75,
+      "steering": 2184,
+      "skips": 0,
+      "stallExamples": [
+        {
+          "n": 18600,
+          "goal": 0,
+          "expected": "f1-22-1",
+          "p": [
+            119.69708619978285,
+            116,
+            -95,
+            0
+          ],
+          "expectedX": 108.33333333707105,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        }
+      ],
+      "watchdog": false,
+      "normalSaveWrites": 0,
+      "wallMs": 1156
+    },
+    {
+      "class": "SCOUT",
+      "mode": "HYBRID",
+      "pass": true,
+      "seconds": 599.999999999783,
+      "stats": {
+        "time": 599.999999999783,
+        "shots": 39,
+        "attached": 39,
+        "failed": 0,
+        "releases": 39,
+        "airAttached": 0,
+        "maxSpeed": 410.0048239165469,
+        "highest": 26.608966825265,
+        "airTime": 0,
+        "maxAirTime": 1.1166666666666676,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 2,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 0,
+        "reShots": 0,
+        "reHits": 0,
+        "reattachTime": null,
+        "maxAirDistance": 114.10680816679718,
+        "maxJumpDistance": 67.34578627379238,
+        "releaseSpeed": 136.97610227433185,
+        "recoveries": 0,
+        "wireShots": 32,
+        "assists": 3,
+        "collisionAborts": 2,
+        "flightTime": 0.08470588235294106,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 133.42361146736877,
+        "quietTime": null,
+        "shotDrift": 48.4594635057052
+      },
+      "anchorIds": [
+        "f1-22-1",
+        "f1-22-2",
+        "f1-22-3",
+        "static"
+      ],
+      "transferKinds": {
+        "MOVING → MOVING": 25,
+        "MOVING → STATIC": 4,
+        "STATIC → MOVING": 4
+      },
+      "releaseCounts": {
+        "USER_RELEASE": 37,
+        "ROPE_OBSTRUCTED": 2
+      },
+      "releaseCount": 39,
+      "maxAirConnections": 0,
+      "maxError": 2.1316282072803006e-14,
+      "anchorSpeed": 80.0000000000044,
+      "relativeSpeed": 208.33113088781468,
+      "overlaps": 0,
+      "outside": 0,
+      "peakObjects": 12,
+      "switches": 39,
+      "fireWhileAttached": 32,
+      "fault": false,
+      "counters": {
+        "transfers": 33,
+        "stops": 1389,
+        "turns": 1386,
+        "crushes": 0
+      },
+      "maxGap": 32101,
+      "groundWait": 31921,
+      "airWait": 0,
+      "steering": 31921,
+      "skips": 0,
+      "stallExamples": [
+        {
+          "n": 4200,
+          "goal": 3,
+          "expected": "static",
+          "p": [
+            412,
+            188,
+            -180,
+            0
+          ],
+          "expectedX": 381.5,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 4800,
+          "goal": 3,
+          "expected": "static",
+          "p": [
+            412,
+            188,
+            -180,
+            0
+          ],
+          "expectedX": 381.5,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 5400,
+          "goal": 3,
+          "expected": "static",
+          "p": [
+            412,
+            188,
+            -180,
+            0
+          ],
+          "expectedX": 381.5,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 6000,
+          "goal": 3,
+          "expected": "static",
+          "p": [
+            412,
+            188,
+            -180,
+            0
+          ],
+          "expectedX": 381.5,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 6600,
+          "goal": 3,
+          "expected": "static",
+          "p": [
+            412,
+            188,
+            -180,
+            0
+          ],
+          "expectedX": 381.5,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 7200,
+          "goal": 3,
+          "expected": "static",
+          "p": [
+            412,
+            188,
+            -180,
+            0
+          ],
+          "expectedX": 381.5,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        }
+      ],
+      "watchdog": false,
+      "normalSaveWrites": 0,
+      "wallMs": 1019
+    },
+    {
+      "class": "GUARDIAN",
+      "mode": "HYBRID",
+      "pass": true,
+      "seconds": 599.999999999783,
+      "stats": {
+        "time": 599.999999999783,
+        "shots": 216,
+        "attached": 216,
+        "failed": 0,
+        "releases": 216,
+        "airAttached": 0,
+        "maxSpeed": 220,
+        "highest": 75.49572796307979,
+        "airTime": 0,
+        "maxAirTime": 0.8666666666666677,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 0,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 0,
+        "reShots": 0,
+        "reHits": 0,
+        "reattachTime": null,
+        "maxAirDistance": 22.95388851018194,
+        "maxJumpDistance": 4.170333771299795,
+        "releaseSpeed": 9.215463321545014,
+        "recoveries": 0,
+        "wireShots": 145,
+        "assists": 0,
+        "collisionAborts": 12,
+        "flightTime": 0.14400000000000027,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 81.84511216245193,
+        "quietTime": 0.10416666666666664,
+        "shotDrift": 29.900824259933614
+      },
+      "anchorIds": [
+        "f1-22-1",
+        "f1-22-2",
+        "f1-22-3",
+        "static"
+      ],
+      "transferKinds": {
+        "MOVING → MOVING": 138,
+        "MOVING → STATIC": 23,
+        "STATIC → MOVING": 23
+      },
+      "releaseCounts": {
+        "USER_RELEASE": 204,
+        "ROPE_OBSTRUCTED": 12
+      },
+      "releaseCount": 216,
+      "maxAirConnections": 0,
+      "maxError": 2.842170943040401e-14,
+      "anchorSpeed": 80.00000000006452,
+      "relativeSpeed": 139.17573825277918,
+      "overlaps": 0,
+      "outside": 0,
+      "peakObjects": 12,
+      "switches": 210,
+      "fireWhileAttached": 145,
+      "fault": false,
+      "counters": {
+        "transfers": 184,
+        "stops": 1389,
+        "turns": 1386,
+        "crushes": 0
+      },
+      "maxGap": 316,
+      "groundWait": 6197,
+      "airWait": 89,
+      "steering": 5454,
+      "skips": 0,
+      "stallExamples": [
+        {
+          "n": 5400,
+          "goal": 0,
+          "expected": "f1-22-1",
+          "p": [
+            148.66922987662738,
+            116,
+            -65,
+            0
+          ],
+          "expectedX": 121.66666666697229,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 10200,
+          "goal": 0,
+          "expected": "f1-22-1",
+          "p": [
+            86.22110981167476,
+            116,
+            0,
+            0
+          ],
+          "expectedX": 75,
+          "input": [
+            false,
+            false,
+            true
+          ],
+          "wire": "FIRING"
+        },
+        {
+          "n": 10800,
+          "goal": 0,
+          "expected": "f1-22-1",
+          "p": [
+            189.23086545622434,
+            116,
+            -65,
+            0
+          ],
+          "expectedX": 76.33333333616574,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 13200,
+          "goal": 2,
+          "expected": "f1-22-3",
+          "p": [
+            359.83628943182543,
+            116,
+            65,
+            0
+          ],
+          "expectedX": 373,
+          "input": [
+            false,
+            true,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 16200,
+          "goal": 0,
+          "expected": "f1-22-1",
+          "p": [
+            143.53794759698343,
+            116,
+            -65,
+            0
+          ],
+          "expectedX": 121.66666666001868,
+          "input": [
+            true,
+            false,
+            false
+          ],
+          "wire": "RELEASED"
+        },
+        {
+          "n": 18600,
+          "goal": 2,
+          "expected": "f1-22-3",
+          "p": [
+            333.5203109298178,
+            116,
+            65,
+            0
+          ],
+          "expectedX": 373,
+          "input": [
+            false,
+            true,
+            false
+          ],
+          "wire": "RELEASED"
+        }
+      ],
+      "watchdog": false,
+      "normalSaveWrites": 0,
+      "wallMs": 1314
+    },
+    {
+      "class": "SCOUT",
+      "mode": "HYBRID",
+      "pass": true,
+      "seconds": 599.999999999783,
+      "stats": {
+        "time": 599.999999999783,
+        "shots": 357,
+        "attached": 357,
+        "failed": 0,
+        "releases": 357,
+        "airAttached": 0,
+        "maxSpeed": 321.9007950309334,
+        "highest": 26.60896682542357,
+        "airTime": 0,
+        "maxAirTime": 1.1166666666666676,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 22,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 0,
+        "reShots": 0,
+        "reHits": 0,
+        "reattachTime": null,
+        "maxAirDistance": 108.95427358095273,
+        "maxJumpDistance": 60.081413558008286,
+        "releaseSpeed": 85.08998840744282,
+        "recoveries": 0,
+        "wireShots": 237,
+        "assists": 31,
+        "collisionAborts": 20,
+        "flightTime": 0.08588235294117635,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 149.57713162242874,
+        "quietTime": 0.004166666666666667,
+        "shotDrift": 72.62656437800676
+      },
+      "anchorIds": [
+        "f1-22-1",
+        "f1-22-2",
+        "f1-22-3",
+        "static"
+      ],
+      "transferKinds": {
+        "MOVING → MOVING": 228,
+        "MOVING → STATIC": 39,
+        "STATIC → MOVING": 38
+      },
+      "releaseCounts": {
+        "USER_RELEASE": 337,
+        "ROPE_OBSTRUCTED": 20
+      },
+      "releaseCount": 357,
+      "maxAirConnections": 0,
+      "maxError": 2.842170943040401e-14,
+      "anchorSpeed": 80.00000000006452,
+      "relativeSpeed": 227.85590142451926,
+      "overlaps": 0,
+      "outside": 0,
+      "peakObjects": 12,
+      "switches": 342,
+      "fireWhileAttached": 237,
+      "fault": false,
+      "counters": {
+        "transfers": 307,
+        "stops": 1389,
+        "turns": 1386,
+        "crushes": 0
+      },
+      "maxGap": 157,
+      "groundWait": 0,
+      "airWait": 0,
+      "steering": 0,
+      "skips": 0,
+      "stallExamples": [],
+      "watchdog": true,
+      "normalSaveWrites": 0,
+      "wallMs": 1697
+    }
+  ]
+}

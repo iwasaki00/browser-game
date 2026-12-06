@@ -1,4 +1,4 @@
-# RHYTHM AUDIO LAB PLAYER v0.9.2.3
+# RHYTHM AUDIO LAB PLAYER v0.9.2.4
 
 Windowsでは `039_ビーマニ` の `ゲームを起動.cmd` でローカルサーバーと既定ブラウザを起動できます。終了時は `ゲームサーバーを停止.cmd` を使用します。開発コマンド `npm run start:player` で起動した場合は、その端末で `Ctrl+C` を押します。
 

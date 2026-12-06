@@ -1,0 +1,2149 @@
+{
+    "purpose":  "WASAPI endpoint capture of synthetic test signal",
+    "results":  [
+                    {
+                        "batch":  "new-first",
+                        "mode":  "first",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  87.16
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "repeat",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  69.03
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "background",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16071083840839007
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070988760139607
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  72.46
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "auto",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  74.07
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "manual",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16071083840839007
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070988760139607
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  100.03
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "compare-A",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  80.65
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "compare-B",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16071083840839007
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070988760139607
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  77.26
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "compare-C",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  66.67
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "compare-D",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16071083840839007
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070988760139607
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  68.36
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "after-stop",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  72.93
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "legacy-60ms-1",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  null,
+                        "firstNonZeroDeviceFrame":  null,
+                        "firstUiClockObservationMs":  {
+
+                                                      }
+                    },
+                    {
+                        "batch":  "new-first",
+                        "mode":  "legacy-60ms-2",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  null,
+                        "firstNonZeroDeviceFrame":  null,
+                        "firstUiClockObservationMs":  {
+
+                                                      }
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "legacy-60ms-1",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  null,
+                        "firstNonZeroDeviceFrame":  null,
+                        "firstUiClockObservationMs":  {
+
+                                                      }
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "legacy-60ms-2",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  null,
+                        "firstNonZeroDeviceFrame":  null,
+                        "firstUiClockObservationMs":  {
+
+                                                      }
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "first",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  80.82
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "repeat",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  70.86
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "background",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16071083840839007
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070988760139607
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  74.01
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "auto",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  80.53
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "manual",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16071083840839007
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070988760139607
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  76.27
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "compare-A",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  67.84
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "compare-B",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16071083840839007
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070988760139607
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  72.22
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "compare-C",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088370114213275
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088098963974038
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20090612409031958
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20087523355281478
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088976942401884
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2008887398929582
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  81.78
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "compare-D",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16070531422679
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607038370954978
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.1607233211717703
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16069884479121482
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.16095309849384115
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.160709976685706
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  73.11
+                    },
+                    {
+                        "batch":  "legacy-first",
+                        "mode":  "after-stop",
+                        "format":  "32 bit IEEFloat: 48000Hz 2 channels",
+                        "markers":  [
+                                        {
+                                            "ms":  0,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.19771564859981283
+                                        },
+                                        {
+                                            "ms":  20,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.200761456117982
+                                        },
+                                        {
+                                            "ms":  50,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2006241725045539
+                                        },
+                                        {
+                                            "ms":  100,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.2155593856196684
+                                        },
+                                        {
+                                            "ms":  250,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20198235992005464
+                                        },
+                                        {
+                                            "ms":  500,
+                                            "found":  true,
+                                            "relativeErrorMs":  0,
+                                            "gain":  0.20088872635213884
+                                        }
+                                    ],
+                        "leadFrames":  2880,
+                        "firstNonZeroDeviceFrame":  2880,
+                        "firstUiClockObservationMs":  81.17
+                    }
+                ],
+    "manualInput":  {
+                        "Lane":  1,
+                        "EventElapsedMs":  0,
+                        "DeviceFrame":  1046,
+                        "WriteFrame":  3840,
+                        "NoteId":  1,
+                        "ReferenceFrame":  0,
+                        "LiveFrame":  3840,
+                        "LayeredNoteIds":  null,
+                        "NoteTimingOffset":  0
+                    },
+    "tutorialFirstAboveDefaultThresholdFrame":  15,
+    "tutorialDiagnostics":  [
+                                {
+                                    "name":  "Original",
+                                    "rate":  48000,
+                                    "channels":  2,
+                                    "selectionStart":  0,
+                                    "selectionEnd":  48000,
+                                    "clock":  "Stopwatch elapsed milliseconds",
+                                    "events":  [
+                                                   {
+                                                       "TimeMs":  0.0016,
+                                                       "Kind":  "preparation-start",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  0.0043,
+                                                       "Kind":  "pcm-source-ready",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  81.5981,
+                                                       "Kind":  "device-initialized",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  "WinMM · 3 buffers / 60 ms"
+                                                   },
+                                                   {
+                                                       "TimeMs":  81.6862,
+                                                       "Kind":  "play-request",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  81.7694,
+                                                       "Kind":  "first-buffer-request",
+                                                       "DeviceFrame":  0,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  93.3224,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  0,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  0,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  107.8077,
+                                                       "Kind":  "device-progress-confirmed",
+                                                       "DeviceFrame":  960,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  107.8086,
+                                                       "Kind":  "song-buffer-start",
+                                                       "DeviceFrame":  2880,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  107.835,
+                                                       "Kind":  "first-nonzero-pcm",
+                                                       "DeviceFrame":  2884,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  154.2137,
+                                                       "Kind":  "device-reached-song",
+                                                       "DeviceFrame":  3207,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  0,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  200.1498,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  5416,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  2536,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  308.503,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  10617,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  7737,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  416.0177,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  15780,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  12900,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  524.4503,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  20984,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  18104,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  634.3084,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  26256,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  23376,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  744.0655,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  31526,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  28646,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  850.465,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  36631,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  33751,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  958.5846,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  41823,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  38943,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1066.9653,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  47025,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  44145,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1107.836,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1127.727,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1127.7288,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1147.8799,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1147.8864,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1147.8869,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1149.3953,
+                                                       "Kind":  "device-ended",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1149.3973,
+                                                       "Kind":  "stop",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   }
+                                               ]
+                                },
+                                {
+                                    "name":  "Background",
+                                    "rate":  48000,
+                                    "channels":  2,
+                                    "selectionStart":  0,
+                                    "selectionEnd":  48000,
+                                    "clock":  "Stopwatch elapsed milliseconds",
+                                    "events":  [
+                                                   {
+                                                       "TimeMs":  0.001,
+                                                       "Kind":  "preparation-start",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  0.0042,
+                                                       "Kind":  "pcm-source-ready",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  106.8264,
+                                                       "Kind":  "device-initialized",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  "WinMM · 3 buffers / 60 ms"
+                                                   },
+                                                   {
+                                                       "TimeMs":  106.944,
+                                                       "Kind":  "play-request",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  106.997,
+                                                       "Kind":  "first-buffer-request",
+                                                       "DeviceFrame":  0,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  122.6606,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  0,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  0,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  136.5902,
+                                                       "Kind":  "device-progress-confirmed",
+                                                       "DeviceFrame":  990,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  136.5918,
+                                                       "Kind":  "song-buffer-start",
+                                                       "DeviceFrame":  2880,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  136.6111,
+                                                       "Kind":  "first-nonzero-pcm",
+                                                       "DeviceFrame":  2884,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  188.38,
+                                                       "Kind":  "device-reached-song",
+                                                       "DeviceFrame":  3478,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  0,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  233.8003,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  5659,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  2779,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  341.6383,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  10839,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  7959,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  450.1294,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  16047,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  13167,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  558.4372,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  21248,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  18368,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  661.4824,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  26195,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  23315,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  762.3024,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  31034,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  28154,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  871.7907,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  36284,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  33404,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  979.467,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  41453,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  38573,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1089.5152,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  46735,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  43855,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1136.1433,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1156.2262,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1156.2268,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1176.1537,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1176.1545,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1176.1547,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1176.269,
+                                                       "Kind":  "device-ended",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1176.2703,
+                                                       "Kind":  "stop",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   }
+                                               ]
+                                },
+                                {
+                                    "name":  "Auto",
+                                    "rate":  48000,
+                                    "channels":  2,
+                                    "selectionStart":  0,
+                                    "selectionEnd":  48000,
+                                    "clock":  "Stopwatch elapsed milliseconds",
+                                    "events":  [
+                                                   {
+                                                       "TimeMs":  0.0007,
+                                                       "Kind":  "preparation-start",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  0.0028,
+                                                       "Kind":  "pcm-source-ready",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  73.6577,
+                                                       "Kind":  "device-initialized",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  "WinMM · 3 buffers / 60 ms"
+                                                   },
+                                                   {
+                                                       "TimeMs":  73.8043,
+                                                       "Kind":  "play-request",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  73.834,
+                                                       "Kind":  "first-buffer-request",
+                                                       "DeviceFrame":  0,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  76.42,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  0,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  0,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  110.9437,
+                                                       "Kind":  "device-progress-confirmed",
+                                                       "DeviceFrame":  998,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  110.9449,
+                                                       "Kind":  "song-buffer-start",
+                                                       "DeviceFrame":  2880,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  110.9597,
+                                                       "Kind":  "first-nonzero-pcm",
+                                                       "DeviceFrame":  2884,
+                                                       "BufferFrames":  960,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  162.0659,
+                                                       "Kind":  "device-reached-song",
+                                                       "DeviceFrame":  3454,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  0,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  176.7271,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  4151,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  1271,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  286.0858,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  9403,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  6523,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  394.8445,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  14626,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  11746,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  502.2097,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  19779,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  16899,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  611.0354,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  25005,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  22125,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  720.2617,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  30240,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  27360,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  829.791,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  35504,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  32624,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  938.7555,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  40730,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  37850,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1046.2089,
+                                                       "Kind":  "position",
+                                                       "DeviceFrame":  45881,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  43001,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1110.5807,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1130.6809,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1130.6817,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1150.6956,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1150.6962,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1150.6964,
+                                                       "Kind":  "source-end",
+                                                       "DeviceFrame":  50880,
+                                                       "BufferFrames":  0,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1150.8267,
+                                                       "Kind":  "device-ended",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   },
+                                                   {
+                                                       "TimeMs":  1150.8282,
+                                                       "Kind":  "stop",
+                                                       "DeviceFrame":  null,
+                                                       "BufferFrames":  null,
+                                                       "SongFrame":  null,
+                                                       "Detail":  null
+                                                   }
+                                               ]
+                                }
+                            ],
+    "firstOriginalDiagnostics":  {
+                                     "name":  "Original",
+                                     "rate":  48000,
+                                     "channels":  2,
+                                     "selectionStart":  0,
+                                     "selectionEnd":  36000,
+                                     "clock":  "Stopwatch elapsed milliseconds",
+                                     "events":  [
+                                                    {
+                                                        "TimeMs":  0.2815,
+                                                        "Kind":  "preparation-start",
+                                                        "DeviceFrame":  null,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  0.5252,
+                                                        "Kind":  "pcm-source-ready",
+                                                        "DeviceFrame":  null,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  72.8219,
+                                                        "Kind":  "device-initialized",
+                                                        "DeviceFrame":  null,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  null,
+                                                        "Detail":  "WinMM · 3 buffers / 60 ms"
+                                                    },
+                                                    {
+                                                        "TimeMs":  77.7744,
+                                                        "Kind":  "play-request",
+                                                        "DeviceFrame":  null,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  80.1516,
+                                                        "Kind":  "first-buffer-request",
+                                                        "DeviceFrame":  0,
+                                                        "BufferFrames":  960,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  96.7792,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  0,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  0,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  110.0232,
+                                                        "Kind":  "device-progress-confirmed",
+                                                        "DeviceFrame":  989,
+                                                        "BufferFrames":  960,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  110.0265,
+                                                        "Kind":  "song-buffer-start",
+                                                        "DeviceFrame":  2880,
+                                                        "BufferFrames":  960,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  111.2975,
+                                                        "Kind":  "first-nonzero-pcm",
+                                                        "DeviceFrame":  2880,
+                                                        "BufferFrames":  960,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  164.9377,
+                                                        "Kind":  "device-reached-song",
+                                                        "DeviceFrame":  3623,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  0,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  198.0458,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  5209,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  2329,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  302.9729,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  10246,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  7366,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  412.0834,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  15489,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  12609,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  521.1316,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  20722,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  17842,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  630.6294,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  25975,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  23095,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  740.023,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  31200,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  28320,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  849.8162,
+                                                        "Kind":  "position",
+                                                        "DeviceFrame":  36480,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  33600,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  870.1066,
+                                                        "Kind":  "source-end",
+                                                        "DeviceFrame":  38880,
+                                                        "BufferFrames":  0,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  890.0163,
+                                                        "Kind":  "source-end",
+                                                        "DeviceFrame":  38880,
+                                                        "BufferFrames":  0,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  890.0441,
+                                                        "Kind":  "source-end",
+                                                        "DeviceFrame":  38880,
+                                                        "BufferFrames":  0,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  910.4467,
+                                                        "Kind":  "source-end",
+                                                        "DeviceFrame":  38880,
+                                                        "BufferFrames":  0,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  910.5011,
+                                                        "Kind":  "source-end",
+                                                        "DeviceFrame":  38880,
+                                                        "BufferFrames":  0,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  910.5032,
+                                                        "Kind":  "source-end",
+                                                        "DeviceFrame":  38880,
+                                                        "BufferFrames":  0,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  913.7253,
+                                                        "Kind":  "device-ended",
+                                                        "DeviceFrame":  null,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    },
+                                                    {
+                                                        "TimeMs":  913.91,
+                                                        "Kind":  "stop",
+                                                        "DeviceFrame":  null,
+                                                        "BufferFrames":  null,
+                                                        "SongFrame":  null,
+                                                        "Detail":  null
+                                                    }
+                                                ]
+                                 },
+    "transportDiagnostics":  {
+                                 "name":  "Manual",
+                                 "rate":  48000,
+                                 "channels":  2,
+                                 "selectionStart":  0,
+                                 "selectionEnd":  36000,
+                                 "clock":  "Stopwatch elapsed milliseconds",
+                                 "events":  [
+                                                {
+                                                    "TimeMs":  0.0014,
+                                                    "Kind":  "preparation-start",
+                                                    "DeviceFrame":  null,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  0.005,
+                                                    "Kind":  "pcm-source-ready",
+                                                    "DeviceFrame":  null,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  79.4711,
+                                                    "Kind":  "device-initialized",
+                                                    "DeviceFrame":  null,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  null,
+                                                    "Detail":  "WinMM · 3 buffers / 60 ms"
+                                                },
+                                                {
+                                                    "TimeMs":  79.5831,
+                                                    "Kind":  "play-request",
+                                                    "DeviceFrame":  null,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  79.6667,
+                                                    "Kind":  "first-buffer-request",
+                                                    "DeviceFrame":  0,
+                                                    "BufferFrames":  960,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  107.2679,
+                                                    "Kind":  "device-progress-confirmed",
+                                                    "DeviceFrame":  984,
+                                                    "BufferFrames":  960,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  107.2682,
+                                                    "Kind":  "song-buffer-start",
+                                                    "DeviceFrame":  2880,
+                                                    "BufferFrames":  960,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  107.2778,
+                                                    "Kind":  "first-nonzero-pcm",
+                                                    "DeviceFrame":  2880,
+                                                    "BufferFrames":  960,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  154.3864,
+                                                    "Kind":  "device-reached-song",
+                                                    "DeviceFrame":  3243,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  0,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  154.3892,
+                                                    "Kind":  "position",
+                                                    "DeviceFrame":  3243,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  363,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  177.4085,
+                                                    "Kind":  "pause",
+                                                    "DeviceFrame":  4320,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  278.1995,
+                                                    "Kind":  "position",
+                                                    "DeviceFrame":  4320,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  1440,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  294.1089,
+                                                    "Kind":  "resume-request",
+                                                    "DeviceFrame":  null,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  402.2535,
+                                                    "Kind":  "position",
+                                                    "DeviceFrame":  8899,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  6019,
+                                                    "Detail":  null
+                                                },
+                                                {
+                                                    "TimeMs":  403.532,
+                                                    "Kind":  "stop",
+                                                    "DeviceFrame":  null,
+                                                    "BufferFrames":  null,
+                                                    "SongFrame":  null,
+                                                    "Detail":  null
+                                                }
+                                            ]
+                             }
+}

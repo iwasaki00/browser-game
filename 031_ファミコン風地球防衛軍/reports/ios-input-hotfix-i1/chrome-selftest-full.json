@@ -1,0 +1,1306 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "1.3.0-F3A2-I1",
+  "executedAt": "2026-12-06T10:55:36.962Z",
+  "environment": {
+    "browserUA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "platformHint": "Windows",
+    "viewport": [
+      1100,
+      800
+    ],
+    "orientation": "landscape",
+    "dpr": 1,
+    "touchPoints": 0,
+    "visibility": "visible",
+    "canvas": [
+      320,
+      180
+    ],
+    "kind": "PC / 実機は利用者確認",
+    "memory": "NOT AVAILABLE"
+  },
+  "diagnosticMode": "FULL",
+  "initializationStages": [
+    {
+      "id": "HTML",
+      "startedMs": 0,
+      "endedMs": 4001.600000023842,
+      "actual": "親ページが解析された"
+    },
+    {
+      "id": "MINIMAL_JS",
+      "startedMs": 4003.400000035763,
+      "endedMs": 4003.400000035763,
+      "actual": "診断モジュール実行"
+    },
+    {
+      "id": "DOM",
+      "startedMs": 4003.900000035763,
+      "endedMs": 4054.5,
+      "actual": "loading"
+    },
+    {
+      "id": "CONTEXT",
+      "startedMs": 4003.900000035763,
+      "endedMs": 4054.800000011921,
+      "actual": "2d"
+    },
+    {
+      "id": "GAME_MODULE",
+      "startedMs": 4056.2000000476837,
+      "endedMs": 4358.300000011921,
+      "actual": "1.3.0-F3A2-I1"
+    },
+    {
+      "id": "GAME_INITIALIZATION",
+      "startedMs": 294.80000001192093,
+      "endedMs": 4727.900000035763,
+      "actual": 702
+    },
+    {
+      "id": "CONTINUOUS_RAF",
+      "startedMs": 4729,
+      "endedMs": 4858.5,
+      "actual": 29
+    },
+    {
+      "id": "FIRST_UPDATE",
+      "startedMs": 4859.900000035763,
+      "endedMs": 5385.400000035763,
+      "actual": 0.49999999999999994
+    },
+    {
+      "id": "GAME_DRAW",
+      "startedMs": 4859.900000035763,
+      "endedMs": 5385.400000035763,
+      "actual": "Canvas pixel difference"
+    },
+    {
+      "id": "OPERATIONS",
+      "startedMs": 5386.400000035763,
+      "endedMs": 5386.400000035763,
+      "actual": "FULL"
+    },
+    {
+      "id": "OUTPUT",
+      "startedMs": 16932.5,
+      "endedMs": 16932.600000023842,
+      "actual": "finished"
+    }
+  ],
+  "testResults": [
+    {
+      "testId": "JAVASCRIPT",
+      "name": "JavaScript",
+      "status": "PASS",
+      "conditions": "親診断モジュール",
+      "expected": "Promiseと診断出力",
+      "startedAt": "2026-12-06T10:55:36.962Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    },
+    {
+      "testId": "DOM",
+      "name": "DOM",
+      "status": "PASS",
+      "conditions": "同一オリジンの子ゲーム",
+      "expected": "ゲームDOMとCanvas取得",
+      "startedAt": "2026-12-06T10:55:36.964Z",
+      "actual": "期待条件を確認",
+      "duration": 51
+    },
+    {
+      "testId": "BOOT",
+      "name": "ゲーム初期化",
+      "status": "PASS",
+      "conditions": "実ゲームモジュールとPNG",
+      "expected": "同一版のゲーム初期化",
+      "startedAt": "2026-12-06T10:55:37.016Z",
+      "actual": "期待条件を確認",
+      "duration": 672
+    },
+    {
+      "testId": "CANVAS",
+      "name": "Canvas描画",
+      "status": "PASS",
+      "conditions": "COURSE15 実表示",
+      "expected": "描画画素とゲーム時刻が変化",
+      "startedAt": "2026-12-06T10:55:37.820Z",
+      "actual": "期待条件を確認",
+      "evidence": "ゲームCanvasの二時点サンプル",
+      "duration": 526
+    },
+    {
+      "testId": "RAF",
+      "name": "継続描画",
+      "status": "PASS",
+      "conditions": "前景での実requestAnimationFrame",
+      "expected": "連続した描画フレーム",
+      "startedAt": "2026-12-06T10:55:37.689Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "frameDelta": 8
+      },
+      "duration": 130
+    },
+    {
+      "testId": "INPUT",
+      "name": "DOM入力",
+      "status": "PASS",
+      "conditions": "上・下・JUMP",
+      "expected": "DOM入力の結果が状態に反映",
+      "startedAt": "2026-12-06T10:55:43.690Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "oldBlocked": true,
+        "hit": "directionPad",
+        "table": [
+          {
+            "x": 0,
+            "y": -1,
+            "active": [
+              false,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "x": 1,
+            "y": -1,
+            "active": [
+              false,
+              true,
+              true,
+              false
+            ]
+          },
+          {
+            "x": 1,
+            "y": 0,
+            "active": [
+              false,
+              true,
+              false,
+              false
+            ]
+          },
+          {
+            "x": 1,
+            "y": 1,
+            "active": [
+              false,
+              true,
+              false,
+              true
+            ]
+          },
+          {
+            "x": 0,
+            "y": 1,
+            "active": [
+              false,
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "x": -1,
+            "y": 1,
+            "active": [
+              true,
+              false,
+              false,
+              true
+            ]
+          },
+          {
+            "x": -1,
+            "y": 0,
+            "active": [
+              true,
+              false,
+              false,
+              false
+            ]
+          },
+          {
+            "x": -1,
+            "y": -1,
+            "active": [
+              true,
+              false,
+              true,
+              false
+            ]
+          },
+          {
+            "x": 0,
+            "y": 0,
+            "active": [
+              false,
+              false,
+              false,
+              false
+            ]
+          }
+        ]
+      },
+      "evidence": "自動DOM入力と実ブラウザのヒットテスト。利用者の操作は未計測",
+      "duration": 76
+    },
+    {
+      "testId": "FIXED",
+      "name": "固定ワイヤー",
+      "status": "PASS",
+      "conditions": "合成KeyboardEventとRAF",
+      "expected": "実射出・接続・解除",
+      "startedAt": "2026-12-06T10:55:38.347Z",
+      "actual": "期待条件を確認",
+      "metrics": [
+        {
+          "classId": "RANGER",
+          "course": "01",
+          "type": "STATIC",
+          "frames": 23,
+          "anchor": null
+        },
+        {
+          "classId": "SCOUT",
+          "course": "01",
+          "type": "STATIC",
+          "frames": 20,
+          "anchor": null
+        },
+        {
+          "classId": "GUARDIAN",
+          "course": "01",
+          "type": "STATIC",
+          "frames": 26,
+          "anchor": null
+        }
+      ],
+      "evidence": "ゲーム固有のDOM入力リスナー",
+      "duration": 1844
+    },
+    {
+      "testId": "MOVING",
+      "name": "移動足場ワイヤー",
+      "status": "PASS",
+      "conditions": "合成KeyboardEventとRAF",
+      "expected": "実射出・接続・解除",
+      "startedAt": "2026-12-06T10:55:40.192Z",
+      "actual": "期待条件を確認",
+      "metrics": [
+        {
+          "classId": "RANGER",
+          "course": "16",
+          "type": "MOVING_PLATFORM",
+          "frames": 21,
+          "anchor": [
+            64,
+            71.99999999999999
+          ]
+        },
+        {
+          "classId": "SCOUT",
+          "course": "16",
+          "type": "MOVING_PLATFORM",
+          "frames": 20,
+          "anchor": [
+            64,
+            74.66666666666666
+          ]
+        },
+        {
+          "classId": "GUARDIAN",
+          "course": "16",
+          "type": "MOVING_PLATFORM",
+          "frames": 25,
+          "anchor": [
+            64,
+            72
+          ]
+        }
+      ],
+      "evidence": "ゲーム固有のDOM入力リスナー",
+      "duration": 1805
+    },
+    {
+      "testId": "BOSS",
+      "name": "ボスワイヤー",
+      "status": "PASS",
+      "conditions": "合成KeyboardEventとRAF",
+      "expected": "実射出・接続・解除",
+      "startedAt": "2026-12-06T10:55:41.998Z",
+      "actual": "期待条件を確認",
+      "metrics": [
+        {
+          "classId": "RANGER",
+          "course": "23",
+          "type": "BOSS_PART",
+          "frames": 20,
+          "anchor": [
+            64,
+            59
+          ]
+        },
+        {
+          "classId": "SCOUT",
+          "course": "23",
+          "type": "BOSS_PART",
+          "frames": 18,
+          "anchor": [
+            64,
+            59
+          ]
+        },
+        {
+          "classId": "GUARDIAN",
+          "course": "23",
+          "type": "BOSS_PART",
+          "frames": 23,
+          "anchor": [
+            64,
+            59
+          ]
+        }
+      ],
+      "evidence": "ゲーム固有のDOM入力リスナー",
+      "duration": 1690
+    },
+    {
+      "testId": "BREAK",
+      "name": "部位破壊",
+      "status": "PASS",
+      "conditions": "COURSE28 / A-01",
+      "expected": "部位破壊と解除",
+      "startedAt": "2026-12-06T10:55:43.770Z",
+      "actual": "期待条件を確認",
+      "duration": 1303
+    },
+    {
+      "testId": "PHASE",
+      "name": "形態切替",
+      "status": "PASS",
+      "conditions": "COURSE35 / 3秒後",
+      "expected": "世代置換で解除",
+      "startedAt": "2026-12-06T10:55:45.083Z",
+      "actual": "期待条件を確認",
+      "duration": 3032
+    },
+    {
+      "testId": "DEFEAT",
+      "name": "ボス撃破",
+      "status": "PASS",
+      "conditions": "COURSE30 / 実弾",
+      "expected": "撃破後にアンカー参照なし",
+      "startedAt": "2026-12-06T10:55:48.123Z",
+      "actual": "期待条件を確認",
+      "duration": 1392
+    },
+    {
+      "testId": "RETRY",
+      "name": "リトライ",
+      "status": "PASS",
+      "conditions": "COURSE15 / LAB操作",
+      "expected": "初期状態で同じコースに戻る",
+      "startedAt": "2026-12-06T10:55:49.521Z",
+      "actual": "期待条件を確認",
+      "duration": 313
+    },
+    {
+      "testId": "EXIT",
+      "name": "LAB終了",
+      "status": "PASS",
+      "conditions": "LAB終了ボタン",
+      "expected": "タイトル・LAB状態破棄",
+      "startedAt": "2026-12-06T10:55:49.840Z",
+      "actual": "期待条件を確認",
+      "duration": 39
+    },
+    {
+      "testId": "STORAGE",
+      "name": "保存隔離",
+      "status": "PASS",
+      "conditions": "起動前に選んだインメモリアダプター",
+      "expected": "通常保存・タブ保存に書き込まず実行",
+      "startedAt": "2026-12-06T10:55:49.885Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "adapter": "MEMORY",
+        "reads": 3,
+        "writes": 1
+      },
+      "duration": 0
+    },
+    {
+      "testId": "FPS",
+      "name": "前景フレーム計測",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "MANUAL",
+      "name": "人手入力",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "ERRORS",
+      "name": "例外監視",
+      "status": "PASS",
+      "conditions": "ゲーム・ブラウザ例外監視",
+      "expected": "未処理例外なし",
+      "startedAt": "2026-12-06T10:55:49.889Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    }
+  ],
+  "inputResults": [],
+  "performanceResults": [],
+  "exceptions": [],
+  "storageIsolation": {
+    "adapter": "MEMORY",
+    "reads": 3,
+    "writes": 1
+  },
+  "skippedTests": [
+    "FPS",
+    "MANUAL"
+  ],
+  "knownLimitations": [
+    "DOM合成イベントと実機の指操作は別扱い",
+    "前景実測FPSは実行環境ごとの参考値"
+  ],
+  "overallStatus": "CONDITIONAL",
+  "touchInput": {
+    "counts": {
+      "pointerdown": 9,
+      "pad": 9,
+      "release": 9,
+      "pointerup": 9
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "stage": "pointerdown",
+        "ms": 6788,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          89,
+          382.8
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 2,
+        "stage": "pad",
+        "ms": 6788,
+        "id": 901,
+        "client": [
+          89,
+          382.8
+        ],
+        "relative": [
+          75,
+          12.800000000000011
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          0,
+          -0.6799999999999997
+        ],
+        "distance": 0.6799999999999997,
+        "angle": -90,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          0,
+          -1
+        ],
+        "sector": -2,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 3,
+        "stage": "release",
+        "ms": 6788,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 4,
+        "stage": "pointerup",
+        "ms": 6788,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 5,
+        "stage": "pointerdown",
+        "ms": 6789,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          140,
+          382.8
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 6,
+        "stage": "pad",
+        "ms": 6789,
+        "id": 901,
+        "client": [
+          140,
+          382.8
+        ],
+        "relative": [
+          126,
+          12.800000000000011
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          0.6799999999999999,
+          -0.6799999999999997
+        ],
+        "distance": 0.9616652224137044,
+        "angle": -44.99999999999999,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          1,
+          -1
+        ],
+        "sector": -1,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 7,
+        "stage": "release",
+        "ms": 6789,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 8,
+        "stage": "pointerup",
+        "ms": 6789,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 9,
+        "stage": "pointerdown",
+        "ms": 6789,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          140,
+          410
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 10,
+        "stage": "pad",
+        "ms": 6789,
+        "id": 901,
+        "client": [
+          140,
+          410
+        ],
+        "relative": [
+          126,
+          40
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          0.6799999999999999,
+          0
+        ],
+        "distance": 0.6799999999999999,
+        "angle": 0,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          1,
+          0
+        ],
+        "sector": 0,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 11,
+        "stage": "release",
+        "ms": 6790,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 12,
+        "stage": "pointerup",
+        "ms": 6790,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 13,
+        "stage": "pointerdown",
+        "ms": 6790,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          140,
+          437.2
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 14,
+        "stage": "pad",
+        "ms": 6791,
+        "id": 901,
+        "client": [
+          140,
+          437.2
+        ],
+        "relative": [
+          126,
+          67.19999999999999
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          0.6799999999999999,
+          0.6799999999999997
+        ],
+        "distance": 0.9616652224137044,
+        "angle": 44.99999999999999,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          1,
+          1
+        ],
+        "sector": 1,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 15,
+        "stage": "release",
+        "ms": 6791,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 16,
+        "stage": "pointerup",
+        "ms": 6791,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 17,
+        "stage": "pointerdown",
+        "ms": 6792,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          89,
+          437.2
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 18,
+        "stage": "pad",
+        "ms": 6792,
+        "id": 901,
+        "client": [
+          89,
+          437.2
+        ],
+        "relative": [
+          75,
+          67.19999999999999
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          0,
+          0.6799999999999997
+        ],
+        "distance": 0.6799999999999997,
+        "angle": 90,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          0,
+          1
+        ],
+        "sector": 2,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 19,
+        "stage": "release",
+        "ms": 6792,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 20,
+        "stage": "pointerup",
+        "ms": 6792,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 21,
+        "stage": "pointerdown",
+        "ms": 6793,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          37.99999999999999,
+          437.2
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 22,
+        "stage": "pad",
+        "ms": 6793,
+        "id": 901,
+        "client": [
+          37.99999999999999,
+          437.2
+        ],
+        "relative": [
+          23.999999999999993,
+          67.19999999999999
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          -0.6800000000000002,
+          0.6799999999999997
+        ],
+        "distance": 0.9616652224137044,
+        "angle": 135.00000000000003,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          -1,
+          1
+        ],
+        "sector": 3,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 23,
+        "stage": "release",
+        "ms": 6793,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 24,
+        "stage": "pointerup",
+        "ms": 6794,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 25,
+        "stage": "pointerdown",
+        "ms": 6794,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          37.99999999999999,
+          410
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 26,
+        "stage": "pad",
+        "ms": 6794,
+        "id": 901,
+        "client": [
+          37.99999999999999,
+          410
+        ],
+        "relative": [
+          23.999999999999993,
+          40
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          -0.6800000000000002,
+          0
+        ],
+        "distance": 0.6800000000000002,
+        "angle": 180,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          -1,
+          0
+        ],
+        "sector": 4,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 27,
+        "stage": "release",
+        "ms": 6794,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 28,
+        "stage": "pointerup",
+        "ms": 6795,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 29,
+        "stage": "pointerdown",
+        "ms": 6795,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          37.99999999999999,
+          382.8
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 30,
+        "stage": "pad",
+        "ms": 6795,
+        "id": 901,
+        "client": [
+          37.99999999999999,
+          382.8
+        ],
+        "relative": [
+          23.999999999999993,
+          12.800000000000011
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          -0.6800000000000002,
+          -0.6799999999999997
+        ],
+        "distance": 0.9616652224137044,
+        "angle": -135.00000000000003,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          -1,
+          -1
+        ],
+        "sector": -3,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 31,
+        "stage": "release",
+        "ms": 6796,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 32,
+        "stage": "pointerup",
+        "ms": 6796,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 33,
+        "stage": "pointerdown",
+        "ms": 6796,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          89,
+          410
+        ],
+        "trusted": false,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 34,
+        "stage": "pad",
+        "ms": 6796,
+        "id": 901,
+        "client": [
+          89,
+          410
+        ],
+        "relative": [
+          75,
+          40
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          0,
+          0
+        ],
+        "distance": 0,
+        "angle": 0,
+        "valid": true,
+        "inside": true,
+        "deadzone": true,
+        "direction": [
+          0,
+          0
+        ],
+        "sector": null,
+        "applied": true,
+        "capture": false,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 35,
+        "stage": "release",
+        "ms": 6797,
+        "id": 901,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 36,
+        "stage": "pointerup",
+        "ms": 6797,
+        "target": null,
+        "hit": "HEADER",
+        "pointerId": 901,
+        "pointerType": "touch",
+        "isPrimary": false,
+        "client": [
+          0,
+          0
+        ],
+        "trusted": false,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      }
+    ],
+    "lastPad": {
+      "id": 901,
+      "client": [
+        89,
+        410
+      ],
+      "relative": [
+        75,
+        40
+      ],
+      "center": [
+        89,
+        410
+      ],
+      "rect": [
+        14,
+        370,
+        150,
+        80
+      ],
+      "normalized": [
+        0,
+        0
+      ],
+      "distance": 0,
+      "angle": 0,
+      "valid": true,
+      "inside": true,
+      "deadzone": true,
+      "direction": [
+        0,
+        0
+      ],
+      "sector": null,
+      "applied": true,
+      "capture": false,
+      "defaultPrevented": true,
+      "sequence": 34
+    },
+    "consumed": null,
+    "action": null,
+    "geometry": {
+      "viewport": [
+        878,
+        462
+      ],
+      "dpr": 1,
+      "visualViewport": {
+        "width": 878,
+        "height": 462,
+        "scale": 1,
+        "x": 0,
+        "y": 0
+      },
+      "canvas": [
+        320,
+        180,
+        65.671875,
+        40,
+        746.65625,
+        420
+      ]
+    }
+  }
+}

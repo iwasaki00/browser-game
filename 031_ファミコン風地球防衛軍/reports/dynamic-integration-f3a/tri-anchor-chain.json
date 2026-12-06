@@ -1,0 +1,1123 @@
+{
+  "version": "1.3.0-F3A",
+  "environment": "v25.9.0",
+  "course": "32",
+  "updates": 36000,
+  "seed": 10417,
+  "cases": [
+    {
+      "classId": "RANGER",
+      "swing": 40,
+      "wallMs": 3163,
+      "seconds": 599.999999999783,
+      "attachmentIds": [
+        "LAB BOSS:1:WEST",
+        "LAB BOSS:1:EAST",
+        "LAB BOSS:1:AFT",
+        "boss-lab-beam",
+        "boss-lab-deck",
+        "boss-lab-deck-east",
+        "boss-lab-beam-east"
+      ],
+      "dynamicTargets": [
+        "LAB BOSS:1:WEST",
+        "LAB BOSS:1:EAST",
+        "LAB BOSS:1:AFT",
+        "boss-lab-deck",
+        "boss-lab-deck-east"
+      ],
+      "transfers": {
+        "BOSS_PART → BOSS_PART": 36,
+        "BOSS_PART → STATIC": 19,
+        "STATIC → MOVING_PLATFORM": 36,
+        "MOVING_PLATFORM → MOVING_PLATFORM": 17,
+        "MOVING_PLATFORM → STATIC": 31,
+        "MOVING_PLATFORM → BOSS_PART": 20,
+        "BOSS_PART → MOVING_PLATFORM": 16,
+        "STATIC → STATIC": 7,
+        "STATIC → BOSS_PART": 14
+      },
+      "groundTransfers": {
+        "BOSS_PART → BOSS_PART": 15,
+        "BOSS_PART → STATIC": 19,
+        "STATIC → MOVING_PLATFORM": 36,
+        "MOVING_PLATFORM → MOVING_PLATFORM": 17,
+        "MOVING_PLATFORM → STATIC": 31,
+        "MOVING_PLATFORM → BOSS_PART": 20,
+        "BOSS_PART → MOVING_PLATFORM": 16,
+        "STATIC → STATIC": 7,
+        "STATIC → BOSS_PART": 14
+      },
+      "airTransfers": {
+        "BOSS_PART → BOSS_PART": 21
+      },
+      "air": 21,
+      "airTotal": 21,
+      "integrationAir": 0,
+      "airChainMax": 2,
+      "overlaps": 0,
+      "outside": 0,
+      "maxAnchorSpeed": 80.00000000006366,
+      "maxRelative": 272.52672635435334,
+      "maxError": 3.552713678800501e-14,
+      "peak": 12,
+      "switches": 193,
+      "stalled": 9405,
+      "advances": 248,
+      "reasons": {
+        "USER_RELEASE": 191,
+        "ROPE_OBSTRUCTED": 6
+      },
+      "stats": {
+        "time": 599.999999999783,
+        "shots": 207,
+        "attached": 197,
+        "failed": 10,
+        "releases": 197,
+        "airAttached": 21,
+        "maxSpeed": 283.89826041910834,
+        "highest": 47.34212573421647,
+        "airTime": 0,
+        "maxAirTime": 2.549999999999996,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 21,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 2,
+        "reShots": 35,
+        "reHits": 25,
+        "reattachTime": 0.4333333333329392,
+        "maxAirDistance": 209.5907219184699,
+        "maxJumpDistance": 210.98397216485392,
+        "releaseSpeed": 0.5090002737146406,
+        "recoveries": 0,
+        "wireShots": 126,
+        "assists": 42,
+        "collisionAborts": 6,
+        "flightTime": 0.07333333333333332,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 221.98515152005942,
+        "quietTime": 0.004166666666666667,
+        "shotDrift": 35.92080285566331
+      },
+      "counters": {
+        "transfers": 196,
+        "stops": 1000,
+        "turns": 1041,
+        "crushes": 0
+      },
+      "partsDestroyed": 0,
+      "integration": {
+        "partLosses": 0,
+        "obstructions": 6,
+        "fallRecoveries": 0,
+        "chains": 0,
+        "regenerations": 0,
+        "phases": 0
+      },
+      "lowerLoops": 0,
+      "lowerState": "IDLE",
+      "recentEvents": [
+        {
+          "time": 451.89999999991767,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 453.54999999991617,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 459.49999999991076,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 462.2666666665749,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 465.6333333332385,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 469.9666666665679,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 471.1666666665668,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 475.5999999998961,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 476.9499999998949,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 477.54999999989434,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 478.9666666665597,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 485.3999999998872,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 487.1166666665523,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 493.04999999988024,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 495.8166666665444,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 499.26666666654125,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 503.6166666665373,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 504.86666666653616,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 511.49999999986346,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 513.0833333331954,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 513.8999999998613,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 515.1166666665268,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 521.4999999998544,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 523.1499999998529,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 529.0999999998475,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 531.8666666665116,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 534.9333333331755,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 539.2999999998382,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 540.6833333331703,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 545.1333333331662,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 546.149999999832,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 546.7499999998314,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 547.7499999998305,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 554.3166666664912,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 556.4166666664893,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 562.3166666664839,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 565.0833333331481,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 568.1833333331452,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 572.5833333331412,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 577.0333333331372,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 577.8499999998031,
+          "event": "RELEASE",
+          "detail": "ROPE_OBSTRUCTED"
+        },
+        {
+          "time": 579.483333333135,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 580.2833333331342,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 581.3499999997999,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 587.899999999794,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 589.9999999997921,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 595.88333333312,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 598.6833333331175,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        }
+      ],
+      "finalPlayer": [
+        310.81426017221264,
+        116,
+        -95,
+        0
+      ],
+      "fault": false,
+      "normalSaveWrites": 0,
+      "safetyPass": true,
+      "targetsMet": true
+    },
+    {
+      "classId": "SCOUT",
+      "swing": 32,
+      "wallMs": 2285,
+      "seconds": 599.999999999783,
+      "attachmentIds": [
+        "LAB BOSS:1:WEST",
+        "LAB BOSS:1:EAST",
+        "boss-lab-beam",
+        "boss-lab-beam-east",
+        "boss-lab-deck",
+        "boss-lab-deck-east",
+        "LAB BOSS:1:AFT"
+      ],
+      "dynamicTargets": [
+        "LAB BOSS:1:WEST",
+        "LAB BOSS:1:EAST",
+        "boss-lab-deck",
+        "boss-lab-deck-east",
+        "LAB BOSS:1:AFT"
+      ],
+      "transfers": {
+        "BOSS_PART → BOSS_PART": 61,
+        "BOSS_PART → STATIC": 50,
+        "STATIC → STATIC": 34,
+        "STATIC → MOVING_PLATFORM": 50,
+        "MOVING_PLATFORM → MOVING_PLATFORM": 25,
+        "MOVING_PLATFORM → BOSS_PART": 50,
+        "BOSS_PART → MOVING_PLATFORM": 24,
+        "MOVING_PLATFORM → STATIC": 24,
+        "STATIC → BOSS_PART": 24
+      },
+      "groundTransfers": {
+        "STATIC → STATIC": 34,
+        "STATIC → MOVING_PLATFORM": 50,
+        "MOVING_PLATFORM → MOVING_PLATFORM": 25,
+        "MOVING_PLATFORM → BOSS_PART": 50,
+        "BOSS_PART → STATIC": 49,
+        "BOSS_PART → MOVING_PLATFORM": 24,
+        "MOVING_PLATFORM → STATIC": 24,
+        "STATIC → BOSS_PART": 24,
+        "BOSS_PART → BOSS_PART": 31
+      },
+      "airTransfers": {
+        "BOSS_PART → BOSS_PART": 30,
+        "BOSS_PART → STATIC": 1
+      },
+      "air": 30,
+      "airTotal": 31,
+      "integrationAir": 0,
+      "airChainMax": 2,
+      "overlaps": 0,
+      "outside": 0,
+      "maxAnchorSpeed": 80.00000000006708,
+      "maxRelative": 434.38921798309616,
+      "maxError": 2.842170943040401e-14,
+      "peak": 12,
+      "switches": 314,
+      "stalled": 2376,
+      "advances": 346,
+      "reasons": {
+        "USER_RELEASE": 311,
+        "ROPE_OBSTRUCTED": 29,
+        "CRUSH_RISK": 3
+      },
+      "stats": {
+        "time": 599.999999999783,
+        "shots": 351,
+        "attached": 344,
+        "failed": 7,
+        "releases": 343,
+        "airAttached": 31,
+        "maxSpeed": 439.30582502394464,
+        "highest": 0,
+        "airTime": 0.21666666666666665,
+        "maxAirTime": 2.4333333333333296,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 56,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 2,
+        "reShots": 45,
+        "reHits": 41,
+        "reattachTime": 0.3666666666663332,
+        "maxAirDistance": 246.3442919483844,
+        "maxJumpDistance": 228.04802922159834,
+        "releaseSpeed": 54.74621764440249,
+        "recoveries": 14,
+        "wireShots": 212,
+        "assists": 148,
+        "collisionAborts": 32,
+        "flightTime": 0.07913965338677241,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 429.18168893167336,
+        "quietTime": 0.1416666666666667,
+        "shotDrift": 83.73261641833328
+      },
+      "counters": {
+        "transfers": 342,
+        "stops": 1000,
+        "turns": 1041,
+        "crushes": 0
+      },
+      "partsDestroyed": 0,
+      "integration": {
+        "partLosses": 0,
+        "obstructions": 32,
+        "fallRecoveries": 0,
+        "chains": 0,
+        "regenerations": 0,
+        "phases": 0
+      },
+      "lowerLoops": 0,
+      "lowerState": "IDLE",
+      "recentEvents": [
+        {
+          "time": 518.1499999998574,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 519.5333333331895,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 520.5666666665219,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 523.5499999998525,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 525.5166666665174,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 526.8666666665162,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 528.7666666665144,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 531.6333333331785,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 532.5499999998443,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 534.9666666665088,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 536.6666666665072,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 537.4833333331732,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 538.2166666665058,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 539.449999999838,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 541.7666666665026,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 543.2499999998346,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 544.3666666665002,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 547.3833333331642,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 549.3833333331623,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 550.7499999998278,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 552.7333333331593,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 555.56666666649,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 556.4833333331559,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 559.24999999982,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 559.8666666664861,
+          "event": "RELEASE",
+          "detail": "ROPE_OBSTRUCTED"
+        },
+        {
+          "time": 561.3833333331514,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 561.6166666664845,
+          "event": "RELEASE",
+          "detail": "CRUSH_RISK"
+        },
+        {
+          "time": 562.6166666664836,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 564.8666666664816,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 566.5166666664801,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 568.0333333331454,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 571.349999999809,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 573.4166666664738,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 574.7666666664726,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 576.8333333331374,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 579.9166666664679,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 580.9333333331336,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 583.116666666465,
+          "event": "RELEASE",
+          "detail": "ROPE_OBSTRUCTED"
+        },
+        {
+          "time": 584.7999999997968,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 585.0166666664633,
+          "event": "RELEASE",
+          "detail": "ROPE_OBSTRUCTED"
+        },
+        {
+          "time": 585.5333333331295,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 586.6333333331285,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 588.8833333331264,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 590.5333333331249,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 592.0499999997902,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 595.1833333331207,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 597.1166666664523,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 598.3499999997845,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        }
+      ],
+      "finalPlayer": [
+        184.30449743893948,
+        88.31341625908786,
+        1.9344775509748553,
+        -93.57649221530362
+      ],
+      "fault": false,
+      "normalSaveWrites": 0,
+      "safetyPass": true,
+      "targetsMet": true
+    },
+    {
+      "classId": "GUARDIAN",
+      "swing": 32,
+      "wallMs": 2119,
+      "seconds": 599.999999999783,
+      "attachmentIds": [
+        "LAB BOSS:1:WEST",
+        "LAB BOSS:1:EAST",
+        "LAB BOSS:1:AFT",
+        "boss-lab-beam",
+        "boss-lab-deck",
+        "boss-lab-deck-east",
+        "boss-lab-beam-east"
+      ],
+      "dynamicTargets": [
+        "LAB BOSS:1:WEST",
+        "LAB BOSS:1:EAST",
+        "LAB BOSS:1:AFT",
+        "boss-lab-deck",
+        "boss-lab-deck-east"
+      ],
+      "transfers": {
+        "BOSS_PART → BOSS_PART": 13,
+        "BOSS_PART → STATIC": 24,
+        "STATIC → MOVING_PLATFORM": 31,
+        "MOVING_PLATFORM → MOVING_PLATFORM": 16,
+        "MOVING_PLATFORM → STATIC": 23,
+        "MOVING_PLATFORM → BOSS_PART": 8,
+        "STATIC → BOSS_PART": 15
+      },
+      "groundTransfers": {
+        "BOSS_PART → BOSS_PART": 6,
+        "BOSS_PART → STATIC": 22,
+        "STATIC → MOVING_PLATFORM": 31,
+        "MOVING_PLATFORM → MOVING_PLATFORM": 16,
+        "MOVING_PLATFORM → STATIC": 23,
+        "MOVING_PLATFORM → BOSS_PART": 8,
+        "STATIC → BOSS_PART": 15
+      },
+      "airTransfers": {
+        "BOSS_PART → BOSS_PART": 7,
+        "BOSS_PART → STATIC": 2
+      },
+      "air": 7,
+      "airTotal": 10,
+      "integrationAir": 0,
+      "airChainMax": 1,
+      "overlaps": 0,
+      "outside": 0,
+      "maxAnchorSpeed": 80.00000000006366,
+      "maxRelative": 155.99999999992724,
+      "maxError": 2.842170943040401e-14,
+      "peak": 12,
+      "switches": 135,
+      "stalled": 12281,
+      "advances": 219,
+      "reasons": {
+        "USER_RELEASE": 135
+      },
+      "stats": {
+        "time": 599.999999999783,
+        "shots": 135,
+        "attached": 135,
+        "failed": 0,
+        "releases": 135,
+        "airAttached": 10,
+        "maxSpeed": 220,
+        "highest": 69.1481857138428,
+        "airTime": 0,
+        "maxAirTime": 1.1666666666666674,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 1,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 1,
+        "reShots": 10,
+        "reHits": 10,
+        "reattachTime": 0.4499999999995907,
+        "maxAirDistance": 59.267705125666225,
+        "maxJumpDistance": 56.92663520020815,
+        "releaseSpeed": 40,
+        "recoveries": 0,
+        "wireShots": 93,
+        "assists": 6,
+        "collisionAborts": 0,
+        "flightTime": 0.13600000000000023,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 154.74374085620533,
+        "quietTime": 0.22083333333333358,
+        "shotDrift": 29.050861042791468
+      },
+      "counters": {
+        "transfers": 130,
+        "stops": 1000,
+        "turns": 1041,
+        "crushes": 0
+      },
+      "partsDestroyed": 0,
+      "integration": {
+        "partLosses": 0,
+        "obstructions": 0,
+        "fallRecoveries": 0,
+        "chains": 0,
+        "regenerations": 0,
+        "phases": 0
+      },
+      "lowerLoops": 0,
+      "lowerState": "IDLE",
+      "recentEvents": [
+        {
+          "time": 398.4833333332996,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 400.7499999999642,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 405.6999999999597,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 408.4499999999572,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 412.4333333332869,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 419.4499999999472,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 429.04999999993845,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 429.73333333327116,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 431.66666666660274,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 437.46666666659746,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 439.4166666665957,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 444.38333333325784,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 447.866666666588,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 452.04999999991753,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 458.7999999999114,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 468.766666666569,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 469.9666666665679,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 471.53333333323314,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 476.8166666665617,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 479.3499999998927,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 483.89999999988856,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 486.8166666665526,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 490.46666666654926,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 497.1499999998765,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 507.0166666665342,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 508.38333333319963,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 509.61666666653184,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 514.8999999998604,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 516.4166666665257,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 521.0499999998548,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 524.5499999998516,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 528.7499999998478,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 535.5666666665082,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 545.4333333331659,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 546.099999999832,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 547.916666666497,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 553.1999999998255,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 554.7166666664908,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 559.5999999998197,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 563.0833333331499,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 567.2666666664794,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 574.1833333331398,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 584.166666666464,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 584.98333333313,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 586.2333333331288,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 591.5166666664574,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 593.0499999997893,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        },
+        {
+          "time": 597.9999999997848,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        }
+      ],
+      "finalPlayer": [
+        351.51214314696267,
+        116,
+        65,
+        0
+      ],
+      "fault": false,
+      "normalSaveWrites": 0,
+      "safetyPass": true,
+      "targetsMet": false
+    }
+  ]
+}

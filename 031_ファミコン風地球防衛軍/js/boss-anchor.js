@@ -1,4 +1,5 @@
-import {MOVING_DEFAULTS,movingPose,partWorld} from './moving-anchor.js?v=1.3.0-F2';
+import {MOVING_DEFAULTS,movingPose,partWorld} from './moving-anchor.js?v=1.3.0-F3A2-I1';
+import {INTEGRATION_COURSES,extendIntegrationCourse} from './dynamic-integration.js';
 
 export const BOSS_COURSES=Object.freeze({
  '23':'BOSS BASIC','24':'BOSS MOVEMENT','25':'BOSS PARTS','26':'BOSS ROTATION','27':'BOSS COMBAT',
@@ -8,22 +9,32 @@ export const REAL_BOSS_ANCHORS=Object.freeze({
  M01:{type:'boss',rings:[[-20,32],[20,32]],core:null},
  M02:{type:'queen',rings:[[-30,43],[32,43]],core:[4,60]},
  M03:{type:'leviathan',rings:[[-42,41],[42,41]],core:[0,58]},
+ M04:{type:'fortress',rings:[[-48,24],[48,24]],core:[0,32]},
+ M05:{type:'reactor',rings:[[-48,24],[48,24]],core:[0,32]},
+ M07:{type:'commandcore',rings:[[-48,24],[48,24]],core:[0,32]},
  M08:{type:'overmind',rings:[[-46,24],[46,24]],core:[0,32]}
 });
 export const BOSS_DEFAULTS=Object.freeze({enabled:true,speed:40,pattern:'COURSE',angular:90,rotation:'CONSTANT',phase:1,change:'KEEP',event:'MANUAL'});
 
 export function bossCourse(id){
- const floor={x:0,y:148,w:id==='31'?530:1100,h:72,wire:false,solid:true};
+ const integration=Object.hasOwn(INTEGRATION_COURSES,id);
+ const chain=['31','32','35','36','33','34'].includes(id);
+ const floor={x:0,y:148,w:['31','34','36'].includes(id)?530:1100,h:72,wire:false,solid:true};
  const platforms=[floor];
- if(id==='25'||id==='31'){
+ if(id==='25'||chain){
   platforms.push({id:'boss-lab-beam',x:235,y:52,w:74,h:8,wire:true,solid:true},
    {id:'boss-lab-deck',x:340,y:74,w:72,h:10,wire:true,moving:true,solid:true});
  }
- if(id==='31')platforms.push({id:'boss-lab-beam-east',x:457,y:51,w:56,h:8,wire:true,solid:true},
+ if(chain)platforms.push({id:'boss-lab-beam-east',x:457,y:51,w:56,h:8,wire:true,solid:true},
   {id:'boss-lab-deck-east',x:380,y:34,w:46,h:9,wire:true,moving:true,solid:true});
+ if(id==='32'){
+  platforms.find(t=>t.id==='boss-lab-beam-east').x=565;
+  Object.assign(platforms.find(t=>t.id==='boss-lab-deck-east'),{x:475,y:68});
+ }
  if(id==='31')platforms.push({x:600,y:148,w:500,h:72,wire:false,solid:true});
- return {platforms,start:{x:64,y:116},ground:220,fallY:176,goal:Infinity,
-  movers:platforms.filter(p=>p.moving).map(target=>({target,x:target.x,y:target.y,pattern:'HORIZONTAL',loss:'NEVER'}))};
+ const movers=platforms.filter(p=>p.moving).map(target=>({target,x:target.x,y:target.y,pattern:'HORIZONTAL',loss:'NEVER'}));
+ if(integration)extendIntegrationCourse(id,platforms,movers);
+ return {platforms,start:{x:64,y:116},ground:220,fallY:['34','36'].includes(id)?205:176,goal:Infinity,movers};
 }
 
 function partOf(actor,bossId,id,dx,dy,w,h,wire=true,entity=null){
@@ -35,7 +46,7 @@ export function createBossTrial(lab,actor,course,options,mission,trialPart){
  const real=REAL_BOSS_ANCHORS[mission],bossId=real?'B-0'+Number(mission.slice(1)):'LAB BOSS';
  const armor=real?real.rings.map(([x,y],i)=>partOf(actor,bossId,i?'EAST':'WEST',x,y,14,10)):
   [partOf(actor,bossId,'WEST',-56,8,course==='26'?48:44,12,true,trialPart),partOf(actor,bossId,'EAST',48,18,42,12)];
- if(course==='31')armor.push(partOf(actor,bossId,'AFT',104,5,36,12));
+ if(course==='31'||Object.hasOwn(INTEGRATION_COURSES,course))armor.push(partOf(actor,bossId,'AFT',104,5,36,12));
  const core=real?.core??(!real?[14,23]:null);
  const parts=core?[...armor,partOf(actor,bossId,'CORE',...core,real?.type==='overmind'?40:26,20,false)]:armor;
  const boss=lab.boss={id:bossId,actor,real:!!real,course,options,parts,phase:actor.form??1,defeated:false,origin:[actor.x,actor.y],
@@ -83,16 +94,16 @@ export function refreshBossTrial(lab,g,dt,afterCombat=false){
  }else if(!afterCombat){
   if(!b.automatic&&b.options.event==='TIMED'&&g.time>=3){
    b.automatic=true;
-   if(b.course==='29')changeBossTrial(lab,b.options.change,g.time);
+   if(['29','35'].includes(b.course))changeBossTrial(lab,b.options.change,g.time);
   }
-  const pattern=b.options.pattern==='COURSE'?(b.course==='24'?'RAMP':b.course==='31'?'PERIODIC':null):b.options.pattern;
+  const pattern=b.options.pattern==='COURSE'?(b.course==='24'?'RAMP':['31','32','36'].includes(b.course)?'PERIODIC':null):b.options.pattern;
   if(pattern)Object.assign(e,movingPose({x:b.origin[0],y:b.origin[1],pattern},{...MOVING_DEFAULTS,speed:b.options.speed,travel:35},g.time));
  }
  for(const part of b.parts){
   if(part.entity?.dead&&!part.invalidReason){part.active=false;part.invalidReason='BOSS_PART_DESTROYED';b.destroyed++}
   if(!part.active)continue;
   if(afterCombat&&!b.real)continue;
-  const offset=!b.real&&(b.course==='25'||b.course==='31')&&part.partId==='EAST'?Math.sin(g.time*2)*14:0;
+  const offset=!b.real&&['25','31','32','36'].includes(b.course)&&part.partId==='EAST'?Math.sin(g.time*2)*14:0;
   part.x=e.x+part.dx;part.y=e.y+part.dy+offset;
   if(!b.real){
    let spin=b.course==='26'?g.time:part.turnStart==null?0:g.time-part.turnStart;

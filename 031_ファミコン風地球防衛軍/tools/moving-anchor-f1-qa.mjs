@@ -3,7 +3,8 @@ import {runtime} from '../tests/helpers/runtime.mjs';
 import {VERSION,SAVE_KEY} from '../js/data.js';
 
 const analyze=process.argv.includes('--scout-analysis');
-const out=new URL(analyze?'../reports/boss-anchor-f2/':'../reports/moving-anchor-f1/',import.meta.url);
+const outputDirectory=process.argv.includes('--ios-hotfix')?'ios-input-hotfix-i1':process.argv.includes('--f3a2')?'dynamic-integration-f3a2':process.argv.includes('--f3a')?'dynamic-integration-f3a':analyze?'boss-anchor-f2':'moving-anchor-f1';
+const out=new URL(`../reports/${outputDirectory}/`,import.meta.url);
 mkdirSync(out,{recursive:true});
 const rows=[];
 for(const [id,watchdog] of [['RANGER',false],['SCOUT',false],['GUARDIAN',false],...(analyze?[['SCOUT',true]]:[])]){

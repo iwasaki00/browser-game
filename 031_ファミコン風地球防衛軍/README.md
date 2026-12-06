@@ -1,5 +1,19 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-F3A2-I1 — iOS INPUT HOTFIX
+
+8方向パッドのタッチ領域と、ポインターキャプチャに失敗したときの方向入力を修正しました。自己診断の「手動入力診断」でM05 AREA01の入力ログを確認できます。[iPhone実機の確認手順](docs/IOS_INPUT_HOTFIX.md)
+
+## 1.3.0-F3A2 — DYNAMIC FINAL VERIFICATION
+
+M04の輸送足場2基を、地上3兵科で同一出撃中に利用してB-04撃破まで確認しました。GUARDIANのCOURSE32未確認2経路も接地経由で成立しました。動的アンカーの試用はTEST LABから行えます。[検証手順と集計定義](docs/WIRE_DYNAMIC_FINAL_VERIFICATION.md) · [結果と移行判定](reports/dynamic-integration-f3a2/README.md)
+
+## 1.3.0-F3A — DYNAMIC INTEGRATION LAB
+
+`?debug=1` → TEST LAB → ステージ → DYNAMIC INTEGRATION LAB。COURSE32〜36で固定地形・移動足場・ボスを組み合わせて試せます。B-04／B-05／B-07の外装接続はBOSS ANCHOR LABから選択できます。[コース仕様](docs/WIRE_DYNAMIC_INTEGRATION_LAB.md) · [検証結果](reports/dynamic-integration-f3a/README.md)
+
+ローカルで `npm run selftest` を実行し、表示されたURLを開くとブラウザ自身で起動・Canvas・入力・ワイヤー・負荷を調べられます。[初めて使う方向けの手順](docs/BROWSER_SELF_DIAGNOSTICS_USER_GUIDE.md)
+
 ## 1.3.0-F2 — BOSS ANCHOR LAB
 
 `?debug=1` → TEST LAB → ステージ → BOSS ANCHOR LAB。COURSE23〜31と実ボスB-01／B-02／B-03／B-08で、装甲への接続・伸縮・再射出を試せます。 [操作手順](docs/WIRE_BOSS_ANCHOR_LAB.md) ／ [F2検証結果](reports/boss-anchor-f2/README.md)

@@ -1,0 +1,306 @@
+{
+  "version": "1.3.0-F3A2",
+  "source": "wire-tests.txt",
+  "results": [
+    {
+      "mission": "M04",
+      "classId": "GUARDIAN",
+      "attached": true,
+      "anchor": [
+        6602,
+        97
+      ],
+      "blocked": true,
+      "stageOrder": [
+        {
+          "tick": 0,
+          "parts": [
+            [
+              "turret",
+              false
+            ],
+            [
+              "turret",
+              false
+            ],
+            [
+              "generator",
+              false
+            ],
+            [
+              "generator",
+              false
+            ]
+          ],
+          "phase": 1,
+          "hp": 3200
+        },
+        {
+          "tick": 422,
+          "parts": [
+            [
+              "turret",
+              true
+            ],
+            [
+              "turret",
+              false
+            ],
+            [
+              "generator",
+              false
+            ],
+            [
+              "generator",
+              false
+            ]
+          ],
+          "phase": 1,
+          "hp": 3200
+        },
+        {
+          "tick": 1143,
+          "parts": [
+            [
+              "turret",
+              true
+            ],
+            [
+              "turret",
+              true
+            ],
+            [
+              "generator",
+              false
+            ],
+            [
+              "generator",
+              false
+            ]
+          ],
+          "phase": 2,
+          "hp": 3200
+        },
+        {
+          "tick": 1374,
+          "parts": [
+            [
+              "turret",
+              true
+            ],
+            [
+              "turret",
+              true
+            ],
+            [
+              "generator",
+              false
+            ],
+            [
+              "generator",
+              true
+            ]
+          ],
+          "phase": 2,
+          "hp": 3200
+        },
+        {
+          "tick": 1752,
+          "parts": [
+            [
+              "turret",
+              true
+            ],
+            [
+              "turret",
+              true
+            ],
+            [
+              "generator",
+              true
+            ],
+            [
+              "generator",
+              true
+            ]
+          ],
+          "phase": 3,
+          "hp": 3200
+        }
+      ],
+      "defeated": true,
+      "result": "BOSS_DEFEATED",
+      "clear": true,
+      "detached": true,
+      "fault": false
+    },
+    {
+      "mission": "M05",
+      "classId": "GUARDIAN",
+      "attached": true,
+      "anchor": [
+        7432,
+        97
+      ],
+      "blocked": true,
+      "stageOrder": [
+        {
+          "tick": 0,
+          "parts": [
+            [
+              "left",
+              false
+            ],
+            [
+              "right",
+              false
+            ]
+          ],
+          "phase": 1,
+          "hp": 3600
+        },
+        {
+          "tick": 238,
+          "parts": [
+            [
+              "left",
+              true
+            ],
+            [
+              "right",
+              false
+            ]
+          ],
+          "phase": 2,
+          "hp": 3600
+        },
+        {
+          "tick": 239,
+          "parts": [
+            [
+              "right",
+              false
+            ]
+          ],
+          "phase": 2,
+          "hp": 3600
+        },
+        {
+          "tick": 863,
+          "parts": [
+            [
+              "right",
+              true
+            ]
+          ],
+          "phase": 3,
+          "hp": 3600
+        },
+        {
+          "tick": 864,
+          "parts": [],
+          "phase": 3,
+          "hp": 3600
+        }
+      ],
+      "defeated": true,
+      "result": "BOSS_DEFEATED",
+      "clear": true,
+      "detached": true,
+      "fault": false
+    },
+    {
+      "mission": "M07",
+      "classId": "GUARDIAN",
+      "attached": true,
+      "anchor": [
+        8452,
+        97
+      ],
+      "blocked": true,
+      "stageOrder": [
+        {
+          "tick": 0,
+          "parts": [
+            [
+              "shield",
+              false
+            ],
+            [
+              "reinforcement",
+              false
+            ],
+            [
+              "turret",
+              false
+            ]
+          ],
+          "phase": 1,
+          "hp": 4200
+        },
+        {
+          "tick": 310,
+          "parts": [
+            [
+              "shield",
+              false
+            ],
+            [
+              "reinforcement",
+              true
+            ],
+            [
+              "turret",
+              false
+            ]
+          ],
+          "phase": 1,
+          "hp": 4200
+        },
+        {
+          "tick": 624,
+          "parts": [
+            [
+              "shield",
+              true
+            ],
+            [
+              "reinforcement",
+              true
+            ],
+            [
+              "turret",
+              false
+            ]
+          ],
+          "phase": 1,
+          "hp": 4200
+        },
+        {
+          "tick": 1487,
+          "parts": [
+            [
+              "shield",
+              true
+            ],
+            [
+              "reinforcement",
+              true
+            ],
+            [
+              "turret",
+              true
+            ]
+          ],
+          "phase": 2,
+          "hp": 4200
+        }
+      ],
+      "defeated": true,
+      "result": "BOSS_DEFEATED",
+      "clear": true,
+      "detached": true,
+      "fault": false
+    }
+  ]
+}

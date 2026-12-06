@@ -12,6 +12,15 @@ internal static class Program
             return TestWebReplay(replayDirectory, package, log);
         using var window = new EditorForm();
         var exitCode = 0;
+        if (args is [var audioOption and ("--audio-start-probe" or "--audio-start-probe-legacy-first"), var audioDirectory])
+        {
+            window.Shown += async (_, _) =>
+            {
+                try { await window.RunAudioProbeAsync(audioDirectory, audioOption == "--audio-start-probe-legacy-first"); }
+                catch (Exception error) { File.WriteAllText(Path.Combine(audioDirectory, "audio-start-error.txt"), error.ToString()); exitCode = 1; }
+                window.Close();
+            };
+        }
         if (args is ["--tutorial-finish", var lessonDirectory, var lessonLog])
         {
             window.Shown += async (_, _) =>

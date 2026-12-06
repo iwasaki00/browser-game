@@ -1,0 +1,473 @@
+{
+  "version": "1.3.0-F3A2",
+  "cases": [
+    {
+      "classId": "RANGER",
+      "profile": "CLASS SPECIFIC",
+      "mode": "HYBRID",
+      "frames": 8481,
+      "gameTime": 143.35000000000622,
+      "first": true,
+      "fixed": true,
+      "second": true,
+      "reverse": true,
+      "sameState": true,
+      "areas": [
+        3,
+        4,
+        5
+      ],
+      "position": [
+        6577.599999998828,
+        116
+      ],
+      "rows": [
+        {
+          "frame": 3,
+          "id": "transport-1",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3008.293333333333,
+            136
+          ],
+          "vx": 43.99999999998727,
+          "playerVx": 0,
+          "relativeVx": -43.99999999998727,
+          "releaseFrame": null,
+          "airAtContact": false,
+          "viaGround": true,
+          "position": [
+            3008,
+            140
+          ]
+        },
+        {
+          "frame": 74,
+          "id": "sky-transfer-east",
+          "type": "STATIC",
+          "point": [
+            3022.0000000000045,
+            53
+          ],
+          "playerVx": 0,
+          "relativeVx": null,
+          "releaseFrame": 21,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3022.0000000000045,
+            139.58333333333331
+          ]
+        },
+        {
+          "frame": 716,
+          "id": "transport-2",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3591.60000000001,
+            120.35095719561053
+          ],
+          "vx": 35.99999999999454,
+          "playerVx": 36.000000000021835,
+          "relativeVx": 2.7291946480545448e-11,
+          "releaseFrame": 75,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3583.60000000001,
+            115.52083333333333
+          ]
+        },
+        {
+          "frame": 1046,
+          "id": "sky-transfer-east",
+          "type": "STATIC",
+          "point": [
+            3081.444154129432,
+            53
+          ],
+          "playerVx": -97.5,
+          "relativeVx": null,
+          "releaseFrame": 734,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3145.933333333325,
+            115.45903153857824
+          ]
+        },
+        {
+          "frame": 1063,
+          "id": "sky-transfer-east",
+          "type": "STATIC",
+          "point": [
+            3067.5868017947537,
+            53
+          ],
+          "playerVx": -98.75,
+          "relativeVx": null,
+          "releaseFrame": 1047,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3133.4666666666594,
+            115.11134763139
+          ]
+        },
+        {
+          "frame": 1080,
+          "id": "sky-transfer-east",
+          "type": "STATIC",
+          "point": [
+            3055.209485701943,
+            53
+          ],
+          "playerVx": -98.75,
+          "relativeVx": null,
+          "releaseFrame": 1064,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3120.9999999999936,
+            115.1109365633388
+          ]
+        },
+        {
+          "frame": 1097,
+          "id": "sky-transfer-east",
+          "type": "STATIC",
+          "point": [
+            3042.7432301033277,
+            53
+          ],
+          "playerVx": -119.75,
+          "relativeVx": null,
+          "releaseFrame": 1081,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3108.5333333333274,
+            117.98764859666171
+          ]
+        },
+        {
+          "frame": 1105,
+          "id": "transport-1",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3095.666666666661,
+            127.8651851387844
+          ],
+          "vx": -43.99999999998727,
+          "playerVx": -148.3555391089234,
+          "relativeVx": -104.35553910893614,
+          "releaseFrame": 1098,
+          "airAtContact": true,
+          "viaGround": false,
+          "position": [
+            3102.666666666661,
+            126.94875970777278
+          ]
+        }
+      ],
+      "tracked": 34,
+      "paid": 16,
+      "reeled": 2,
+      "weaponSwitches": 2,
+      "fires": 2,
+      "failures": 1,
+      "climbs": 0,
+      "falls": 0,
+      "rescues": 0,
+      "transientConnections": 0,
+      "reachedArea04": true,
+      "bossStarted": true,
+      "defeated": true,
+      "collapseElapsed": 2.8,
+      "collapseBursts": 16,
+      "hp": 100,
+      "releases": {
+        "USER_RELEASE": 8
+      },
+      "overlaps": 0,
+      "fault": false,
+      "numeric": 0,
+      "labResult": "BOSS_DEFEATED",
+      "resultState": "lab",
+      "retry": {
+        "state": "play",
+        "course": "M04-TRANSPORT",
+        "id": "transport-1",
+        "shots": 2,
+        "dx": 32.15000000000691,
+        "fault": false
+      },
+      "normalSaveWrites": 0,
+      "normalSaveUnchanged": true
+    },
+    {
+      "classId": "SCOUT",
+      "profile": "CLASS SPECIFIC",
+      "mode": "HYBRID",
+      "frames": 6628,
+      "gameTime": 112.46666666666157,
+      "first": true,
+      "fixed": true,
+      "second": true,
+      "reverse": true,
+      "sameState": true,
+      "areas": [
+        3,
+        4,
+        5
+      ],
+      "position": [
+        6577.337427852453,
+        116
+      ],
+      "rows": [
+        {
+          "frame": 3,
+          "id": "transport-1",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3008.638431372549,
+            136
+          ],
+          "vx": 43.99999999998727,
+          "playerVx": 0,
+          "relativeVx": -43.99999999998727,
+          "releaseFrame": null,
+          "airAtContact": false,
+          "viaGround": true,
+          "position": [
+            3008,
+            140
+          ]
+        },
+        {
+          "frame": 72,
+          "id": "sky-transfer-east",
+          "type": "STATIC",
+          "point": [
+            3022.884166666667,
+            53
+          ],
+          "playerVx": 0,
+          "relativeVx": null,
+          "releaseFrame": 21,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3022.884166666667,
+            139.33333333333331
+          ]
+        },
+        {
+          "frame": 335,
+          "id": "transport-2",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3537.000000000001,
+            121.39557908102219
+          ],
+          "vx": -35.99999999999454,
+          "playerVx": -152.5000000000728,
+          "relativeVx": -116.50000000007824,
+          "releaseFrame": 73,
+          "airAtContact": false,
+          "viaGround": true,
+          "position": [
+            3529.000000000001,
+            116
+          ]
+        },
+        {
+          "frame": 516,
+          "id": "transport-1",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3020.166546720975,
+            136
+          ],
+          "vx": -43.99999999998727,
+          "playerVx": 0,
+          "relativeVx": 43.99999999998727,
+          "releaseFrame": 353,
+          "airAtContact": false,
+          "viaGround": true,
+          "position": [
+            3020.804978093524,
+            140
+          ]
+        }
+      ],
+      "tracked": 34,
+      "paid": 16,
+      "reeled": 3,
+      "weaponSwitches": 2,
+      "fires": 3,
+      "failures": 0,
+      "climbs": 0,
+      "falls": 0,
+      "rescues": 0,
+      "transientConnections": 0,
+      "reachedArea04": true,
+      "bossStarted": true,
+      "defeated": true,
+      "collapseElapsed": 2.8,
+      "collapseBursts": 16,
+      "hp": 75,
+      "releases": {
+        "USER_RELEASE": 4
+      },
+      "overlaps": 0,
+      "fault": false,
+      "numeric": 0,
+      "labResult": "BOSS_DEFEATED",
+      "resultState": "lab",
+      "retry": {
+        "state": "play",
+        "course": "M04-TRANSPORT",
+        "id": "transport-1",
+        "shots": 2,
+        "dx": 60.77812499999982,
+        "fault": false
+      },
+      "normalSaveWrites": 0,
+      "normalSaveUnchanged": true
+    },
+    {
+      "classId": "GUARDIAN",
+      "profile": "CLASS SPECIFIC",
+      "mode": "HYBRID",
+      "frames": 10147,
+      "gameTime": 171.11666666669498,
+      "first": true,
+      "fixed": true,
+      "second": true,
+      "reverse": true,
+      "sameState": true,
+      "areas": [
+        3,
+        4,
+        5
+      ],
+      "position": [
+        6577.797999998224,
+        116
+      ],
+      "rows": [
+        {
+          "frame": 3,
+          "id": "transport-1",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3008.058666666667,
+            136
+          ],
+          "vx": 43.99999999998727,
+          "playerVx": 0,
+          "relativeVx": -43.99999999998727,
+          "releaseFrame": null,
+          "airAtContact": false,
+          "viaGround": true,
+          "position": [
+            3008,
+            140
+          ]
+        },
+        {
+          "frame": 78,
+          "id": "sky-transfer-east",
+          "type": "STATIC",
+          "point": [
+            3023.041666666682,
+            53
+          ],
+          "playerVx": 0,
+          "relativeVx": null,
+          "releaseFrame": 21,
+          "airAtContact": true,
+          "viaGround": true,
+          "position": [
+            3023.041666666682,
+            139.72916666666669
+          ]
+        },
+        {
+          "frame": 846,
+          "id": "transport-2",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3590.3999999999874,
+            120.56789199557322
+          ],
+          "vx": -35.99999999996726,
+          "playerVx": -111.99999999996726,
+          "relativeVx": -76,
+          "releaseFrame": 79,
+          "airAtContact": false,
+          "viaGround": true,
+          "position": [
+            3582.4499999999866,
+            116
+          ]
+        },
+        {
+          "frame": 1344,
+          "id": "transport-1",
+          "type": "MOVING_PLATFORM",
+          "point": [
+            3057.420583333049,
+            136
+          ],
+          "vx": 44.00000000001455,
+          "playerVx": 76,
+          "relativeVx": 31.999999999985448,
+          "releaseFrame": 864,
+          "airAtContact": false,
+          "viaGround": true,
+          "position": [
+            3057.6785833330487,
+            140
+          ]
+        }
+      ],
+      "tracked": 34,
+      "paid": 16,
+      "reeled": 2,
+      "weaponSwitches": 2,
+      "fires": 3,
+      "failures": 0,
+      "climbs": 0,
+      "falls": 0,
+      "rescues": 0,
+      "transientConnections": 0,
+      "reachedArea04": true,
+      "bossStarted": true,
+      "defeated": true,
+      "collapseElapsed": 2.8,
+      "collapseBursts": 16,
+      "hp": 200,
+      "releases": {
+        "USER_RELEASE": 4
+      },
+      "overlaps": 0,
+      "fault": false,
+      "numeric": 0,
+      "labResult": "BOSS_DEFEATED",
+      "resultState": "lab",
+      "retry": {
+        "state": "play",
+        "course": "M04-TRANSPORT",
+        "id": "transport-1",
+        "shots": 2,
+        "dx": 21.45133333333979,
+        "fault": false
+      },
+      "normalSaveWrites": 0,
+      "normalSaveUnchanged": true
+    }
+  ]
+}

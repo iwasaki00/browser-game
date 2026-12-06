@@ -1,0 +1,655 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "1.3.0-F3A2-I1",
+  "executedAt": "2026-12-06T10:55:49.953Z",
+  "environment": {
+    "browserUA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "platformHint": "Windows",
+    "viewport": [
+      1100,
+      800
+    ],
+    "orientation": "landscape",
+    "dpr": 1,
+    "touchPoints": 0,
+    "visibility": "visible",
+    "canvas": [
+      320,
+      180
+    ],
+    "kind": "PC / 実機は利用者確認",
+    "memory": "NOT AVAILABLE"
+  },
+  "diagnosticMode": "MANUAL",
+  "initializationStages": [
+    {
+      "id": "HTML",
+      "startedMs": 0,
+      "endedMs": 16993.200000047684,
+      "actual": "親ページが解析された"
+    },
+    {
+      "id": "MINIMAL_JS",
+      "startedMs": 16995.900000035763,
+      "endedMs": 16995.900000035763,
+      "actual": "診断モジュール実行"
+    },
+    {
+      "id": "DOM",
+      "startedMs": 16996.30000001192,
+      "endedMs": 17048.600000023842,
+      "actual": "interactive"
+    },
+    {
+      "id": "CONTEXT",
+      "startedMs": 16996.30000001192,
+      "endedMs": 17048.700000047684,
+      "actual": "2d"
+    },
+    {
+      "id": "GAME_MODULE",
+      "startedMs": 17049.30000001192,
+      "endedMs": 17369.80000001192,
+      "actual": "1.3.0-F3A2-I1"
+    },
+    {
+      "id": "GAME_INITIALIZATION",
+      "startedMs": 277.89999997615814,
+      "endedMs": 17753.200000047684,
+      "actual": 736.2999999523163
+    },
+    {
+      "id": "CONTINUOUS_RAF",
+      "startedMs": 17754.30000001192,
+      "endedMs": 17884.600000023842,
+      "actual": 30
+    },
+    {
+      "id": "FIRST_UPDATE",
+      "startedMs": 17885.400000035763,
+      "endedMs": 18383.80000001192,
+      "actual": 0.4666666666666666
+    },
+    {
+      "id": "GAME_DRAW",
+      "startedMs": 17885.400000035763,
+      "endedMs": 18383.80000001192,
+      "actual": "Canvas pixel difference"
+    },
+    {
+      "id": "OPERATIONS",
+      "startedMs": 18384.80000001192,
+      "endedMs": 18384.80000001192,
+      "actual": "MANUAL"
+    },
+    {
+      "id": "OUTPUT",
+      "startedMs": 18595,
+      "endedMs": 18595,
+      "actual": "stopped"
+    }
+  ],
+  "testResults": [
+    {
+      "testId": "JAVASCRIPT",
+      "name": "JavaScript",
+      "status": "PASS",
+      "conditions": "親診断モジュール",
+      "expected": "Promiseと診断出力",
+      "startedAt": "2026-12-06T10:55:49.953Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    },
+    {
+      "testId": "DOM",
+      "name": "DOM",
+      "status": "PASS",
+      "conditions": "同一オリジンの子ゲーム",
+      "expected": "ゲームDOMとCanvas取得",
+      "startedAt": "2026-12-06T10:55:49.956Z",
+      "actual": "期待条件を確認",
+      "duration": 52
+    },
+    {
+      "testId": "BOOT",
+      "name": "ゲーム初期化",
+      "status": "PASS",
+      "conditions": "実ゲームモジュールとPNG",
+      "expected": "同一版のゲーム初期化",
+      "startedAt": "2026-12-06T10:55:50.009Z",
+      "actual": "期待条件を確認",
+      "duration": 704
+    },
+    {
+      "testId": "CANVAS",
+      "name": "Canvas描画",
+      "status": "PASS",
+      "conditions": "COURSE15 実表示",
+      "expected": "描画画素とゲーム時刻が変化",
+      "startedAt": "2026-12-06T10:55:50.845Z",
+      "actual": "期待条件を確認",
+      "evidence": "ゲームCanvasの二時点サンプル",
+      "duration": 499
+    },
+    {
+      "testId": "RAF",
+      "name": "継続描画",
+      "status": "PASS",
+      "conditions": "前景での実requestAnimationFrame",
+      "expected": "連続した描画フレーム",
+      "startedAt": "2026-12-06T10:55:50.714Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "frameDelta": 8
+      },
+      "duration": 130
+    },
+    {
+      "testId": "INPUT",
+      "name": "DOM入力",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "FIXED",
+      "name": "固定ワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "MOVING",
+      "name": "移動足場ワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "BOSS",
+      "name": "ボスワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "BREAK",
+      "name": "部位破壊",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "PHASE",
+      "name": "形態切替",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "DEFEAT",
+      "name": "ボス撃破",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "RETRY",
+      "name": "リトライ",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "EXIT",
+      "name": "LAB終了",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "STORAGE",
+      "name": "保存隔離",
+      "status": "PASS",
+      "conditions": "起動前に選んだインメモリアダプター",
+      "expected": "通常保存・タブ保存に書き込まず実行",
+      "startedAt": "2026-12-06T10:55:51.550Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "adapter": "MEMORY",
+        "reads": 3,
+        "writes": 1
+      },
+      "duration": 0
+    },
+    {
+      "testId": "FPS",
+      "name": "前景フレーム計測",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "MANUAL",
+      "name": "人手入力",
+      "status": "CONDITIONAL",
+      "conditions": "M05 AREA01 / TOUCH INPUT MONITOR",
+      "expected": "観測した信頼済み入力を記録",
+      "startedAt": "2026-12-06T10:55:51.345Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "trusted": 1
+      },
+      "evidence": "信頼済みイベントの観測。操作感は別途確認",
+      "duration": 203
+    },
+    {
+      "testId": "ERRORS",
+      "name": "例外監視",
+      "status": "PASS",
+      "conditions": "ゲーム・ブラウザ例外監視",
+      "expected": "未処理例外なし",
+      "startedAt": "2026-12-06T10:55:51.552Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    }
+  ],
+  "inputResults": [
+    {
+      "type": "pointerdown",
+      "at": 18467.30000001192,
+      "trusted": true,
+      "pointerId": 1,
+      "direction": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "owners": [],
+      "buttons": [],
+      "input": {
+        "jump": false,
+        "hold": false,
+        "fire": false,
+        "special": false
+      }
+    },
+    {
+      "type": "pointerup",
+      "at": 18578.200000047684,
+      "trusted": true,
+      "pointerId": 1,
+      "direction": [
+        false,
+        true,
+        false,
+        false
+      ],
+      "owners": [
+        1
+      ],
+      "buttons": [],
+      "input": {
+        "jump": false,
+        "hold": false,
+        "fire": false,
+        "special": false
+      }
+    },
+    {
+      "type": "lostpointercapture",
+      "at": 18579,
+      "trusted": true,
+      "pointerId": 1,
+      "direction": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "owners": [],
+      "buttons": [],
+      "input": {
+        "jump": false,
+        "hold": false,
+        "fire": false,
+        "special": false
+      }
+    }
+  ],
+  "performanceResults": [],
+  "exceptions": [],
+  "storageIsolation": {
+    "adapter": "MEMORY",
+    "reads": 3,
+    "writes": 1
+  },
+  "skippedTests": [
+    "INPUT",
+    "FIXED",
+    "MOVING",
+    "BOSS",
+    "BREAK",
+    "PHASE",
+    "DEFEAT",
+    "RETRY",
+    "EXIT",
+    "FPS"
+  ],
+  "knownLimitations": [
+    "DOM合成イベントと実機の指操作は別扱い",
+    "前景実測FPSは実行環境ごとの参考値"
+  ],
+  "overallStatus": "CONDITIONAL",
+  "touchInput": {
+    "counts": {
+      "update": 13,
+      "pointerdown": 1,
+      "pad": 1,
+      "gotpointercapture": 1,
+      "pointerup": 1,
+      "release": 1,
+      "lostpointercapture": 1
+    },
+    "events": [
+      {
+        "sequence": 1,
+        "stage": "pointerdown",
+        "ms": 1467,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "isPrimary": true,
+        "client": [
+          134,
+          410
+        ],
+        "trusted": true,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": false
+      },
+      {
+        "sequence": 2,
+        "stage": "pad",
+        "ms": 1468,
+        "id": 1,
+        "client": [
+          134,
+          410
+        ],
+        "relative": [
+          120,
+          40
+        ],
+        "center": [
+          89,
+          410
+        ],
+        "rect": [
+          14,
+          370,
+          150,
+          80
+        ],
+        "normalized": [
+          0.6000000000000001,
+          0
+        ],
+        "distance": 0.6000000000000001,
+        "angle": 0,
+        "valid": true,
+        "inside": true,
+        "deadzone": false,
+        "direction": [
+          1,
+          0
+        ],
+        "sector": 0,
+        "applied": true,
+        "capture": true,
+        "defaultPrevented": true
+      },
+      {
+        "sequence": 3,
+        "stage": "gotpointercapture",
+        "ms": 1481,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "isPrimary": true,
+        "client": [
+          134,
+          410
+        ],
+        "trusted": true,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": true
+      },
+      {
+        "sequence": 4,
+        "stage": "pointerup",
+        "ms": 1578,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "isPrimary": true,
+        "client": [
+          134,
+          410
+        ],
+        "trusted": true,
+        "cancelable": true,
+        "defaultPrevented": false,
+        "capture": true
+      },
+      {
+        "sequence": 5,
+        "stage": "release",
+        "ms": 1579,
+        "id": 1,
+        "reason": "pointerup"
+      },
+      {
+        "sequence": 6,
+        "stage": "lostpointercapture",
+        "ms": 1579,
+        "target": "#directionPad",
+        "hit": "#directionPad",
+        "pointerId": 1,
+        "pointerType": "mouse",
+        "isPrimary": true,
+        "client": [
+          134,
+          410
+        ],
+        "trusted": true,
+        "cancelable": false,
+        "defaultPrevented": false,
+        "capture": false
+      }
+    ],
+    "lastPad": {
+      "id": 1,
+      "client": [
+        134,
+        410
+      ],
+      "relative": [
+        120,
+        40
+      ],
+      "center": [
+        89,
+        410
+      ],
+      "rect": [
+        14,
+        370,
+        150,
+        80
+      ],
+      "normalized": [
+        0.6000000000000001,
+        0
+      ],
+      "distance": 0.6000000000000001,
+      "angle": 0,
+      "valid": true,
+      "inside": true,
+      "deadzone": false,
+      "direction": [
+        1,
+        0
+      ],
+      "sector": 0,
+      "applied": true,
+      "capture": true,
+      "defaultPrevented": true,
+      "sequence": 2
+    },
+    "consumed": {
+      "sequence": 6,
+      "padSequence": 2,
+      "direction": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "x": 0,
+      "y": 0,
+      "jump": false,
+      "fire": false,
+      "hold": false,
+      "switch": false,
+      "before": [
+        73.49999999999997,
+        116
+      ],
+      "wire": "READY"
+    },
+    "action": {
+      "position": [
+        73.49999999999997,
+        116
+      ],
+      "velocity": [
+        0,
+        0
+      ],
+      "wire": "READY",
+      "slot": 0,
+      "delta": [
+        0,
+        0
+      ]
+    },
+    "geometry": {
+      "viewport": [
+        878,
+        462
+      ],
+      "dpr": 1,
+      "visualViewport": {
+        "width": 878,
+        "height": 462,
+        "scale": 1,
+        "x": 0,
+        "y": 0
+      },
+      "canvas": [
+        320,
+        180,
+        65.671875,
+        40,
+        746.65625,
+        420
+      ]
+    }
+  },
+  "automationEvidence": {
+    "state": "play",
+    "ready": true,
+    "boot": {
+      "started": 277.89999997615814,
+      "loadedAssets": 736.2999999523163,
+      "error": null
+    },
+    "time": 0.19999999999999998,
+    "frame": {
+      "ts": 1562,
+      "updateMs": 0,
+      "drawMs": 0.800000011920929,
+      "visible": true,
+      "sequence": 66
+    },
+    "fault": null,
+    "player": {
+      "x": 73.49999999999997,
+      "y": 116,
+      "classId": "RANGER",
+      "hp": 100,
+      "slot": 0
+    },
+    "wire": {
+      "state": "READY",
+      "type": null,
+      "attached": 0,
+      "stats": {
+        "time": 0.19999999999999998,
+        "shots": 0,
+        "attached": 0,
+        "failed": 0,
+        "releases": 0,
+        "airAttached": 0,
+        "maxSpeed": 0,
+        "highest": 116,
+        "airTime": 0,
+        "maxAirTime": 0,
+        "falls": 0,
+        "hits": 0,
+        "kills": 0,
+        "retries": 0,
+        "numericFaults": 0,
+        "outcome": "RUNNING",
+        "climbs": 0,
+        "climbFailures": 0,
+        "wallDistance": 0,
+        "wallTime": 0,
+        "maxChain": 0,
+        "reShots": 0,
+        "reHits": 0,
+        "reattachTime": null,
+        "maxAirDistance": 0,
+        "maxJumpDistance": 0,
+        "releaseSpeed": 0,
+        "recoveries": 0,
+        "wireShots": 0,
+        "assists": 0,
+        "collisionAborts": 0,
+        "flightTime": null,
+        "reel50": null,
+        "climbTime": null,
+        "maxSwingSpeed": 0,
+        "quietTime": null,
+        "shotDrift": 0
+      },
+      "moving": null
+    },
+    "actors": 0,
+    "shots": 0,
+    "effects": 0,
+    "anchors": 0,
+    "direction": [
+      false,
+      true,
+      false,
+      false
+    ],
+    "buttons": [],
+    "input": {
+      "jump": false,
+      "hold": false,
+      "fire": false,
+      "special": false
+    },
+    "owners": [
+      1
+    ],
+    "storage": {
+      "adapter": "MEMORY",
+      "reads": 3,
+      "writes": 1
+    },
+    "resolution": [
+      320,
+      180
+    ]
+  }
+}

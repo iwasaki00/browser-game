@@ -7,7 +7,7 @@ internal sealed partial class EditorForm
 {
     private readonly Button sectionManager = ButtonFor("区間一覧");
     private readonly Label sectionPosition = Info("");
-    private readonly SectionAudioCache sectionCache = new();
+    private SectionAudioCache sectionCache = new();
     private SectionProject? sectionProject;
     private (double PeaksMs, double ReconstructMs) sectionCompute;
     private double sectionReadMs;
@@ -24,6 +24,7 @@ internal sealed partial class EditorForm
         if (sectionProject is { } project) sectionProject = project.Capture(CaptureProject());
         using var dialog = new SectionsDialog(this);
         dialog.ShowDialog(this);
+        if (CurrentLesson?.Id == "sections" && sectionProject is not null) RecordTutorial("sections");
         SynchronizeButtons();
         await Task.CompletedTask;
     }

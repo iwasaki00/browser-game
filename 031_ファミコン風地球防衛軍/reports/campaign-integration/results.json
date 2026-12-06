@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0-F2",
-  "startedAt": "2026-12-06T03:55:36.330Z",
+  "version": "1.3.0-F3A",
+  "startedAt": "2026-12-06T04:39:12.865Z",
   "timezone": "Asia/Tokyo",
   "environment": {
     "node": "v25.9.0",
@@ -9,8 +9,8 @@
     "seed": 11001008,
     "dt": 0.016666666666666666,
     "storage": "isolated per-runtime Map only; no browser/user storage",
-    "commit": "5af2e68c6b71102ec0d04675e1cce4347a45ec5f",
-    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M js/moving-anchor.js\n M js/wire.js\n M package.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/campaign-integration.test.mjs\n M tests/helpers/runtime.mjs\n M tools/moving-anchor-f1-qa.mjs\n M tools/wire-campaign-e5-browser.mjs\n?? js/boss-anchor.js\n?? reports/boss-anchor-f2/\n?? tests/boss-anchor.test.mjs\n?? tools/boss-anchor-f2-qa.mjs"
+    "commit": "bff3daf22a5cfb69346c042be153032cf0c802f7",
+    "worktree": "M index.html\n M js/boss-anchor.js\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M reports/boss-anchor-f2/long-duration-air-results.json\n M reports/boss-anchor-f2/long-duration-results.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/boss-anchor.test.mjs\n M tests/campaign-integration.test.mjs\n M tests/helpers/runtime.mjs\n M tools/boss-anchor-f2-qa.mjs\n M tools/moving-anchor-f1-qa.mjs\n M tools/wire-campaign-e5-browser.mjs\n?? js/browser-diagnostics-report.js\n?? js/browser-selftest.js\n?? js/diagnostic-storage.js\n?? js/dynamic-integration.js\n?? reports/boss-anchor-f2/README.md\n?? reports/dynamic-integration-f3a/\n?? selftest.html\n?? tests/browser-diagnostics.test.mjs\n?? tests/dynamic-integration-wire.test.mjs\n?? tools/browser-selftest-local.mjs\n?? tools/validate-browser-diagnostics.mjs"
   },
   "cases": [
     {
@@ -5886,7 +5886,7 @@
     "HUMAN: all eight normal-difficulty manual clears",
     "iPhone Safari device / tap positions / FPS / art final review (1.2.0)"
   ],
-  "finishedAt": "2026-12-06T03:56:52.917Z",
+  "finishedAt": "2026-12-06T04:41:33.736Z",
   "summary": {
     "total": 156,
     "pass": 140,

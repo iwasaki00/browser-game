@@ -4,6 +4,9 @@ internal sealed partial class EditorForm
 {
     private static readonly string[] TutorialNames = ["音楽ゲームの仕組みを体験", "はじめての譜面作成", "自分の曲をゲームにする"];
     private readonly Button learn = ButtonFor("使い方を学ぶ");
+    private readonly Button tutorialTake = ButtonFor("演奏ログを確認");
+    private bool tutorialWebOpened;
+    private bool originalSavedForPractice = true;
     private string lessonFeedback = "";
     private readonly System.Windows.Forms.Timer lessonClock = new() { Interval = 400 };
     private TutorialProgress? tutorial;
@@ -18,13 +21,27 @@ internal sealed partial class EditorForm
         header.Dock = DockStyle.Fill;
         AddRow(header, Buttons(heading, editMode, learn, configureKeys));
         AddRow(header, stepSummary);
-        learn.Click += (_, _) => ShowTutorialMenu();
+        learn.Click += async (_, _) => await ShowTutorialMenuAsync();
+        stemPicker.SelectionChangeCommitted += (_, _) =>
+        {
+            if (CurrentLesson?.Id == "drums" && FocusedStem?.Spec.Id == "drums") RecordTutorial("drums");
+        };
+        tutorialTake.Click += async (_, _) =>
+        {
+            try { await VerifyTutorialTakeAsync(); }
+            catch (Exception error) { TutorialError(error.Message); }
+        };
         lessonClock.Tick += (_, _) => UpdateTutorial();
         FormClosing += (_, args) =>
         {
             if (tutorial is null || args.Cancel) return;
-            if (settingsDirty && MessageBox.Show(this, "処理設定に未反映の変更があります。反映済みの状態から次回再開します。閉じますか？", "練習を終了",
-                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.Yes) { args.Cancel = true; return; }
+            if (busy) { args.Cancel = true; return; }
+            if (restoreWorkspace is not null && !originalSavedForPractice && args.CloseReason == CloseReason.UserClosing)
+            {
+                args.Cancel = true;
+                BeginInvoke(() => LeaveTutorial());
+                return;
+            }
             try { SaveTutorialDraft(); } catch (Exception error) { MessageBox.Show(this, error.Message, "練習を保存できません"); args.Cancel = true; }
         };
         FormClosed += (_, _) => lessonClock.Dispose();
@@ -35,33 +52,52 @@ internal sealed partial class EditorForm
     private string TutorialFolder => Tutorial.SessionFolder(tutorialRoot!, tutorial!);
     private string TutorialDraft => Path.Combine(TutorialFolder, "draft.json");
 
-    private void ShowTutorialMenu()
+    private async Task ShowTutorialMenuAsync(string? testFolder = null, Action<Form>? observeMenu = null, Func<DialogResult>? confirm = null)
     {
-        var folder = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RhythmAudioLab", "Tutorial");
+        if (busy || tutorial is not null) return;
+        var folder = testFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RhythmAudioLab", "Tutorial");
         (int Course, bool Reset)? choice = null;
         using var menu = CreateTutorialMenu(folder, (course, reset) => choice = (course, reset));
-        if (menu.ShowDialog(this) == DialogResult.OK && choice is { } selected)
-            OpenTutorialWindow(folder, selected.Course, selected.Reset);
+        if (observeMenu is not null) menu.Shown += (_, _) => observeMenu(menu);
+        if (menu.ShowDialog(this) != DialogResult.OK || choice is not { } selected) return;
+        originalSavedForPractice = original is null;
+        if (original is not null)
+        {
+            var decision = confirm?.Invoke() ?? MessageBox.Show(this,
+                "現在の編集内容をファイルに保存しますか？「いいえ」でも編集中の内容は保持され、練習を終了すると戻れます。",
+                "練習を始める", MessageBoxButtons.YesNoCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button1);
+            if (decision == DialogResult.Cancel || decision == DialogResult.Yes && !await ChooseSaveProjectAsync(includePending: true)) return;
+            originalSavedForPractice = decision == DialogResult.Yes;
+        }
+        await StartTutorialInEditorAsync(folder, selected.Course, selected.Reset);
     }
 
-    private void OpenTutorialWindow(string folder, int course, bool reset)
+    private async Task StartTutorialInEditorAsync(string folder, int course, bool reset)
     {
-        using var window = new EditorForm();
-        window.Shown += async (_, _) =>
+        restoreWorkspace ??= SuspendWorkspace();
+        try
         {
-            try { await window.AttachTutorialAsync(folder, course, reset); }
-            catch (Exception error) { window.SetStatus(error.Message, true); }
-        };
-        window.ShowDialog(this);
+            if (tutorial is not null) SaveTutorialDraft();
+            StopPlayback();
+            busy = true;
+            try { ResetPracticeWorkspace(); }
+            finally { busy = false; }
+            await AttachTutorialAsync(folder, course, reset);
+        }
+        catch (Exception error)
+        {
+            LeaveTutorial();
+            if (restoreWorkspace is { } restore) { restoreWorkspace = null; restore(); }
+            SetStatus($"練習を開始できません。{error.Message}", true);
+        }
     }
 
     private static Form CreateTutorialMenu(string folder, Action<int, bool> selected)
     {
-        var menu = new Form { Text = "使い方を学ぶ | INTERACTIVE TUTORIAL", ClientSize = new(705, 385), StartPosition = FormStartPosition.CenterParent,
+        var menu = new Form { Text = "使い方を学ぶ", ClientSize = new(525, 490), StartPosition = FormStartPosition.CenterParent,
             AutoScaleMode = AutoScaleMode.Dpi };
         var rows = Stack(); rows.Padding = new(14);
         AddRow(rows, Heading("使い方を学ぶ"));
-        AddRow(rows, Info("説明を見ながら、実際の編集画面で操作します。練習は別ウィンドウで開きます。", 635));
         string[] descriptions = ["原曲・背景・オート・手動を聴き比べます。音源の準備は不要です。",
             "24秒の教材で、候補の試聴から自分の譜面のWeb演奏まで進みます。", "手元の原曲と分離WAVから作成します。外部分離ツールの案内があります。"];
         for (var i = 0; i < TutorialNames.Length; i++)
@@ -69,11 +105,15 @@ internal sealed partial class EditorForm
             var course = i;
             TutorialProgress? progress = null;
             try { progress = Tutorial.Read(folder, course); } catch (System.Text.Json.JsonException) { /* Show a fresh course when its progress JSON is damaged. */ }
-            var actions = ButtonFor(progress is null ? "始める" : "続きから");
+            var actions = ButtonFor(progress is null ? "はじめる" : "続きから");
             actions.Name = $"tutorial-course-{course}";
-            var reset = ButtonFor("最初から"); reset.Visible = progress is not null;
+            var reset = new LinkLabel { Text = "その他 ▾", AutoSize = true, Visible = progress is not null };
             actions.Click += (_, _) => { selected(course, false); menu.DialogResult = DialogResult.OK; };
-            reset.Click += (_, _) =>
+            var options = new ContextMenuStrip();
+            var restart = options.Items.Add("最初からやり直す");
+            reset.LinkClicked += (_, _) => options.Show(reset, new Point(0, reset.Height));
+            menu.Disposed += (_, _) => options.Dispose();
+            restart.Click += (_, _) =>
             {
                 if (MessageBox.Show(menu, "新しい練習コピーでやり直します。以前の練習ファイルは保持されます。", "練習を初期化",
                     MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
@@ -82,8 +122,14 @@ internal sealed partial class EditorForm
                     menu.DialogResult = DialogResult.OK;
                 }
             };
-            AddRow(rows, Buttons(Heading($"{i + 1}  {TutorialNames[i]}"), actions, reset));
-            AddRow(rows, Info(descriptions[i] + (progress is null ? "" : $"　進行 {progress.Step}/{Tutorial.Courses[i].Length}"), 635));
+            var card = Stack();
+            card.Padding = new(8, 0, 8, 6);
+            card.Margin = new(0, 4, 0, 4);
+            card.BackColor = Color.FromArgb(233, 243, 249);
+            AddRow(card, Heading(TutorialNames[i] + (i == 0 && progress is null ? "（初めての方におすすめ）" : "")));
+            AddRow(card, Info(descriptions[i], 465));
+            AddRow(card, Buttons(Info($"進捗 {progress?.Step ?? 0} / {Tutorial.Courses[i].Length}"), actions, reset));
+            AddRow(rows, card);
         }
         menu.Controls.Add(ScrollPane(rows));
         return menu;
@@ -98,6 +144,9 @@ internal sealed partial class EditorForm
         learn.Visible = false;
         lessonFeedback = "";
         retryResult = null;
+        tutorialWebOpened = false;
+        editMode.SelectedIndex = 0;
+        SetStatus("ガイドの説明に沿って、編集画面を操作してください。");
         ShowTutorialGuide();
         lessonClock.Start();
         UpdateTutorial();
@@ -107,13 +156,10 @@ internal sealed partial class EditorForm
     private bool LessonReady(string id) => (!busy && (retryResult?.Invoke() ?? true)) && (tutorial!.Has(id) || id switch
     {
         "demo" or "own" => original is not null,
-        "drums" => FocusedStem?.Spec.Id == "drums",
         "stems" => stems.Length > 0,
         "detect" => assist.Candidates.Length > 0,
         "exclude" => assist.Candidates.Any(candidate => candidate.Status == CandidateStatus.Excluded),
         "adopt" => notes.Length > 0 && assist.Candidates.Any(candidate => candidate.Status == CandidateStatus.Adopted),
-        "lanes" => notes.Select(note => note.Lane).Distinct().Count() == 6,
-        "sections" => sectionProject is not null,
         "export" => tutorial.Package is { } package && File.Exists(Path.Combine(package, "song.json")),
         _ => false,
     });
@@ -124,35 +170,39 @@ internal sealed partial class EditorForm
         UpdateSimpleMode();
         var step = CurrentLesson;
         var total = Tutorial.Courses[state.Course].Length;
-        var instruction = step?.Instruction ?? $"練習を終了すると、そのまま通常編集を続けられます。スキップ {state.Skipped.Distinct().Count()}件。";
+        var instruction = step?.Instruction ?? "「終了」で元の編集に戻ります。次に試す操作は「その他」から選べます。";
         if (step?.Id == "manual") instruction += $" 現在のキーは {KeyHelp} です。";
+        var ready = step is not null && LessonReady(step.Id);
+        tutorialStemField.BackColor = step?.Id == "drums" && !ready ? Color.OrangeRed : SystemColors.Control;
+        if (tutorialStemField.Controls.Count > 0) tutorialStemField.Controls[0].BackColor = SystemColors.Control;
+        tutorialTake.Visible = step?.Id == "web";
+        tutorialTake.Enabled = !busy && tutorial?.Package is { } package && File.Exists(Path.Combine(package, "song.json"));
         var button = step?.Id switch
         {
             "demo" => loadDemo, "own" => loadOriginal, "stems" => loadStem,
             "original" => previewOriginal, "background" => previewBed, "auto" => previewAuto, "manual" or "miss" => previewManual,
             "detect" or "grid" or "audition" or "exclude" or "adopt" => openAssist, "lanes" => update,
-            "compare" or "manual-review" => openCompare, "sections" => sectionManager, "export" => exportPlayer, "web" => openPlayerLink, _ => null,
+            "compare" or "manual-review" => openCompare, "sections" => sectionManager, "export" => exportPlayer,
+            "web" => tutorialWebOpened && tutorialTake.Enabled ? tutorialTake : openPlayerLink, _ => null,
         };
+        if (ready) button = null;
         if (highlight != button)
         {
             ClearTutorialHighlight();
             highlight = button;
         }
         if (button is not null) StyleTutorialButton(button, Color.OrangeRed, Color.FromArgb(255, 239, 224));
-        if (step?.Id == "manual") StyleTutorialButton(configureKeys, Color.DodgerBlue, Color.AliceBlue);
-        else if (configureKeys.FlatStyle == FlatStyle.Flat) ResetTutorialButton(configureKeys);
-        var ready = step is not null && LessonReady(step.Id);
-        if (Simple && ready && stepNext.Visible)
-            StyleTutorialButton(stepNext, Color.DodgerBlue, Color.AliceBlue);
-        else if (stepNext.FlatStyle == FlatStyle.Flat) ResetTutorialButton(stepNext);
-        wave.TutorialConfirmation = step?.Id is "demo" or "own" or "stems" or "detect" or "adopt";
+        wave.TutorialConfirmation = ready && step?.Id is ("demo" or "own" or "drums" or "stems" or "detect" or "adopt" or "lanes");
         if (ready && !lessonFeedback.StartsWith("確認済み")) lessonFeedback = TutorialResult(step!.Id);
         else if (!ready && lessonFeedback.StartsWith("確認済み")) lessonFeedback = "";
-        if (step is not null && lessonFeedback.Length == 0) lessonFeedback = "操作の結果を確認してから「次へ」を押します。";
-        tutorialGuide?.Present(TutorialNames[state.Course], step is null ? $"修了　{total}/{total}" : $"ステップ {state.Step + 1}/{total}　{step.Title}",
-            instruction, step?.Detail ?? "学んだ操作を使って、次の行動を選べます。", step?.Hint ?? "コースを修了しました。", lessonFeedback,
+        tutorialGuide?.Present(TutorialNames[state.Course], $"{Math.Min(state.Step + 1, total)} / {total}",
+            step is null ? "修了" : $"ステップ{state.Step + 1}：{step.Title}", instruction,
+            step is null ? "" : step.Hint + "\n" + step.Detail,
+            step is null ? "おつかれさまでした。" : busy ? "処理中…" : lessonFeedback.Length == 0 ? "操作待ち" : lessonFeedback,
             step is null, state.Step > 0 && !busy, step is not null && !busy, ready,
-            !busy && step?.Id is ("demo" or "drums" or "original" or "background" or "auto" or "miss"));
+            !busy && step?.Id is ("demo" or "drums" or "original" or "background" or "auto" or "miss"),
+            state.Course != 2 && File.Exists(Path.Combine(TutorialFolder, "lesson-reference.json")));
+        tutorialGuide?.RevealTarget(step?.Id == "drums" && !ready ? tutorialStemField : button);
     }
 
     private void MoveTutorial(int direction, bool skip = false)
@@ -178,7 +228,8 @@ internal sealed partial class EditorForm
 
     private static string TutorialResult(string id) => id switch
     {
-        "demo" or "own" => "確認済み。波形が表示されました。「次へ」で続けます。",
+        "demo" => "確認済み。デモ曲を読み込みました。次へ進めます。",
+        "own" => "確認済み。原曲を読み込みました。次へ進めます。",
         "stems" or "drums" => "確認済み。分離音源が選択されました。",
         "detect" => "確認済み。ノート候補一覧が更新されました。",
         "adopt" or "lanes" => "確認済み。ノート一覧に編集結果が反映されました。",
@@ -196,8 +247,13 @@ internal sealed partial class EditorForm
 
     private void SaveTutorialDraft()
     {
-        if (tutorial is null || original is null || settingsDirty) return;
+        if (tutorial is null || original is null) return;
         var snapshot = CaptureProject();
+        if (settingsDirty)
+        {
+            var pending = ReadSettings();
+            snapshot = snapshot with { UseFullMix = pending.UseFullMix, Levels = pending.Levels };
+        }
         if (sectionProject is { } project) project.Capture(snapshot).Save(TutorialDraft);
         else StudyJson.Save(TutorialDraft, StudyJson.RelativePaths(TutorialDraft, snapshot));
         UpdateTutorial();
@@ -214,7 +270,11 @@ internal sealed partial class EditorForm
     {
         var folder = TutorialFolder;
         var reference = tutorial!.Course == 0;
-        await RestoreProjectAsync(await Task.Run(() => Tutorial.PrepareDemo(folder, reference)));
+        try { await RestoreProjectAsync(await Task.Run(() => Tutorial.PrepareDemo(folder, reference))); }
+        catch (Exception error)
+        {
+            throw new InvalidOperationException($"デモ曲を読み込めませんでした。「デモを読み込む」で再試行してください。\n{error.Message}", error);
+        }
     });
 
     private async Task TutorialActionAsync()
@@ -230,7 +290,11 @@ internal sealed partial class EditorForm
                 case "own": await ChooseWavAsync(false); break;
                 case "stems": await ChooseWavAsync(true); break;
                 case "drums":
-                    if (stems.FirstOrDefault(stem => stem.Spec.Id == "drums") is { } drum) stemPicker.SelectedItem = drum;
+                    if (stems.FirstOrDefault(stem => stem.Spec.Id == "drums") is { } drum)
+                    {
+                        stemPicker.SelectedItem = drum;
+                        RecordTutorial("drums");
+                    }
                     else TutorialError("先に教材を開いてください。");
                     break;
                 case "original": await PlayAsync(PreviewMode.Original); break;
@@ -297,22 +361,34 @@ internal sealed partial class EditorForm
         if (tutorial is null || tutorial.Course == 2) return;
         var example = Path.Combine(TutorialFolder, "lesson-reference.json");
         if (!File.Exists(example)) { TutorialError("先にデモを開いてください。"); return; }
-        using var window = new EditorForm();
-        window.Shown += async (_, _) => await window.WorkAsync("完成見本を読み込みます。", () => window.RestoreProjectAsync(example));
-        window.ShowDialog(this);
+        try
+        {
+            var material = await Task.Run(() =>
+            {
+                var settings = StudyJson.Migrate(StudyJson.ReadProject(example));
+                var track = WaveFiles.Read(StudyJson.ResolvePath(example, settings.OriginalPath)!);
+                var sources = settings.Stems!.Select(item => new LoadedStem(item, WaveFiles.Read(StudyJson.ResolvePath(example, item.Path)!))).ToArray();
+                var aligned = StemLibrary.Prepare(track, sources);
+                return (track, bands: WaveTimeline.BuildBands(track, aligned), settings.Notes);
+            });
+            using var window = new Form { Text = "完成見本の波形と譜面", ClientSize = new(850, 500), StartPosition = FormStartPosition.CenterParent };
+            var preview = new WaveTimeline { Dock = DockStyle.Fill };
+            preview.SetAudio(material.track, material.bands, material.Notes, true);
+            window.Controls.Add(preview);
+            window.ShowDialog(this);
+        }
+        catch (Exception error) { TutorialError($"完成見本を開けません。{error.Message}"); }
     }
 
     private void ShowTutorialGuide()
     {
         tutorialGuide?.Dispose();
         tutorialGuide = new TutorialGuideForm();
-        tutorialGuide.Action.Click += async (_, _) => await TutorialActionAsync();
         tutorialGuide.Auto.Click += async (_, _) => await TutorialActionAsync();
         tutorialGuide.Reference.Click += async (_, _) => await ShowTutorialReferenceAsync();
         tutorialGuide.Next.Click += (_, _) => MoveTutorial(1);
         tutorialGuide.Back.Click += (_, _) => MoveTutorial(-1);
         tutorialGuide.Skip.Click += (_, _) => MoveTutorial(1, true);
-        tutorialGuide.Hint.Click += (_, _) => { if (CurrentLesson is { } step) MessageBox.Show(tutorialGuide, step.Hint + "\n\n" + step.Detail, step.Title); };
         tutorialGuide.Retry.Click += async (_, _) =>
         {
             if (busy || tutorial is not { } state || CurrentLesson is not { } step) return;
@@ -347,28 +423,27 @@ internal sealed partial class EditorForm
             catch (Exception error) { TutorialError(error.Message); }
         };
         tutorialGuide.Exit.Click += (_, _) => LeaveTutorial();
-        tutorialGuide.ContinueEditing.Click += (_, _) => LeaveTutorial();
-        tutorialGuide.PlayWeb.Click += (_, _) => OpenLocalPlayer();
-        tutorialGuide.OwnSong.Click += (_, _) =>
+        tutorialGuide.ContinueEditing.Click += (_, _) =>
         {
-            if (tutorial is null) return;
-            var root = tutorialRoot!;
-            LeaveTutorial();
-            if (tutorial is null) BeginInvoke(() => OpenTutorialWindow(root, 2, true));
+            if (originalSavedForPractice) LeaveTutorial(keepPractice: true);
+            else MessageBox.Show(this, "「終了」で元の編集に戻り、保存してから練習を再開してください。", "練習データで編集を続ける");
         };
-        tutorialGuide.Restart.Click += (_, _) =>
+        tutorialGuide.PlayWeb.Click += (_, _) => OpenLocalPlayer();
+        tutorialGuide.OwnSong.Click += async (_, _) =>
         {
-            if (tutorial is not { } state) return;
-            var root = tutorialRoot!;
-            var course = state.Course;
-            LeaveTutorial();
-            if (tutorial is null) BeginInvoke(() => OpenTutorialWindow(root, course, true));
+            if (tutorial is not null && !busy) await StartTutorialInEditorAsync(tutorialRoot!, 2, false);
+        };
+        tutorialGuide.Restart.Click += async (_, _) =>
+        {
+            if (tutorial is { } state && !busy && MessageBox.Show(this, "新しい練習用コピーを開きますか？", "最初から学び直す",
+                MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)
+                await StartTutorialInEditorAsync(tutorialRoot!, state.Course, true);
         };
         tutorialGuide.FormClosing += (_, args) =>
         {
             if (tutorial is null || args.CloseReason == CloseReason.FormOwnerClosing) return;
             args.Cancel = true;
-            BeginInvoke((Action)LeaveTutorial);
+            BeginInvoke(() => LeaveTutorial());
         };
         tutorialGuide.Show(this);
         tutorialGuide.PlaceBeside(this);
@@ -402,6 +477,7 @@ internal sealed partial class EditorForm
     {
         try
         {
+            if (CurrentLesson?.Id == "web") { tutorialWebOpened = true; UpdateTutorial(); }
             for (var directory = new DirectoryInfo(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
             {
                 var launcher = Path.Combine(directory.FullName, "ゲームを起動.cmd");
@@ -418,16 +494,18 @@ internal sealed partial class EditorForm
         catch (Exception error) { SetStatus($"Webプレイヤーを開けません。{error.Message}", true); }
     }
 
-    private void LeaveTutorial()
+    private void LeaveTutorial(bool keepPractice = false)
     {
         if (tutorial is null || busy) return;
         try { SaveTutorialDraft(); } catch (Exception error) { TutorialError(error.Message); return; }
         lessonClock.Stop();
         ClearTutorialHighlight();
+        tutorialStemField.BackColor = SystemColors.Control;
         ResetTutorialButton(configureKeys);
         ResetTutorialButton(stepNext);
         retryResult = null;
         tutorial = null;
+        tutorialTake.Visible = false;
         if (tutorialGuide is not null)
         {
             var guide = tutorialGuide;
@@ -435,146 +513,180 @@ internal sealed partial class EditorForm
             guide.Close();
             guide.Dispose();
         }
+        var restore = restoreWorkspace;
+        restoreWorkspace = null;
+        if (!keepPractice && restore is not null)
+        {
+            StopPlayback();
+            busy = true;
+            try { restore(); }
+            finally { busy = false; }
+        }
         learn.Visible = true;
-        UpdateSimpleMode();
-        SetStatus("通常編集に戻りました。詳細編集の「設定を保存」で練習の成果を別ファイルに保存できます。");
+        SynchronizeButtons();
+        SetStatus(keepPractice ? "練習の内容で編集を続けます。" : "元の編集画面に戻りました。");
     }
 
     internal async Task RunTutorialSmokeAsync(string directory)
     {
         var root = Path.Combine(directory, "tutorial-state");
-        int? selectedCourse = null;
-        using (var menu = CreateTutorialMenu(root, (course, _) => selectedCourse = course))
-        {
-            menu.Shown += (_, _) =>
-            {
-                CaptureControl(menu, Path.Combine(directory, "tutorial-menu.png"));
-                ((Button)menu.Controls.Find("tutorial-course-1", true).Single()).PerformClick();
-            };
-            if (menu.ShowDialog(this) != DialogResult.OK || selectedCourse != 1)
-                throw new InvalidOperationException("コースを選択できません。");
-        }
         await UseDemoAsync();
         await ExerciseSimpleModeAsync(directory);
         var normal = original;
         var normalNotes = notes;
+        var normalTitle = song.Text = "通常編集中の曲";
+        editMode.SelectedIndex = 1;
+        originalGain.Value = 83;
+        var normalView = wave.View;
+        await ExerciseTutorialListeningAsync(root, directory);
+        LeaveTutorial();
+        VerifyNormal();
+
+        var confirms = 0;
+        await ShowTutorialMenuAsync(root, menu => ChooseMenu(menu, 1), () => { confirms++; return DialogResult.Cancel; });
+        if (confirms != 1 || tutorial is not null) throw new InvalidOperationException("編集切り替えをキャンセルできません。");
+        VerifyNormal();
+        await ShowTutorialMenuAsync(root, menu =>
+        {
+            ChooseMenu(menu, 1);
+        }, () => { confirms++; return DialogResult.No; });
+        if (confirms != 2 || !Simple || original is not null || notes.Length != 0)
+            throw new InvalidOperationException("元の編集を退避して練習を開始できません。");
+        var forms = Application.OpenForms.Cast<Form>().Where(form => form.Visible).ToArray();
+        if (forms.Length != 2 || forms.Count(form => form is EditorForm) != 1 || !forms.Contains(this)
+            || tutorialGuide is null || !forms.Contains(tutorialGuide) || tutorialGuide.Modal)
+            throw new InvalidOperationException("編集画面と小型ガイドのウィンドウ数が不正です。");
+        if (highlight != loadDemo || wave.TutorialConfirmation || tutorialGuide.Next.Enabled)
+            throw new InvalidOperationException("開始ステップのガイド・強調・進行状態が不正です。");
+        Control[] Descendants(Control parent) => parent.Controls.Cast<Control>()
+            .SelectMany(control => new[] { control }.Concat(Descendants(control))).ToArray();
+        if (!Descendants(tutorialGuide).OfType<Button>().Where(button => button.Visible).Select(button => button.Text)
+            .SequenceEqual(new[] { "戻る", "次へ", "終了" }))
+            throw new InvalidOperationException("ガイドの主操作が3つに整理されていません。");
+        MoveTutorial(1);
+        if (tutorial?.Step != 0 || lessonFeedback.Length == 0) throw new InvalidOperationException("結果がないのにステップが進みました。");
+        tutorialGuide.Skip.PerformClick();
+        tutorialGuide.Back.PerformClick();
+        CaptureControl(tutorialGuide, Path.Combine(directory, "tutorial-guide.png"));
+        loadDemo.PerformClick();
+        await WaitForWorkAsync();
+        if (original?.Frames != 48000 * 24 || notes.Length != 0 || stems.Length != 4
+            || !tutorialGuide.Next.Enabled || !wave.TutorialConfirmation || highlight is not null)
+            throw new InvalidOperationException("編集画面で教材を読み込んだ後に青枠と「次へ」が表示されません。");
+        var firstDemo = original;
+        tutorialGuide.Retry.PerformClick();
+        await WaitForWorkAsync();
+        if (original == firstDemo || !LessonReady("demo")) throw new InvalidOperationException("教材を再読込できません。");
+        tutorialGuide.Next.PerformClick();
+        if (tutorialGuide.Next.Enabled) throw new InvalidOperationException("ドラム未選択のまま先へ進めます。");
+        tutorialGuide.Auto.PerformClick();
+        tutorialGuide.Next.PerformClick();
+        var priorSize = Size;
+        Size = MinimumSize;
+        PerformLayout();
+        var target = openAssist.RectangleToScreen(openAssist.ClientRectangle);
+        tutorialGuide.Location = target.Location;
+        UpdateTutorial();
+        if (highlight != openAssist || tutorialGuide.Bounds.IntersectsWith(target) || !Screen.FromControl(this).WorkingArea.Contains(tutorialGuide.Bounds))
+            throw new InvalidOperationException("画面を縮小するとガイドが対象を隠すか画面外に出ます。");
+        Size = priorSize;
+        CaptureControl(this, Path.Combine(directory, "tutorial-highlighted-editor.png"));
+
         Exception? failure = null;
-        string? package = null;
-        using (var listening = new EditorForm())
+        using (var assistDialog = new ChartAssistDialog(this, sourceId: "drums"))
         {
-            listening.Shown += async (_, _) =>
+            assistDialog.Shown += async (_, _) =>
             {
-                try { await listening.ExerciseTutorialListeningAsync(root); }
+                try { await assistDialog.ExerciseAsync(directory); }
                 catch (Exception error) { failure = error; }
-                finally { listening.Close(); }
+                finally { assistDialog.Close(); }
             };
-            listening.ShowDialog(this);
-        }
-        if (failure is not null) throw new InvalidOperationException("再構成の体験コースが失敗しました。", failure);
-        using (var child = new EditorForm())
-        {
-            child.Shown += async (_, _) =>
-            {
-                try
-                {
-                    await child.AttachTutorialAsync(root, 1, false);
-                    if (child.tutorialGuide?.Visible != true || child.highlight != child.loadDemo ||
-                        !child.wave.TutorialConfirmation || child.tutorialGuide.Next.Enabled)
-                        throw new InvalidOperationException("開始ステップのガイド・強調・進行状態が不正です。");
-                    child.MoveTutorial(1);
-                    if (child.tutorial?.Step != 0 || child.lessonFeedback.Length == 0) throw new InvalidOperationException("失敗時のガイドが表示されません。");
-                    child.MoveTutorial(1, true);
-                    child.MoveTutorial(-1);
-                    child.loadDemo.PerformClick();
-                    for (var attempt = 0; child.busy && attempt < 300; attempt++) await Task.Delay(20);
-                    if (child.original?.Frames != 48000 * 24 || child.notes.Length != 0 || child.stems.Length != 4)
-                        throw new InvalidOperationException("練習素材が読み込まれていません。");
-                    var firstDemo = child.original;
-                    child.tutorialGuide!.Retry.PerformClick();
-                    for (var attempt = 0; child.busy && attempt < 300; attempt++) await Task.Delay(20);
-                    if (child.original == firstDemo || !child.LessonReady("demo"))
-                        throw new InvalidOperationException("教材をステップ内で読み直せません。");
-                    child.MoveTutorial(1);
-                    await child.TutorialActionAsync();
-                    child.MoveTutorial(1);
-                    child.UpdateTutorial();
-                    if (child.tutorialGuide is null) throw new InvalidOperationException("ガイドウィンドウが表示されません。");
-                    var previousSize = child.Size;
-                    child.Size = child.MinimumSize;
-                    child.PerformLayout();
-                    if (child.highlight != child.openAssist || !child.wave.TutorialConfirmation)
-                        throw new InvalidOperationException("ウィンドウ縮小後に対象が失われました。");
-                    child.Size = previousSize;
-                    CaptureControl(child.tutorialGuide, Path.Combine(directory, "tutorial-guide.png"));
-                    CaptureControl(child, Path.Combine(directory, "tutorial-highlighted-editor.png"));
-                    using (var assist = new ChartAssistDialog(child, sourceId: "drums"))
-                    {
-                        assist.Shown += async (_, _) =>
-                        {
-                            try { await assist.ExerciseAsync(directory); }
-                            catch (Exception error) { failure = error; }
-                            finally { assist.Close(); }
-                        };
-                        assist.ShowDialog(child);
-                    }
-                    if (failure is not null) throw failure;
-                    foreach (var id in new[] { "detect", "audition", "exclude", "adopt", "lanes" })
-                    {
-                        if (child.CurrentLesson?.Id != id || !child.LessonReady(id)) throw new InvalidOperationException($"{id} の判定が失敗しました。");
-                        child.MoveTutorial(1);
-                    }
-                    child.wave.Fit();
-                    child.SelectList(child.notes[0].Id);
-                    CaptureControl(child, Path.Combine(directory, "tutorial-notes.png"));
-                    child.wave.Select(new(0, child.original!.Rate * 6));
-                    var state = child.CaptureProject(false);
-                    using (var compare = new CompareDialog(BuildChoices(child.mix!, null, state, [], default), state,
-                        child.mix!.Compare(state.Range), null, null, [], default, "ドラム", child.original!.Name))
-                    {
-                        await compare.ExerciseTransportAsync(alsoAuto: true);
-                        if (!compare.TutorialCompared) throw new InvalidOperationException("背景とオートの実試聴を確認できません。");
-                        child.RecordTutorial("compare");
-                    }
-                    child.MoveTutorial(1);
-                    var export = await child.ExportAsync(directory, true);
-                    package = export.Path;
-                    child.MarkTutorialExport(package);
-                    child.MoveTutorial(1);
-                }
-                catch (Exception error) { failure = error; }
-                finally { child.Close(); }
-            };
-            child.ShowDialog(this);
-        }
-        if (failure is not null) throw new InvalidOperationException("WinFormsチュートリアル試験が失敗しました。", failure);
-        if (original != normal || !ReferenceEquals(notes, normalNotes)) throw new InvalidOperationException("通常編集のデモが変化しました。");
-        using (var reopened = new EditorForm())
-        {
-            reopened.Shown += async (_, _) =>
-            {
-                try
-                {
-                    await reopened.AttachTutorialAsync(root, 1, false);
-                    if (reopened.CurrentLesson?.Id != "web" || reopened.notes.Length < 10 || !reopened.LessonReady("export"))
-                        throw new InvalidOperationException("続きからの復元が失敗しました。");
-                    reopened.LeaveTutorial();
-                    if (reopened.tutorial is not null || reopened.notes.Length < 10) throw new InvalidOperationException("通常編集への移行が失敗しました。");
-                }
-                catch (Exception error) { failure = error; }
-                finally { reopened.Close(); }
-            };
-            reopened.ShowDialog(this);
+            assistDialog.ShowDialog(this);
         }
         if (failure is not null) throw failure;
-        StudyJson.Save(Path.Combine(directory, "tutorial-result.json"), new { Package = package, Notes = PlayerPackage.ReadAndValidate(package!).Notes.Length });
+        foreach (var id in new[] { "detect", "audition", "exclude", "adopt" })
+        {
+            if (CurrentLesson?.Id != id || !LessonReady(id)) throw new InvalidOperationException($"{id} の判定が失敗しました。");
+            MoveTutorial(1);
+        }
+        if (LessonReady("lanes")) throw new InvalidOperationException("レーン操作前に完了扱いになりました。");
+        var assigned = notes.GroupBy(note => note.Lane).First(group => group.Count() > 1).First();
+        SelectList(assigned.Id);
+        lanes.SelectedIndex = assigned.Lane % 6;
+        await StoreNoteAsync(true);
+        if (!LessonReady("lanes")) throw new InvalidOperationException("実際のレーン更新を確認できません。");
+        MoveTutorial(1);
+        wave.Select(new(0, original!.Rate * 6));
+        var state = CaptureProject(false);
+        using (var compare = new CompareDialog(BuildChoices(mix!, null, state, [], default), state,
+            mix!.Compare(state.Range), null, null, [], default, "ドラム", original.Name))
+        {
+            await compare.ExerciseTransportAsync(alsoAuto: true);
+            if (!compare.TutorialCompared) throw new InvalidOperationException("背景とオートの実試聴を確認できません。");
+            RecordTutorial("compare");
+        }
+        MoveTutorial(1);
+        var export = await ExportAsync(directory, true);
+        MarkTutorialExport(export.Path);
+        MoveTutorial(1);
+        tutorialGuide.Exit.PerformClick();
+        VerifyNormal();
+
+        await ShowTutorialMenuAsync(root, menu => ChooseMenu(menu, 1), () => DialogResult.No);
+        if (CurrentLesson?.Id != "web" || notes.Length < 10 || !LessonReady("export"))
+            throw new InvalidOperationException("続きからの復元が失敗しました。");
+        LeaveTutorial();
+        VerifyNormal();
+        StudyJson.Save(Path.Combine(directory, "tutorial-result.json"),
+            new { Package = export.Path, Notes = PlayerPackage.ReadAndValidate(export.Path).Notes.Length, EditorWindows = 1, GuideWindows = 1 });
+
+        void VerifyNormal()
+        {
+            if (original != normal || !ReferenceEquals(notes, normalNotes) || song.Text != normalTitle || originalGain.Value != 83
+                || !settingsDirty || Simple || wave.View != normalView || tutorial is not null || tutorialGuide is not null)
+                throw new InvalidOperationException("練習から戻ると元の編集状態が変化しました。");
+        }
+
+        static void ChooseMenu(Form menu, int course) =>
+            ((Button)menu.Controls.Find($"tutorial-course-{course}", true).Single()).PerformClick();
     }
 
-    private async Task ExerciseTutorialListeningAsync(string folder)
+    private async Task WaitForWorkAsync()
+    {
+        for (var attempt = 0; busy && attempt < 300; attempt++) await Task.Delay(20);
+        if (busy) throw new TimeoutException("教材の読み込みが終了しません。");
+    }
+
+    private void CaptureEditorAndGuide(string path)
+    {
+        var guide = tutorialGuide!;
+        var area = Rectangle.Union(Bounds, guide.Bounds);
+        using var image = new Bitmap(area.Width, area.Height);
+        using var graphics = Graphics.FromImage(image);
+        graphics.Clear(SystemColors.Control);
+        foreach (var window in new Form[] { this, guide })
+        {
+            using var rendered = new Bitmap(window.Width, window.Height);
+            window.DrawToBitmap(rendered, new Rectangle(Point.Empty, rendered.Size));
+            graphics.DrawImageUnscaled(rendered, window.Left - area.Left, window.Top - area.Top);
+        }
+        image.Save(path, System.Drawing.Imaging.ImageFormat.Png);
+    }
+
+    private async Task ExerciseTutorialListeningAsync(string folder, string directory)
     {
         laneKeys = [.. DefaultLaneKeys];
         RefreshKeyLabels();
-        await AttachTutorialAsync(folder, 0, false);
-        await TutorialActionAsync();
+        await ShowTutorialMenuAsync(folder, menu =>
+        {
+            CaptureControl(menu, Path.Combine(directory, "tutorial-menu.png"));
+            ((Button)menu.Controls.Find("tutorial-course-0", true).Single()).PerformClick();
+        }, () => DialogResult.No);
+        if (Application.OpenForms.OfType<EditorForm>().Count() != 1 || tutorialGuide?.Visible != true)
+            throw new InvalidOperationException("体験コースで編集画面が二重に開きました。");
+        CaptureEditorAndGuide(Path.Combine(directory, "editor-and-guide.png"));
+        loadDemo.PerformClick();
+        await WaitForWorkAsync();
         MoveTutorial(1);
         wave.Select(new(0, original!.Rate * 3));
         foreach (var id in new[] { "original", "background", "auto" })

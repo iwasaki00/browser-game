@@ -59,27 +59,35 @@ internal sealed partial class EditorForm
 
     private StudyProject CaptureProject(bool includeResults = true) => new(2, song.Text, bpm.Value, originalPath, null,
         originalDemo, false, original!.Rate, original.Channels, original.Frames,
-        applied.UseFullMix, 0, applied.Levels, wave.Selection, notes, (double)manualOffset.Value,
+        applied.UseFullMix, 0, applied.Levels, AuditionRange, notes, (double)manualOffset.Value,
         Gain(previewGain), "", originalMute.Checked, originalSolo.Checked, sourceMute.Checked, sourceSolo.Checked,
         stems.Select(stem => stem.Spec).ToArray(), FocusedStem?.Spec.Id, includeResults ? evaluations.ToArray() : null,
         includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null, assist, workflow);
 
-    private async Task ChooseSaveProjectAsync()
+    private async Task<bool> ChooseSaveProjectAsync(bool includePending = false)
     {
-        if (original is null) return;
+        if (original is null) return false;
         using var picker = new SaveFileDialog { Filter = "編集設定 JSON (*.json)|*.json", FileName = sectionProject is null ? "rhythm-project.json" : "section-project.json" };
+        var succeeded = false;
         if (picker.ShowDialog(this) == DialogResult.OK) await WorkAsync("設定を保存しています。", async () =>
         {
             var state = CaptureProject();
+            if (includePending && settingsDirty)
+            {
+                var pending = ReadSettings();
+                state = state with { UseFullMix = pending.UseFullMix, Levels = pending.Levels };
+            }
             if (sectionProject is { } active)
             {
                 var saved = active.Capture(state);
                 await Task.Run(() => saved.Save(picker.FileName));
-                sectionProject = saved;
+                if (!includePending || !settingsDirty) sectionProject = saved;
             }
             else await Task.Run(() => StudyJson.Save(picker.FileName, StudyJson.RelativePaths(picker.FileName, state)));
             SetStatus($"設定を保存しました。{picker.FileName}");
+            succeeded = true;
         });
+        return succeeded;
     }
 
     private async Task ChooseOpenProjectAsync()
@@ -195,6 +203,8 @@ internal sealed partial class EditorForm
 
     private async Task OpenComparisonAsync()
     {
+        if (CurrentLesson?.Id == "manual-review" && manualReached > manualRange.Start)
+            wave.Select(new(manualRange.Start, manualReached), true);
         CompareDialog? dialog = null;
         await WorkAsync("比較する音源を準備しています。", async () =>
         {

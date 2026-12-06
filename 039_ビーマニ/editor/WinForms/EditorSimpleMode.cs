@@ -56,8 +56,7 @@ internal sealed partial class EditorForm
         foreach (var pad in pads) pad.Visible = !Simple || output.Active && output.Mode == PreviewMode.Manual;
         manualFeedback.Visible = !Simple || output.Active && output.Mode == PreviewMode.Manual;
         stepBack.Visible = Simple && tutorial is null;
-        stepNext.Visible = Simple && (tutorial is null || CurrentLesson is not null);
-        stepNext.Text = tutorial is null ? "次の工程" : "次の学習ステップ";
+        stepNext.Visible = Simple && tutorial is null;
         var maximum = original is null ? 0 : notes.Length > 0 ? 4 : stems.Any(stem => stem.Aligned is not null) ? 2 : 1;
         simpleStep = Math.Min(simpleStep, maximum);
         var stage = CurrentLesson?.Id switch
@@ -74,8 +73,8 @@ internal sealed partial class EditorForm
         previewOriginal.Visible = !Simple || original is not null;
         previewBed.Visible = previewAuto.Visible = !Simple || stage >= 3;
         previewManual.Visible = !Simple || tutorial is not null && stage == 3;
-        sectionManager.Visible = !Simple || CurrentLesson?.Id == "sections";
-        if (Simple) sectionManager.Enabled = !busy && CurrentLesson?.Id == "sections" && original is not null;
+        sectionManager.Visible = !Simple || CurrentLesson?.Id is "own" or "sections";
+        if (Simple) sectionManager.Enabled = !busy && (CurrentLesson?.Id == "own" || CurrentLesson?.Id == "sections" && original is not null);
         pause.Visible = stop.Visible = !Simple || original is not null;
         if (!Simple) return;
         stepSummary.Text = $"{(tutorial is null ? "" : "編集工程 ")}{stage + 1} / 5　{StepTitles[stage]}";

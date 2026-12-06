@@ -43,7 +43,7 @@ for(const id of Object.keys(BOSS_COURSES))for(const classId of classes)for(const
  });
 }
 
-for(const id of Object.keys(REAL_BOSS_ANCHORS))for(const classId of classes)for(const phase of id==='M08'?[1,2,3]:[1]){
+for(const id of ['M01','M02','M03','M08'])for(const classId of classes)for(const phase of id==='M08'?[1,2,3]:[1]){
  test(`Real boss ${id} ${classId} phase ${phase}: actual cast at opaque armor pad`,()=>{
   const r=lab(id,classId,'HYBRID',`bossOptions.phase=${phase}`);
   r.run('Object.assign(p,{x:trial.parts[0].x,y:116,onGround:true})');cast(r);

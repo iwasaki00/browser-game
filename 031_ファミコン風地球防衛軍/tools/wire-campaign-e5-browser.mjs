@@ -10,8 +10,8 @@ import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {VERSION} from '../js/data.js';
 
-const f2=process.argv.includes('--f2'),f1=process.argv.includes('--f1')||f2,websocket=process.argv.includes('--websocket');
-const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports',f2?'boss-anchor-f2':f1?'moving-anchor-f1':'wire-campaign-e5');
+const ios=process.argv.includes('--ios-hotfix'),f3a2=process.argv.includes('--f3a2'),f3a=ios||f3a2||process.argv.includes('--f3a'),f2=process.argv.includes('--f2'),f1=process.argv.includes('--f1')||f2||f3a,websocket=process.argv.includes('--websocket');
+const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports',ios?'ios-input-hotfix-i1':f3a2?'dynamic-integration-f3a2':f3a?'dynamic-integration-f3a':f2?'boss-anchor-f2':f1?'moving-anchor-f1':'wire-campaign-e5');
 const cache=join(process.env.LOCALAPPDATA??tmpdir(),'ms-playwright');
 const cachedShell=existsSync(cache)?readdirSync(cache).filter(name=>/^chromium_headless_shell-\d+$/.test(name)).sort().reverse()
  .map(name=>join(cache,name,'chrome-headless-shell-win64','chrome-headless-shell.exe')):[];
@@ -30,12 +30,12 @@ const server=createServer(async(req,res)=>{
  try{
   const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=resolve(root,'.'+(path==='/'?'/index.html':path));
   if(f1&&path==='/browser-minimum.html'){
-   res.writeHead(200,{'Content-Type':types['.html']}).end('<!doctype html><title>F1 renderer probe</title><canvas id="probe" width="8" height="8"></canvas><script>const c=document.querySelector("#probe").getContext("2d");c.fillRect(0,0,8,8);window.probeResult=42;</script>');
+   res.writeHead(200,{'Content-Type':types['.html']}).end('<!doctype html><title>F1 renderer probe</title><link rel="icon" href="assets/game-icon.svg"><canvas id="probe" width="8" height="8"></canvas><script>const c=document.querySelector("#probe").getContext("2d");c.fillRect(0,0,8,8);window.probeResult=42;</script>');
    return;
   }
   if(!file.startsWith(root+sep)&&!file.startsWith(root.endsWith(sep)?root:root+sep))throw Error('outside preview directory');
   let body=await readFile(file);
-  if(path==='/js/game.js')body=Buffer.concat([body,Buffer.from(`
+  if(!f3a&&path==='/js/game.js')body=Buffer.concat([body,Buffer.from(`
 window.wireQaStatus=()=>({version:VERSION,state, classId:game?.player.classId,mission:game?.missionId,time:game?.time,
  x:game?.player.x,y:game?.player.y, wire:activeWire()?.state,len:activeWire()?.length,
  stats:activeWire()?.stats, input:[input.up,input.down,input.left,input.right,input.fire],
@@ -47,7 +47,7 @@ window.wireQaStatus=()=>({version:VERSION,state, classId:game?.player.classId,mi
 });
 let child,socket,enteredPage=false;
 await mkdir(output,{recursive:true});
-const timed=AbortSignal.timeout(70_000);
+const timed=AbortSignal.timeout(ios?110_000:70_000);
 try{
  server.listen(0,'127.0.0.1');await once(server,'listening', {signal:timed});
  const url='http://127.0.0.1:'+server.address().port+'/?debug=1';
@@ -59,7 +59,7 @@ try{
   if(msg.id){const call=pending.get(msg.id);if(call){pending.delete(msg.id);msg.error?call.reject(Error(msg.error.message)):call.resolve(msg.result)}}
   if(msg.method==='Runtime.exceptionThrown'||msg.method==='Log.entryAdded'&&msg.params.entry.level==='error'||
    msg.method==='Runtime.consoleAPICalled'&&msg.params.type==='error'||msg.method==='Network.responseReceived'&&msg.params.response.status>=400){
-   if(errors.length<50)errors.push({method:msg.method,url:msg.params.response?.url,
+   if(errors.length<50)errors.push({method:msg.method,url:msg.params.response?.url??msg.params.entry?.url,
     status:msg.params.response?.status,text:msg.params.entry?.text??msg.params.exceptionDetails?.exception?.description??msg.params.args?.map(a=>a.value).join(' ')});
   }
  };
@@ -109,8 +109,8 @@ try{
   if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description??result.exceptionDetails.text);
   return result.result.value;
  };
- const wait=async(expression,label)=>{
-  for(let i=0;i<100;i++){const ok=await evaluate(expression);if(ok)return ok;await delay(90,undefined,{signal:timed});}
+ const wait=async(expression,label,attempts=100)=>{
+  for(let i=0;i<attempts;i++){const ok=await evaluate(expression);if(ok)return ok;await delay(90,undefined,{signal:timed});}
   throw Error('Timed out: '+label);
  };
  const click=action=>evaluate(`document.querySelector('[data-action="${action}"]').click()`);
@@ -127,7 +127,66 @@ try{
   await stage('Minimal Canvas',async()=>assert.equal(await evaluate('document.querySelector("#probe").getContext("2d").getImageData(0,0,1,1).data[3]'),255));
  }
  for(const domain of ['Page','Runtime','Log','Network'])await stage(domain+'.enable',()=>cmd(domain+'.enable'));
- if(f1){
+ if(f3a){
+  await stage('Real-time browser self-diagnostics',async()=>{
+   await cmd('Emulation.setDeviceMetricsOverride',{width:1100,height:800,deviceScaleFactor:1,mobile:false});
+   await cmd('Page.navigate',{url:new URL('/selftest.html',url).href});
+   await wait('document.querySelector("#progress")?.textContent.startsWith("JavaScript起動済み")','selftest boot');
+   enteredPage=true;
+   for(const mode of ios?['QUICK','FULL']:['QUICK','FULL','PERFORMANCE']){
+    await evaluate(`document.querySelector('[data-mode="${mode}"]').click()`);
+    await wait('document.querySelector("#progress")?.textContent.startsWith("診断終了")','diagnostic '+mode,470);
+    const result=await evaluate('JSON.parse(document.querySelector("#report").value)');
+    await writeFile(join(output,browser+'-selftest-'+mode.toLowerCase()+'.json'),JSON.stringify(result,null,2)+'\n');
+    if(mode==='QUICK'){
+     const image=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+     await writeFile(join(output,browser+'-diagnostics.png'),Buffer.from(image.data,'base64'));
+    }
+    checks.push({id:mode,result:result.overallStatus,rows:result.testResults.map(t=>[t.testId,t.status,t.error])});
+   }
+   if(ios){
+    const manual=async(touch,dpr,width,height)=>{
+     await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile:touch});
+     await cmd('Emulation.setTouchEmulationEnabled',{enabled:touch,...(touch?{maxTouchPoints:5}:{})});
+     await evaluate('document.querySelector(\'[data-mode="MANUAL"]\').click()');
+     await wait('document.querySelector("#progress")?.textContent.startsWith("TOUCH INPUT MONITOR")','manual monitor');
+     const read='document.querySelector("iframe").contentWindow.__PDF_SELFTEST__';
+     const point=selector=>evaluate(`(()=>{const f=document.querySelector("iframe");f.scrollIntoView({block:"center"});
+      const a=f.getBoundingClientRect(),b=f.contentDocument.querySelector(${JSON.stringify(selector)}).getBoundingClientRect();
+      return {x:a.left+f.clientLeft+b.left+b.width*.8,y:a.top+f.clientTop+b.top+b.height*.5};})()`);
+     const pad=await point('#directionPad'),fire=await point('#aimPad');
+     if(touch){
+      await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...pad,id:1}]});
+      await wait(`${read}.snapshot().direction[1]`,'trusted touch direction');
+      await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...pad,id:1},{...fire,id:2}]});
+      await wait(`${read}.snapshot().input.fire&&${read}.snapshot().direction[1]`,'two touch owners');
+     }else{
+      await cmd('Input.dispatchMouseEvent',{type:'mousePressed',button:'left',buttons:1,clickCount:1,...pad});
+      await wait(`${read}.snapshot().direction[1]`,'trusted mouse direction');
+     }
+     await wait(`${read}.snapshot().player.x>72`,'player movement');
+     const during=await evaluate(`${read}.snapshot()`);
+     if(touch)await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+     else await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',button:'left',...pad});
+     await wait(`${read}.snapshot().direction.every(v=>!v)&&!${read}.snapshot().input.fire`,'controls released');
+     if(touch&&dpr===3){
+      const image=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      await writeFile(join(output,'touch-monitor.png'),Buffer.from(image.data,'base64'));
+     }
+     await evaluate('document.querySelector("#stop").click()');
+     await wait('document.querySelector("#progress")?.textContent.startsWith("停止しました")','manual report');
+     const result=await evaluate('JSON.parse(document.querySelector("#report").value)');
+     assert(result.touchInput.events.some(e=>e.trusted&&e.stage==='pointerdown'&&e.pointerType===(touch?'touch':'mouse')));
+     await writeFile(join(output,`chrome-input-${width}x${height}-dpr${dpr}.json`),JSON.stringify({...result,automationEvidence:during},null,2)+'\n');
+     checks.push({id:`trusted-${width}x${height}-dpr${dpr}`,result:'PASS',touch,dpr});
+    };
+    await manual(false,1,1100,800);
+    await manual(true,2,844,390);
+    await manual(true,3,390,844);
+   }
+  });
+  report.status=checks.some(c=>c.result==='FAIL')?'FAIL':'CONDITIONAL';
+ }else if(f1){
   await stage('Game HTML and DOM',async()=>{
    await cmd('Emulation.setDeviceMetricsOverride',{width:1000,height:630,deviceScaleFactor:1,mobile:false});
    await cmd('Page.navigate',{url});await wait(f2?'!!document.querySelector("#bossAnchorCourse")':'!!document.querySelector("#movingCourse")','wire controls');

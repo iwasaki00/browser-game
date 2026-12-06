@@ -1,5 +1,7 @@
 # WIRE ACTION試作仕様
 
+1.3.0-F3Aでは、固定梁・移動足場・ボス外装間の遷移と、遮断・部位消失・落下からの再接続をCOURSE32〜36で確認できる。B-04／05／07の追加面もLABで選択する。[コースと操作](WIRE_DYNAMIC_INTEGRATION_LAB.md)
+
 1.3.0-F2ではTEST LABにボス装甲面を追加した。接続点は部位の座標変換に追従する。 [実装仕様](WIRE_BOSS_ANCHOR_SPEC.md) ／ [対象ボス](WIRE_BOSS_ANCHOR_MATRIX.md)
 
 1.3.0-F1では、TEST LABの移動足場で試験できる。[操作手順と対応方式](WIRE_MOVING_ANCHOR_LAB.md)

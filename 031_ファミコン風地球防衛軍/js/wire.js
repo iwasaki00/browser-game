@@ -1,8 +1,8 @@
 import {WORLD,PLAYER_CLASSES,clamp} from './data.js';
 import {moveClassPlayer,movePlayerBody} from './player.js';
 import {segmentEntry} from './weapons.js';
-import {anchorPosition,movePlatformBody,platformContact} from './moving-anchor.js?v=1.3.0-F2';
-import {bossPartReason,bossRenderEndpoint} from './boss-anchor.js?v=1.3.0-F2';
+import {anchorPosition,movePlatformBody,platformContact} from './moving-anchor.js?v=1.3.0-F3A2-I1';
+import {bossPartReason,bossRenderEndpoint} from './boss-anchor.js?v=1.3.0-F3A2-I1';
 export const WIRE=Object.freeze({max:180,min:24,shot:600,reel:100,payout:120,accel:240,speed:320,retain:1,boost:0,rearm:.08,settle:.025});
 export const WIRE_MODES=Object.freeze({CLASSIC:{accel:360,drag:4,reverse:1.5,retain:.85,boost:60,air:1.5},PHYSICS:{accel:240,drag:.2,reverse:1,retain:1,boost:0,air:.35},HYBRID:{accel:300,drag:1,reverse:1.6,retain:1,boost:40,air:.8},'A-BASELINE':{accel:240,drag:0,reverse:1,retain:1,boost:0,air:1}});
 export const WIRE_TECHNIQUE=Object.freeze({

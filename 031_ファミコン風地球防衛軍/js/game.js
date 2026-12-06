@@ -3,13 +3,16 @@ import {ACHIEVEMENT_BY_ID} from "./achievement-master.js?v=0.8.0";
 import {CampaignRun} from "./campaign-stats.js?v=0.8.0";
 import {CampaignCommand,CAMPAIGN_TABS} from "./campaign.js?v=0.8.0";
 import {READABILITY,playerOpacity,drawEnemyShotAccent,drawDangerAccents,crowdedVisuals} from "./readability.js?v=1.2.0-B1";
-import {VERSION,SAVE_KEY,WORLD,VIEW,BATTLE_CAMERA,DENSITY_MODES,INVASION,MISSIONS,WEAPONS,WEAPON_BY_ID,WEAPON_CATEGORIES,ENEMY_TYPES,MISSION_AREAS,DEFAULT_SAVE,DESTRUCTION_LEVELS,PLAYER_CLASSES,normalizeClass,normalizeDestructionLevel,clamp,distance,sanitizeSave,pickReward,missionStatus,canPlayMission,recordMissionClear} from "./data.js?v=1.3.0-F2";
+import {VERSION,SAVE_KEY,WORLD,VIEW,BATTLE_CAMERA,DENSITY_MODES,INVASION,MISSIONS,WEAPONS,WEAPON_BY_ID,WEAPON_CATEGORIES,ENEMY_TYPES,MISSION_AREAS,DEFAULT_SAVE,DESTRUCTION_LEVELS,PLAYER_CLASSES,normalizeClass,normalizeDestructionLevel,clamp,distance,sanitizeSave,pickReward,missionStatus,canPlayMission,recordMissionClear} from "./data.js?v=1.3.0-F3A2-I1";
 import {WEAPON_LIMITS,createArsenal,clearArsenal,mineCount,fireExpanded,detonateMines,updateExpanded,drawExpanded,terrainContact,segmentEntry} from "./weapons.js?v=1.2.0-C5";
 import {ArtPreview,artStyleLabel,drawStudyIcon,drawStudyProjectile,drawStudyPlayer,drawStudyEnemy,drawStudyTile,drawUnifiedTile,studyTileVariant,studyEffectWeapon,drawStudyEffect,drawStudyLightning,drawUnifiedSpecial,drawUnifiedEnvironmentalEffect,drawUnifiedTrail} from "./art-preview.js?v=0.2.3-C";
 import {applyPlayerClass,moveClassPlayer,movePlayerBody,classPlayerFrame} from "./player.js?v=0.2.2";
-import {CAMPAIGN_WIRE_CLASSES,campaignWireAvailable,setupCampaignWire,freshCampaignWire,drawCampaignWireStructures,CLASS_WIRE_KEY,CLASS_WIRE_CLASSES,CLASS_WIRE_LIMITS,CLASS_WIRE_PROFILES,createClassWire,sanitizeWireEdits,clearWireInput,releaseWire,syncBossWire,WIRE_MODES,wireCourse,moveWire,drawWire,drawWireTargets,padDirection} from './wire.js?v=1.3.0-F2';
-import {MOVING_COURSES,MOVING_DEFAULTS,movingCourse,createMovingLab,prepareMovingFrame,completeMovingFrame,movingDiagnostics,drawMovingCourse} from './moving-anchor.js?v=1.3.0-F2';
-import {BOSS_COURSES,BOSS_DEFAULTS,REAL_BOSS_ANCHORS,bossCourse,createBossTrial,changeBossTrial,replaceTrialArmor,refreshBossTrial,drawBossAnchorSurfaces} from './boss-anchor.js?v=1.3.0-F2';
+import {CAMPAIGN_WIRE_CLASSES,campaignWireAvailable,setupCampaignWire,freshCampaignWire,drawCampaignWireStructures,CLASS_WIRE_KEY,CLASS_WIRE_CLASSES,CLASS_WIRE_LIMITS,CLASS_WIRE_PROFILES,createClassWire,sanitizeWireEdits,clearWireInput,releaseWire,syncBossWire,WIRE_MODES,wireCourse,moveWire,drawWire,drawWireTargets,padDirection} from './wire.js?v=1.3.0-F3A2-I1';
+import {MOVING_COURSES,MOVING_DEFAULTS,movingCourse,createMovingLab,prepareMovingFrame,completeMovingFrame,movingDiagnostics,drawMovingCourse} from './moving-anchor.js?v=1.3.0-F3A2-I1';
+import {BOSS_COURSES,BOSS_DEFAULTS,REAL_BOSS_ANCHORS,bossCourse,createBossTrial,changeBossTrial,replaceTrialArmor,refreshBossTrial,drawBossAnchorSurfaces} from './boss-anchor.js?v=1.3.0-F3A2-I1';
+import {INTEGRATION_COURSES,createIntegrationTrial,updateIntegrationGate,recordIntegrationStep} from './dynamic-integration.js';
+import {createTouchInputMonitor} from './touch-input-monitor.js?v=1.3.0-F3A2-I1';
+import {createDiagnosticStorage} from './diagnostic-storage.js';
 import {worldToScreen,clientToScreen,viewBounds,aimTarget,createBattleCamera,updateBattleCamera} from "./camera.js?v=1.2.0-B1";
 import {SpawnDirector,SpatialGrid,AttackDirector,prepareSeparation,nearestEnemy,isMob,variation} from "./invasion.js?v=0.6.0";
 import {FrameProfiler,LiveProfiler,RunProfiler} from "./profiler.js?v=0.6.0";
@@ -44,6 +47,7 @@ let wireDebugEnabled=false;
 let wireMode='HYBRID',wireCourseId='01',wireProfile='CLASS SPECIFIC',wireProfiles={},wireHistory=[],wireStorageLoaded=false,restoredWireClass=null;
 let movingCourseId='15',movingOptions={...MOVING_DEFAULTS};
 let bossCourseId='23',bossOptions={...BOSS_DEFAULTS};
+let integrationCourseId='32';
 const touchPointers=new Map(),pressedControls=new Set();let aimPointer=null,remotePointer=null,viewportOrientation=null;
 const canvas=document.querySelector("#game"),ctx=canvas.getContext("2d",{alpha:false});
 ctx.imageSmoothingEnabled=false;
@@ -56,6 +60,10 @@ Object.assign(imageFiles,{underground:'assets/backgrounds/underground.png',under
 // Select the storage scope BEFORE loadSave, including boot-time normalization.
 // DEBUG remains LAB-only; URL invincibility uses the ordinary campaign UI.
 const debugValue=new URLSearchParams(location.search).get('debug');
+const selftest=debugValue==='1'&&new URLSearchParams(location.search).get('selftest')==='1';
+const diagnosticStorage=selftest?createDiagnosticStorage():null;
+const selftestBoot=selftest?{started:performance.now(),loadedAssets:null,error:null}:null;
+let selftestFrame=null;
 const URL_INVINCIBLE=debugValue==='2';
 const activeSaveKey=URL_INVINCIBLE?SAVE_KEY+'-debug2':SAVE_KEY;
 const resultTraceKey=URL_INVINCIBLE?'pdf-result-transition-debug2-v1':'pdf-result-transition-v1';
@@ -128,7 +136,7 @@ document.querySelector('#campaignWireSwitch').addEventListener('change',e=>{
  document.querySelector('#equipWireAvailability').textContent=campaignWireLabel(selectedMissionId,save.selectedClass);
 });
 const mobilePlaytest=DEBUG?new MobilePlaytest():null,mobileQA=DEBUG?createMobileQA():null;
-const acceptance=DEBUG?new AcceptanceMeter():null,acceptanceArchive=DEBUG?new AcceptanceArchive(localStorage):null;
+const acceptance=DEBUG?new AcceptanceMeter():null,acceptanceArchive=DEBUG?new AcceptanceArchive(diagnosticStorage??localStorage):null;
 let acceptanceTestId='IP-01',acceptanceSeconds=30,acceptanceHud=false,acceptanceReviewId=null,acceptancePublishAt=0,acceptanceSelected=null,acceptanceArchivedSession=null;
 let mobileSelectedId=null,mobileEnvironment='',mobileMemo='',mobilePublishAt=0;
 const artPreview=DEBUG?new ArtPreview():null;
@@ -164,7 +172,7 @@ function updateViewport(){
   const viewportHeight=Math.round(viewport?.height||window.innerHeight);
   document.documentElement.style.setProperty("--app-height",`${viewportHeight}px`);
   view.mode=matchMedia("(orientation: portrait)").matches?"portrait":"landscape";
-  if(viewportOrientation!==null&&viewportOrientation!==view.mode){resetInput();mobilePlaytest?.interrupt("画面の向きが変わりました");syncMobileUI()}viewportOrientation=view.mode;
+  if(viewportOrientation!==null&&viewportOrientation!==view.mode){resetInput('viewport-orientation');mobilePlaytest?.interrupt("画面の向きが変わりました");syncMobileUI()}viewportOrientation=view.mode;
   const touchDevice=matchMedia("(any-pointer: coarse)").matches||navigator.maxTouchPoints>0;
   document.documentElement.dataset.touchDevice=String(touchDevice);
   document.documentElement.dataset.layout=view.mode;
@@ -173,12 +181,12 @@ function updateViewport(){
 }
 updateViewport();
 window.addEventListener("resize",updateViewport,{passive:true});
-window.addEventListener("orientationchange",()=>{resetInput();mobilePlaytest?.interrupt("画面回転");syncMobileUI();requestAnimationFrame(updateViewport)},{passive:true});
+window.addEventListener("orientationchange",()=>{resetInput('orientationchange');mobilePlaytest?.interrupt("画面回転");syncMobileUI();requestAnimationFrame(updateViewport)},{passive:true});
 window.visualViewport?.addEventListener("resize",updateViewport,{passive:true});
 window.visualViewport?.addEventListener("scroll",updateViewport,{passive:true});
 
-function loadSave(){try{return sanitizeSave(JSON.parse(localStorage.getItem(activeSaveKey)))}catch{return sanitizeSave(DEFAULT_SAVE)}}
-function storeSave(){if(game?.lab)return false;try{localStorage.setItem(activeSaveKey,JSON.stringify(save));campaignSaveError="";syncResultSaveStatus();traceResult('store-ok');return true}catch{campaignSaveError="保存できません（未保存）：このタブには進行を保持しています。ページを閉じず、空き容量・ブラウザ設定を確認して保存を再試行してください。";syncResultSaveStatus();traceResult('store-failed');return false}}
+function loadSave(){try{return sanitizeSave(JSON.parse((diagnosticStorage??localStorage).getItem(activeSaveKey)))}catch{return sanitizeSave(DEFAULT_SAVE)}}
+function storeSave(){if(game?.lab)return false;try{(diagnosticStorage??localStorage).setItem(activeSaveKey,JSON.stringify(save));campaignSaveError="";syncResultSaveStatus();traceResult('store-ok');return true}catch{campaignSaveError="保存できません（未保存）：このタブには進行を保持しています。ページを閉じず、空き容量・ブラウザ設定を確認して保存を再試行してください。";syncResultSaveStatus();traceResult('store-failed');return false}}
 function syncResultSaveStatus(){
   const commandRetry=document.querySelector('#campaignSaveRetry'),commandStatus=document.querySelector('#campaignSaveStatus'),resultRetry=document.querySelector('#resultSaveRetry'),resultStatus=document.querySelector('#resultSaveStatus');
   if(commandRetry)commandRetry.hidden=!campaignSaveError;
@@ -199,12 +207,12 @@ function traceResult(stage,detail=''){
         timers:missionTimers.size,deferred:deferredMissionCallbacks.length,hidden:document.hidden,
         cleared:save.clearedMissions.includes(f.mission),unlocked:[...save.unlockedMissions],saveError:!!campaignSaveError}});
     if(f.events.length>RESULT_LOG_LIMIT)f.events.shift();
-    if(!f.lab)try{sessionStorage.setItem(resultTraceKey,JSON.stringify({version:VERSION,...f}));f.storage='OK'}catch{f.storage='UNAVAILABLE'}
+    if(!f.lab)try{(diagnosticStorage??sessionStorage).setItem(resultTraceKey,JSON.stringify({version:VERSION,...f}));f.storage='OK'}catch{f.storage='UNAVAILABLE'}
     const text=resultDiagnosticText();for(const id of ['resultFlowLog','pauseFlowLog','commandFlowLog','equipFlowLog','labFlowLog']){const log=document.querySelector('#'+id);if(log)log.textContent=text}
   }catch{/* Diagnostic failure must not become a progression failure. */}
 }
 function beginResultTrace(stage){if(!game||game.lab&&!game.lab.bossApproach)return;resultFlow={mission:game.missionId,playerClass:game.player.classId,lab:!!game.lab,saveScope:URL_INVINCIBLE?'DEBUG2':'NORMAL',events:[]};traceResult(stage)}
-function resultDiagnosticText(){if(game?.lab&&!resultFlow?.lab)return 'LAB診断は「ボス直前から開始」で採取します。通常記録は変更しません。';if(resultFlow)return JSON.stringify({version:VERSION,...resultFlow},null,2);try{return sessionStorage.getItem(resultTraceKey)||'診断記録はまだありません。通常セーブは変更しません。'}catch{return 'この環境ではタブ内の診断保存を利用できません。'}}
+function resultDiagnosticText(){if(game?.lab&&!resultFlow?.lab)return 'LAB診断は「ボス直前から開始」で採取します。通常記録は変更しません。';if(resultFlow)return JSON.stringify({version:VERSION,...resultFlow},null,2);try{return (diagnosticStorage??sessionStorage).getItem(resultTraceKey)||'診断記録はまだありません。通常セーブは変更しません。'}catch{return 'この環境ではタブ内の診断保存を利用できません。'}}
 async function copyResultDiagnostics(){
   traceResult('diagnostic-export');const text=resultDiagnosticText();
   for(const id of ['resultFlowOutput','pauseFlowOutput','commandFlowOutput','equipFlowOutput','labFlowOutput']){const el=document.querySelector('#'+id);if(el){el.value=text;el.hidden=false}}
@@ -272,7 +280,7 @@ document.querySelector('#campaignWeaponSearch').addEventListener('input',e=>{if(
 document.querySelector('#campaignWeaponFilter').addEventListener('change',e=>{if(state==='mission'){campaign.category=Object.hasOwn(WEAPON_CATEGORIES,e.target.value)?e.target.value:'ALL';renderMissionList()}});
 document.querySelector('#campaignAnimation').addEventListener('change',e=>{campaign.animation=e.target.checked;campaign.lastPreview=-Infinity});
 document.querySelector('#screenMission').addEventListener('keydown',e=>{const tab=e.target?.dataset?.tab;if(!tab||!['ArrowLeft','ArrowRight','Home','End'].includes(e.key))return;e.preventDefault();const i=CAMPAIGN_TABS.indexOf(tab);campaign.tab=CAMPAIGN_TABS[e.key==='Home'?0:e.key==='End'?CAMPAIGN_TABS.length-1:(i+(e.key==='ArrowRight'?1:CAMPAIGN_TABS.length-1))%CAMPAIGN_TABS.length];renderMissionList();document.querySelector('#campaignTab-'+campaign.tab).focus()});
-window.addEventListener('pagehide',()=>{resetInput();flushCampaign()});
+window.addEventListener('pagehide',()=>{resetInput('pagehide');flushCampaign()});
 document.querySelector('#achievementCategory').addEventListener('change',e=>{if(state!=='mission')return;campaign.challenges.category=['ALL','C','K','W','B','S','T'].includes(e.target.value)?e.target.value:'ALL';campaign.challenges.render(save,campaign.selected)});
 document.querySelector('#achievementStatus').addEventListener('change',e=>{if(state!=='mission')return;campaign.challenges.status=['ALL','OPEN','DONE'].includes(e.target.value)?e.target.value:'ALL';campaign.challenges.render(save,campaign.selected)});
 function weapon(id){return WEAPON_BY_ID.get(id)}
@@ -328,14 +336,30 @@ function renderWeaponGrid(){
 }
 
 const input={left:false,right:false,jump:false,up:false,down:false,hover:false,special:false,fire:false,switch:false,aimX:260,aimY:90,aimMode:"mouse",touchDx:1,touchDy:0};
+const touchMonitor=createTouchInputMonitor(document,window);
+const directionKeys={left:['a','ArrowLeft'],right:['d','ArrowRight'],up:['w','ArrowUp'],down:['s','ArrowDown']};
+const heldDirectionKeys=new Set();
+let padDirectionState=null,mouseFireOwner=null;
+function syncDirection(key){
+  input[key]=directionKeys[key].some(k=>heldDirectionKeys.has(k))||
+    !!padDirectionState?.[key]||[...touchPointers.values()].some(p=>p.key===key);
+}
+function updateDirectionKey(key,pressed){
+  for(const [direction,keys] of Object.entries(directionKeys))if(keys.includes(key)){
+    if(pressed)heldDirectionKeys.add(key);else heldDirectionKeys.delete(key);
+    syncDirection(direction);
+  }
+}
 function setPressed(el,on){el.classList.toggle('is-pressed',on);el.setAttribute('aria-pressed',String(on));if(on)pressedControls.add(el);else pressedControls.delete(el)}
 function releaseTouch(e,cancel=false){
   const owned=touchPointers.get(e.pointerId);if(!owned)return;touchPointers.delete(e.pointerId);
-  input[owned.key]=[...touchPointers.values()].some(p=>p.key===owned.key);
+  if(Object.hasOwn(directionKeys,owned.key))syncDirection(owned.key);
+  else input[owned.key]=[...touchPointers.values()].some(p=>p.key===owned.key);
   if(![...touchPointers.values()].some(p=>p.element===owned.element))setPressed(owned.element,false);
 }
-function resetInput(){
-  if(wirePadOwner!==null)try{document.querySelector('.touch-left').releasePointerCapture?.(wirePadOwner)}catch{}wirePadOwner=null;wirePadSector=null;if(activeWire())clearWireInput(activeWire())
+function resetInput(reason='reset'){
+  releaseWirePad(wirePadOwner,reason,true);
+  heldDirectionKeys.clear();mouseFireOwner=null;if(activeWire())clearWireInput(activeWire());
   const captures=[...touchPointers].map(([id,p])=>[p.element,id]);if(aimPointer!==null)captures.push([document.querySelector('#aimPad'),aimPointer]);if(remotePointer!==null)captures.push([document.querySelector('.switch-button'),remotePointer]);
   // Clear ownership before release: lostpointercapture may fire synchronously.
   for(const el of pressedControls){el.classList.toggle('is-pressed',false);el.setAttribute('aria-pressed','false')}pressedControls.clear();touchPointers.clear();aimPointer=remotePointer=null;input.left=input.right=input.jump=input.up=input.down=input.hover=input.special=input.fire=input.switch=false;if(remoteTimer!==null)clearTimeout(remoteTimer);remoteTimer=null;remoteHeld=false;
@@ -354,18 +378,20 @@ window.addEventListener("keydown",e=>{
   if(e.target?.matches?.("input,select,button,textarea")&&state!=="play")return;
   if(["ArrowLeft","ArrowRight","ArrowUp"," "].includes(e.key)||((activeWire()||game?.lab||game?.player.classId==="WING")&&e.key==="ArrowDown"))e.preventDefault();
   if((state==="title")&&(e.key==="Enter"||e.key===" ")){show("mission");tone(660,.06)}
-  if(e.key==="a"||e.key==="ArrowLeft")input.left=true;if(e.key==="d"||e.key==="ArrowRight")input.right=true;
+  updateDirectionKey(e.key,true);
   if(e.key===" "||(!activeWire()&&(e.key==="w"||e.key==="ArrowUp")))input.jump=true;
-  if(e.key==="w"||e.key==="ArrowUp")input.up=true;if(e.key==="s"||e.key==="ArrowDown")input.down=true;
   if(e.key===" ")input.hover=true;if(e.key.toLowerCase()==="c")input.special=true;
   if(e.key.toLowerCase()==="v"&&!e.repeat&&state==="play"&&game){useRemoteMines();syncRemoteControl()}
   if((e.key==="q"||e.key==="e"||e.key==="Shift")&&!e.repeat)switchWeapon();
   if((e.key==="Escape"||e.key==="p")&&state==="play")pause();else if((e.key==="Escape"||e.key==="p")&&state==="pause")resume();
 });
-window.addEventListener("keyup",e=>{if(e.key==="a"||e.key==="ArrowLeft")input.left=false;if(e.key==="d"||e.key==="ArrowRight")input.right=false;if(e.key===" "||(!activeWire()&&(e.key==="w"||e.key==="ArrowUp")))input.jump=false;if(e.key==="w"||e.key==="ArrowUp")input.up=false;if(e.key==="s"||e.key==="ArrowDown")input.down=false;if(e.key===" ")input.hover=false;if(e.key.toLowerCase()==="c")input.special=false});
+window.addEventListener("keyup",e=>{updateDirectionKey(e.key,false);if(e.key===" "||(!activeWire()&&(e.key==="w"||e.key==="ArrowUp")))input.jump=false;if(e.key===" ")input.hover=false;if(e.key.toLowerCase()==="c")input.special=false});
 function mouseAim(e){const p=clientToScreen({x:e.clientX,y:e.clientY},canvas.getBoundingClientRect());input.aimX=p.x;input.aimY=p.y;input.aimMode="mouse"}
 canvas.addEventListener("pointermove",e=>{if(e.pointerType!=="touch")mouseAim(e)});
-canvas.addEventListener("pointerdown",e=>{if(state==="play"&&e.pointerType!=="touch"){mouseAim(e);input.fire=true;initAudio()}});window.addEventListener("pointerup",e=>{if(e.pointerType!=="touch")input.fire=false});
+canvas.addEventListener("pointerdown",e=>{if(state==="play"&&e.pointerType!=="touch"&&aimPointer===null){mouseFireOwner=e.pointerId;mouseAim(e);input.fire=true;initAudio()}});
+for(const name of ['pointerup','pointercancel'])window.addEventListener(name,e=>{
+  if(mouseFireOwner!==null&&e.pointerId===mouseFireOwner&&e.pointerType!=='touch'){mouseFireOwner=null;input.fire=aimPointer!==null}
+});
 window.addEventListener("blur",()=>{resetInput();if(state==="play")pause('ウィンドウのフォーカス喪失');else liveProfiler?.pause('ウィンドウのフォーカス喪失')});
 document.addEventListener("visibilitychange",()=>{if(document.hidden){flushCampaign();if(state==="play")pause('タブ非表示')}});
 
@@ -375,7 +401,8 @@ document.querySelectorAll("#touchControls [data-touch]").forEach(b=>{const key=b
       if(!mineCount(game)){switchWeapon();return}
       remoteHeld=false;const current=game;remoteTimer=setTimeout(()=>{remoteTimer=null;if(game===current&&state==='play'&&remotePointer!==null){remoteHeld=true;useRemoteMines();syncRemoteControl()}},WEAPON_LIMITS.remoteHoldMs);return;
     }
-    touchPointers.set(e.pointerId,{key,element:b});setPressed(b,true);try{b.setPointerCapture(e.pointerId)}catch{releaseTouch(e);return}input[key]=true;
+    touchPointers.set(e.pointerId,{key,element:b});setPressed(b,true);try{b.setPointerCapture(e.pointerId)}catch{releaseTouch(e);return}
+    if(Object.hasOwn(directionKeys,key))syncDirection(key);else input[key]=true;
   });
   for(const ev of ['pointerup','pointercancel','lostpointercapture'])b.addEventListener(ev,e=>{e.preventDefault();
     if(key!=='switch'){releaseTouch(e);return}if(remotePointer!==e.pointerId)return;
@@ -388,7 +415,7 @@ function syncRemoteControl(){const count=mineCount(game);if(game?.arsenal.lastMi
 const aimPad=document.querySelector("#aimPad");function touchAim(e){if(state!=="play"||!game)return;const r=aimPad.getBoundingClientRect(),x=e.clientX-(r.left+r.width/2),y=e.clientY-(r.top+r.height/2),len=Math.hypot(x,y);input.aimMode="touch";if(len>8){input.touchDx=x/len;input.touchDy=y/len}else{input.touchDx=game.player.face;input.touchDy=0}input.fire=true}
 aimPad.addEventListener('pointerdown',e=>{e.preventDefault();if(state!=='play'||!game||game.player.dead||aimPointer!==null)return;aimPointer=e.pointerId;setPressed(aimPad,true);try{aimPad.setPointerCapture(e.pointerId)}catch{aimPointer=null;setPressed(aimPad,false);return}touchAim(e);initAudio()});
 aimPad.addEventListener('pointermove',e=>{if(e.pointerId===aimPointer)touchAim(e)});
-for(const ev of ['pointerup','pointercancel','lostpointercapture'])aimPad.addEventListener(ev,e=>{if(e.pointerId!==aimPointer)return;aimPointer=null;input.fire=false;setPressed(aimPad,false)});
+for(const ev of ['pointerup','pointercancel','lostpointercapture'])aimPad.addEventListener(ev,e=>{if(e.pointerId!==aimPointer)return;aimPointer=null;input.fire=mouseFireOwner!==null;setPressed(aimPad,false)});
 
 document.addEventListener("click",e=>{const a=e.target.closest("[data-action]");if(!a)return;initAudio();tone(620,.05);const action=a.dataset.action;
   if(action==='pause-game'){if(state==='play')pause();return}
@@ -539,7 +566,7 @@ function startMission(id=selectedMissionId,labOnly=false){
   resetFrameSurface();game.awaitingFirstFrame=true;traceResult('initialization-done',id);return true;
   }catch(error){traceResult('initialization-error',error.message);throw error}
 }
-function pause(reason){if(state!=="play")return;pauseLabMeasurement(reason);show("pause");resetInput()}
+function pause(reason){if(state!=="play")return;pauseLabMeasurement(reason);show("pause");resetInput(reason??"pause")}
 function resume(){if(!game)return;if(frameFault)resetFrameSurface();show("play");canvas.focus()}
 function switchWeapon(){if(state!=="play"||!game||game.player.switchCd>0)return;game.player.weaponSlot=1-game.player.weaponSlot;game.player.switchCd=.25;game.player.shotCd=.25;tone(440,.05)}
 function announceArea(i){if(game.area>=0&&game.area!==i)resetCampaignWire();game.area=i;game.lab?.run?.arrive(i,game);game.areaText=`AREA ${i+1}  ${(game.areas??MISSION_AREAS)[i].name}`;game.areaTimer=2.2;tone(520,.1)}
@@ -589,6 +616,14 @@ function update(dt){if(state==="ending"){endingPlayer?.tick(dt,!document.hidden&
   if(g.living)updateLivingTerrain(g,dt);
   const moving=g.lab?.wire?.movingLab;
   if(moving){
+   if(moving.integration)updateIntegrationGate(g);
+   if(moving.integration?.course==='36'){
+    const part=moving.boss.parts[0];
+    if(part?.entity?.dead){
+     moving.integration.regenerateAt??=g.time+1.35;
+     if(g.time>=moving.integration.regenerateAt){regenerateTrialArmor(moving);delete moving.integration.regenerateAt}
+    }
+   }
    prepareMovingFrame(moving,g.platforms,g.time);
    if(moving.boss){
     for(const part of moving.boss.parts)if(part.active)moving.frames.set(part,part.physics?{...part.physics}:{x:part.x,y:part.y,angle:part.angle});
@@ -596,9 +631,10 @@ function update(dt){if(state==="ending"){endingPlayer?.tick(dt,!document.hidden&
    }
   }
   // Run the original M04 trajectory and installation carry. The LAB solver owns player contacts.
-  if(g.sky)advanceSkyPlatforms(moving?{...g,player:{dead:true}}:g,dt);
+  if(g.sky)advanceSkyPlatforms(moving&&!moving.boss?.real?{...g,player:{dead:true}}:g,dt);
   if(g.mobile)advanceMobilePlatforms(g,dt);
   if(moving)completeMovingFrame(moving,dt);
+  if(touchMonitor.enabled)touchMonitor.consume(input,p,activeWire(),remotePointer!==null);
   if(g.campaignWire){
     moveWire(p,input,g.wireGeometry??g.platforms,g.campaignWire,dt,g.living?applyCampaignLivingDrift:undefined);
     restrictCampaignWireProgress(g);
@@ -664,7 +700,9 @@ function update(dt){if(state==="ending"){endingPlayer?.tick(dt,!document.hidden&
     g.areaText='BOSS DEFEATED / NO SAVE';g.areaTimer=4;archiveWire('CLEAR');
    }
   }
-  if(p.hp<=0&&!p.dead){p.dead=true;syncBossWire(g.lab?.wire,p,'PLAYER_DEAD');finishCampaignWire();finishCampaign("GAME_OVER");if(missionRun){missionRun.gameOver={time:g.time,x:p.x,y:p.y};missionRun.elapsed=g.time;missionRun.finalHp=p.hp;missionRun.outcome='GAME_OVER'}scheduleMission(()=>{renderGameover();missionScreen("gameover")},650)}
+  if(moving?.integration)recordIntegrationStep(g,g.lab.wire);
+  if(touchMonitor.enabled)touchMonitor.finish(p,activeWire());
+  if(p.hp<=0&&!p.dead){p.dead=true;syncBossWire(g.lab?.wire,p,'PLAYER_DEAD');resetInput('death');finishCampaignWire();finishCampaign("GAME_OVER");if(missionRun){missionRun.gameOver={time:g.time,x:p.x,y:p.y};missionRun.elapsed=g.time;missionRun.finalHp=p.hp;missionRun.outcome='GAME_OVER'}scheduleMission(()=>{renderGameover();missionScreen("gameover")},650)}
 }
 
 function hitRect(a,b){return a.x-a.w/2<b.x+b.w/2&&a.x+a.w/2>b.x-b.w/2&&a.y-a.h/2<b.y+b.h/2&&a.y+a.h/2>b.y-b.h/2}
@@ -1043,6 +1081,7 @@ function loop(ts){
   while(acc>=1/60){update(1/60);acc-=1/60}
   if(profiler?.running&&game&&state==="play")fillBenchmarkPopulation();
   const updateEnd=DEBUG?performance.now():0;draw();if(state==='result'&&resultFlow&&!resultFlow.rafSeen){resultFlow.rafSeen=true;traceResult('result-raf')}updateAchievementNotice(ts);campaign.preview(ts,state==="mission"&&!document.hidden,(state==="mission"?campaignPreviewResources():{}));const drawEnd=DEBUG?performance.now():0;
+  if(selftest)selftestFrame={ts,updateMs:updateEnd-begin,drawMs:drawEnd-updateEnd,visible:!document.hidden,sequence:frameSequence};
     if(acceptance?.active&&game?.lab){const shown=document.visibilityState?document.visibilityState==='visible':!document.hidden;
       const active=shown&&focused&&(state==='play'&&!game.player.dead&&!game.clear||state==='ending');
       acceptance.record(ts,updateEnd-begin,drawEnd-updateEnd,acceptanceCounts(),active,document.hidden?'visibility:hidden':frameReason);
@@ -1092,13 +1131,62 @@ function startBenchmark(mode){
   delete canvas.dataset.benchmark;document.querySelector("#qaResult").textContent=`ウォームアップ / ${game.enemyLimit}体：前景で連続6秒。中断時は再計測`;
 }
 
-loadAssets().catch(()=>{document.querySelector("#screenTitle h1").textContent="ASSET LOAD ERROR"});
+loadAssets().then(()=>{if(selftestBoot)selftestBoot.loadedAssets=performance.now()}).catch(error=>{
+ if(selftestBoot)selftestBoot.error=String(error?.target?.getAttribute?.('src')??error?.message??'ASSET LOAD ERROR');
+ document.querySelector("#screenTitle h1").textContent="ASSET LOAD ERROR";
+});
 // Do not block the existing fallback art / game startup on optional new images.
 loadReleaseArt();
 renderWeaponGrid();document.querySelector("#soundToggle").textContent=`SOUND: ${save.settings.sound?"ON":"OFF"}`;requestAnimationFrame(animationFrame);
 
 // Test/QA hooks intentionally read-only except the explicit debug commands.
 if(DEBUG)window.__PDF_GAME__={version:VERSION,getState:()=>({state,time:game?.time||0,score:game?.score||0,playerHp:game?.player.hp??null,enemies:game?.enemies.length||0,boss:!!game?.bossStarted,unlocked:[...save.unlocked]}),start:startMission,spawnBoss:()=>{if(game&&!game.bossStarted){game.player.x=4200;startBoss()}},complete:()=>game&&completeMission()};
+if(selftest)window.__PDF_SELFTEST__=Object.freeze({
+ version:VERSION,
+ snapshot(){
+  const w=activeWire(),p=game?.player,lab=w?.movingLab,b=lab?.boss;
+  return {state,ready:assetsReady,boot:{...selftestBoot},time:game?.time??0,frame:selftestFrame,
+   fault:frameFault?document.querySelector('#frameErrorStatus').textContent||'FRAME ERROR':null,
+   player:p&&{x:p.x,y:p.y,classId:p.classId,hp:p.hp,slot:p.weaponSlot},course:w?.course,
+   wire:w&&{state:w.state,type:w.anchor?.type??(w.target?'STATIC':null),length:w.length,attached:w.stats.attached,
+    stats:{...w.stats},moving:lab?movingDiagnostics(w,p):null,integration:lab?.integration?.counters},
+   phase:b?.phase,defeated:b?.defeated,actors:game?.liveEnemies??0,shots:(game?.shots.length??0)+(game?.enemyShots.length??0),
+   effects:game?.effects.length??0,anchors:lab?.targets.size??0,
+   direction:[input.left,input.right,input.up,input.down],buttons:[...pressedControls].map(el=>el.dataset.touch??el.id),
+   input:{jump:input.jump,hold:input.hover,fire:input.fire,special:input.special},
+   owners:[...new Set([wirePadOwner,aimPointer,remotePointer,...touchPointers.keys()].filter(x=>x!=null))],
+   storage:{adapter:'MEMORY',...diagnosticStorage.counts},resolution:[canvas.width,canvas.height]};
+ },
+ openCourse(id,classId='RANGER'){
+  if(!assetsReady||!CLASS_WIRE_CLASSES.includes(classId))return false;
+  if(!game?.lab)startLab(true);
+  else if(state==='play')openLabPanel();
+  if(state!=='lab')return false;
+  changeLabSetting({id:'labPreset',value:classId});
+  wireMode='HYBRID';wireDebugEnabled=true;
+  return startWireLab(id);
+ },
+ benchmark(){startBenchmark('LAB200')},
+ aim(which){
+  const b=activeWire()?.movingLab?.boss,e=which==='armor'?b?.parts[0]?.entity:b?.actor;
+  if(!e||e.dead)return null;
+  const rect=canvas.getBoundingClientRect(),spot=worldToScreen({x:e.x,y:e.y+e.h/2},game.camera,view.zoom);
+  return {x:rect.left+spot.x*rect.width/VIEW.canvasWidth,y:rect.top+spot.y*rect.height/VIEW.canvasHeight};
+ },
+ resetInput,
+ startTouchMonitor(){touchMonitor.start(wirePad)},
+ stopTouchMonitor(){touchMonitor.stop()},
+ touchReport(){return touchMonitor.snapshot(canvas)},
+ openTouchMission(classId){
+  if(!assetsReady||!Object.hasOwn(PLAYER_CLASSES,classId))return false;
+  startLab(true,'M05');
+  Object.assign(game.lab,{preset:classId,stageMission:'M05',stageArea:0,validationMode:'C'});
+  const previous=labCampaignWireEnabled;
+  labCampaignWireEnabled=true;
+  try{return startLabCheckpoint()}finally{labCampaignWireEnabled=previous}
+ },
+ exit(){if(game?.lab){discardMission();show('title')}}
+});
 
 function archiveLabRun(){
   const run=game?.lab?.run;if(!run||run.archived)return;
@@ -1156,7 +1244,7 @@ async function copyLabReport(){
 }
 
 function startWireLab(id=wireCourseId){
- if(Object.hasOwn(BOSS_COURSES,id)||Object.hasOwn(REAL_BOSS_ANCHORS,id))return startBossAnchorLab(id);
+ if(Object.hasOwn(BOSS_COURSES,id)||Object.hasOwn(REAL_BOSS_ANCHORS,id)||Object.hasOwn(INTEGRATION_COURSES,id))return startBossAnchorLab(id);
  if(!DEBUG||!game?.lab||state!=='lab')return false;
  const classId=wireClassId(game.lab.preset);
  if(!CLASS_WIRE_CLASSES.includes(classId))return false;
@@ -1189,7 +1277,8 @@ function startWireLab(id=wireCourseId){
 function startBossAnchorLab(id=bossCourseId){
  if(!DEBUG||!game?.lab||state!=='lab'||wireMode==='A-BASELINE'||!CLASS_WIRE_CLASSES.includes(wireClassId(game.lab.preset)))return false;
  const real=Object.hasOwn(REAL_BOSS_ANCHORS,id);
- if(!real&&!Object.hasOwn(BOSS_COURSES,id))return false;
+ const integration=Object.hasOwn(INTEGRATION_COURSES,id);
+ if(!real&&!Object.hasOwn(BOSS_COURSES,id)&&!integration)return false;
  const previous=game.lab,classId=wireClassId(previous.preset);
  let course,trialPart,actor;
  if(real){
@@ -1213,13 +1302,17 @@ function startBossAnchorLab(id=bossCourseId){
   game.world={...WORLD,width:1200,ground:course.ground};game.player.world=game.world;game.platforms=course.platforms;
   Object.assign(game.player,course.start,{onGround:true});
   actor=spawnEnemy('boss',120,45);
-  Object.assign(actor,{wireTrial:true,wireTrialCombat:['27','31'].includes(id),w:90,h:40});
-  if(id==='28'||id==='31')trialPart=spawnTrialArmor(64,47);
+  Object.assign(actor,{wireTrial:true,wireTrialCombat:['27','31','33','34','35','36'].includes(id),w:90,h:40});
+  if(['28','31','34','35','36'].includes(id))trialPart=spawnTrialArmor(64,47);
   if(id==='30')actor.hp=actor.maxHp=75;
  }
  const g=game,w=g.lab.wire=effectiveWire(wireMode,classId);
- w.movingLab=createMovingLab(g.platforms,MOVING_DEFAULTS,course.movers);
+ w.movingLab=createMovingLab(real?[]:g.platforms,MOVING_DEFAULTS,course.movers);
  createBossTrial(w.movingLab,actor,id,{...bossOptions},real?id:null,trialPart);
+ if(integration){
+  w.movingLab.integration=createIntegrationTrial(id);
+  if(id==='35')Object.assign(w.movingLab.boss.options,{event:'TIMED',change:'REPLACE'});
+ }
  Object.assign(w,{course:id,goal:course.goal,start:course.start,fallY:course.fallY,debug:wireDebugEnabled,
   condition:{course:id,mode:wireMode,profile:w.profile,class:classId,weapons:[...g.lab.equipped],invincible:g.lab.invincible,boss:{...bossOptions}}});
  g.areaText='BOSS ANCHOR / '+id;g.areaTimer=4;
@@ -1231,6 +1324,15 @@ function spawnTrialArmor(x,y){
  if(!part)return null;
  game.liveEnemies--;game.liveMobs--;
  return Object.assign(part,{wireTrialPart:true,fixedDevice:true,partKind:'lab-armor',hp:25,maxHp:25,w:44,h:12});
+}
+function regenerateTrialArmor(lab){
+ const part=lab?.boss?.parts[0];
+ if(!part?.entity?.dead)return false;
+ const entity=spawnTrialArmor(part.x,part.y-part.h/2);
+ if(!entity)return false;
+ replaceTrialArmor(lab,entity);
+ if(lab.integration)lab.integration.counters.regenerations++;
+ return true;
 }
 function archiveWire(outcome){const w=game?.lab?.wire;if(!w||w.recorded)return;w.recorded=true;w.stats.outcome=outcome;wireHistory.push({condition:w.condition,stats:{...w.stats,kills:game.kills},successRate:w.stats.shots?w.stats.attached/w.stats.shots:null});if(wireHistory.length>60)wireHistory.shift();renderWireResults()}
 function renderWireResults(){
@@ -1259,7 +1361,7 @@ function loadWireSettings(){
  if(wireStorageLoaded)return;
  wireStorageLoaded=true;
  try{
-  const raw=JSON.parse(localStorage.getItem(CLASS_WIRE_KEY));
+  const raw=JSON.parse((diagnosticStorage??localStorage).getItem(CLASS_WIRE_KEY));
   if(raw?.version!==1)return;
   if(Object.hasOwn(WIRE_MODES,raw.mode))wireMode=raw.mode;
   if(CLASS_WIRE_PROFILES.includes(raw.profile))wireProfile=raw.profile;
@@ -1296,7 +1398,7 @@ document.addEventListener('click',async e=>{
  if(action==='wire-save'){
   const status=document.querySelector('#wireSettingsStatus');
   try{
-   localStorage.setItem(CLASS_WIRE_KEY,JSON.stringify({version:1,mode:wireMode,course:wireCourseId,profile:wireProfile,classId:wireClassId(game.lab.preset),edits:wireProfiles}));
+   (diagnosticStorage??localStorage).setItem(CLASS_WIRE_KEY,JSON.stringify({version:1,mode:wireMode,course:wireCourseId,profile:wireProfile,classId:wireClassId(game.lab.preset),edits:wireProfiles}));
    status.textContent='LAB設定を保存しました。';
   }catch{status.textContent='保存できませんでした。現在のセッションでは引き続き使えます。'}
  }
@@ -1311,7 +1413,7 @@ document.addEventListener('click',async e=>{
  if(action==='wire-copy'){
   const el=document.querySelector('#wireResults');
   el.value=JSON.stringify({mode:wireMode,profile:effectiveProfile(wireMode),course:wireCourseId,
-   current:w?.condition??null,moving:movingDiagnostics(w,game.player),edits:wireProfiles,effective:wireClassSettings(),history:wireHistory},null,2);
+   current:w?.condition??null,moving:movingDiagnostics(w,game.player),integration:w?.movingLab?.integration??null,edits:wireProfiles,effective:wireClassSettings(),history:wireHistory},null,2);
   const output=w?.movingLab?.boss?document.querySelector('#bossAnchorResults'):w?.movingLab?document.querySelector('#movingResults'):el;
   output.value=el.value;
   try{await navigator.clipboard.writeText(output.value);setLabMessage('ワイヤー診断をコピーしました')}catch{output.focus();output.select?.()}
@@ -1328,6 +1430,8 @@ function renderWireSettings(){
  document.querySelector('#movingStart').disabled=wireClassId(game.lab.preset)==='WING';
  document.querySelector('#bossAnchorStart').disabled=wireClassId(game.lab.preset)==='WING'||wireMode==='A-BASELINE';
  document.querySelector('#bossAnchorCourse').value=bossCourseId;
+ document.querySelector('#integrationCourse').value=integrationCourseId;
+ document.querySelector('#integrationStart').disabled=document.querySelector('#bossAnchorStart').disabled;
  document.querySelector('#movingCourse').value=movingCourseId;
  document.querySelector('#movingStatus').textContent=wireClassId(game.lab.preset)==='WING'?'WINGは通常飛行':wireMode==='A-BASELINE'?'A-BASELINEは固定接続のみ':'実行時に適用 / LAB専用';
  document.querySelector('#wireProfile').value=wireProfile;
@@ -1380,6 +1484,7 @@ document.addEventListener('change',e=>{
 document.addEventListener('change',e=>{
  if(!game?.lab||state!=='lab')return;
  const el=e.target;
+ if(el.id==='integrationCourse'&&Object.hasOwn(INTEGRATION_COURSES,el.value))integrationCourseId=el.value;
  if(el.id==='bossAnchorCourse'&&(Object.hasOwn(BOSS_COURSES,el.value)||Object.hasOwn(REAL_BOSS_ANCHORS,el.value)))bossCourseId=el.value;
  const bossKey=el.dataset?.bossSetting;
  if(Object.hasOwn(BOSS_DEFAULTS,bossKey)){
@@ -1401,30 +1506,59 @@ document.addEventListener('click',e=>{
  if(action==='wire-start')startWireLab();
  if(action==='moving-start')startWireLab(movingCourseId);
  if(action==='boss-anchor-start')startBossAnchorLab();
+ if(action==='integration-start')startBossAnchorLab(integrationCourseId);
  if(action==='boss-anchor-phase'&&state==='lab'&&game?.lab?.wire?.movingLab?.boss?.course==='29'){
   changeBossTrial(game.lab.wire.movingLab,bossOptions.change,game.time);
   syncBossWire(game.lab.wire,game.player);
   setLabMessage('試験用の形態切替を実行しました');
  }
  if(action==='boss-anchor-replace'&&state==='lab'){
-  const lab=game?.lab?.wire?.movingLab,part=lab?.boss?.parts[0];
-  if(lab?.boss?.course==='28'&&!lab.boss.defeated&&part?.entity?.dead){
-   const entity=spawnTrialArmor(part.x,part.y-part.h/2);
-   if(entity){replaceTrialArmor(lab,entity);setLabMessage('装甲を再生成しました。新しい射出で接続できます')}
-  }
+  const lab=game?.lab?.wire?.movingLab;
+  if(['28','34','36'].includes(lab?.boss?.course)&&regenerateTrialArmor(lab))setLabMessage('装甲を再生成しました。新しい射出で接続できます');
  }
 });
 const wirePad=document.querySelector('.touch-left');
-function wirePadInput(e){const r=wirePad.getBoundingClientRect(),d=padDirection((e.clientX-r.left-r.width/2)/(r.width/2),(e.clientY-r.top-r.height/2)/(r.height/2),wirePadSector);wirePadSector=d.sector;input.left=d.x<0;input.right=d.x>0;input.up=d.y<0;input.down=d.y>0}
-wirePad.addEventListener('pointerdown',e=>{if(!activeWire()||game.player.dead||state!=='play')return;e.preventDefault();e.stopImmediatePropagation();if(wirePadOwner!==null)return;wirePadOwner=e.pointerId;try{wirePad.setPointerCapture(e.pointerId)}catch{wirePadOwner=null;return}wirePadInput(e)},true);
+function wirePadInput(e){
+ const r=wirePad.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
+ const nx=2*x/r.width-1,ny=2*y/r.height-1;
+ const valid=r.width>0&&r.height>0&&Number.isFinite(nx)&&Number.isFinite(ny);
+ const inside=valid&&Math.abs(nx)<=1&&Math.abs(ny)<=1;
+ const d=inside?padDirection(nx,ny,wirePadSector):{x:0,y:0,sector:null};
+ wirePadSector=d.sector;padDirectionState={left:d.x<0,right:d.x>0,up:d.y<0,down:d.y>0};
+ for(const key of Object.keys(directionKeys))syncDirection(key);
+ if(touchMonitor.enabled)touchMonitor.pad(e,r,{x,y,nx,ny,valid,inside,d});
+}
+function releaseWirePad(id,reason,releaseCapture=false){
+ if(id===null||id!==wirePadOwner)return;
+ wirePadOwner=null;wirePadSector=null;padDirectionState=null;
+ for(const key of Object.keys(directionKeys))syncDirection(key);
+ if(reason!=='pointerup'&&activeWire())clearWireInput(activeWire());
+ if(touchMonitor.enabled)touchMonitor.release(id,reason);
+ if(releaseCapture)try{wirePad.releasePointerCapture?.(id)}catch{}
+}
+wirePad.addEventListener('pointerdown',e=>{
+ if(!activeWire()||game.player.dead||state!=='play'||e.pointerType==='mouse'&&e.button!==0)return;
+ e.preventDefault();e.stopImmediatePropagation();
+ if(wirePadOwner!==null)return;
+ wirePadOwner=e.pointerId;
+ try{wirePad.setPointerCapture?.(e.pointerId)}catch{/* Follow this pointer on window when capture is unavailable. */}
+ wirePadInput(e);initAudio();
+},true);
 wirePad.addEventListener('pointermove',e=>{if(e.pointerId===wirePadOwner){e.preventDefault();wirePadInput(e)}});
-for(const name of ['pointerup','pointercancel','lostpointercapture'])wirePad.addEventListener(name,e=>{if(e.pointerId===wirePadOwner){wirePadOwner=null;wirePadSector=null;input.left=input.right=input.up=input.down=false;if(name!=='pointerup'&&activeWire())clearWireInput(activeWire())}});
+window.addEventListener('pointermove',e=>{
+ if(e.pointerId===wirePadOwner&&(!e.target?.nodeType||!wirePad.contains(e.target)))wirePadInput(e);
+});
+for(const name of ['pointerup','pointercancel','lostpointercapture']){
+ const release=e=>releaseWirePad(e.pointerId,name);
+ wirePad.addEventListener(name,release);
+ window.addEventListener(name,release);
+}
 function startLab(openPanel=true,terrain='M01'){
   if(DEBUG)loadWireSettings();
   const firstLab=!game?.lab;
   if(!DEBUG)return false;if(!game?.lab){
    artPreview.reset();previewRenderScale=1;labTab='stage';labTabScroll={};movingOptions={...MOVING_DEFAULTS};movingCourseId='15';
-   bossOptions={...BOSS_DEFAULTS};bossCourseId='23';
+   bossOptions={...BOSS_DEFAULTS};bossCourseId='23';integrationCourseId='32';
    for(const el of document.querySelectorAll('[data-moving-setting],[data-boss-setting]')){
     const value=el.dataset.bossSetting?BOSS_DEFAULTS[el.dataset.bossSetting]:MOVING_DEFAULTS[el.dataset.movingSetting];
     if(el.type==='checkbox')el.checked=value;else el.value=String(value);

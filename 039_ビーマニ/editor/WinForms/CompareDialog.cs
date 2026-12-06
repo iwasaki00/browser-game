@@ -73,7 +73,12 @@ internal sealed class CompareDialog : Form
         layout.Controls.Add(seek);
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
         actions.Controls.AddRange([play, Button("停止", Stop), Button("区間先頭", () => Seek(project.Range.Start)), loop]);
-        if (!simple) actions.Controls.AddRange([normalize, Button("比較の数値", ShowMeasurements), Button("評価を記録", Record)]);
+        if (!simple) actions.Controls.AddRange([normalize, Button("比較の数値", ShowMeasurements), Button("評価を記録", Record),
+            Button("再生診断を保存", () =>
+            {
+                try { output.Diagnostics?.Save(this); }
+                catch (Exception error) { feedback.Text = $"診断を保存できません。{error.Message}"; }
+            })]);
         layout.Controls.Add(actions);
         var instruction = variantContext is null && choices.All(choice => !choice.Name.StartsWith("D", StringComparison.Ordinal))
             ? "Dを聴くには、先に比較区間を最後まで手動再演奏します。\n" : "";
@@ -205,7 +210,7 @@ internal sealed class CompareDialog : Form
     private void UpdateDisplay()
     {
         if (!dragging) seek.Value = Math.Clamp((int)Math.Round((position - project.Range.Start) * (double)seek.Maximum / Math.Max(1, project.Range.Length - 1)), 0, seek.Maximum);
-        var state = preparing ? "準備中" : output.Paused ? "一時停止" : output.Active ? "再生中" : "停止中";
+        var state = preparing ? "音声を準備しています" : output.Paused ? "一時停止" : output.Started ? "再生中" : output.Active ? "再生できます" : "停止中";
         positionLabel.Text = $"{state} · 選択 {choices[selected].Name} · 現在 {position / (double)project.Rate:F3} 秒"
             + $" ／ 比較範囲 {project.Range.Start / (double)project.Rate:F3}–{project.Range.End / (double)project.Rate:F3} 秒";
         play.Text = output.Paused ? "再開" : output.Active ? "一時停止" : "再生";

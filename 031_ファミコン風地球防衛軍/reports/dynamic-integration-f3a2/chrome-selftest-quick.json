@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "1.3.0-F3A2",
+  "executedAt": "2026-12-06T10:35:22.458Z",
+  "environment": {
+    "browserUA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "platformHint": "Windows",
+    "viewport": [
+      1100,
+      800
+    ],
+    "orientation": "landscape",
+    "dpr": 1,
+    "touchPoints": 0,
+    "visibility": "visible",
+    "canvas": [
+      320,
+      180
+    ],
+    "kind": "PC / 実機は利用者確認",
+    "memory": "NOT AVAILABLE"
+  },
+  "diagnosticMode": "QUICK",
+  "initializationStages": [
+    {
+      "id": "HTML",
+      "startedMs": 0,
+      "endedMs": 120.40000000596046,
+      "actual": "親ページが解析された"
+    },
+    {
+      "id": "MINIMAL_JS",
+      "startedMs": 121.19999998807907,
+      "endedMs": 121.19999998807907,
+      "actual": "診断モジュール実行"
+    },
+    {
+      "id": "DOM",
+      "startedMs": 121.69999998807907,
+      "endedMs": 232.90000000596046,
+      "actual": "loading"
+    },
+    {
+      "id": "CONTEXT",
+      "startedMs": 121.69999998807907,
+      "endedMs": 233,
+      "actual": "2d"
+    },
+    {
+      "id": "GAME_MODULE",
+      "startedMs": 234,
+      "endedMs": 387,
+      "actual": "1.3.0-F3A2"
+    },
+    {
+      "id": "GAME_INITIALIZATION",
+      "startedMs": 223.59999999403954,
+      "endedMs": 643.2999999821186,
+      "actual": 496.09999999403954
+    },
+    {
+      "id": "CONTINUOUS_RAF",
+      "startedMs": 644.2999999821186,
+      "endedMs": 774.5999999940395,
+      "actual": 24
+    },
+    {
+      "id": "FIRST_UPDATE",
+      "startedMs": 775.7999999821186,
+      "endedMs": 1449,
+      "actual": 0.6000000000000002
+    },
+    {
+      "id": "GAME_DRAW",
+      "startedMs": 775.7999999821186,
+      "endedMs": 1449,
+      "actual": "Canvas pixel difference"
+    },
+    {
+      "id": "OPERATIONS",
+      "startedMs": 1449.9000000059605,
+      "endedMs": 1449.9000000059605,
+      "actual": "QUICK"
+    },
+    {
+      "id": "OUTPUT",
+      "startedMs": 3011.4000000059605,
+      "endedMs": 3011.5,
+      "actual": "finished"
+    }
+  ],
+  "testResults": [
+    {
+      "testId": "JAVASCRIPT",
+      "name": "JavaScript",
+      "status": "PASS",
+      "conditions": "親診断モジュール",
+      "expected": "Promiseと診断出力",
+      "startedAt": "2026-12-06T10:35:22.459Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    },
+    {
+      "testId": "DOM",
+      "name": "DOM",
+      "status": "PASS",
+      "conditions": "同一オリジンの子ゲーム",
+      "expected": "ゲームDOMとCanvas取得",
+      "startedAt": "2026-12-06T10:35:22.460Z",
+      "actual": "期待条件を確認",
+      "duration": 111
+    },
+    {
+      "testId": "BOOT",
+      "name": "ゲーム初期化",
+      "status": "PASS",
+      "conditions": "実ゲームモジュールとPNG",
+      "expected": "同一版のゲーム初期化",
+      "startedAt": "2026-12-06T10:35:22.572Z",
+      "actual": "期待条件を確認",
+      "duration": 409
+    },
+    {
+      "testId": "CANVAS",
+      "name": "Canvas描画",
+      "status": "PASS",
+      "conditions": "COURSE15 実表示",
+      "expected": "描画画素とゲーム時刻が変化",
+      "startedAt": "2026-12-06T10:35:23.114Z",
+      "actual": "期待条件を確認",
+      "evidence": "ゲームCanvasの二時点サンプル",
+      "duration": 673
+    },
+    {
+      "testId": "RAF",
+      "name": "継続描画",
+      "status": "PASS",
+      "conditions": "前景での実requestAnimationFrame",
+      "expected": "連続した描画フレーム",
+      "startedAt": "2026-12-06T10:35:22.983Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "frameDelta": 8
+      },
+      "duration": 130
+    },
+    {
+      "testId": "INPUT",
+      "name": "DOM入力",
+      "status": "PASS",
+      "conditions": "上・下・JUMP",
+      "expected": "DOM入力の結果が状態に反映",
+      "startedAt": "2026-12-06T10:35:25.036Z",
+      "actual": "期待条件を確認",
+      "evidence": "自動DOM入力。利用者の操作は未計測",
+      "duration": 0
+    },
+    {
+      "testId": "FIXED",
+      "name": "固定ワイヤー",
+      "status": "PASS",
+      "conditions": "合成KeyboardEventとRAF",
+      "expected": "実射出・接続・解除",
+      "startedAt": "2026-12-06T10:35:23.789Z",
+      "actual": "期待条件を確認",
+      "metrics": [
+        {
+          "classId": "RANGER",
+          "course": "01",
+          "type": "STATIC",
+          "frames": 14,
+          "anchor": null
+        }
+      ],
+      "evidence": "ゲーム固有のDOM入力リスナー",
+      "duration": 437
+    },
+    {
+      "testId": "MOVING",
+      "name": "移動足場ワイヤー",
+      "status": "PASS",
+      "conditions": "合成KeyboardEventとRAF",
+      "expected": "実射出・接続・解除",
+      "startedAt": "2026-12-06T10:35:24.227Z",
+      "actual": "期待条件を確認",
+      "metrics": [
+        {
+          "classId": "RANGER",
+          "course": "16",
+          "type": "MOVING_PLATFORM",
+          "frames": 13,
+          "anchor": [
+            64,
+            73.33333333333331
+          ]
+        }
+      ],
+      "evidence": "ゲーム固有のDOM入力リスナー",
+      "duration": 416
+    },
+    {
+      "testId": "BOSS",
+      "name": "ボスワイヤー",
+      "status": "PASS",
+      "conditions": "合成KeyboardEventとRAF",
+      "expected": "実射出・接続・解除",
+      "startedAt": "2026-12-06T10:35:24.644Z",
+      "actual": "期待条件を確認",
+      "metrics": [
+        {
+          "classId": "RANGER",
+          "course": "23",
+          "type": "BOSS_PART",
+          "frames": 11,
+          "anchor": [
+            64,
+            59
+          ]
+        }
+      ],
+      "evidence": "ゲーム固有のDOM入力リスナー",
+      "duration": 391
+    },
+    {
+      "testId": "BREAK",
+      "name": "部位破壊",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "PHASE",
+      "name": "形態切替",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "DEFEAT",
+      "name": "ボス撃破",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "RETRY",
+      "name": "リトライ",
+      "status": "PASS",
+      "conditions": "COURSE15 / LAB操作",
+      "expected": "初期状態で同じコースに戻る",
+      "startedAt": "2026-12-06T10:35:25.037Z",
+      "actual": "期待条件を確認",
+      "duration": 294
+    },
+    {
+      "testId": "EXIT",
+      "name": "LAB終了",
+      "status": "PASS",
+      "conditions": "LAB終了ボタン",
+      "expected": "タイトル・LAB状態破棄",
+      "startedAt": "2026-12-06T10:35:25.331Z",
+      "actual": "期待条件を確認",
+      "duration": 17
+    },
+    {
+      "testId": "STORAGE",
+      "name": "保存隔離",
+      "status": "PASS",
+      "conditions": "起動前に選んだインメモリアダプター",
+      "expected": "通常保存・タブ保存に書き込まず実行",
+      "startedAt": "2026-12-06T10:35:25.349Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "adapter": "MEMORY",
+        "reads": 3,
+        "writes": 1
+      },
+      "duration": 0
+    },
+    {
+      "testId": "FPS",
+      "name": "前景フレーム計測",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "MANUAL",
+      "name": "人手入力",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "ERRORS",
+      "name": "例外監視",
+      "status": "PASS",
+      "conditions": "ゲーム・ブラウザ例外監視",
+      "expected": "未処理例外なし",
+      "startedAt": "2026-12-06T10:35:25.350Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    }
+  ],
+  "inputResults": [],
+  "performanceResults": [],
+  "exceptions": [],
+  "storageIsolation": {
+    "adapter": "MEMORY",
+    "reads": 3,
+    "writes": 1
+  },
+  "skippedTests": [
+    "BREAK",
+    "PHASE",
+    "DEFEAT",
+    "FPS",
+    "MANUAL"
+  ],
+  "knownLimitations": [
+    "DOM合成イベントと実機の指操作は別扱い",
+    "前景実測FPSは実行環境ごとの参考値"
+  ],
+  "overallStatus": "CONDITIONAL"
+}

@@ -15,6 +15,7 @@ public sealed class ComparePlayback : ISampleProvider
     private bool looped;
     public WaveFormat WaveFormat { get; }
     public int Start { get; }
+    public int End => range.End;
     public bool Loop { get; }
 
     public ComparePlayback(IReadOnlyList<Audition> tracks, FrameRange range, int start, int selected, bool loop, bool normalize, float volume)

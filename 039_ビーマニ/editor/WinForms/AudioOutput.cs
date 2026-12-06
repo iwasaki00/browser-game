@@ -7,14 +7,17 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     private WaveOutEvent? device;
     private PreviewProvider? provider;
     private ComparePlayback? comparison;
-    private PreviewLeadIn? leadIn;
+    private DeviceStartPcm? stream;
     private FrameRange range;
     private int generation;
-    private bool pausedBeforeStart;
+    private bool pausedBeforeStart, started;
+    private double playbackRequestedAt;
 
     public event Action<Exception?, long>? Ended;
     public bool Active => device is not null;
     public bool Preparing { get; private set; }
+    public bool Started => started;
+    internal PlaybackDiagnostics? Diagnostics { get; private set; }
     public bool Paused => pausedBeforeStart || device?.PlaybackState == PlaybackState.Paused;
     public PreviewMode Mode { get; private set; }
     public int? Frame
@@ -22,8 +25,21 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
         get
         {
             if (device is null) return null;
-            var played = leadIn!.SongFrames(PlayedFrames);
-            return comparison?.PositionAt(played) ?? Math.Clamp(range.Start + (int)played, range.Start, range.End);
+            var deviceFrames = PlayedFrames;
+            if (device.PlaybackState == PlaybackState.Playing && !started)
+            {
+                started = stream!.ReachedSong(deviceFrames);
+                if (started) Diagnostics!.Record("device-reached-song", deviceFrames, songFrame: comparison?.Start ?? range.Start);
+                else if (Diagnostics!.ElapsedMs - playbackRequestedAt > 2000)
+                {
+                    Diagnostics.Record("output-start-timeout", deviceFrames);
+                    throw new TimeoutException("出力が曲頭まで進みません。出力先を確認し、再生を押し直してください。");
+                }
+            }
+            var played = stream!.SongFrames(deviceFrames);
+            var frame = comparison?.PositionAt(played) ?? Math.Clamp(range.Start + (int)played, range.Start, range.End);
+            Diagnostics!.Record("position", deviceFrames, songFrame: frame);
+            return frame;
         }
     }
     private long PlayedFrames => device!.GetPosition() / device.OutputWaveFormat.BlockAlign;
@@ -44,6 +60,7 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     {
         Stop();
         comparison = stream;
+        Mode = PreviewMode.Monitor;
         StartDevice(stream, paused, false).GetAwaiter().GetResult();
     }
 
@@ -51,37 +68,45 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     {
         Stop();
         comparison = stream;
+        Mode = PreviewMode.Monitor;
         return StartDevice(stream, paused, true);
     }
 
-    private async Task<bool> StartDevice(ISampleProvider stream, bool paused, bool initializeOffUi)
+    private async Task<bool> StartDevice(ISampleProvider source, bool paused, bool initializeOffUi)
     {
-        const int latencyMs = 60;
         var token = generation;
-        var created = new WaveOutEvent { DesiredLatency = latencyMs, NumberOfBuffers = 3 };
-        var prepared = new PreviewLeadIn(stream, (int)Math.Ceiling(stream.WaveFormat.SampleRate * latencyMs / 1000d));
+        var created = new WaveOutEvent { DesiredLatency = 60, NumberOfBuffers = 3 };
+        var diagnostics = new PlaybackDiagnostics(comparison is null ? Mode.ToString() : "Comparison",
+            source.WaveFormat.SampleRate, source.WaveFormat.Channels, comparison?.Start ?? range.Start, comparison?.End ?? range.End);
+        Diagnostics = diagnostics;
+        diagnostics.Record("preparation-start");
         Preparing = true;
         try
         {
+            var pcm = source.ToWaveProvider16();
+            var prepared = new DeviceStartPcm(pcm, () => created.GetPosition() / pcm.WaveFormat.BlockAlign,
+                (kind, deviceFrame, bufferFrames) => diagnostics.Record(kind, deviceFrame, bufferFrames));
+            diagnostics.Record("pcm-source-ready");
             void Initialize()
             {
-                var pcm = prepared.ToWaveProvider16();
-                if (initialize is null) created.Init(pcm);
-                else initialize(created, pcm);
+                if (initialize is null) created.Init(prepared);
+                else initialize(created, prepared);
+                diagnostics.Record("device-initialized", detail: $"WinMM · {created.NumberOfBuffers} buffers / {created.DesiredLatency} ms");
             }
             if (initializeOffUi) await Task.Run(Initialize);
             else Initialize();
             if (token != generation) { created.Dispose(); return false; }
-            leadIn = prepared;
+            stream = prepared;
             device = created;
             Preparing = false;
             device.PlaybackStopped += OnStopped;
             pausedBeforeStart = paused;
-            if (!paused) device.Play();
+            if (!paused) RequestPlay("play-request");
             return true;
         }
-        catch (Exception)
+        catch (Exception error)
         {
+            diagnostics.Record("error", detail: error.Message);
             if (created != device) created.Dispose();
             if (token != generation) return false;
             Stop();
@@ -91,17 +116,29 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
 
     public void TogglePause()
     {
-        if (device?.PlaybackState == PlaybackState.Playing) device.Pause();
-        else if (device is not null) { pausedBeforeStart = false; device.Play(); }
+        if (device?.PlaybackState == PlaybackState.Playing)
+        {
+            device.Pause();
+            Diagnostics!.Record("pause", PlayedFrames);
+        }
+        else if (device is not null) { pausedBeforeStart = false; RequestPlay("resume-request"); }
+    }
+
+    private void RequestPlay(string kind)
+    {
+        playbackRequestedAt = Diagnostics!.ElapsedMs;
+        Diagnostics.Record(kind);
+        device!.Play();
     }
 
     public ManualInput? Hit(int lane, int offset, double eventMs) => Mode == PreviewMode.Manual && device?.PlaybackState == PlaybackState.Playing
-        && leadIn!.ReachedSong(PlayedFrames) && Frame is int frame
+        && Frame is int frame && started
         ? provider?.RecordHit(lane, frame, offset, eventMs) : null;
 
     private void OnStopped(object? sender, StoppedEventArgs args)
     {
         if (sender != device) return;
+        Diagnostics?.Record(args.Exception is null ? "device-ended" : "device-error", detail: args.Exception?.Message);
         var clipped = Stop();
         Ended?.Invoke(args.Exception, clipped);
     }
@@ -110,11 +147,13 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     {
         var old = device;
         var clipped = provider?.ClampedSamples ?? 0;
+        if (Preparing || old is not null) Diagnostics?.Record("stop");
         generation++;
         Preparing = false;
         pausedBeforeStart = false;
         device = null;
-        leadIn = null;
+        stream = null;
+        started = false;
         provider = null;
         comparison = null;
         if (old is null) return clipped;

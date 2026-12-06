@@ -1,0 +1,85 @@
+{
+  "version": "1.3.0-F3A2",
+  "F3B": {
+    "decision": "CONDITIONAL GO",
+    "scope": "DESIGN_AND_LAB_ONLY",
+    "candidates": [
+      "M04/AREA03/transport-1",
+      "M04/AREA03/transport-2"
+    ],
+    "enabledInCampaign": [],
+    "remaining": [
+      "unassisted damage reaction and fall recovery on the same native sortie"
+    ]
+  },
+  "F3C": {
+    "decision": "CONDITIONAL GO",
+    "scope": "DESIGN_AND_LAB_ONLY",
+    "candidates": [
+      {
+        "id": "B-01",
+        "parts": [
+          "WEST",
+          "EAST"
+        ],
+        "status": "CONDITIONAL"
+      },
+      {
+        "id": "B-02",
+        "parts": [
+          "WEST",
+          "EAST"
+        ],
+        "status": "CONDITIONAL"
+      },
+      {
+        "id": "B-03",
+        "parts": [
+          "WEST",
+          "EAST"
+        ],
+        "status": "CONDITIONAL"
+      },
+      {
+        "id": "B-04",
+        "parts": [
+          "WEST",
+          "EAST"
+        ],
+        "status": "CONDITIONAL"
+      },
+      {
+        "id": "B-05",
+        "parts": [
+          "WEST",
+          "EAST"
+        ],
+        "status": "CONDITIONAL"
+      },
+      {
+        "id": "B-07",
+        "parts": [
+          "WEST",
+          "EAST"
+        ],
+        "status": "CONDITIONAL"
+      },
+      {
+        "id": "B-08",
+        "parts": [
+          "WEST",
+          "EAST"
+        ],
+        "status": "CONDITIONAL"
+      }
+    ],
+    "excluded": [
+      "B-06",
+      "CORE",
+      "REQUIRED_DEVICES",
+      "TRANSITION",
+      "COLLAPSE"
+    ],
+    "enabledInCampaign": []
+  }
+}

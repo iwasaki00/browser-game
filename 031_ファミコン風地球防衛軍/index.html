@@ -7,13 +7,13 @@
   <meta name="description" content="ドット防衛戦線 — 8bit風横スクロール防衛アクションシューティング">
   <title>ドット防衛戦線 | PIXEL DEFENSE FRONT</title>
   <link rel="icon" href="assets/game-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1.3.0-F2">
+  <link rel="stylesheet" href="styles.css?v=1.3.0-F3A2-I1">
 </head>
 <body>
   <main id="app" aria-label="ドット防衛戦線">
     <header class="site-bar">
       <button id="titleButton" class="title-button" type="button" data-action="title" aria-label="ゲームのタイトル画面へ戻る">← TITLE</button>
-      <span>PIXEL DEFENSE FRONT <b>v1.3.0-F2</b></span>
+      <span>PIXEL DEFENSE FRONT <b>v1.3.0-F3A2-I1</b></span>
       <output id="acceptanceHUD" class="acceptance-hud" aria-label="実機診断HUD" aria-live="off" hidden></output>
       <small class="orientation-note">横向き推奨</small>
       <button id="pauseButton" type="button" data-action="pause-game" aria-label="一時停止（再開できます）" hidden>Ⅱ PAUSE</button>
@@ -111,6 +111,16 @@
         <div class="lab-summary" aria-label="現在の設定と次の開始候補"><div id="labCurrentSummary"></div><div id="labVisualSummary"></div><div id="labNextSummary"></div></div>
         <div id="labContent" class="lab-content">
           <section id="labPanel-stage" class="lab-tab-panel" role="tabpanel" aria-labelledby="labTab-stage">
+            <fieldset class="lab-card"><legend>DYNAMIC INTEGRATION LAB</legend>
+              <label>コース<select id="integrationCourse">
+                <option value="32">32 TRI-ANCHOR CHAIN</option><option value="33">33 DYNAMIC CRUSH</option>
+                <option value="34">34 BREAK &amp; RECOVERY</option><option value="35">35 PHASE &amp; COMBAT</option>
+                <option value="36">36 ENDURANCE LOOP</option>
+              </select></label>
+              <button id="integrationStart" data-action="integration-start">複合試験を開始／リトライ</button>
+              <button data-action="boss-anchor-replace">破壊済み試験装甲を再生成</button>
+              <p>兵科と方式はCLASS WIRE LABで選択します。診断JSONはBOSS ANCHOR LABから出力できます。</p>
+            </fieldset>
             <fieldset class="lab-card"><legend>BOSS ANCHOR LAB</legend>
               <p>兵科・物理方式・性能はCLASS WIRE LABで選択します。WINGとA-BASELINEは対象外です。</p>
               <label>コース／実ボス<select id="bossAnchorCourse">
@@ -120,7 +130,9 @@
                 <option value="29">29 PHASE CHANGE</option><option value="30">30 BOSS DEFEAT</option>
                 <option value="31">31 BOSS COMBINED</option>
                 <option value="M01">実ボス B-01</option><option value="M02">実ボス B-02</option>
-                <option value="M03">実ボス B-03</option><option value="M08">実ボス B-08</option>
+                <option value="M03">実ボス B-03</option><option value="M04">実ボス B-04</option>
+                <option value="M05">実ボス B-05</option><option value="M07">実ボス B-07</option>
+                <option value="M08">実ボス B-08</option>
               </select></label>
               <button id="bossAnchorStart" data-action="boss-anchor-start">ボスアンカー試験を開始／リトライ</button>
               <details><summary>ボス条件・診断</summary>
@@ -289,7 +301,7 @@
       <div id="touchControls" class="touch-controls" aria-label="タッチ操作">
         <div class="touch-group touch-group--move">
           <span class="touch-label">MOVE</span>
-          <div class="touch-left"><button data-touch="left" aria-label="左へ移動">◀</button><button data-touch="right" aria-label="右へ移動">▶</button></div>
+          <div id="directionPad" class="touch-left"><button data-touch="left" aria-label="左へ移動">◀</button><button data-touch="right" aria-label="右へ移動">▶</button></div>
           <button class="jump-button" data-touch="jump" aria-label="ジャンプ">JUMP</button>
           <button class="dash-button" data-touch="special" aria-label="SCOUT 短距離ダッシュ">DASH</button>
           <div class="wing-controls"><button data-touch="up" aria-label="WING 長押しで飛行上昇">FLY</button><button data-touch="hover" aria-label="WING 長押しでホバリング">HOLD</button></div>
@@ -304,6 +316,6 @@
     </section>
     <footer class="help-line"><span>MOVE <b>WASD</b></span><span>AIM / FIRE <b>MOUSE</b></span><span>SWITCH <b>Q / E</b></span><span>PAUSE <b>ESC</b></span></footer>
   </main>
-  <script type="module" src="js/game.js?v=1.3.0-F2"></script>
+  <script type="module" src="js/game.js?v=1.3.0-F3A2-I1"></script>
 </body>
 </html>

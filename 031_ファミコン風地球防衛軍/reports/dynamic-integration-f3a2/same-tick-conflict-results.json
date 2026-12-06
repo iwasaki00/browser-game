@@ -1,0 +1,59 @@
+{
+  "version": "1.3.0-F3A2",
+  "source": "wire-tests.txt",
+  "results": [
+    {
+      "update": 1,
+      "before": "BOSS_PART",
+      "jobs0": 1,
+      "mines0": 1,
+      "seconds": 0.016666666666666663,
+      "transition": 1.3833333333333333,
+      "reason": "BOSS_PHASE_INVALIDATED",
+      "jobs": 0,
+      "installations": 0,
+      "shots": 0,
+      "fault": false,
+      "form": 2,
+      "staleAnchor": false
+    },
+    {
+      "update": 1,
+      "seconds": 0.016666666666666663,
+      "partDead": true,
+      "bossDead": true,
+      "anchor": false,
+      "oldShots": 36,
+      "oldInstallations": 2,
+      "shots": 0,
+      "installations": 0,
+      "jobs": 0,
+      "reason": "BOSS_PART_DESTROYED",
+      "fault": false
+    },
+    {
+      "flying": true,
+      "events": [
+        {
+          "tick": 181,
+          "time": 3.016666666666661,
+          "event": "PHASE",
+          "detail": 2
+        },
+        {
+          "tick": 209,
+          "time": 3.483333333333326,
+          "event": "RELEASE",
+          "detail": "USER_RELEASE"
+        }
+      ],
+      "changed": true,
+      "stateAfter": "ATTACHED",
+      "attached": "LAB BOSS:1:WEST",
+      "stale": false,
+      "finalTarget": "LAB BOSS:1:WEST",
+      "newGeneration": 2,
+      "fault": false
+    }
+  ]
+}

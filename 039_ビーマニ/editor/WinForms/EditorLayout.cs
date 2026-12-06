@@ -27,6 +27,8 @@ internal sealed partial class EditorForm
     private readonly Button[] pads = Enumerable.Range(1, 6).Select(_ => ButtonFor("")).ToArray();
     private readonly Label keySummary = Info("", 1150);
     private readonly Panel workArea = new() { Dock = DockStyle.Fill };
+    private readonly Button selectSongStart = ButtonFor("曲全体を選択"), savePlaybackDiagnostics = ButtonFor("再生診断を保存");
+    private readonly Panel tutorialStemField = new() { Dock = DockStyle.Fill, AutoSize = true, Padding = new(3) };
     private readonly TabControl inspectorTabs = new() { Dock = DockStyle.Fill };
 
     private void BuildLayout()
@@ -68,7 +70,7 @@ internal sealed partial class EditorForm
         transport.Dock = DockStyle.Fill;
         AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, openCompare, Detailed(export)));
         AddRow(transport, Buttons([.. pads, Detailed(webReplay), Detailed(qualityLab)]));
-        AddRow(transport, Buttons(Detailed(sectionManager), Detailed(stemWorkflow), openAssist, Detailed(undoAssist), Detailed(redoAssist), exportPlayer, openPlayerLink));
+        AddRow(transport, Buttons(Detailed(sectionManager), Detailed(stemWorkflow), openAssist, Detailed(undoAssist), Detailed(redoAssist), exportPlayer, openPlayerLink, tutorialTake));
         AddRow(transport, Buttons(stepBack, stepNext));
         AddRow(transport, keySummary);
         AddRow(transport, manualFeedback);
@@ -84,7 +86,7 @@ internal sealed partial class EditorForm
         loadStem.Click += async (_, _) => await ChooseWavAsync(true);
         loadDemo.Click += async (_, _) =>
         {
-            if (CurrentLesson?.Id == "demo") await TutorialActionAsync();
+            if (CurrentLesson?.Id == "demo") await LoadTutorialDemoAsync();
             else await UseDemoAsync();
         };
         AddRow(pane, Heading("トラック"));
@@ -93,7 +95,10 @@ internal sealed partial class EditorForm
         AddRow(pane, Detailed(Field("原曲 音量 (%)", originalGain)));
         AddRow(pane, Detailed(Buttons(originalMute, originalSolo)));
         AddRow(pane, loadStem);
-        AddRow(pane, Field("登録音源", stemPicker));
+        var stemField = Field("登録音源", stemPicker);
+        stemField.Dock = DockStyle.Top;
+        tutorialStemField.Controls.Add(stemField);
+        AddRow(pane, tutorialStemField);
         AddRow(pane, sourceInfo);
         AddRow(pane, Detailed(Buttons(editStem, activateStem, compareStems, removeStem)));
         AddRow(pane, Detailed(Field("対象音 全体 (%)", sourceGain)));
@@ -127,7 +132,7 @@ internal sealed partial class EditorForm
         zoomOut.Click += (_, _) => wave.Zoom(2);
         zoomFit.Click += (_, _) => wave.Fit();
         applyRange.Click += (_, _) => SetRangeFromFields();
-        panel.Controls.Add(Buttons(zoomIn, zoomOut, zoomFit, Detailed(previewMonitor), Detailed(listeningHelp)), 0, 0);
+        panel.Controls.Add(Buttons(zoomIn, zoomOut, zoomFit, selectSongStart, Detailed(previewMonitor), Detailed(listeningHelp)), 0, 0);
         selectionInfo.MaximumSize = new(335, 0);
         sectionPosition.MaximumSize = new(370, 0);
         panel.Controls.Add(Buttons(selectionInfo, sectionPosition), 0, 1);
@@ -178,6 +183,7 @@ internal sealed partial class EditorForm
         AddRow(performance, Info("負の補正はオフラインのDに反映されます。ライブ試奏はすでに出力キューに入った位置より前へ戻せません。"));
         AddRow(performance, Info("WASAPIループバックと物理キーからスピーカーまでの遅延は未測定です。"));
         AddRow(performance, showTiming);
+        AddRow(performance, savePlaybackDiagnostics);
 
         var noteTab = new TabPage("ノート");
         noteTab.Controls.Add(ScrollPane(pane));

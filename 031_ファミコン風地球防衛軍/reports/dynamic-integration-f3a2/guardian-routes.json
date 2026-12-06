@@ -1,0 +1,75 @@
+{
+  "version": "1.3.0-F3A2",
+  "guardianRoutes": [
+    {
+      "route": "STATIC_TO_STATIC",
+      "first": true,
+      "next": true,
+      "connections": [
+        {
+          "id": "boss-lab-beam",
+          "type": "STATIC",
+          "tick": 178,
+          "groundSinceRelease": null,
+          "inAir": true,
+          "position": [
+            246.000000000003,
+            114.91666666666669
+          ]
+        },
+        {
+          "id": "boss-lab-beam-east",
+          "type": "STATIC",
+          "tick": 526,
+          "groundSinceRelease": true,
+          "inAir": true,
+          "position": [
+            603.3406666666649,
+            115.18750000000001
+          ]
+        }
+      ],
+      "position": [
+        603.3406666666649,
+        115.18750000000001
+      ],
+      "fault": false,
+      "numeric": 0
+    },
+    {
+      "route": "BOSS_TO_MOVING",
+      "first": true,
+      "next": true,
+      "connections": [
+        {
+          "id": "LAB BOSS:1:WEST",
+          "type": "BOSS_PART",
+          "tick": 10,
+          "groundSinceRelease": null,
+          "inAir": true,
+          "position": [
+            64.00433609323498,
+            115.16602306543273
+          ]
+        },
+        {
+          "id": "boss-lab-deck",
+          "type": "MOVING_PLATFORM",
+          "tick": 362,
+          "groundSinceRelease": true,
+          "inAir": true,
+          "position": [
+            421.74095659155324,
+            115.17727169189604
+          ]
+        }
+      ],
+      "position": [
+        421.74095659155324,
+        115.17727169189604
+      ],
+      "fault": false,
+      "numeric": 0
+    }
+  ]
+}

@@ -5,7 +5,7 @@
     {
       "classId": "RANGER",
       "swing": 40,
-      "wallMs": 815,
+      "wallMs": 721,
       "seconds": 599.999999999783,
       "attachmentIds": [
         "LAB BOSS:1:WEST",
@@ -81,6 +81,13 @@
         "quietTime": 0.08333333333333331,
         "shotDrift": 34.581452268611955
       },
+      "counters": {
+        "transfers": 218,
+        "stops": 1000,
+        "turns": 1041,
+        "crushes": 0
+      },
+      "partsDestroyed": 0,
       "fault": false,
       "normalSaveWrites": 0,
       "safetyPass": true,
@@ -89,7 +96,7 @@
     {
       "classId": "SCOUT",
       "swing": 32,
-      "wallMs": 1041,
+      "wallMs": 889,
       "seconds": 599.999999999783,
       "attachmentIds": [
         "LAB BOSS:1:WEST",
@@ -163,6 +170,13 @@
         "quietTime": 0.020833333333333332,
         "shotDrift": 39.90835237462264
       },
+      "counters": {
+        "transfers": 355,
+        "stops": 1000,
+        "turns": 1041,
+        "crushes": 0
+      },
+      "partsDestroyed": 0,
       "fault": false,
       "normalSaveWrites": 0,
       "safetyPass": true,
@@ -171,7 +185,7 @@
     {
       "classId": "GUARDIAN",
       "swing": 32,
-      "wallMs": 772,
+      "wallMs": 991,
       "seconds": 599.999999999783,
       "attachmentIds": [
         "LAB BOSS:1:WEST",
@@ -244,6 +258,13 @@
         "quietTime": 0.25833333333333364,
         "shotDrift": 12.369499572866264
       },
+      "counters": {
+        "transfers": 177,
+        "stops": 1000,
+        "turns": 1041,
+        "crushes": 0
+      },
+      "partsDestroyed": 0,
       "fault": false,
       "normalSaveWrites": 0,
       "safetyPass": true,

@@ -1,0 +1,8 @@
+{
+  "method": "native --dump-dom, virtual time; no CDP and no real FPS",
+  "browser": "chrome.exe",
+  "documentReturned": true,
+  "reportReturned": true,
+  "code": 0,
+  "errorPreview": ""
+}

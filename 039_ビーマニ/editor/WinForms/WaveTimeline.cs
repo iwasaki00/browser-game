@@ -39,6 +39,7 @@ internal sealed class WaveTimeline : Control
 
     public FrameRange Selection { get; private set; }
     public int ViewStart => viewStart;
+    internal (FrameRange Selection, int Start, int Length, int Stem) View => (Selection, viewStart, viewLength, firstStem);
     public int ScrollLimit => (original?.Frames ?? 0) - viewLength;
     public event Action? RangeChanged;
     public event Action<int>? NotePicked;
@@ -68,6 +69,23 @@ internal sealed class WaveTimeline : Control
             RangeChanged?.Invoke();
         }
         Invalidate();
+    }
+
+    internal void ClearAudio()
+    {
+        original = null;
+        bands = [];
+        notes = [];
+        firstStem = viewLength = viewStart = 0;
+        Selection = default;
+        dragStart = playhead = noteId = null;
+        NotifyView();
+    }
+
+    internal void RestoreView((FrameRange Selection, int Start, int Length, int Stem) view)
+    {
+        (Selection, viewStart, viewLength, firstStem) = view;
+        NotifyView();
     }
 
     public void RevealStem(string? id)

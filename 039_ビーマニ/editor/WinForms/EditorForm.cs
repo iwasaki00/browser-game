@@ -12,6 +12,8 @@ internal sealed partial class EditorForm : Form
     private bool busy, refreshingList, selectingNote, settingsDirty;
     private int nextNoteId = 1;
     private ChartNote? selectedNote;
+    private FrameRange? auditionRange;
+    private string? pendingPlaybackLabel;
     private readonly Button exportPlayer = ButtonFor("Webプレイ用に書き出し");
 
     private sealed record AppliedSettings(bool UseFullMix, TrackLevels Levels);
@@ -59,6 +61,8 @@ internal sealed partial class EditorForm : Form
         });
         export.Click += async (_, _) => await ChooseExportAsync();
         exportPlayer.Click += async (_, _) => await ChooseExportAsync(true);
+        savePlaybackDiagnostics.Click += (_, _) => SavePlaybackDiagnostics(output.Diagnostics);
+        selectSongStart.Click += (_, _) => { if (original is { } track) wave.Select(track.Extent, true); };
         webReplay.Click += async (_, _) => await OpenWebReplayAsync();
         qualityLab.Click += async (_, _) => await OpenQualityLabAsync();
         previewOriginal.Click += async (_, _) => await PlayAsync(PreviewMode.Original);
@@ -72,7 +76,12 @@ internal sealed partial class EditorForm : Form
         previewMonitor.Click += async (_, _) => await PlayAsync(PreviewMode.Monitor);
         pause.Click += (_, _) =>
         {
-            try { output.TogglePause(); SynchronizeButtons(); }
+            try
+            {
+                output.TogglePause();
+                SetStatus(output.Paused ? "一時停止しました。" : output.Started ? "再生中。" : "再生できます。出力の開始を確認しています。");
+                SynchronizeButtons();
+            }
             catch (Exception error) { StopPlayback(); SetStatus(error.Message, true); }
         };
         stop.Click += (_, _) =>
@@ -91,7 +100,13 @@ internal sealed partial class EditorForm : Form
             try
             {
                 var frame = output.Frame;
-                if (tutorial is not null && frame > wave.Selection.Start)
+                if (output.Started && pendingPlaybackLabel is { } label)
+                {
+                    pendingPlaybackLabel = null;
+                    SetStatus($"{label} を再生中。{MissingWarning()}");
+                    SynchronizeButtons();
+                }
+                if (tutorial is not null && output.Started)
                     RecordTutorial(output.Mode switch { PreviewMode.Original => "original", PreviewMode.Background => "background", PreviewMode.Auto => "auto", _ => null });
                 if (output.Mode == PreviewMode.Manual && frame is int current) manualReached = Math.Max(manualReached, current);
                 wave.SetPlayhead(frame);
@@ -105,6 +120,7 @@ internal sealed partial class EditorForm : Form
             if (error is null && output.Mode == PreviewMode.Manual && notes.Any(note => note.Start >= manualRange.Start && note.Start < manualRange.End
                 && manualInputs.All(input => input.NoteId != note.Id))) RecordTutorial("miss");
             clock.Stop();
+            pendingPlaybackLabel = null;
             wave.SetPlayhead(null);
             SynchronizeButtons();
             SetStatus(error is null ? $"試聴終了。{ClipWarning(clipped)}" : $"再生エラー　{error.Message}", error is not null);
@@ -159,6 +175,7 @@ internal sealed partial class EditorForm : Form
         StopPlayback();
         workArea.Enabled = false;
         SetStatus(working);
+        UpdateTutorial();
         try { await action(); SaveTutorialDraft(); }
         catch (Exception error) { SetStatus(error.Message, true); TutorialError(error.Message); }
         finally
@@ -166,6 +183,7 @@ internal sealed partial class EditorForm : Form
             busy = false;
             workArea.Enabled = true;
             SynchronizeButtons();
+            UpdateTutorial();
         }
     }
 
@@ -317,6 +335,7 @@ internal sealed partial class EditorForm : Form
         metrics.Text = "選択範囲を測定できます。";
         if (!selectingNote)
         {
+            auditionRange = range;
             noteList.ClearSelected();
             SetNumber(noteStart, original.MsFromFrames(range.Start));
             SetNumber(cutStart, original.MsFromFrames(range.Start));
@@ -387,6 +406,8 @@ internal sealed partial class EditorForm : Form
         {
             var id = replace ? selectedNote!.Id : nextNoteId;
             await CommitNoteAsync(id, replace);
+            if (replace && CurrentLesson?.Id == "lanes" && notes.Select(note => note.Lane).Distinct().Count() == 6)
+                RecordTutorial("lanes");
             SetStatus($"ノート #{id} を{(replace ? "更新" : "追加")}しました。{MissingWarning()}");
         });
     }
@@ -449,6 +470,8 @@ internal sealed partial class EditorForm : Form
 
     private async Task PlayAsync(PreviewMode mode)
     {
+        if (mode == PreviewMode.Manual && CurrentLesson?.Id == "miss" && original is { } track)
+            wave.Select(new(0, Math.Min(track.Frames, 3 * track.Rate)), true);
         try { await StartPlaybackAsync(mode); }
         catch (Exception error) { StopPlayback(); SetStatus($"再生できません。出力デバイスを確認し、再生ボタンで再試行してください。{error.Message}", true); }
     }
@@ -463,7 +486,7 @@ internal sealed partial class EditorForm : Form
             PreviewMode.Monitor => MonitorTrack(),
             _ => mix.Background,
         };
-        var selection = wave.Selection;
+        var selection = mode == PreviewMode.Monitor ? wave.Selection : AuditionRange;
         StopPlayback();
         SetStatus("音声出力を準備しています。");
         var preparation = output.StartAsync(mode, track, selection, Gain(previewGain), mode == PreviewMode.Manual ? mix.Clips : null);
@@ -478,12 +501,12 @@ internal sealed partial class EditorForm : Form
         }
         clock.Start();
         SynchronizeButtons();
-        var label = mode switch
+        pendingPlaybackLabel = mode switch
         {
             PreviewMode.Original => "原曲", PreviewMode.Auto => "オート再構成", PreviewMode.Monitor => "トラック試聴",
             PreviewMode.Manual => "手動再演奏", _ => "背景音源",
         };
-        SetStatus($"{label} を再生中。{MissingWarning()}");
+        SetStatus($"再生できます。開始位置 {track.MsFromFrames(selection.Start) / 1000:F3} 秒。");
         if (mode == PreviewMode.Manual) manualFeedback.Text = $"再生線がノートに近づいたら {KeyHelp} を押します。";
     }
 
@@ -534,6 +557,7 @@ internal sealed partial class EditorForm : Form
     private long StopPlayback()
     {
         clock.Stop();
+        pendingPlaybackLabel = null;
         if (output.Active && output.Mode == PreviewMode.Manual)
         {
             try { if (output.Frame is int current) manualReached = Math.Max(manualReached, current); }
@@ -562,7 +586,9 @@ internal sealed partial class EditorForm : Form
         pause.Enabled = !busy && output.Active;
         stop.Enabled = !busy && (output.Active || output.Preparing);
         pause.Text = output.Paused ? "再開" : "一時停止";
-        foreach (var pad in pads) pad.Enabled = output.Active && output.Mode == PreviewMode.Manual && !output.Paused;
+        foreach (var pad in pads) pad.Enabled = output.Started && output.Mode == PreviewMode.Manual && !output.Paused;
+        savePlaybackDiagnostics.Enabled = output.Diagnostics is not null;
+        selectSongStart.Enabled = ready;
         UpdateStudyButtons(ready, reconstruct);
         UpdateAssistButtons();
         stemWorkflow.Enabled = !busy && sectionProject is null;
@@ -574,5 +600,15 @@ internal sealed partial class EditorForm : Form
     {
         status.Text = message;
         status.ForeColor = error ? Color.Firebrick : SystemColors.ControlText;
+    }
+
+    private FrameRange AuditionRange => auditionRange is { } range && range.Start >= 0 && range.End <= original!.Frames && range.Length > 0
+        ? range : original!.Extent;
+
+    private void SavePlaybackDiagnostics(PlaybackDiagnostics? diagnostics)
+    {
+        if (diagnostics is null) return;
+        try { diagnostics.Save(this); }
+        catch (Exception error) { SetStatus($"診断を保存できません。{error.Message}", true); }
     }
 }
