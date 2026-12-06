@@ -1,6 +1,7 @@
 import { AudioTransport, estimateInput, measureOffline } from './audio.js';
-import { demoSong, qualityDemo, qualityZip } from './demo.js';
-import { DEFAULT_KEYS, drawWindow, Game, laneForKey, noteY, scratchDistance } from './game.js';
+import { demoSong, practiceComplete, practiceLessons, practiceSong, qualityDemo, qualityZip } from './demo.js';
+import { drawWindow, Game, laneForKey, noteY, scratchDistance } from './game.js';
+import { bindKeySettings, keyLabel, loadBindings, textInput } from './keys.js';
 import { importSong, LANES } from './song.js';
 import { installTiming, judgmentFrame, shiftFrame } from './timing.js';
 import { zipFiles } from './zip.js';
@@ -9,6 +10,7 @@ const $ = id => document.getElementById(id);
 const canvas = $('highway');
 const paint = canvas.getContext('2d');
 const pads = [];
+let bindings = loadBindings({ getItem: key => localStorage.getItem(key) });
 const pointerStarts = new Map();
 const pressedKeys = new Map();
 const mode = () => $('mode').value;
@@ -22,6 +24,7 @@ let observedOutput = null, previousRaf, fps, lastDiagnostic = -Infinity;
 let deviceScratch = null, deviceTouches = 0;
 let rebuildContext = false, observedContextTime, lastClockAdvance;
 let contextRateRequest = null;
+let practiceReturn, practiceHits = new Set();
 const deviceEvents = [];
 const MISS_DELIVERY_GRACE_MS = 75;
 const browserInfo = () => ({ userAgent: navigator.userAgent || null, platform: navigator.userAgentData?.platform || navigator.platform || null });
@@ -49,7 +52,7 @@ function refresh() {
   $('pause').disabled = !available || !['playing', 'starting'].includes(state);
   $('stop').disabled = !available || state === 'ready';
   $('retry').disabled = !available;
-  $('mode').disabled = !available || ['playing', 'starting', 'paused', 'interrupted'].includes(state);
+  $('mode').disabled = !available || song?.practiceStage != null || ['playing', 'starting', 'paused', 'interrupted'].includes(state);
   $('verify').disabled = !available || !song.autoReference || ['playing', 'starting'].includes(state);
   $('save-log').disabled = !log;
   $('seek').hidden = $('seek-control').hidden = song?.version !== 3;
@@ -61,8 +64,9 @@ function refresh() {
 }
 
 function stateChanged(state, reason) {
+  if (state === 'ready') refreshPosition(0);
   const labels = {
-    ready: '開始ボタンで演奏できます。', starting: '音声を開始しています。', playing: '再生中', paused: '一時停止しました。',
+    ready: '開始ボタンで演奏できます。', starting: '音声を準備しています。', playing: '再生中', paused: '一時停止しました。',
     interrupted: '画面切り替えまたは音声中断で停止しました。再開を押してください。', ended: '曲が終了しました。',
   };
   status(reason === 'background-buffer-underrun' || reason === 'background-read-error'
@@ -72,6 +76,7 @@ function stateChanged(state, reason) {
     contextTime: context?.currentTime ?? null, contextSampleRate: context?.sampleRate ?? null,
     anchorContextTime: state === 'playing' ? transport?.anchor ?? null : null, reason });
   refresh();
+  if (state === 'ended' && song?.practiceStage != null) refreshPractice(true);
 }
 
 function install(next) {
@@ -79,8 +84,13 @@ function install(next) {
   transport = null;
   previous?.dispose();
   song = next;
+  if (next.practiceStage == null) practiceReturn = null;
+  practiceHits = new Set();
+  if (next.practiceStage != null) $('mode').value = 'manual';
+  refreshPractice();
   game = new Game(song);
   log = null;
+  refreshPosition(0);
   drawSample = lastFeedback = observedOutput = null;
   $('song').textContent = `${song.title} · BPM ${song.bpm} · ${song.notes.length} ノート`;
   $('seek-seconds').max = Math.max(0, Math.floor((song.duration - 1) * 10 / song.rate) / 10);
@@ -112,10 +122,12 @@ async function load(loader) {
 }
 
 function newRun(startFrame = 0) {
+  practiceHits.clear();
+  refreshPractice();
   game = new Game(song, startFrame);
   drawSample = lastFeedback = observedOutput = null;
   $('judgment').textContent = '';
-  $('feedback').textContent = 'A / S / D / J / K、スクラッチは Space または専用パッドをスワイプ';
+  $('feedback').textContent = keyboardHelp();
   $('timing').textContent = '';
   log = {
     format: 'rhythm-audio-lab-input', version: 2, title: song.title, mode: mode(), chartFormatVersion: song.version,
@@ -206,6 +218,10 @@ function hit(lane, timestamp, kind) {
   const correctedFrame = judgmentFrame(raw.frame, correction.inputMs, song.rate);
   const result = game.hit(lane, correctedFrame);
   const sounds = result ? transport.hit(result.notes) : [];
+  if (song.practiceStage != null && result && result.grade !== 'BAD') {
+    for (const sound of sounds) practiceHits.add(sound.noteId);
+    refreshPractice();
+  }
   observedOutput = outputMetrics();
   if (!result && log.inputs.length >= 5000) {
     log.omittedUnmatchedInputs = (log.omittedUnmatchedInputs ?? 0) + 1;
@@ -235,6 +251,11 @@ function refreshNumbers() {
     lastFeedback = game.last;
     $('judgment').textContent = game.last.grade;
   }
+}
+
+function refreshPosition(frame) {
+  $('position').dataset.frame = String(frame);
+  $('position').textContent = song ? `${(frame / song.rate).toFixed(2)} / ${(song.duration / song.rate).toFixed(2)} 秒` : '0.00 / 0.00 秒';
 }
 
 function inputState(lane, kind, id, state, event = null) {
@@ -322,8 +343,7 @@ function animate(rafMs) {
   if ($('diagnostics').open && rafMs - lastDiagnostic >= 200) {
     $('diagnostics-data').textContent = JSON.stringify(diagnostics(), null, 2); lastDiagnostic = rafMs;
   }
-  $('position').dataset.frame = String(frame);
-  $('position').textContent = song ? `${(frame / song.rate).toFixed(2)} / ${(song.duration / song.rate).toFixed(2)} 秒` : '0.00 / 0.00 秒';
+  refreshPosition(frame);
   requestAnimationFrame(animate);
 }
 
@@ -332,7 +352,6 @@ LANES.forEach((lane, index) => {
   pad.type = 'button';
   pad.className = 'pad';
   const hint = document.createElement('small');
-  hint.textContent = index === 5 ? 'Space / スワイプ' : DEFAULT_KEYS[index].slice(-1);
   pad.append(index === 5 ? 'SCR' : lane, hint);
   pad.setAttribute('aria-label', index === 5 ? 'スクラッチ、スワイプ' : lane);
   pad.addEventListener('pointerdown', event => {
@@ -352,6 +371,24 @@ LANES.forEach((lane, index) => {
   pads.push(pad);
 });
 
+function keyboardHelp() {
+  const labels = bindings.map(keyLabel);
+  return `${labels.slice(0, 5).join(' / ')}、スクラッチは ${labels[5]} または専用パッドをスワイプ`;
+}
+
+function showKeys() {
+  pads.forEach((pad, index) => {
+    pad.querySelector('small').textContent = keyLabel(bindings[index]) + (index === 5 ? ' / スワイプ' : '');
+  });
+}
+showKeys();
+bindKeySettings({
+  dialog: $('keys-dialog'), open: $('keys-open'), rows: $('keys-rows'), message: $('keys-message'),
+  reset: $('keys-reset'), save: $('keys-save'), lanes: LANES, applied: () => bindings, storage: () => localStorage,
+  beforeOpen: () => { transport?.pause(); clearInputs(); },
+  onChange: values => { bindings = values; showKeys(); refreshPractice(); $('feedback').textContent = keyboardHelp(); },
+});
+
 document.addEventListener('pointermove', event => {
   const start = pointerStarts.get(event.pointerId);
   if (!start || start.triggered || !scratchDistance(start, { x: event.clientX, y: event.clientY })) return;
@@ -369,9 +406,11 @@ for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) documen
 }, true);
 
 document.addEventListener('keydown', event => {
-  if (!transport?.started || mode() !== 'manual' || document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey) return;
-  if (event.target.closest?.('input, select, textarea, [contenteditable]')) return;
-  const lane = laneForKey(event.code);
+  if (transport?.state !== 'playing' || mode() !== 'manual' || document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (textInput(event.target) || event.isComposing) return;
+  if (event.code === 'Space') event.preventDefault();
+  if (!transport.started) return;
+  const lane = laneForKey(event.code, bindings);
   if (lane < 0) return;
   event.preventDefault();
   if (event.repeat || pressedKeys.has(event.code)) return;
@@ -394,6 +433,44 @@ document.addEventListener('visibilitychange', () => {
 window.addEventListener('pagehide', () => { deviceEvent('hidden', 'pagehide'); transport?.pause('interrupted', 'pagehide'); });
 window.addEventListener('pageshow', () => deviceEvent('shown', 'pageshow'));
 $('demo').addEventListener('click', () => load(demoSong));
+function refreshPractice(ended = false) {
+  const stage = song?.practiceStage;
+  $('practice-guide').hidden = stage == null;
+  if (stage == null) return;
+  const lesson = practiceLessons[stage];
+  const passed = practiceComplete(song, practiceHits);
+  $('practice-title').textContent = `${stage + 1} / 3　${lesson.title}`;
+  const needed = [...new Set(song.notes.map(note => note.lane))];
+  const instructions = needed.map(lane => `${LANES[lane]} は ${keyLabel(bindings[lane])}`);
+  $('practice-keyboard').textContent = `Windowsキーボード　${instructions.join('、')}`;
+  $('practice-touch').textContent = `iPhoneタッチ　${lesson.touch}`;
+  const message = passed ? (stage === 2 ? '練習完了。曲フォルダを選んで演奏できます。' : 'できました。「次の練習」へ進めます。')
+    : ended ? '判定ラインに合わせましょう。「リトライ」でこの段階をもう一度試せます。'
+    : `この段階の各レーンで1音以上鳴らします。発音 ${practiceHits.size}件。`;
+  if ($('practice-result').textContent !== message) $('practice-result').textContent = message;
+  $('practice-next').disabled = !passed;
+  $('practice-next').textContent = stage === 2 ? '練習完了' : '次の練習';
+}
+
+function leavePractice() {
+  const prior = practiceReturn;
+  practiceReturn = null;
+  $('setup').open = true;
+  if (prior) { $('mode').value = prior.mode; install(prior.song); }
+  else load(demoSong);
+}
+
+$('practice-open').onclick = () => {
+  if (song?.practiceStage == null && log?.inputs.length && !confirm('練習を開くと現在のテイクが終了します。必要なら先に入力ログを保存してください。開きますか？')) return;
+  if (song?.practiceStage == null) practiceReturn = song ? { song, mode: mode() } : null;
+  $('setup').open = false;
+  load(() => practiceSong(0));
+};
+$('practice-next').onclick = () => {
+  if (song.practiceStage === 2) leavePractice();
+  else load(() => practiceSong(song.practiceStage + 1));
+};
+$('practice-exit').onclick = leavePractice;
 $('quality-demo').onclick = () => load(qualityDemo);
 $('quality-zip').onclick = () => download(qualityZip(), 'play-quality-demo.zip');
 for (const id of ['folder', 'files']) $(id).addEventListener('change', event => {

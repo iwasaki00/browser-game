@@ -1,3 +1,4 @@
+import { DEFAULT_KEYS } from '../player/keys.js';
 import assert from 'node:assert/strict';
 import { readFile, mkdir, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -89,7 +90,7 @@ export async function runFullSongScenario({ send, evaluate, wait, click, value, 
     const resumeMs = performance.now() - beforeResume;
     const note = song.notes.find(note => note.judgeSample >= target * rate);
     await wait(`${frame} >= ${note.judgeSample - rate * .075}`, 'late manual input');
-    const code = ['KeyA', 'KeyS', 'KeyD', 'KeyJ', 'KeyK', 'Space'][note.lane - 1];
+    const code = DEFAULT_KEYS[note.lane - 1];
     const key = code === 'Space' ? ' ' : code.slice(-1).toLowerCase();
     await send('Input.dispatchKeyEvent', { type: 'keyDown', code, key });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', code, key });

@@ -158,7 +158,7 @@ internal sealed partial class EditorForm
             layout.SetRowSpan(tabs, 2);
             layout.Controls.Add(waveform, 1, 0);
             layout.Controls.Add(rows, 1, 1);
-            actions = Buttons(ActionButton("候補だけ試聴", () => Call(PlayCandidate)), ActionButton("試聴停止", () => Call(() => trial.Stop())),
+            actions = Buttons(ActionButton("候補だけ試聴", () => GuardAsync(PlayCandidateAsync)), ActionButton("試聴停止", () => Call(() => trial.Stop())),
                 ActionButton("選択を採用", () => AdoptAsync(false)), ActionButton("表示した候補を一括採用", () => AdoptAsync(true)),
                 ActionButton("除外", () => SetStateAsync(CandidateStatus.Excluded)), ActionButton("除外を解除", () => SetStateAsync(CandidateStatus.Pending)),
                 ActionButton("配置案 A/B/C 比較", CompareDraftAsync), ActionButton("元に戻す", () => TravelAsync(true)),
@@ -169,6 +169,18 @@ internal sealed partial class EditorForm
             layout.SetColumnSpan(counts, 2);
             layout.Controls.Add(Buttons(cancel, feedback), 0, 4);
             layout.SetColumnSpan(layout.GetControlFromPosition(0, 4)!, 2);
+            if (editor.CurrentLesson is { } lesson)
+            {
+                layout.RowCount++;
+                layout.RowStyles.Add(new(SizeType.AutoSize));
+                var learning = Info($"練習中　{lesson.Title}　{lesson.Hint}", 1030);
+                learning.BackColor = Color.LightSkyBlue;
+                layout.Controls.Add(learning, 0, 5);
+                layout.SetColumnSpan(learning, 2);
+                var label = lesson.Id switch { "audition" => "候補だけ試聴", "exclude" => "除外", "adopt" => "表示した候補を一括採用", _ => null };
+                if (label is not null && actions.Controls.OfType<Button>().FirstOrDefault(button => button.Text == label) is { } action)
+                    action.BackColor = Color.LightSkyBlue;
+            }
             Controls.Add(layout);
             cancel.Visible = false;
             cancel.Click += (_, _) => processing?.Cancel();
@@ -188,14 +200,15 @@ internal sealed partial class EditorForm
             CopyRangeFromWave();
             ReadGrid();
             AddTabs();
-            if (gridTab) tabs.SelectedIndex = 2;
+            if (gridTab) tabs.SelectedIndex = editor.Simple ? 1 : 2;
             source.SelectedIndexChanged += (_, _) => { trial.Stop(); RestoreSourceOptions(); Reload(); };
             waveform.RangeChanged += CopyRangeFromWave;
-            waveform.CandidatePicked += id => { SelectCandidate(id); _ = Call(PlayCandidate); };
+            waveform.CandidatePicked += id => { SelectCandidate(id); _ = GuardAsync(PlayCandidateAsync); };
             rows.CurrentCellChanged += (_, _) => { if (!filling) ShowCandidate(); };
+            rows.SelectionChanged += (_, _) => { if (!filling) UpdateAdoption(); };
             rows.CellClick += (_, args) =>
             {
-                if (args.RowIndex >= 0 && !occupied && rows.SelectedRows.Count == 1) _ = Call(PlayCandidate);
+                if (args.RowIndex >= 0 && !occupied && rows.SelectedRows.Count == 1) _ = GuardAsync(PlayCandidateAsync);
             };
             trial.Ended += (error, _) => { if (error is not null) feedback.Text = error.Message; };
             RestoreSourceOptions();
@@ -211,6 +224,22 @@ internal sealed partial class EditorForm
 
         private void AddTabs()
         {
+            if (editor.Simple)
+            {
+                var guide = Stack();
+                AddRow(guide, Field("対象音源", source));
+                AddRow(guide, Info("波形で範囲を選び、「発音を解析」を押します。候補を選ぶと試聴できます。詳細な検出条件・切り抜き・フェードは詳細編集で変更できます。", 260));
+                AddRow(guide, ActionButton("発音を解析", AnalyzeAsync));
+                AddTab("候補を作る", guide);
+                var beat = Stack();
+                AddRow(beat, Field("BPM", tempo));
+                AddRow(beat, showGrid);
+                AddRow(beat, ActionButton("拍グリッドを適用", ApplyGridAsync));
+                AddTab("拍を確認", beat);
+                foreach (var button in actions.Controls.OfType<Button>())
+                    if (button.Text == "配置案 A/B/C 比較") button.Visible = false;
+                return;
+            }
             var scan = Stack();
             AddRow(scan, Field("対象音源", source));
             AddRow(scan, Info("採用中の分離WAVを解析します。発音の検出結果から楽器名は判定しません。", 260));
@@ -275,6 +304,7 @@ internal sealed partial class EditorForm
             {
                 if (cancellable) processing = new();
                 await action();
+                editor.SaveTutorialDraft();
             }
             catch (OperationCanceledException) { feedback.Text = "解析をキャンセルしました。"; }
             catch (Exception error) { feedback.Text = error.Message; }
@@ -325,7 +355,7 @@ internal sealed partial class EditorForm
             SetNumber(pre, data.PreMs); SetNumber(tail, data.TailMs); SetNumber(maximum, data.MaxClipMs);
             SetNumber(fadeHead, data.FadeInMs); SetNumber(fadeTail, data.FadeOutMs);
             policy.SelectedIndex = (int)data.LanePolicy; chosenLane.SelectedIndex = data.Lane;
-            cycle.Text = string.Join(",", data.Cycle ?? [1, 2, 3, 4, 5]);
+            cycle.Text = string.Join(",", data.Cycle ?? (editor.tutorial?.Course == 1 ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5]));
         }
 
         private Task AnalyzeAsync() => GuardAsync(async () =>
@@ -334,8 +364,9 @@ internal sealed partial class EditorForm
             if (!stem.Spec.Active || !stem.Spec.IncludeInBackground || stem.Aligned is not { } aligned)
                 throw new InvalidOperationException("音源設定で採用中かつ背景生成の対象になっている分離WAVを選んでください。");
             if (editor.assist.Runs.Length >= 2000) throw new InvalidOperationException("解析履歴が2,000件に達しました。");
-            var layout = (LanePolicy)policy.SelectedIndex;
-            int[]? lanes = layout == LanePolicy.Cycle ? cycle.Text.Split(',', StringSplitOptions.TrimEntries).Select(text => int.TryParse(text, out var lane) ? lane : 0).ToArray() : null;
+            var layout = editor.Simple ? LanePolicy.Cycle : (LanePolicy)policy.SelectedIndex;
+            int[]? lanes = editor.Simple ? [1, 2, 3, 4, 5, 6] : layout == LanePolicy.Cycle
+                ? cycle.Text.Split(',', StringSplitOptions.TrimEntries).Select(text => int.TryParse(text, out var lane) ? lane : 0).ToArray() : null;
             var options = new AssistOptions(new(Frame(from), Frame(to)), (int)sensitivity.Value, (double)gap.Value, (double)noise.Value,
                 (double)pre.Value, (double)tail.Value, (double)maximum.Value, (double)fadeHead.Value, (double)fadeTail.Value,
                 layout, layout == LanePolicy.Manual ? 0 : chosenLane.SelectedIndex, lanes);
@@ -362,6 +393,7 @@ internal sealed partial class EditorForm
             var next = editor.assist.Candidates.Select(item => item.Status == CandidateStatus.Pending && !item.Edited
                 ? item with { Judge = grid.Place(item.Onset, raw.Rate, raw.Frames, bpm) } : item).ToArray();
             await editor.ApplyAssistAsync(ChartAssist.Record(editor.assist with { Grid = grid, Candidates = next }, "拍グリッド", []), bpm);
+            editor.RecordTutorial("grid");
             editor.workflow = editor.workflow.Advance(WorkflowStep.Grid);
             Reload(Selected?.Id);
             feedback.Text = "拍グリッドを反映しました。";
@@ -398,6 +430,17 @@ internal sealed partial class EditorForm
             waveform.SetAudio(raw, WaveTimeline.BuildBands(raw, editor.stems), editor.notes, false);
             UpdateDensity();
             ShowCandidate();
+            UpdateAdoption();
+        }
+
+        private void UpdateAdoption()
+        {
+            foreach (var button in actions.Controls.OfType<Button>())
+            {
+                if (button.Text == "選択を採用") button.Enabled = rows.SelectedRows.Cast<DataGridViewRow>().Any(row =>
+                    row.Tag is int id && visibleCandidates.TryGetValue(id, out var candidate) && candidate.Status == CandidateStatus.Pending);
+                if (button.Text == "表示した候補を一括採用") button.Enabled = visibleCandidates.Values.Any(row => row.Status == CandidateStatus.Pending);
+            }
         }
 
         private void UpdateDensity()
@@ -433,14 +476,16 @@ internal sealed partial class EditorForm
             waveform.ShowAssist(visibleCandidates.Values.ToArray(), editor.assist.Grid, editor.bpm.Value, item?.Id);
         }
 
-        private void PlayCandidate()
+        private async Task PlayCandidateAsync()
         {
             if (Selected is not { } item || SelectedSource.Aligned is not { } aligned) return;
             if (item.SourceOffset != aligned.OffsetFrames || item.Cut.Intersect(aligned.Coverage) != item.Cut)
                 throw new InvalidOperationException("現在の音源設定に合わせて再解析してください。");
             var spec = SelectedSource.Spec;
             var clip = ChartAssist.Preview(aligned.Track, item, spec.Gain * (spec.Invert ? -1 : 1));
-            trial.Start(PreviewMode.Monitor, clip, clip.Extent, 0.75f);
+            feedback.Text = "候補の音声出力を準備しています。";
+            if (!await trial.StartAsync(PreviewMode.Monitor, clip, clip.Extent, 0.75f)) return;
+            editor.RecordTutorial("audition");
             feedback.Text = $"候補 #{item.Id} を試聴  ·  {Ms(item.Cut.Length)} ms";
         }
 
@@ -534,7 +579,7 @@ internal sealed partial class EditorForm
             var ids = visibleCandidates.Keys.ToArray();
             var laneChange = editor.assist.Candidates.Single(item => item.Id == ids[1]);
             SelectCandidate(ids[0]);
-            PlayCandidate();
+            await PlayCandidateAsync();
             if (!trial.Active) throw new InvalidOperationException("候補を試聴できませんでした。");
             await SetStateAsync(CandidateStatus.Excluded);
             SelectCandidate(ids[1]);

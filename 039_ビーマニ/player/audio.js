@@ -147,14 +147,14 @@ export class AudioTransport {
     }
   }
 
-  pump() {
+  pump(initial = false) {
     if (this.context.state !== 'running' || !this.master) return;
     this.pumpBackground();
     if (!this.master || this.mode !== 'auto') return;
     const relative = this.context.currentTime - this.anchor;
     const rate = this.song.rate;
     const horizon = this.offset + Math.floor((relative + LOOKAHEAD_SECONDS) * rate);
-    const safe = this.offset + Math.max(0, Math.ceil((relative + KEY_LEAD_SECONDS) * rate));
+    const safe = initial ? this.offset : this.offset + Math.max(0, Math.ceil((relative + KEY_LEAD_SECONDS) * rate));
     while (this.cursor < this.auto.length && this.auto[this.cursor].frame <= horizon) {
       const event = this.auto[this.cursor++];
       const intended = Math.max(event.frame, this.offset);
@@ -202,7 +202,7 @@ export class AudioTransport {
       }
       if (mode === 'auto') {
         this.cursor = lowerBound(this.auto, this.offset - this.autoTail, event => event.frame);
-        this.pump();
+        this.pump(true);
       }
       if (chunks || mode === 'auto') this.scheduleTimer = setInterval(() => this.pump(), 25);
       this.setState('playing');

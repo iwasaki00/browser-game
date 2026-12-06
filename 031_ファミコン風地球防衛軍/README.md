@@ -1,5 +1,9 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-F1 — MOVING ANCHOR LAB
+
+`?debug=1` → TEST LAB → ステージ → MOVING ANCHOR LAB。地上3兵科でCOURSE15〜22とM04輸送足場を試せます。↑／斜め上で射出し、↑／↓で伸縮、JUMPで解除します。設定と診断はLAB内で使います。 [操作とコース](docs/WIRE_MOVING_ANCHOR_LAB.md) ／ [検証記録](reports/moving-anchor-f1/README.md)
+
 ## 1.3.0-E5 — WIRE INTEGRATION QA
 
 全40エリアの固定地形ワイヤーを再検証しました。エリア別120接続、補助付き通し攻略80件、異なるアンカーを巡回する600秒試験、兵科の揺れの減衰を計測しました。[受入判定と検証記録](reports/wire-campaign-e5/README.md)／[F1移動アンカー設計](docs/WIRE_MOVING_ANCHOR_DESIGN_PLAN.md)

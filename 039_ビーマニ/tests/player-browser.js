@@ -1,3 +1,4 @@
+import { DEFAULT_KEYS } from '../player/keys.js';
 import assert from 'node:assert/strict';
 import { mkdir, readdir, realpath, writeFile } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
@@ -154,7 +155,7 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
   await play();
   for (const { frame: target, lane } of measured.replayNotes) {
     await untilFrame(Math.max(0, target + Math.round(measured.rate * (lateTest ? 0.155 : -0.025))));
-    const code = ['KeyA', 'KeyS', 'KeyD', 'KeyJ', 'KeyK', 'Space'][lane];
+    const code = DEFAULT_KEYS[lane];
     const key = code === 'Space' ? ' ' : code.slice(-1).toLowerCase();
     await send('Input.dispatchKeyEvent', { type: 'keyDown', code, key });
     await send('Input.dispatchKeyEvent', { type: 'keyUp', code, key });

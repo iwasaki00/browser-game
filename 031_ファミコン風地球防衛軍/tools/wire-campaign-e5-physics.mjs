@@ -3,7 +3,8 @@ import {MISSIONS,VERSION,SAVE_KEY,WEAPONS,DEFAULT_SAVE} from '../js/data.js';
 import {runtime} from '../tests/helpers/runtime.mjs';
 import {deploy} from './campaign-integration.mjs';
 
-const reportDir='reports/wire-campaign-e5',classes=['RANGER','SCOUT','GUARDIAN'],seed=11001008;
+const reportDir=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)??'reports/wire-campaign-e5';
+const classes=['RANGER','SCOUT','GUARDIAN'],seed=11001008;
 mkdirSync(reportDir,{recursive:true});
 const save=(file,results)=>writeFileSync(reportDir+'/'+file+'.json',
  JSON.stringify({version:VERSION,seed,environment:`Node ${process.version} / ${process.platform}`,results},null,2)+'\n');
@@ -155,7 +156,7 @@ function stability(){
  console.log('STABILITY',results.map(x=>[x.classId,x.inputKind,x.stableSeconds,x.windows[4].maxAngle.toFixed(2)]));
 }
 
-const mode=process.argv[2];
+const mode=process.argv.slice(2).find(arg=>!arg.startsWith('--'));
 if(!mode||mode==='contacts')contactMatrix();
 if(!mode||mode==='circuit')circuit();
 if(!mode||mode==='stability')stability();

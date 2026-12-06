@@ -10,7 +10,8 @@ import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
 import {VERSION} from '../js/data.js';
 
-const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports','wire-campaign-e5');
+const f1=process.argv.includes('--f1');
+const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports',f1?'moving-anchor-f1':'wire-campaign-e5');
 const vendors={
  chrome:[process.env.ProgramW6432,process.env['ProgramFiles(x86)']].filter(Boolean).map(path=>join(path,'Google','Chrome','Application','chrome.exe')),
  edge:[process.env['ProgramFiles(x86)'],process.env.ProgramW6432].filter(Boolean).map(path=>join(path,'Microsoft','Edge','Application','msedge.exe'))
@@ -24,6 +25,10 @@ const types={'.html':'text/html; charset=utf-8','.js':'application/javascript; c
 const server=createServer(async(req,res)=>{
  try{
   const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname),file=resolve(root,'.'+(path==='/'?'/index.html':path));
+  if(f1&&path==='/browser-minimum.html'){
+   res.writeHead(200,{'Content-Type':types['.html']}).end('<!doctype html><title>F1 renderer probe</title><canvas id="probe" width="8" height="8"></canvas><script>const c=document.querySelector("#probe").getContext("2d");c.fillRect(0,0,8,8);window.probeResult=42;</script>');
+   return;
+  }
   if(!file.startsWith(root+sep)&&!file.startsWith(root.endsWith(sep)?root:root+sep))throw Error('outside preview directory');
   let body=await readFile(file);
   if(path==='/js/game.js')body=Buffer.concat([body,Buffer.from(`
@@ -31,6 +36,7 @@ window.wireQaStatus=()=>({version:VERSION,state, classId:game?.player.classId,mi
  x:game?.player.x,y:game?.player.y, wire:activeWire()?.state,len:activeWire()?.length,
  stats:activeWire()?.stats, input:[input.up,input.down,input.left,input.right,input.fire],
  faults:!!frameFault, lab:!!game?.lab, save:localStorage.getItem(SAVE_KEY),
+ moving:activeWire()?.movingLab?movingDiagnostics(activeWire(),game.player):null,course:activeWire()?.course,
  canvas:[canvas.width,canvas.height], frame:canvas.getContext('2d').getImageData(160,90,1,1).data[3]});`)]);
   res.writeHead(200,{'Content-Type':types[extname(file)]??'application/octet-stream','Cache-Control':'no-store'});res.end(body);
  }catch{res.writeHead(404).end()}
@@ -60,17 +66,23 @@ try{
  });
  child.stdio[3].on('error',error=>{for(const call of pending.values())call.reject(error);pending.clear()});
  const cmd=(method,params={})=>new Promise((resolve,reject)=>{
-  if(timed.aborted)return reject(timed.reason);
+  const signal=f1?AbortSignal.any([timed,AbortSignal.timeout(12_000)]):timed;
+  if(signal.aborted)return reject(signal.reason);
   const id=++serial;
-  const abort=()=>{pending.delete(id);reject(timed.reason)};
-  timed.addEventListener('abort',abort,{once:true});
-  pending.set(id,{resolve:value=>{timed.removeEventListener('abort',abort);resolve(value)},reject:error=>{timed.removeEventListener('abort',abort);reject(error)}});
+  const abort=()=>{pending.delete(id);reject(signal.reason)};
+  signal.addEventListener('abort',abort,{once:true});
+  pending.set(id,{resolve:value=>{signal.removeEventListener('abort',abort);resolve(value)},reject:error=>{signal.removeEventListener('abort',abort);reject(error)}});
   child.stdio[3].write(JSON.stringify({id,method,params,sessionId})+'\0');
  });
- report.step='Browser.getVersion';report.product=(await cmd(report.step)).product;
- const {targetInfos}=await cmd('Target.getTargets');
+ const stage=async(id,fn)=>{
+  report.step=id;const start=performance.now();
+  try{const result=await fn();if(f1)checks.push({id,result:'PASS',ms:Math.round(performance.now()-start)});return result}
+  catch(error){if(f1)checks.push({id,result:'FAIL',ms:Math.round(performance.now()-start),error:error.message});throw error}
+ };
+ report.product=(await stage('Browser.getVersion',()=>cmd('Browser.getVersion'))).product;
+ const {targetInfos}=await stage('Target.getTargets',()=>cmd('Target.getTargets'));
  const page=targetInfos.find(t=>t.type==='page');
- ({sessionId}=await cmd('Target.attachToTarget',{targetId:page.targetId,flatten:true}));
+ ({sessionId}=await stage('Target.attachToTarget',()=>cmd('Target.attachToTarget',{targetId:page.targetId,flatten:true})));
  const evaluate=async expression=>{
   const result=await cmd('Runtime.evaluate',{expression,returnByValue:true,awaitPromise:true});
   if(result.exceptionDetails)throw Error(result.exceptionDetails.exception?.description??result.exceptionDetails.text);
@@ -84,7 +96,48 @@ try{
  const setting=(id,value)=>evaluate(`(()=>{const e=document.getElementById(${JSON.stringify(id)});if(e.type==='checkbox')e.checked=${JSON.stringify(value)};else e.value=${JSON.stringify(value)};e.dispatchEvent(new Event('change',{bubbles:true}));})()`);
  const key=(type,key,virtual)=>cmd('Input.dispatchKeyEvent',{type,key,code:key===' '?'Space':key,windowsVirtualKeyCode:virtual});
  const read=()=>evaluate('wireQaStatus()');
- for(const domain of ['Page','Runtime','Log','Network']){report.step=domain+'.enable';await cmd(report.step);}
+ if(f1){
+  await stage('Minimal renderer JavaScript evaluation',async()=>assert.equal(await evaluate('6*7'),42));
+  await stage('Minimal HTML load',async()=>{
+   await cmd('Page.navigate',{url:new URL('/browser-minimum.html',url).href});
+   await wait('document.title==="F1 renderer probe"','minimal page DOM');
+  });
+  await stage('Minimal page JavaScript',async()=>assert.equal(await evaluate('window.probeResult'),42));
+  await stage('Minimal Canvas',async()=>assert.equal(await evaluate('document.querySelector("#probe").getContext("2d").getImageData(0,0,1,1).data[3]'),255));
+ }
+ for(const domain of ['Page','Runtime','Log','Network'])await stage(domain+'.enable',()=>cmd(domain+'.enable'));
+ if(f1){
+  await stage('Game HTML and DOM',async()=>{
+   await cmd('Emulation.setDeviceMetricsOverride',{width:1000,height:630,deviceScaleFactor:1,mobile:false});
+   await cmd('Page.navigate',{url});await wait('!!document.querySelector("#movingCourse")','moving controls');
+  });
+  await stage('Game startup',()=>wait('typeof wireQaStatus==="function"&&!document.querySelector(\'[data-action="start"]\').disabled','game initialized'));
+  enteredPage=true;
+  await stage('TEST LAB and courses',async()=>{
+   await click('test-lab');await wait('wireQaStatus().state==="lab"','LAB');
+   assert.equal(await evaluate('document.querySelector("#movingCourse").options.length'),9);
+   const save=(await read()).save;
+   for(const id of ['22','21','20','19','18','17','16','15']){
+    await setting('movingCourse',id);await click('moving-start');await wait('wireQaStatus().course==='+JSON.stringify(id),'course '+id);
+    if(id!=='15')await click('lab-open');
+   }
+   assert.equal((await read()).save,save);
+  });
+  await stage('Game Canvas',async()=>assert.ok((await read()).frame>0));
+  await stage('Hook input and moving contact',async()=>{
+   await key('keyDown','ArrowUp',38);await wait('wireQaStatus().moving?.type==="MOVING_PLATFORM"','moving hit');
+   await key('keyUp','ArrowUp',38);
+   const a=(await read()).moving.world;
+   await key('keyDown','ArrowDown',40);await wait('wireQaStatus().moving?.world[0]!=='+a[0],'moving endpoint');
+   await key('keyUp','ArrowDown',40);
+  });
+  await stage('Screenshot and frame intervals',async()=>{
+   const image=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+   await writeFile(join(output,browser+'-moving-anchor.png'),Buffer.from(image.data,'base64'));
+   report.frameIntervals=await evaluate(`new Promise(resolve=>{const samples=[];let last;function tick(t){if(last!=null)samples.push(t-last);last=t;if(samples.length<45)requestAnimationFrame(tick);else resolve({visible:!document.hidden,samples:samples.filter(n=>n>0&&n<100),excluded:samples.filter(n=>n>=100).length})}requestAnimationFrame(tick)})`);
+  });
+  report.status='CONDITIONAL';
+ }else{
  report.step='navigation';
  await cmd('Emulation.setDeviceMetricsOverride',{width:1000,height:630,deviceScaleFactor:1,mobile:false});
  await cmd('Page.navigate',{url});
@@ -136,6 +189,7 @@ try{
  checks.push({id:'M08-REAL-WIRE',result:'PASS',shotStats,storage:'normal save identical'});
  assert.deepEqual(errors,[]);
  report.status='CONDITIONAL';
+ }
 }catch(error){
  report.status=enteredPage?'FAIL':'NOT RUN';report.error=error.message;process.exitCode=1;
 }finally{

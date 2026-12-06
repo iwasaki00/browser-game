@@ -199,7 +199,7 @@ internal sealed partial class EditorForm
         await WorkAsync("比較する音源を準備しています。", async () =>
         {
             var project = CaptureProject(false);
-            var baseline = beforeEdit;
+            var baseline = Simple ? null : beforeEdit;
             var reconstruction = mix!;
             var inputs = manualInputs.ToArray();
             var takeRange = new FrameRange(manualRange.Start, manualReached);
@@ -208,10 +208,15 @@ internal sealed partial class EditorForm
             lastComparison = reference;
             measurementRange = project.Range;
             dialog = new(choices, project, reference, lastExport, baseline?.Settings, inputs, takeRange, FocusedStem?.Spec.Name ?? "未登録", original!.Name,
-                ArchiveEvaluation, savedPcm: lastPcm16, evaluationNoteId: selectedNote?.Id);
+                ArchiveEvaluation, savedPcm: lastPcm16, evaluationNoteId: selectedNote?.Id, simple: Simple);
         });
         if (dialog is null) return;
-        using (dialog) dialog.ShowDialog(this);
+        using (dialog)
+        {
+            dialog.ShowDialog(this);
+            if (dialog.TutorialCompared) RecordTutorial("compare");
+            if (dialog.TutorialManualHeard) RecordTutorial("manual-review");
+        }
         workflow = workflow.Advance(WorkflowStep.Compared);
         SetStatus("比較試聴を終了しました。");
     }

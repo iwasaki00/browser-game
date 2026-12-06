@@ -9,10 +9,12 @@ import { labServer } from '../tools/serve.js';
 import { runPlayerScenario } from './player-browser.js';
 import { runQualityBenchmark } from './quality-browser.js';
 import { runFullSongScenario } from './full-browser.js';
+import { runTutorialScenario } from './tutorial-browser.js';
 
 const playerOnly = process.argv[2] === '--player';
 const qualityOnly = process.argv[2] === '--quality';
 const fullOnly = process.argv[2] === '--full';
+const tutorialOnly = process.argv[2] === '--tutorial';
 const playerPackage = process.argv[3];
 if (playerOnly && !playerPackage) throw new Error('npm run test:player:browser -- <WinFormsで書き出した曲フォルダ>');
 
@@ -45,7 +47,7 @@ async function runBrowser(name, executable, url) {
   const profile = await mkdtemp(join(tempRoot, 'rhythm-lab-cdp-'));
   const browser = spawn(executable, ['--headless=new', '--remote-debugging-port=0', '--no-first-run', '--mute-audio',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
-    ...(playerOnly || fullOnly ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    ...(playerOnly || fullOnly || tutorialOnly ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
   let processError;
   browser.on('error', error => { processError = error; });
   let socket;
@@ -98,6 +100,11 @@ async function runBrowser(name, executable, url) {
     }`);
     const position = () => evaluate('parseFloat(document.querySelector("#position").textContent)');
     await send('Runtime.enable');
+    if (tutorialOnly) {
+      await runTutorialScenario({ send, evaluate, wait, click, url: new URL('player/', url).href, playerPackage, browser: name });
+      assert.deepEqual(exceptions, []);
+      return;
+    }
     if (fullOnly) {
       await runFullSongScenario({ send, evaluate, wait, click, value, url: new URL('player/', url).href, packages: process.argv.slice(3), browser: name });
       assert.deepEqual(exceptions, []);

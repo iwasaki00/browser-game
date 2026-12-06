@@ -5,7 +5,7 @@ import {deploy,drive} from './campaign-integration.mjs';
 import {MISSIONS,SAVE_KEY,VERSION} from '../js/data.js';
 
 const e3=process.argv.includes('--e3'),e4=process.argv.includes('--e4'),e5=process.argv.includes('--e5');
-const reportDir=`reports/wire-campaign-${e5?'e5':e4?'e4':e3?'e3':'e2'}`;
+const reportDir=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9)??`reports/wire-campaign-${e5?'e5':e4?'e4':e3?'e3':'e2'}`;
 const late={
  M07:[575,1810,3530,5420,7850],
  M08:[380,1830,3775,5820,8480]

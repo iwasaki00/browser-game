@@ -3,6 +3,8 @@ import test from 'node:test';
 import { importSong, parseSong, pcm16 } from '../player/song.js';
 import { AudioTransport, estimateInput, plannedEvents, segment } from '../player/audio.js';
 import { Game, laneForKey, noteY, scratchDistance } from '../player/game.js';
+import { DEFAULT_KEYS, loadBindings, saveBindings, textInput } from '../player/keys.js';
+import { demoSong, practiceComplete, practiceSong } from '../player/demo.js';
 
 function fixture(overrides = {}) {
   return { format: 'rhythm-audio-lab-song', version: 2, title: 'test', bpm: 120, sampleRate: 8000, channels: 1,
@@ -11,6 +13,19 @@ function fixture(overrides = {}) {
     notes: [{ id: 1, lane: 1, judgeSample: 800, playbackSample: 804, keySoundId: 'key', sliceStartSample: 30, sliceLengthSamples: 120,
       sourceCutStartSample: 100, sourceCutLengthSamples: 120, gain: 0.5 }], ...overrides };
 }
+
+test('tutorial loads three distinct playable stages, and needs sounding input in each taught lane', () => {
+  const practice = [0, 1, 2].map(practiceSong);
+  assert.deepEqual(practice.map(song => [...new Set(song.notes.map(note => note.lane))]), [[0], [1, 2, 3, 4], [5]]);
+  for (const song of practice) {
+    assert.equal(song.duration, song.rate * 5);
+    assert.ok(song.notes.every(note => song.audio.has(note.key.file)));
+    assert.equal(practiceComplete(song, new Set()), false);
+    assert.equal(practiceComplete(song, new Set(song.notes.map(note => note.id))), true);
+  }
+  assert.equal(practiceComplete(practice[1], new Set([1])), false);
+  assert.equal(demoSong().duration, 480000);
+});
 
 function wav(frames, sample = 4096) {
   const buffer = new ArrayBuffer(44 + 2 * frames);
@@ -121,6 +136,59 @@ function fakeContext() {
     async resume() { this.state = 'running'; },
   };
 }
+
+test('new keyboard defaults, remap, restore, reset and duplicate protection', () => {
+  const data = new Map();
+  const storage = { getItem: key => data.get(key), setItem: (key, value) => data.set(key, value) };
+  assert.deepEqual(loadBindings(storage), ['KeyA', 'KeyS', 'KeyD', 'KeyF', 'KeyG', 'Space']);
+  assert.equal(laneForKey('KeyJ'), -1);
+  const changed = [...DEFAULT_KEYS];
+  changed[3] = 'KeyH';
+  saveBindings(storage, changed);
+  assert.equal(laneForKey('KeyH', loadBindings(storage)), 3);
+  assert.throws(() => saveBindings(storage, ['Space', ...DEFAULT_KEYS.slice(1)]), /重複/);
+  assert.deepEqual(loadBindings(storage), changed);
+  saveBindings(storage, DEFAULT_KEYS);
+  assert.deepEqual(loadBindings(storage), DEFAULT_KEYS);
+  assert.equal(textInput({ closest: selectors => selectors.includes('textarea') ? {} : null }), true);
+  assert.equal(textInput({ closest: () => null }), false);
+});
+
+test('cold and repeated starts reserve the initial samples only after audio is ready', async () => {
+  const context = fakeContext();
+  context.state = 'suspended';
+  let finish = () => {};
+  context.resume = () => new Promise(resolve => { finish = () => { context.state = 'running'; resolve(); }; });
+  const rate = context.sampleRate;
+  const attacks = [0, 0.02, 0.1, 0.5];
+  const song = { rate, duration: rate, background: 'bed.wav',
+    notes: attacks.map((time, id) => ({ id, playback: time * rate, key: { file: 'key.wav' }, start: 0, length: 8, gain: 1 })) };
+  const engine = new AudioTransport(context, song, () => {}, new Map());
+  const prepare = engine.play('auto');
+  assert.equal(engine.state, 'starting');
+  assert.equal(engine.started, false);
+  assert.deepEqual(context.scheduled, []);
+  finish();
+  await prepare;
+  for (let run = 0; run < 2; run++) {
+    const anchor = engine.anchor;
+    assert.equal(engine.started, false);
+    context.currentTime = anchor + 0.3;
+    engine.pump();
+    assert.deepEqual(context.scheduled.slice(-5), [[anchor, 0, 1], ...attacks.map(time => [anchor + time, 0, 8 / rate])]);
+    assert.equal(engine.late, 0);
+    engine.reset();
+    if (run === 0) await engine.play('auto');
+  }
+  context.state = 'suspended';
+  context.resume = () => Promise.reject(new Error('fixture resume error'));
+  await assert.rejects(engine.play('auto'), /fixture resume error/);
+  assert.equal(engine.state, 'ready');
+  context.state = 'running';
+  await engine.play('auto');
+  assert.equal(engine.state, 'playing');
+  engine.dispose();
+});
 
 function longFixture() {
   const size = 8_000 * 30;

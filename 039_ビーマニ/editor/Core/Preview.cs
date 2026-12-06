@@ -14,15 +14,18 @@ public sealed class PreviewProvider : ISampleProvider
     private readonly object gate = new();
     private readonly float gain;
     private readonly int edgeFade;
+    private readonly bool preserveSongStart;
     private long clamped;
 
-    public PreviewProvider(AudioTrack audio, FrameRange range, float gain, IReadOnlyList<NoteClip>? manualNotes = null, int edgeFade = 0)
+    public PreviewProvider(AudioTrack audio, FrameRange range, float gain, IReadOnlyList<NoteClip>? manualNotes = null,
+        int edgeFade = 0, bool preserveSongStart = false)
     {
         range.Validate(audio.Frames);
         this.audio = audio;
         this.range = range;
         this.gain = gain;
         this.edgeFade = Math.Clamp(edgeFade, 0, (range.Length - 1) / 2);
+        this.preserveSongStart = preserveSongStart;
         notes = manualNotes ?? [];
         next = range.Start;
         WaveFormat = WaveFormat.CreateIeeeFloatWaveFormat(audio.Rate, audio.Channels);
@@ -71,7 +74,8 @@ public sealed class PreviewProvider : ISampleProvider
             }
             for (var frame = next; frame < end; frame++)
             {
-                var duration = Math.Min(frame - range.Start, range.End - 1 - frame);
+                var duration = range.End - 1 - frame;
+                if (!preserveSongStart || range.Start > 0) duration = Math.Min(frame - range.Start, duration);
                 var edge = edgeFade > 0 && duration < edgeFade ? duration / (float)edgeFade : 1;
                 for (var c = 0; c < channels; c++)
                 {
@@ -84,5 +88,22 @@ public sealed class PreviewProvider : ISampleProvider
             next = end;
             return sampleCount;
         }
+    }
+}
+
+// Prime the device queue with silence while keeping PCM frame zero intact.
+public sealed class PreviewLeadIn(ISampleProvider source, int frames) : ISampleProvider
+{
+    private int remaining = checked(frames * source.WaveFormat.Channels);
+    public WaveFormat WaveFormat => source.WaveFormat;
+    public long SongFrames(long deviceFrames) => Math.Max(0, deviceFrames - frames);
+    public bool ReachedSong(long deviceFrames) => deviceFrames >= frames;
+
+    public int Read(float[] buffer, int offset, int count)
+    {
+        var silence = Math.Min(remaining, count);
+        Array.Clear(buffer, offset, silence);
+        remaining -= silence;
+        return silence + (count > silence ? source.Read(buffer, offset + silence, count - silence) : 0);
     }
 }

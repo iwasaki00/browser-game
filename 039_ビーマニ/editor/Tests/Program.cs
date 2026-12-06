@@ -54,6 +54,8 @@ if (args is ["--player-demo", var output])
     .. StemWorkflowTests.Cases,
     .. SectionTests.Cases,
     .. FullSongTests.Cases,
+    .. TutorialTests.Cases,
+    .. PlaybackStartTests.Cases,
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)

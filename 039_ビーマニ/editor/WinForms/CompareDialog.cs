@@ -24,15 +24,18 @@ internal sealed class CompareDialog : Form
     private readonly TrackBar seek = new() { Dock = DockStyle.Fill, TickStyle = TickStyle.None, Maximum = 10000, SmallChange = 25, LargeChange = 200 };
     private readonly List<Button> targets = [];
     private readonly HashSet<(string Name, bool Normalized)> used = [];
+    internal bool TutorialCompared => used.Any(item => item.Name == "B 背景のみ") && used.Any(item => item.Name == "C オート・現在");
+    internal bool TutorialManualHeard => used.Any(item => item.Name == "D 手動・補正前");
     private ComparePlayback? stream;
     private (string Name, SignalStats Stats)[]? measurements;
     private int selected, position;
-    private bool dragging;
+    private int preparation;
+    private bool dragging, preparing;
 
     public CompareDialog(IReadOnlyList<Audition> choices, StudyProject project, Comparison internalPcm, ExportResult? export,
         StudyProject? previous, ManualInput[] inputs, FrameRange takeRange, string sourceName, string originalName,
         Action<System.Text.Json.JsonElement>? archive = null, string? variantCaption = null, object? variantContext = null, PcmVerification? savedPcm = null,
-        int? evaluationNoteId = null)
+        int? evaluationNoteId = null, bool simple = false)
     {
         this.choices = choices;
         this.project = project;
@@ -69,16 +72,17 @@ internal sealed class CompareDialog : Form
         layout.Controls.Add(positionLabel);
         layout.Controls.Add(seek);
         var actions = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
-        actions.Controls.AddRange([play, Button("停止", Stop), Button("区間先頭", () => Seek(project.Range.Start)), loop, normalize, Button("比較の数値", ShowMeasurements), Button("評価を記録", Record)]);
+        actions.Controls.AddRange([play, Button("停止", Stop), Button("区間先頭", () => Seek(project.Range.Start)), loop]);
+        if (!simple) actions.Controls.AddRange([normalize, Button("比較の数値", ShowMeasurements), Button("評価を記録", Record)]);
         layout.Controls.Add(actions);
         var instruction = variantContext is null && choices.All(choice => !choice.Name.StartsWith("D", StringComparison.Ordinal))
             ? "Dを聴くには、先に比較区間を最後まで手動再演奏します。\n" : "";
         layout.Controls.Add(new Label { AutoSize = true, Text = instruction + "切り替えは15 msで重ね、切り替え指示はすでにキューに入っている音の後に反映します。" });
         layout.Controls.Add(feedback);
         Controls.Add(layout);
-        play.Click += (_, _) => Guard(() =>
+        play.Click += async (_, _) => await GuardAsync(async () =>
         {
-            if (!output.Active) Start();
+            if (!output.Active) await StartAsync();
             else output.TogglePause();
             if (!output.Paused && output.Active) used.Add((choices[selected].Name, normalize.Checked));
             UpdateDisplay();
@@ -90,8 +94,8 @@ internal sealed class CompareDialog : Form
         {
             if (dragging && !seek.Capture) { dragging = false; SeekFromControl(); }
         };
-        loop.CheckedChanged += (_, _) => RestartAtPosition();
-        normalize.CheckedChanged += (_, _) => RestartAtPosition();
+        loop.CheckedChanged += async (_, _) => await RestartAtPositionAsync();
+        normalize.CheckedChanged += async (_, _) => await RestartAtPositionAsync();
         clock.Tick += (_, _) => Guard(() => { if (output.Frame is int frame) position = frame; UpdateDisplay(); });
         output.Ended += (error, _) =>
         {
@@ -101,7 +105,7 @@ internal sealed class CompareDialog : Form
             else feedback.Text = error.Message;
             UpdateDisplay();
         };
-        FormClosed += (_, _) => { clock.Dispose(); output.Dispose(); };
+        FormClosed += (_, _) => { preparation++; clock.Dispose(); output.Dispose(); };
         UpdateDisplay();
     }
 
@@ -120,11 +124,30 @@ internal sealed class CompareDialog : Form
         UpdateDisplay();
     }
 
-    private void Start(bool paused = false)
+    private async Task StartAsync(bool paused = false)
     {
         if (position >= project.Range.End) position = project.Range.Start;
-        stream = new(choices, project.Range, position, selected, loop.Checked, normalize.Checked, project.PreviewGain);
-        output.StartComparison(stream, paused);
+        var at = position;
+        var target = selected;
+        var repeat = loop.Checked;
+        var match = normalize.Checked;
+        var ticket = ++preparation;
+        output.Stop();
+        clock.Stop();
+        preparing = true;
+        feedback.Text = "音声出力を準備しています。";
+        UpdateDisplay();
+        try
+        {
+            var next = await Task.Run(() => new ComparePlayback(choices, project.Range, at, target, repeat, match, project.PreviewGain));
+            if (ticket != preparation) return;
+            stream = next;
+            if (!await output.StartComparisonAsync(next, paused) || ticket != preparation) return;
+        }
+        finally
+        {
+            if (ticket == preparation) { preparing = false; UpdateDisplay(); }
+        }
         if (!paused) used.Add((choices[selected].Name, normalize.Checked));
         clock.Start();
         feedback.Text = "";
@@ -133,26 +156,38 @@ internal sealed class CompareDialog : Form
     private void Stop() => Guard(() =>
     {
         position = output.Frame ?? position;
+        preparation++;
+        preparing = false;
         output.Stop();
         stream = null;
         clock.Stop();
+        feedback.Text = "";
         UpdateDisplay();
     });
 
     private void SeekFromControl() => Seek(project.Range.Start + (int)Math.Round((project.Range.Length - 1) * (double)seek.Value / seek.Maximum));
 
-    private void Seek(int at) => Guard(() =>
+    private async void Seek(int at) => await GuardAsync(async () => await SeekAsync(at));
+
+    private async Task SeekAsync(int at)
     {
+        if (preparing) return;
         position = at;
-        if (output.Active) Start(output.Paused);
+        if (output.Active) await StartAsync(output.Paused);
+        UpdateDisplay();
+    }
+
+    private Task RestartAtPositionAsync() => GuardAsync(async () =>
+    {
+        if (!preparing && output.Frame is int frame) { position = frame; await StartAsync(output.Paused); }
         UpdateDisplay();
     });
 
-    private void RestartAtPosition() => Guard(() =>
+    private async Task GuardAsync(Func<Task> action)
     {
-        if (output.Frame is int frame) { position = frame; Start(output.Paused); }
-        UpdateDisplay();
-    });
+        try { await action(); }
+        catch (Exception error) { Guard(() => throw new InvalidOperationException($"出力デバイスを確認し、「再生」で再試行してください。{error.Message}")); }
+    }
 
     private void Guard(Action action)
     {
@@ -170,11 +205,16 @@ internal sealed class CompareDialog : Form
     private void UpdateDisplay()
     {
         if (!dragging) seek.Value = Math.Clamp((int)Math.Round((position - project.Range.Start) * (double)seek.Maximum / Math.Max(1, project.Range.Length - 1)), 0, seek.Maximum);
-        var state = output.Paused ? "一時停止" : output.Active ? "再生中" : "停止中";
+        var state = preparing ? "準備中" : output.Paused ? "一時停止" : output.Active ? "再生中" : "停止中";
         positionLabel.Text = $"{state} · 選択 {choices[selected].Name} · 現在 {position / (double)project.Rate:F3} 秒"
             + $" ／ 比較範囲 {project.Range.Start / (double)project.Rate:F3}–{project.Range.End / (double)project.Rate:F3} 秒";
         play.Text = output.Paused ? "再開" : output.Active ? "一時停止" : "再生";
-        for (var i = 0; i < targets.Count; i++) targets[i].BackColor = i == selected ? SystemColors.GradientActiveCaption : SystemColors.Control;
+        play.Enabled = seek.Enabled = loop.Enabled = normalize.Enabled = !preparing;
+        for (var i = 0; i < targets.Count; i++)
+        {
+            targets[i].Enabled = !preparing;
+            targets[i].BackColor = i == selected ? SystemColors.GradientActiveCaption : SystemColors.Control;
+        }
     }
 
     private void Record()
@@ -230,11 +270,11 @@ internal sealed class CompareDialog : Form
         manualTakeRange = takeRange.Length <= 0 ? null : (FrameRange?)takeRange, manualInputs = inputs, location, listening,
     });
 
-    internal async Task ExerciseTransportAsync()
+    internal async Task ExerciseTransportAsync(bool alsoAuto = false, bool alsoManual = false)
     {
         var start = project.Range.Start;
         var half = project.Range.Length / 2;
-        Start();
+        await StartAsync();
         async Task<int> Reach(int frame)
         {
             for (var i = 0; i < 80; i++)
@@ -248,14 +288,16 @@ internal sealed class CompareDialog : Form
         var priorStream = stream;
         Choose(1);
         if (stream != priorStream || output.Frame < before) throw new InvalidOperationException("切り替えで比較位置がリセットされました。");
-        Seek(start + half);
+        await SeekAsync(start + half);
         await Reach(start + half + half / 8);
         output.TogglePause();
         if (!output.Paused) throw new InvalidOperationException("比較を一時停止できませんでした。");
         output.TogglePause();
         if (output.Paused) throw new InvalidOperationException("比較を再開できませんでした。");
+        if (alsoAuto) { Choose(2); await Task.Delay(60); }
+        if (alsoManual) { Choose(3); await Task.Delay(60); }
         Stop();
-        Start();
+        await StartAsync();
         Stop();
     }
 }

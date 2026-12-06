@@ -4,7 +4,6 @@ internal sealed partial class EditorForm : Form
 {
     private readonly AudioOutput output = new();
     private readonly System.Windows.Forms.Timer clock = new() { Interval = 30 };
-    private static readonly Keys[] LaneKeys = [Keys.A, Keys.S, Keys.D, Keys.J, Keys.K, Keys.Space];
     private AudioTrack? original;
     private LoadedStem[] stems = [];
     private Reconstruction? mix;
@@ -25,8 +24,10 @@ internal sealed partial class EditorForm : Form
         BindStemActions();
         BindAssistActions();
         BindWorkflowActions();
+        configureKeys.Click += (_, _) => OpenKeys();
         sectionManager.Click += async (_, _) => await ShowSectionsAsync();
         RefreshStemControls(null);
+        BindSimpleMode();
         SynchronizeButtons();
     }
 
@@ -60,11 +61,11 @@ internal sealed partial class EditorForm : Form
         exportPlayer.Click += async (_, _) => await ChooseExportAsync(true);
         webReplay.Click += async (_, _) => await OpenWebReplayAsync();
         qualityLab.Click += async (_, _) => await OpenQualityLabAsync();
-        previewOriginal.Click += (_, _) => Play(PreviewMode.Original);
-        previewBed.Click += (_, _) => Play(PreviewMode.Background);
-        previewAuto.Click += (_, _) => Play(PreviewMode.Auto);
-        previewManual.Click += (_, _) => Play(PreviewMode.Manual);
-        previewMonitor.Click += (_, _) => Play(PreviewMode.Monitor);
+        previewOriginal.Click += async (_, _) => await PlayAsync(PreviewMode.Original);
+        previewBed.Click += async (_, _) => await PlayAsync(PreviewMode.Background);
+        previewAuto.Click += async (_, _) => await PlayAsync(PreviewMode.Auto);
+        previewManual.Click += async (_, _) => await PlayAsync(PreviewMode.Manual);
+        previewMonitor.Click += async (_, _) => await PlayAsync(PreviewMode.Monitor);
         pause.Click += (_, _) =>
         {
             try { output.TogglePause(); SynchronizeButtons(); }
@@ -86,6 +87,8 @@ internal sealed partial class EditorForm : Form
             try
             {
                 var frame = output.Frame;
+                if (tutorial is not null && frame > wave.Selection.Start)
+                    RecordTutorial(output.Mode switch { PreviewMode.Original => "original", PreviewMode.Background => "background", PreviewMode.Auto => "auto", _ => null });
                 if (output.Mode == PreviewMode.Manual && frame is int current) manualReached = Math.Max(manualReached, current);
                 wave.SetPlayhead(frame);
             }
@@ -95,6 +98,8 @@ internal sealed partial class EditorForm : Form
         {
             if (IsDisposed) return;
             if (error is null && output.Mode == PreviewMode.Manual) manualReached = manualRange.End;
+            if (error is null && output.Mode == PreviewMode.Manual && notes.Any(note => note.Start >= manualRange.Start && note.Start < manualRange.End
+                && manualInputs.All(input => input.NoteId != note.Id))) RecordTutorial("miss");
             clock.Stop();
             wave.SetPlayhead(null);
             SynchronizeButtons();
@@ -113,7 +118,7 @@ internal sealed partial class EditorForm : Form
         const long previouslyDown = 1L << 30;
         if (message.Msg == keyDown && output.Active && output.Mode == PreviewMode.Manual && !EditingInput())
         {
-            var index = Array.IndexOf(LaneKeys, keyData);
+            var index = Array.IndexOf(laneKeys, keyData);
             if (index >= 0)
             {
                 if ((message.LParam.ToInt64() & previouslyDown) == 0) Hit(index + 1);
@@ -150,8 +155,8 @@ internal sealed partial class EditorForm : Form
         StopPlayback();
         workArea.Enabled = false;
         SetStatus(working);
-        try { await action(); }
-        catch (Exception error) { SetStatus(error.Message, true); }
+        try { await action(); SaveTutorialDraft(); }
+        catch (Exception error) { SetStatus(error.Message, true); TutorialError(error.Message); }
         finally
         {
             busy = false;
@@ -385,7 +390,8 @@ internal sealed partial class EditorForm : Form
     private async Task CommitNoteAsync(int id, bool replace)
     {
         int Frames(NumericUpDown field) => original!.FramesFromMs((double)field.Value);
-        var note = new ChartNote(id, lanes.SelectedIndex + 1, Frames(noteStart), Math.Max(1, Frames(noteLength)),
+        var note = Simple && replace ? selectedNote! with { Lane = lanes.SelectedIndex + 1 } :
+            new ChartNote(id, lanes.SelectedIndex + 1, Frames(noteStart), Math.Max(1, Frames(noteLength)),
             Frames(fadeIn), Frames(fadeOut), Gain(noteGain), Frames(timing), Frames(cutStart), Gain(noteRemoval),
             (noteSource.SelectedItem as StemChoice)?.Id ?? (applied.UseFullMix ? StemLibrary.OriginalId : stems.FirstOrDefault(item => item.Spec.Active)?.Spec.Id ?? StemLibrary.OriginalId));
         note.Cut.Validate(original!.Frames);
@@ -422,6 +428,7 @@ internal sealed partial class EditorForm : Form
             if (forPlayer) workflow = workflow.Advance(WorkflowStep.Exported);
             lastExport = package;
             lastPcm16 = package.Verification;
+            if (forPlayer && tutorial is not null) MarkTutorialExport(package.Path);
             SetStatus($"出力先　{package.Path}\n共通ゲイン {package.Gain:P1} ／ ノート {package.Notes} 件 ／ 曲外で省略 {package.OmittedNotes} 件");
         });
     }
@@ -436,15 +443,15 @@ internal sealed partial class EditorForm : Form
         return Task.Run(() => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo, mix!, stems.Select(stem => stem.Spec).ToArray(), forPlayer, section));
     }
 
-    private void Play(PreviewMode mode)
+    private async Task PlayAsync(PreviewMode mode)
     {
-        try { StartPlayback(mode); }
-        catch (Exception error) { StopPlayback(); SetStatus($"再生できません。{error.Message}", true); }
+        try { await StartPlaybackAsync(mode); }
+        catch (Exception error) { StopPlayback(); SetStatus($"再生できません。出力デバイスを確認し、再生ボタンで再試行してください。{error.Message}", true); }
     }
 
-    private void StartPlayback(PreviewMode mode)
+    private async Task StartPlaybackAsync(PreviewMode mode)
     {
-        if (mix is null) return;
+        if (mix is null || busy || output.Preparing) return;
         var track = mode switch
         {
             PreviewMode.Original => mix.Original,
@@ -453,7 +460,11 @@ internal sealed partial class EditorForm : Form
             _ => mix.Background,
         };
         var selection = wave.Selection;
-        output.Start(mode, track, selection, Gain(previewGain), mode == PreviewMode.Manual ? mix.Clips : null);
+        StopPlayback();
+        SetStatus("音声出力を準備しています。");
+        var preparation = output.StartAsync(mode, track, selection, Gain(previewGain), mode == PreviewMode.Manual ? mix.Clips : null);
+        SynchronizeButtons();
+        if (!await preparation || IsDisposed) return;
         if (mode == PreviewMode.Manual)
         {
             manualInputs.Clear();
@@ -469,7 +480,7 @@ internal sealed partial class EditorForm : Form
             PreviewMode.Manual => "手動再演奏", _ => "背景音源",
         };
         SetStatus($"{label} を再生中。{MissingWarning()}");
-        if (mode == PreviewMode.Manual) manualFeedback.Text = "再生線がノートに近づいたら A / S / D / J / K / Space を押します。";
+        if (mode == PreviewMode.Manual) manualFeedback.Text = $"再生線がノートに近づいたら {KeyHelp} を押します。";
     }
 
     private AudioTrack MonitorTrack()
@@ -508,6 +519,7 @@ internal sealed partial class EditorForm : Form
         {
             var hit = output.Hit(lane, original!.FramesFromMs((double)manualOffset.Value), eventTime);
             if (hit is not null) manualInputs.Add(hit);
+            if (hit?.NoteId is not null && hit.LiveFrame is not null) RecordTutorial("manual");
             manualFeedback.Text = hit is { NoteId: int id, ReferenceFrame: int reference, LiveFrame: int live }
                 ? $"ノート #{id} · 入力差 {original.MsFromFrames(hit.DeviceFrame - reference):+0.0;-0.0;0.0} ms · デバイス位置から発音予約まで {original.MsFromFrames(live - hit.DeviceFrame):F1} ms"
                 : $"レーン {lane} · ±180 msに未演奏ノートがありません。";
@@ -535,20 +547,23 @@ internal sealed partial class EditorForm : Form
     {
         var ready = !busy && mix is not null;
         var reconstruct = ready && !settingsDirty && (applied.UseFullMix || stems.Length > 0 || notes.Any(note => note.SourceId == StemLibrary.OriginalId));
-        previewOriginal.Enabled = previewMonitor.Enabled = ready;
-        previewBed.Enabled = previewAuto.Enabled = previewManual.Enabled = compare.Enabled = export.Enabled = reconstruct;
+        previewOriginal.Enabled = previewMonitor.Enabled = ready && !output.Preparing;
+        previewBed.Enabled = previewAuto.Enabled = previewManual.Enabled = reconstruct && !output.Preparing;
+        compare.Enabled = export.Enabled = reconstruct;
         exportPlayer.Enabled = reconstruct;
         add.Enabled = reconstruct && notes.Length < Reconstructor.MaxNotes && wave.Selection.Length > 0;
         update.Enabled = reconstruct && selectedNote is not null;
         delete.Enabled = ready && selectedNote is not null;
         applyLevels.Enabled = ready && settingsDirty;
-        pause.Enabled = stop.Enabled = !busy && output.Active;
+        pause.Enabled = !busy && output.Active;
+        stop.Enabled = !busy && (output.Active || output.Preparing);
         pause.Text = output.Paused ? "再開" : "一時停止";
         foreach (var pad in pads) pad.Enabled = output.Active && output.Mode == PreviewMode.Manual && !output.Paused;
         UpdateStudyButtons(ready, reconstruct);
         UpdateAssistButtons();
         stemWorkflow.Enabled = !busy && sectionProject is null;
         sectionManager.Enabled = !busy;
+        UpdateSimpleMode();
     }
 
     private void SetStatus(string message, bool error = false)

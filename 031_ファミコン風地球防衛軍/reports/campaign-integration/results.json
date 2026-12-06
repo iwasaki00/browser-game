@@ -1,6 +1,6 @@
 {
-  "version": "1.3.0-E5",
-  "startedAt": "2026-12-04T23:17:09.142Z",
+  "version": "1.3.0-F1",
+  "startedAt": "2026-12-05T11:29:07.634Z",
   "timezone": "Asia/Tokyo",
   "environment": {
     "node": "v25.9.0",
@@ -9,8 +9,8 @@
     "seed": 11001008,
     "dt": 0.016666666666666666,
     "storage": "isolated per-runtime Map only; no browser/user storage",
-    "commit": "48bc15c500e2020c8655e4873a2488679cf948d0",
-    "worktree": "M index.html\n M js/data.js\n M js/game.js\n M package.json\n M tests/campaign-integration.test.mjs\n M tools/wire-campaign-e2-qa.mjs\n?? reports/wire-campaign-e5/\n?? tools/wire-campaign-e5-browser.mjs\n?? tools/wire-campaign-e5-normal.mjs\n?? tools/wire-campaign-e5-physics.mjs"
+    "commit": "65eef1b64fef36658495f5232cba30076685a731",
+    "worktree": "M README.md\n M docs/WIRE_ACTION_SPEC.md\n M docs/WIRE_KNOWN_ISSUES.md\n M docs/WIRE_MOVING_ANCHOR_DESIGN_PLAN.md\n M index.html\n M js/data.js\n M js/game.js\n M js/wire.js\n M package.json\n M reports/campaign-integration/README.md\n M reports/campaign-integration/related-tests.txt\n M reports/campaign-integration/results.json\n M tests/campaign-integration.test.mjs\n M tests/helpers/runtime.mjs\n M tools/wire-campaign-e2-qa.mjs\n M tools/wire-campaign-e5-browser.mjs\n M tools/wire-campaign-e5-physics.mjs\n M tools/wire-campaign-stability.mjs\n?? docs/WIRE_BOSS_ANCHOR_DESIGN_PLAN.md\n?? docs/WIRE_MOVING_ANCHOR_LAB.md\n?? docs/WIRE_MOVING_ANCHOR_SPEC.md\n?? js/moving-anchor.js\n?? reports/moving-anchor-f1/\n?? tests/moving-anchor.test.mjs\n?? tools/moving-anchor-f1-qa.mjs"
   },
   "cases": [
     {
@@ -5886,7 +5886,7 @@
     "HUMAN: all eight normal-difficulty manual clears",
     "iPhone Safari device / tap positions / FPS / art final review (1.2.0)"
   ],
-  "finishedAt": "2026-12-04T23:19:41.408Z",
+  "finishedAt": "2026-12-05T11:30:41.425Z",
   "summary": {
     "total": 156,
     "pass": 140,

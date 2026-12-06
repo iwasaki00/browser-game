@@ -12,10 +12,19 @@
   <main class="shell">
     <header>
       <div><h1>RHYTHM AUDIO LAB</h1><p class="song" id="song">曲を選択してください</p></div>
-      <div class="links"><span>PLAYER v0.9.1</span><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
+      <div class="links"><span>PLAYER v0.9.2.2</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
     </header>
     <div class="stage">
       <aside class="panel">
+        <section class="practice-guide" id="practice-guide" hidden aria-labelledby="practice-title">
+          <h2 id="practice-title"></h2>
+          <p>落下ノートが下の判定ラインに重なるときに入力します。「開始」で音が鳴ります。</p>
+          <p id="practice-keyboard"></p><p id="practice-touch"></p>
+          <p id="practice-result" role="status"></p>
+          <button id="practice-next" type="button" disabled>次の練習</button>
+          <button id="practice-exit" type="button">練習を終了</button>
+          <details><summary>判定・ゲージ・やり直し</summary>近いほど良い判定です。連続成功がコンボ、成功やミスで増減するのがグルーブゲージです。止めたいときは「一時停止」、もう一度試したいときは「リトライ」を押します。</details>
+        </section>
         <details id="setup" open>
           <summary>曲・再生設定</summary>
           <div class="settings">
@@ -29,6 +38,7 @@
             <label>音量 <input id="volume" type="range" min="0" max="1" value="0.75" step="0.01"></label>
             <button id="verify" type="button" disabled>オートWAVとの誤差を測定</button>
             <button id="timing-open" type="button">タイミング調整</button>
+            <button id="keys-open" type="button">キー設定</button>
           </div>
         </details>
         <div class="hud">
@@ -62,6 +72,14 @@
       <p id="status" role="status">自作デモか、Windows編集ツールで出力した曲を読み込んでください。スマートフォンは横画面を推奨します。</p>
     </footer>
   </main>
+  <dialog id="keys-dialog" aria-labelledby="keys-title">
+    <form method="dialog"><button class="close-dialog">閉じる</button></form>
+    <h2 id="keys-title">キー設定</h2>
+    <div id="keys-rows" class="keys-rows"></div>
+    <p id="keys-message" role="status"></p>
+    <button id="keys-reset" type="button">初期配置に戻す</button>
+    <button id="keys-save" type="button">保存</button>
+  </dialog>
   <dialog id="timing-dialog" aria-labelledby="timing-title">
     <form method="dialog"><button class="close-dialog">閉じる</button></form>
     <h2 id="timing-title">タイミング調整</h2>

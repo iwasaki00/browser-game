@@ -18,17 +18,18 @@ internal sealed partial class EditorForm
     private readonly ComboBox lanes = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
     private readonly ListBox noteList = new() { Dock = DockStyle.Fill, Height = 125, IntegralHeight = false, AccessibleName = "ノート一覧" };
     private readonly Label selectionInfo = Info("範囲未選択"), metrics = Info("再構成の比較結果がここに表示されます。"), status = Info("原曲WAVまたはデモを読み込んでください。", 1150);
-    private readonly Label manualFeedback = Info("手動再演奏の入力 A / S / D / J / K / Space", 1150);
+    private readonly Label manualFeedback = Info("", 1150);
     private readonly Button add = ButtonFor("範囲から追加"), update = ButtonFor("ノートを更新"), delete = ButtonFor("削除");
     private readonly Button applyLevels = ButtonFor("処理設定を反映"), compare = ButtonFor("選択範囲を測定"), export = ButtonFor("WAV・譜面を書き出し");
     private readonly Button previewOriginal = ButtonFor("原曲再生"), previewBed = ButtonFor("背景音源"), previewAuto = ButtonFor("オート再構成"), previewManual = ButtonFor("手動再演奏");
     private readonly Button previewMonitor = ButtonFor("選択範囲を試聴"), pause = ButtonFor("一時停止"), stop = ButtonFor("停止");
-    private readonly Button[] pads = [ButtonFor("1 / A"), ButtonFor("2 / S"), ButtonFor("3 / D"), ButtonFor("4 / J"), ButtonFor("5 / K"), ButtonFor("SCR / Space")];
+    private readonly Button[] pads = Enumerable.Range(1, 6).Select(_ => ButtonFor("")).ToArray();
     private readonly Panel workArea = new() { Dock = DockStyle.Fill };
+    private readonly TabControl inspectorTabs = new() { Dock = DockStyle.Fill };
 
     private void BuildLayout()
     {
-        Text = $"RHYTHM AUDIO LAB v{typeof(EditorForm).Assembly.GetName().Version?.ToString(3)} | 音源・譜面編集";
+        Text = $"RHYTHM AUDIO LAB v{typeof(EditorForm).Assembly.GetName().Version} | 音源・譜面編集";
         AccessibleName = "RHYTHM AUDIO LAB 音源・譜面編集";
         MinimumSize = new(1050, 690);
         ClientSize = new(1340, 850);
@@ -41,7 +42,7 @@ internal sealed partial class EditorForm
         root.RowStyles.Add(new(SizeType.AutoSize));
         var title = Heading("RHYTHM AUDIO LAB  /  Windows 音源・譜面編集");
         title.Margin = new(4, 6, 4, 10);
-        root.Controls.Add(title, 0, 0);
+        root.Controls.Add(StackHeader(title), 0, 0);
         root.Controls.Add(workArea, 0, 1);
         root.Controls.Add(status, 0, 2);
         Controls.Add(root);
@@ -55,12 +56,18 @@ internal sealed partial class EditorForm
         workArea.Controls.Add(layout);
         layout.Controls.Add(ScrollPane(BuildTracks()), 0, 0);
         layout.Controls.Add(BuildTimeline(), 1, 0);
-        layout.Controls.Add(BuildInspector(), 2, 0);
+        var right = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
+        right.RowStyles.Add(new(SizeType.AutoSize));
+        right.RowStyles.Add(new(SizeType.Percent, 100));
+        right.Controls.Add(stepGuide, 0, 0);
+        right.Controls.Add(BuildInspector(), 0, 1);
+        layout.Controls.Add(right, 2, 0);
         var transport = Stack();
         transport.Dock = DockStyle.Fill;
-        AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, openCompare, export, exportPlayer));
-        AddRow(transport, Buttons([.. pads, webReplay, qualityLab]));
-        AddRow(transport, Buttons(sectionManager, stemWorkflow, openAssist, undoAssist, redoAssist));
+        AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, openCompare, Detailed(export)));
+        AddRow(transport, Buttons([.. pads, Detailed(webReplay), Detailed(qualityLab)]));
+        AddRow(transport, Buttons(Detailed(sectionManager), Detailed(stemWorkflow), openAssist, Detailed(undoAssist), Detailed(redoAssist), exportPlayer, openPlayerLink));
+        AddRow(transport, Buttons(stepBack, stepNext));
         AddRow(transport, manualFeedback);
         layout.Controls.Add(transport, 0, 1);
         layout.SetColumnSpan(transport, 3);
@@ -77,22 +84,26 @@ internal sealed partial class EditorForm
         loadStem.Click += async (_, _) => await ChooseWavAsync(true);
         demo.Click += async (_, _) => await UseDemoAsync();
         AddRow(pane, Heading("トラック"));
-        AddRow(pane, demo);
-        AddRow(pane, loadOriginal);
+        AddRow(pane, Buttons(demo, loadOriginal));
         AddRow(pane, originalInfo);
-        AddRow(pane, Field("原曲 音量 (%)", originalGain));
-        AddRow(pane, Buttons(originalMute, originalSolo));
+        AddRow(pane, Detailed(Field("原曲 音量 (%)", originalGain)));
+        AddRow(pane, Detailed(Buttons(originalMute, originalSolo)));
         AddRow(pane, loadStem);
         AddRow(pane, Field("登録音源", stemPicker));
         AddRow(pane, sourceInfo);
-        AddRow(pane, Buttons(editStem, activateStem, compareStems, removeStem));
-        AddRow(pane, Field("対象音 全体 (%)", sourceGain));
-        AddRow(pane, Buttons(sourceMute, sourceSolo));
-        AddRow(pane, Info("ミュート・ソロは範囲試聴用。音量を再構成にも使うには処理設定を反映します。", 190));
+        AddRow(pane, Detailed(Buttons(editStem, activateStem, compareStems, removeStem)));
+        AddRow(pane, Detailed(Field("対象音 全体 (%)", sourceGain)));
+        AddRow(pane, Detailed(Buttons(sourceMute, sourceSolo)));
+        AddRow(pane, Detailed(Info("ミュート・ソロは範囲試聴用。音量を再構成にも使うには処理設定を反映します。", 190)));
         AddRow(pane, Field("曲名", song));
         AddRow(pane, Field("BPM（書き出し用）", bpm));
-        AddRow(pane, Buttons(saveProject, openProject));
-        AddRow(pane, history);
+        AddRow(pane, Detailed(Buttons(saveProject, openProject)));
+        AddRow(pane, Detailed(history));
+        simpleControls[0] = demo.Parent!;
+        simpleControls[1] = loadStem;
+        simpleControls[2] = openAssist;
+        simpleControls[3] = openCompare;
+        simpleControls[4] = exportPlayer;
         return pane;
     }
 
@@ -112,13 +123,13 @@ internal sealed partial class EditorForm
         zoomOut.Click += (_, _) => wave.Zoom(2);
         zoomFit.Click += (_, _) => wave.Fit();
         applyRange.Click += (_, _) => SetRangeFromFields();
-        panel.Controls.Add(Buttons(zoomIn, zoomOut, zoomFit, previewMonitor, listeningHelp), 0, 0);
+        panel.Controls.Add(Buttons(zoomIn, zoomOut, zoomFit, Detailed(previewMonitor), Detailed(listeningHelp)), 0, 0);
         selectionInfo.MaximumSize = new(335, 0);
         sectionPosition.MaximumSize = new(370, 0);
         panel.Controls.Add(Buttons(selectionInfo, sectionPosition), 0, 1);
         panel.Controls.Add(wave, 0, 2);
         panel.Controls.Add(scroll, 0, 3);
-        panel.Controls.Add(Buttons(Field("開始 (ms)", rangeFrom), Field("終了 (ms)", rangeTo), applyRange), 0, 4);
+        panel.Controls.Add(Detailed(Buttons(Field("開始 (ms)", rangeFrom), Field("終了 (ms)", rangeTo), applyRange)), 0, 4);
         return panel;
     }
 
@@ -127,21 +138,20 @@ internal sealed partial class EditorForm
         var pane = Stack();
         sourceKind.Items.AddRange(["ノート割り当て先", "全ノートを原曲から切り抜く"]);
         sourceKind.SelectedIndex = 0;
-        lanes.Items.AddRange(["KEY1 / A", "KEY2 / S", "KEY3 / D", "KEY4 / J", "KEY5 / K", "SCRATCH / Space"]);
-        lanes.SelectedIndex = 0;
+        RefreshKeyLabels();
         AddRow(pane, Heading("ノート編集"));
         AddRow(pane, noteList);
         AddRow(pane, Field("レーン", lanes));
-        AddRow(pane, Field("元の音源", noteSource));
-        AddRow(pane, Field("ノート開始 (ms)", noteStart));
-        AddRow(pane, Field("切り抜き開始 (ms)", cutStart));
-        AddRow(pane, Field("切り抜き長 (ms)", noteLength));
-        AddRow(pane, Field("フェード入 (ms)", fadeIn));
-        AddRow(pane, Field("フェード切 (ms)", fadeOut));
-        AddRow(pane, Field("ノート音量 (%)", noteGain));
-        AddRow(pane, Field("ノート除去率 (%)", noteRemoval));
-        AddRow(pane, Field("再生位置補正 (ms)", timing));
-        AddRow(pane, Buttons(add, update, delete));
+        AddRow(pane, Detailed(Field("元の音源", noteSource)));
+        AddRow(pane, Detailed(Field("ノート開始 (ms)", noteStart)));
+        AddRow(pane, Detailed(Field("切り抜き開始 (ms)", cutStart)));
+        AddRow(pane, Detailed(Field("切り抜き長 (ms)", noteLength)));
+        AddRow(pane, Detailed(Field("フェード入 (ms)", fadeIn)));
+        AddRow(pane, Detailed(Field("フェード切 (ms)", fadeOut)));
+        AddRow(pane, Detailed(Field("ノート音量 (%)", noteGain)));
+        AddRow(pane, Detailed(Field("ノート除去率 (%)", noteRemoval)));
+        AddRow(pane, Detailed(Field("再生位置補正 (ms)", timing)));
+        AddRow(pane, Buttons(Detailed(add), update, delete));
 
         var reconstruction = Stack();
         AddRow(reconstruction, Heading("再構成設定"));
@@ -165,15 +175,14 @@ internal sealed partial class EditorForm
         AddRow(performance, Info("WASAPIループバックと物理キーからスピーカーまでの遅延は未測定です。"));
         AddRow(performance, showTiming);
 
-        var tabs = new TabControl { Dock = DockStyle.Fill };
         var noteTab = new TabPage("ノート");
         noteTab.Controls.Add(ScrollPane(pane));
-        var mixTab = new TabPage("再構成・測定");
-        mixTab.Controls.Add(ScrollPane(reconstruction));
-        var manualTab = new TabPage("試奏");
-        manualTab.Controls.Add(ScrollPane(performance));
-        tabs.TabPages.AddRange([noteTab, mixTab, manualTab]);
-        return tabs;
+        mixPage = new TabPage("再構成・測定");
+        mixPage.Controls.Add(ScrollPane(reconstruction));
+        manualPage = new TabPage("試奏");
+        manualPage.Controls.Add(ScrollPane(performance));
+        inspectorTabs.TabPages.Add(noteTab);
+        return inspectorTabs;
     }
 
     private static Panel ScrollPane(Control contents)

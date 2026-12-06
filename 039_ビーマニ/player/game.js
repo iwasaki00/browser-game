@@ -1,4 +1,5 @@
-export const DEFAULT_KEYS = ['KeyA', 'KeyS', 'KeyD', 'KeyJ', 'KeyK', 'Space'];
+import { DEFAULT_KEYS } from './keys.js';
+export { DEFAULT_KEYS };
 export const WINDOWS = [['PERFECT', 25, 1000, 2], ['GREAT', 50, 800, 1], ['GOOD', 85, 500, 0.5], ['BAD', 130, 100, -4]];
 const look = WINDOWS.at(-1)[1];
 

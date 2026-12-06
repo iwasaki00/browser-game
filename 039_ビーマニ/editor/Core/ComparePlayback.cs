@@ -12,6 +12,7 @@ public sealed class ComparePlayback : ISampleProvider
     private readonly int blendFrames, edgeFrames;
     private readonly object gate = new();
     private int selected, blendPosition, frame, segmentStart;
+    private bool looped;
     public WaveFormat WaveFormat { get; }
     public int Start { get; }
     public bool Loop { get; }
@@ -79,13 +80,16 @@ public sealed class ComparePlayback : ISampleProvider
                 {
                     if (!Loop) break;
                     frame = segmentStart = range.Start;
+                    looped = true;
                 }
                 if (blendPosition < blendFrames)
                 {
                     var x = ++blendPosition / (float)blendFrames;
                     for (var i = 0; i < current.Length; i++) current[i] = from[i] * (1 - x) + (i == selected ? x : 0);
                 }
-                var edge = edgeFrames == 0 ? 1 : Math.Min(1, Math.Min(frame - segmentStart, range.End - 1 - frame) / (float)edgeFrames);
+                var distance = range.End - 1 - frame;
+                if (segmentStart > 0 || looped) distance = Math.Min(frame - segmentStart, distance);
+                var edge = edgeFrames == 0 ? 1 : Math.Min(1, distance / (float)edgeFrames);
                 for (var c = 0; c < channels; c++)
                 {
                     double sample = 0;

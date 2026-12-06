@@ -12,6 +12,24 @@ internal static class Program
             return TestWebReplay(replayDirectory, package, log);
         using var window = new EditorForm();
         var exitCode = 0;
+        if (args is ["--tutorial-finish", var lessonDirectory, var lessonLog])
+        {
+            window.Shown += async (_, _) =>
+            {
+                try { await window.CompleteTutorialSmokeAsync(lessonDirectory, lessonLog); }
+                catch (Exception error) { File.WriteAllText(Path.Combine(lessonDirectory, "tutorial-finish-error.txt"), error.ToString()); exitCode = 1; }
+                window.Close();
+            };
+        }
+        if (args is ["--tutorial-test", var tutorialDirectory])
+        {
+            window.Shown += async (_, _) =>
+            {
+                try { await window.RunTutorialSmokeAsync(tutorialDirectory); }
+                catch (Exception error) { File.WriteAllText(Path.Combine(tutorialDirectory, "tutorial-error.txt"), error.ToString()); exitCode = 1; }
+                window.Close();
+            };
+        }
         if (args is ["--full-test", var fullDirectory])
         {
             window.Shown += async (_, _) =>

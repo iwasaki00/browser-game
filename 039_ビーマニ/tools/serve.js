@@ -4,8 +4,11 @@ import { stat } from 'node:fs/promises';
 import { extname, isAbsolute, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { networkInterfaces } from 'node:os';
+import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const projectPath = resolve(root);
+const launchIdentity = createHash('sha256').update(process.platform === 'win32' ? projectPath.toLowerCase() : projectPath).digest('hex');
 const entry = 'phase0_rhythm_audio_test.html';
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 
@@ -15,6 +18,11 @@ export function labServer() {
       if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
       const url = new URL(request.url, 'http://localhost');
       const pathname = decodeURIComponent(url.pathname).replace(/^\/+/, '');
+      if (pathname === '__rhythm_lab_launch' && request.socket.remoteAddress === '127.0.0.1') {
+        response.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        response.end(request.method === 'HEAD' ? undefined : JSON.stringify({ app: 'rhythm-audio-lab', project: launchIdentity, pid: process.pid }));
+        return;
+      }
       if (pathname === 'player') { response.writeHead(308, { Location: '/player/' }).end(); return; }
       const path = resolve(root, pathname === 'player/' ? 'player/index.html' : pathname || entry);
       const route = relative(root, path);
@@ -35,8 +43,9 @@ export function labServer() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const port = Number(process.env.LAB_PORT || 8080);
   const route = process.argv.includes('--player') ? 'player/' : entry;
-  const lan = process.argv.includes('--lan') || process.env.LAB_HOST === '0.0.0.0';
-  const adapter = process.argv.find(arg => arg.startsWith('--lan='))?.slice(6)
+  const launcher = process.argv.includes('--launcher');
+  const lan = !launcher && (process.argv.includes('--lan') || process.env.LAB_HOST === '0.0.0.0');
+  const adapter = launcher ? null : process.argv.find(arg => arg.startsWith('--lan='))?.slice(6)
     ?? (process.env.LAB_HOST && !['0.0.0.0', '127.0.0.1', 'localhost'].includes(process.env.LAB_HOST) ? process.env.LAB_HOST : null);
   const local = Object.values(networkInterfaces()).flat().filter(item => item.family === 'IPv4' && !item.internal
     && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(item.address)).map(item => item.address);

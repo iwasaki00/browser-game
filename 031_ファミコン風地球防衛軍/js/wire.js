@@ -1,6 +1,7 @@
 import {WORLD,PLAYER_CLASSES,clamp} from './data.js';
 import {moveClassPlayer,movePlayerBody} from './player.js';
 import {segmentEntry} from './weapons.js';
+import {anchorPosition,movePlatformBody,platformContact} from './moving-anchor.js?v=1.3.0-F1';
 export const WIRE=Object.freeze({max:180,min:24,shot:600,reel:100,payout:120,accel:240,speed:320,retain:1,boost:0,rearm:.08,settle:.025});
 export const WIRE_MODES=Object.freeze({CLASSIC:{accel:360,drag:4,reverse:1.5,retain:.85,boost:60,air:1.5},PHYSICS:{accel:240,drag:.2,reverse:1,retain:1,boost:0,air:.35},HYBRID:{accel:300,drag:1,reverse:1.6,retain:1,boost:40,air:.8},'A-BASELINE':{accel:240,drag:0,reverse:1,retain:1,boost:0,air:1}});
 export const WIRE_TECHNIQUE=Object.freeze({
@@ -183,7 +184,14 @@ function techniqueCourse(id){
 export function wireTerrain(){return [{x:0,y:148,w:650,h:40},{x:900,y:148,w:1500,h:40},...[[0,24,420],[440,4,350],[820,30,400],[1280,12,250],[1570,38,240],[1880,14,500]].map(([x,y,w])=>({x,y,w,h:8,solid:true,wire:true})),{x:400,y:65,w:8,h:83,solid:true},{x:1180,y:70,w:8,h:78,solid:true},{x:1400,y:116,w:90,h:32,solid:true}]}
 function origin(p){return {x:p.x,y:p.y+12}}
 function hit(a,b,platforms,ignore=null){let best=null;for(const t of platforms){if(t===ignore||t.active===false||t.moving||t.wire===false)continue;const h=segmentEntry(a.x,a.y,b.x,b.y,t.x,t.y,t.x+t.w,t.y+t.h);if(h&&(!best||h.t<best.t))best={...h,target:t,x:a.x+(b.x-a.x)*h.t,y:a.y+(b.y-a.y)*h.t}}return best}
-export function releaseWire(w,p){w.stats.releases++;w.state='RELEASED';w.target=null;w.wait=w.settings.rearm;p.vx*=w.settings.retain;p.vy=p.vy*w.settings.retain-w.settings.boost;w.tension=false}
+export function releaseWire(w,p,reason='USER_RELEASE'){
+ const a=w.anchor,moving=a?.type==='MOVING_PLATFORM';
+ if(w.movingLab)w.movingLab.lastRelease={reason,id:a?.targetId??w.target?.id??null,before:[p.vx,p.vy],anchor:[a?.vx??0,a?.vy??0]};
+ w.stats.releases++;w.state='RELEASED';w.target=null;w.wait=w.settings.rearm;w.tension=false;
+ if(!(moving||w.movingLab)||reason==='USER_RELEASE'){p.vx*=w.settings.retain;p.vy=p.vy*w.settings.retain-w.settings.boost}
+ if(moving||w.movingLab)w.anchor=null;
+ if(w.movingLab)w.movingLab.lastRelease.after=[p.vx,p.vy];
+}
 export function clearWireInput(w){
  w.pending=null;
  w.confirm=0;
@@ -193,18 +201,22 @@ export function clearWireInput(w){
 }
 
 // The first intersected surface decides whether a shot can attach.
-function traceWire(a,b,platforms,ignore=null){
+function traceWire(a,b,platforms,ignore=null,lab=null,from=0,to=0){
  let best=null;
  for(const target of platforms){
   if(target===ignore||target.active===false)continue;
-  const contact=segmentEntry(a.x,a.y,b.x,b.y,target.x,target.y,target.x+target.w,target.y+target.h);
+  const swept=lab&&target.moving&&lab.frames.has(target)&&to>from&&!lab.frames.get(target).teleport;
+  const contact=swept?platformContact(a,b,target,lab.frames.get(target),from,to):
+   segmentEntry(a.x,a.y,b.x,b.y,target.x,target.y,target.x+target.w,target.y+target.h);
   if(contact&&(!best||contact.t<best.t)){
    best={...contact,target,x:a.x+(b.x-a.x)*contact.t,y:a.y+(b.y-a.y)*contact.t};
   }
  }
  return best;
 }
-const anchorable=contact=>contact&&!contact.target.moving&&contact.target.wire!==false;
+const dynamicTarget=(t,w)=>w?.movingLab?.enabled&&w.mode!=='A-BASELINE'&&t.moving&&t.wire!==false&&
+ w.movingLab.targets.get(t.id)===t&&w.movingLab.frames.has(t)&&!w.movingLab.frames.get(t).teleport;
+const anchorable=(contact,w)=>contact&&contact.target.wire!==false&&(!contact.target.moving||dynamicTarget(contact.target,w));
 
 function launchWire(p,w,side,platforms){
  const s=w.settings;
@@ -224,7 +236,7 @@ function launchWire(p,w,side,platforms){
   if(!trace(angle)){
    for(const fraction of [.5,-.5,1,-1]){
     const candidate=angle+fraction*s.aimAngle*Math.PI/180;
-    if(anchorable(trace(candidate))){chosen=candidate;w.stats.assists++;break}
+    if(anchorable(trace(candidate),w)){chosen=candidate;w.stats.assists++;break}
    }
   }
  }
@@ -254,14 +266,16 @@ function ledgeCandidate(p,w,side,platforms){
   if(blocked)return {blocked:true,target:t};
   from=point;
  }
- return {points,index:0,time:0,target:t,inward};
+ if(w.anchor.type==='MOVING_PLATFORM')for(const point of points){point.x-=t.x;point.y-=t.y}
+ return {points,index:0,time:0,target:t,inward,local:w.anchor.type==='MOVING_PLATFORM'};
 }
 
-function advanceClimb(p,w,platforms,step){
- const climb=w.climb,s=w.settings,point=climb.points[climb.index];
+function advanceClimb(p,w,platforms,step,carryX=0,carryY=0){
+ const climb=w.climb,s=w.settings,local=climb.points[climb.index];
+ const point=climb.local?{x:local.x+climb.target.x,y:local.y+climb.target.y}:local;
  climb.time+=step;
- const dx=point.x-p.x,dy=point.y-p.y;
- const vx=clamp(dx/step,-s.climbAcross,s.climbAcross),vy=clamp(dy/step,-s.climbUp,s.climbUp);
+ const dx=point.x-p.x-carryX,dy=point.y-p.y-carryY;
+ const vx=clamp(dx/step,-s.climbAcross,s.climbAcross)+carryX/step,vy=clamp(dy/step,-s.climbUp,s.climbUp)+carryY/step;
  const expectedX=p.x+vx*step,expectedY=p.y+vy*step;
  p.vx=vx;p.vy=vy;
  movePlayerBody(p,platforms,step,true);
@@ -270,19 +284,30 @@ function advanceClimb(p,w,platforms,step){
  w.error=Math.max(0,w.distance-w.length);
  w.tension=w.distance>=w.length-.5;
  if(Math.abs(p.x-expectedX)+Math.abs(p.y-expectedY)>.001||climb.time>s.climbTimeout){
-  w.stats.climbFailures++;w.stats.collisionAborts++;w.climb=null;return;
+  w.stats.climbFailures++;w.stats.collisionAborts++;w.climb=null;
+  if(climb.local)releaseWire(w,p,'CRUSH_RISK');
+  return;
  }
  if(Math.abs(p.x-point.x)+Math.abs(p.y-point.y)>.001)return;
  if(++climb.index<climb.points.length)return;
  w.stats.climbs++;
  w.stats.climbTime=climb.time;
  w.stats.releases++;
+ if(climb.local)w.movingLab.lastRelease={reason:'LEDGE_LANDED',id:climb.target.id,before:[p.vx,p.vy],after:[0,0]};
  w.climb=null;w.state='READY';w.target=null;w.anchor=null;w.tension=false;
  p.vx=p.vy=0;
 }
 export function moveWire(p,input,platforms,w,dt,applyDrift){
+ const frames=w.movingLab?.frames;
+ try{return stepWire(p,input,platforms,w,dt,applyDrift)}
+ finally{if(frames)for(const [tile,f] of frames){
+  tile.x=f.endX;tile.y=f.endY;
+ }}
+}
+function stepWire(p,input,platforms,w,dt,applyDrift){
  if(!Number.isFinite(dt)||dt<=0)return;dt=Math.min(dt,.1);
- if(p.dead){w.state='READY';w.target=null;w.climb=null;clearWireInput(w);return}
+ const lab=w.movingLab;
+ if(p.dead){if(w.anchor?.type==='MOVING_PLATFORM')releaseWire(w,p,'PLAYER_DEAD');w.state='READY';w.target=null;w.climb=null;clearWireInput(w);return}
  const s=w.settings,up=!!input.up,jump=!!input.jump,side=Number(!!input.right)-Number(!!input.left);
  const baseline=w.mode==='A-BASELINE',freshUp=up&&!w.previousUp;
  w.previousUp=up;
@@ -292,13 +317,17 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
  if(!up)w.upHeld=false;
  if(w.state==='ATTACHED'){
   const manual=jump&&!w.jumpHeld;
-  if(manual||!platforms.includes(w.target)||w.target.active===false){
+  const moving=w.anchor?.type==='MOVING_PLATFORM';
+  const missing=!platforms.includes(w.target)||w.target.active===false;
+  const invalid=moving&&(!dynamicTarget(w.target,w)||w.anchor.generation!==lab.generations.get(w.target));
+  if(manual||missing||invalid){
    if(w.climb){w.stats.climbFailures++;w.climb=null}
    const originalSpeed=Math.hypot(p.vx,p.vy);
-   releaseWire(w,p);
+   const reason=missing?'TARGET_LOST':invalid?(lab.frames.get(w.target)?.teleport?'TARGET_TELEPORT':'TARGET_INVALID'):'USER_RELEASE';
+   releaseWire(w,p,reason);
    if(!baseline){
     w.releasedAt=w.stats.time;
-    if(manual){
+    if(manual&&reason==='USER_RELEASE'){
      if(up&&!freshUp)w.upHeld=true;
      const boost=(s.forwardBoost??0)*clamp((originalSpeed-100)/140,0,1);
      if(boost&&p.vx){p.vx+=Math.sign(p.vx)*boost;w.stats.assists++}
@@ -306,6 +335,7 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
      if(speed>cap&&speed>0){p.vx*=cap/speed;p.vy*=cap/speed}
      w.stats.releaseSpeed=Math.hypot(p.vx,p.vy);
      w.jumpOrigin=p.x;
+     if(lab)lab.lastRelease.after=[p.vx,p.vy];
     }
    }
   }
@@ -319,7 +349,7 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
   w.confirm+=dt;if(w.confirm>=s.settle)launchWire(p,w,side,platforms);
  }else if(!up)w.confirm=0;
  w.jumpHeld=jump;
- if(w.campaign&&(w.state==='READY'||w.state==='RELEASED'&&p.onGround)){
+ if(w.campaign&&!lab&&(w.state==='READY'||w.state==='RELEASED'&&p.onGround)){
   w.state='READY';w.chain=0;w.releasedAt=null;w.jumpOrigin=null;
   moveClassPlayer(p,input,platforms,dt);
   applyDrift?.(dt);
@@ -331,13 +361,32 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
   p.dashHeld=!!input.special;
   p.hitPose=Math.max(0,p.hitPose-dt);
  }
- for(let elapsed=0;elapsed<dt-1e-9;){const step=Math.min(1/240,dt-elapsed);elapsed+=step;
+ if(w.anchor?.type==='MOVING_PLATFORM'){w.anchor.previousX=w.anchor.x;w.anchor.previousY=w.anchor.y}
+ for(let elapsed=0;elapsed<dt-1e-9;){const step=Math.min(1/240,dt-elapsed),from=elapsed/dt;elapsed+=step;
+  const to=Math.min(1,elapsed/dt);
+  if(lab){
+   for(const [tile,f] of lab.frames){
+    if(f.teleport||tile.active===false||!platforms.includes(tile))continue;
+    tile.x=f.x+f.dx*to;tile.y=f.y+f.dy*to;
+   }
+   for(const [tile,f] of lab.frames){
+    if(f.teleport||tile.active===false||!platforms.includes(tile))continue;
+    const share=to-from;
+    if(!movePlatformBody(p,tile,platforms,f.dx*share,f.dy*share,step)){
+     if(!lab.crushPending)lab.counters.crushes++;
+     lab.crushPending=true;
+     if(w.state==='ATTACHED'){w.climb=null;releaseWire(w,p,'CRUSH_RISK')}
+     break;
+    }
+   }
+  }
   if(w.state==='FIRING'){
    const distance=Math.min(s.shot*step,s.max-w.travel),next={x:w.anchor.x+w.dx*distance,y:w.anchor.y+w.dy*distance};
-   const contact=baseline?hit(w.anchor,next,platforms):traceWire(w.anchor,next,platforms);
+   const fraction=distance/(s.shot*step);
+   const contact=baseline&&!lab?hit(w.anchor,next,platforms):traceWire(w.anchor,next,platforms,null,lab,from,from+(to-from)*fraction);
    w.travel+=distance;
    w.shotTime+=contact?step*contact.t:step;
-   if(anchorable(contact)){
+   if(anchorable(contact,w)){
     w.stats.attached++;if(!p.onGround)w.stats.airAttached++;
     if(!baseline){
      w.stats.flightTime=w.shotTime;
@@ -348,6 +397,18 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
      w.wallSide=contact.nx!==0&&contact.target.h>=36?contact.nx:0;
     }
     w.anchor={x:contact.x,y:contact.y};w.target=contact.target;w.length=clamp(Math.hypot(p.x-contact.x,p.y+12-contact.y),s.min,s.max);w.state='ATTACHED';w.spark=.12;
+    if(lab){
+     if(lab.lastTarget&&lab.lastTarget!==w.target)lab.counters.transfers++;
+     lab.lastTarget=w.target;
+     w.anchor.type=w.target.moving?'MOVING_PLATFORM':'STATIC';
+     w.anchor.targetId=w.target.id??w.target.wireId??null;
+     if(w.target.moving){
+      const frame=lab.frames.get(w.target);
+      if(!frame){releaseWire(w,p,'TARGET_INVALID');continue}
+      Object.assign(w.anchor,{generation:lab.generations.get(w.target),localX:contact.x-(contact.targetX??w.target.x),localY:contact.y-(contact.targetY??w.target.y),
+       previousX:contact.x,previousY:contact.y,vx:frame.vx,vy:frame.vy});
+     }
+    }
    }else{
     w.anchor=contact?{x:contact.x,y:contact.y}:next;
     if(contact||w.travel>=s.max){w.stats.failed++;w.state='RETRACTING';w.recoveryStart=null}
@@ -355,7 +416,10 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
   }
   if(w.state==='RETRACTING'){const o=origin(p),d=Math.hypot(o.x-w.anchor.x,o.y-w.anchor.y);if(d<s.shot*step){w.state='READY';w.anchor=null}else{w.anchor.x+=(o.x-w.anchor.x)/d*s.shot*step;w.anchor.y+=(o.y-w.anchor.y)/d*s.shot*step}}
   const attached=w.state==='ATTACHED';
+  const moving=attached&&w.anchor?.type==='MOVING_PLATFORM';
+  const oldLength=w.length;
   if(attached){
+   if(moving)anchorPosition(w.anchor,lab.frames.get(w.target),to);
    if(!up)w.blockedClimb=null;
    if(w.climb&&(!up||side===-w.climb.inward||p.hitPose>0)){w.stats.climbFailures++;w.climb=null}
    if(up&&!w.climb&&s.ledge&&!(p.hitPose>0)){
@@ -363,7 +427,15 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
     if(candidate?.blocked){if(w.blockedClimb!==w.target){w.stats.climbFailures++;w.blockedClimb=w.target}}
     else if(candidate){w.climb=candidate;w.stats.assists++}
    }
-   if(w.climb){applyDrift?.(step);advanceClimb(p,w,platforms,step);continue}
+   if(w.climb){
+    const frame=moving?lab.frames.get(w.target):null,share=to-from,existing=w.climb.time>0;
+    if(moving&&traceWire(origin(p),w.anchor,platforms,w.target)){
+     w.stats.climbFailures++;w.stats.collisionAborts++;w.climb=null;releaseWire(w,p,'ROPE_OBSTRUCTED');
+     continue;
+    }
+    applyDrift?.(step);advanceClimb(p,w,platforms,step,existing?(frame?.dx??0)*share:0,existing?(frame?.dy??0)*share:0);
+    continue;
+   }
    w.reelHold=up?(w.reelHold??0)+step:0;
    const multiplier=1+((s.reelMultiplier??1)-1)*clamp((w.reelHold-(s.reelDelay??.4))/.25,0,1);
    if(up&&!input.down&&!baseline){w.reelOrigin??=w.length;w.reelElapsed+=step}
@@ -375,7 +447,8 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
    if(!side){const damping=Math.exp(-s.drag*step);p.vx*=damping;p.vy*=damping}
    if(!side&&s.stabilize&&(p.hitPose??0)<=0){
     const dx=p.x-w.anchor.x,dy=p.y+12-w.anchor.y,d=Math.hypot(dx,dy)||1;
-    const tangent=(p.vx*dy-p.vy*dx)/d;
+    const taut=moving&&d>=w.length-1e-7;
+    const tangent=((p.vx-(taut?w.anchor.vx:0))*dy-(p.vy-(taut?w.anchor.vy:0))*dx)/d;
     const reduction=tangent*(1-Math.exp(-s.stabilize*step));
     p.vx-=reduction*dy/d;p.vy+=reduction*dx/d;
    }
@@ -397,12 +470,28 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
   if(side)p.face=side;p.vy=Math.min(s.speed,p.vy+WORLD.gravity*step);if(w.mode!=='A-BASELINE'){const v=Math.hypot(p.vx,p.vy);if(v>s.speed){p.vx*=s.speed/v;p.vy*=s.speed/v}}movePlayerBody(p,platforms,step,true);
   applyDrift?.(step);
   if(attached){const o=origin(p),dx=o.x-w.anchor.x,dy=o.y-w.anchor.y,d=Math.hypot(dx,dy)||1;w.distance=d;w.tension=d>=w.length-.5;
-   if(d>w.length){const nx=dx/d,ny=dy/d,excess=d-w.length,oldVx=p.vx,oldVy=p.vy;p.vx=-nx*excess/step;p.vy=-ny*excess/step;movePlayerBody(p,platforms,step,true);p.vx=oldVx;p.vy=oldVy;const outward=p.vx*nx+p.vy*ny;if(outward>0){p.vx-=outward*nx;p.vy-=outward*ny}}
-   const o2=origin(p),near={x:w.anchor.x+(o2.x-w.anchor.x)*.002,y:w.anchor.y+(o2.y-w.anchor.y)*.002};w.error=Math.max(0,Math.hypot(o2.x-w.anchor.x,o2.y-w.anchor.y)-w.length);w.radial=(p.vx*dx+p.vy*dy)/d;w.tangent=(p.vx*dy-p.vy*dx)/d;
-   const obstruction=w.campaign?traceWire(o2,near,platforms,w.target):hit(o2,near,platforms,w.target);
-   if(obstruction||!baseline&&w.error>8){
+   if(d>w.length){
+    const nx=dx/d,ny=dy/d,excess=d-w.length,oldVx=p.vx,oldVy=p.vy;
+    p.vx=-nx*excess/step;p.vy=-ny*excess/step;movePlayerBody(p,platforms,step,true);p.vx=oldVx;p.vy=oldVy;
+    const ax=moving?w.anchor.vx:0,ay=moving?w.anchor.vy:0;
+    const limit=moving?(w.length-oldLength)/step:0;
+    const outward=(p.vx-ax)*nx+(p.vy-ay)*ny-limit;
+    if(outward>0){p.vx-=outward*nx;p.vy-=outward*ny}
+    if(moving){
+     const speed=Math.hypot(p.vx,p.vy);
+     if(speed>s.speed){p.vx*=s.speed/speed;p.vy*=s.speed/speed}
+     if(w.debug)lab.lastConstraint={before:[oldVx,oldVy],after:[p.vx,p.vy],anchor:[ax,ay],limit};
+    }
+   }
+   const o2=origin(p),near={x:w.anchor.x+(o2.x-w.anchor.x)*.002,y:w.anchor.y+(o2.y-w.anchor.y)*.002};
+   const ax=moving?w.anchor.vx:0,ay=moving?w.anchor.vy:0;
+   const finalDistance=Math.hypot(o2.x-w.anchor.x,o2.y-w.anchor.y);
+   if(moving){w.distance=finalDistance;w.tension=finalDistance>=w.length-.5}
+   w.error=Math.max(0,finalDistance-w.length);w.radial=((p.vx-ax)*dx+(p.vy-ay)*dy)/d;w.tangent=((p.vx-ax)*dy-(p.vy-ay)*dx)/d;
+   const obstruction=lab?traceWire(o2,near,platforms):w.campaign?traceWire(o2,near,platforms,w.target):hit(o2,near,platforms,w.target);
+   if(obstruction||!baseline&&w.error>(moving ? .05 : 8)){
     if(!baseline)w.stats.collisionAborts++;
-    releaseWire(w,p);w.recoveryStart=null;
+    releaseWire(w,p,obstruction?'ROPE_OBSTRUCTED':'CRUSH_RISK');w.recoveryStart=null;
    }
    if(!baseline&&w.state==='ATTACHED'){
     w.stats.maxSwingSpeed=Math.max(w.stats.maxSwingSpeed,Math.abs(w.tangent));
@@ -427,18 +516,18 @@ export function moveWire(p,input,platforms,w,dt,applyDrift){
  if(!Number.isFinite(p.x+p.y+p.vx+p.vy)){w.stats.numericFaults++;p.x=64;p.y=116;p.vx=p.vy=0;w.state='READY';w.target=null}
  w.collision=p.onGround?'GROUND':platforms.some(t=>t.active!==false&&p.x+7>=t.x&&p.x-7<=t.x+t.w&&p.y+32>=t.y&&p.y<=t.y+t.h)?'CONTACT':'AIR';w.stats.maxSpeed=Math.max(w.stats.maxSpeed,Math.hypot(p.vx,p.vy));w.stats.highest=Math.min(w.stats.highest,p.y);w.stats.airTime=p.onGround?0:w.stats.airTime+dt;w.stats.maxAirTime=Math.max(w.stats.maxAirTime,w.stats.airTime);
 }
-export function drawWire(c,p,w){if(w.course==='04'){c.save();c.fillStyle='#9e4138';c.fillRect(0,190,2400,3);for(let x=0;x<2400;x+=24)c.fillRect(x,187,10,3);c.restore()}if(!w.anchor||!['FIRING','ATTACHED','RETRACTING'].includes(w.state))return;const o=origin(p);c.save();c.strokeStyle=w.tension?'#ffe5a0':'#78cbd4';c.lineWidth=1;c.beginPath();c.moveTo(Math.round(o.x),Math.round(o.y));c.lineTo(Math.round(w.anchor.x),Math.round(w.anchor.y));c.stroke();c.fillStyle=w.spark?'#fff6cc':'#d4e5dd';c.fillRect(Math.round(w.anchor.x)-2,Math.round(w.anchor.y)-2,4,4);c.restore()}
+export function drawWire(c,p,w){if(w.course==='04'){c.save();c.fillStyle='#9e4138';c.fillRect(0,190,2400,3);for(let x=0;x<2400;x+=24)c.fillRect(x,187,10,3);c.restore()}if(!w.anchor||!['FIRING','ATTACHED','RETRACTING'].includes(w.state)||w.climb?.local&&w.climb.index===2)return;const o=origin(p);c.save();c.strokeStyle=w.tension?'#ffe5a0':'#78cbd4';c.lineWidth=1;c.beginPath();c.moveTo(Math.round(o.x),Math.round(o.y));c.lineTo(Math.round(w.anchor.x),Math.round(w.anchor.y));c.stroke();c.fillStyle=w.spark?'#fff6cc':'#d4e5dd';c.fillRect(Math.round(w.anchor.x)-2,Math.round(w.anchor.y)-2,4,4);c.restore()}
 export function drawWireTargets(c,p,w,platforms){
  if(!w.debug)return;
  c.save();
  for(const t of platforms){
-  if(t.active===false||t.moving||t.wire===false||Math.abs(t.x+t.w/2-p.x)>420+t.w/2)continue;
+  if(t.active===false||t.moving&&!dynamicTarget(t,w)||t.wire===false||Math.abs(t.x+t.w/2-p.x)>420+t.w/2)continue;
   c.strokeStyle=t===w.climb?.target?'#f9ce78':t===w.blockedClimb?'#eb7862':'#528c92';
   c.strokeRect(t.x+.5,t.y+.5,t.w-1,t.h-1);
  }
  if(w.climb){
   const point=w.climb.points[w.climb.index];
-  c.fillStyle='#f9ce78';c.fillRect(Math.round(point.x)-2,Math.round(point.y+31),5,3);
+  c.fillStyle='#f9ce78';c.fillRect(Math.round(point.x+(w.climb.local?w.climb.target.x:0))-2,Math.round(point.y+31+(w.climb.local?w.climb.target.y:0)),5,3);
  }
  c.restore();
 }

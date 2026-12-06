@@ -81,7 +81,7 @@ internal sealed partial class EditorForm
         {
             try
             {
-                StartPlayback(mode);
+                await StartPlaybackAsync(mode);
                 var checkFrame = wave.Selection.Start + original!.FramesFromMs(mode == PreviewMode.Manual ? 370 : 40);
                 int? position = null;
                 for (var attempt = 0; attempt < 60; attempt++)

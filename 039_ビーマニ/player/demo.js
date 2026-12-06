@@ -66,16 +66,35 @@ export function qualityDemo(progress) {
 
 export const qualityZip = () => storedZip(qualityFiles());
 
-export function demoSong() {
+export const practiceLessons = [
+  { title: 'KEY1で判定ラインを覚える', chart: [[1.5, 1], [2.4, 1], [3.3, 1]], touch: '左端のKEY1パッドをタップ' },
+  { title: '複数のキーを使う', chart: [[1.5, 2], [2.2, 3], [2.9, 4], [3.6, 5]], touch: 'KEY2〜KEY5のパッドを順にタップ' },
+  { title: 'スクラッチを演奏する', chart: [[1.7, 6], [3, 6]], touch: '右端のSCRパッドを左右にスワイプ' },
+];
+
+export function practiceSong(stage) {
+  const lesson = practiceLessons[stage];
+  if (!lesson) throw new RangeError('練習ステージがありません。');
+  return { ...makeDemoSong(lesson), practiceStage: stage };
+}
+
+export function practiceComplete(song, sounded) {
+  return song.notes.some(note => sounded.has(note.id)) && [...new Set(song.notes.map(note => note.lane))]
+    .every(lane => song.notes.some(note => note.lane === lane && sounded.has(note.id)));
+}
+
+export const demoSong = () => makeDemoSong(null);
+
+function makeDemoSong(practice) {
   const rate = 48000;
-  const duration = rate * 10;
+  const duration = rate * (practice ? 5 : 10);
   const bed = new Float32Array(duration);
   const tone = (hz, t) => Math.sin(2 * Math.PI * hz * t);
   for (let i = 0; i < duration; i++) {
     const t = i / rate;
     const pulse = t % 0.5;
     bed[i] = (0.15 * tone(55, t) * Math.exp(-9 * pulse) + 0.045 * tone(110, t) + 0.035 * tone(164.81, t))
-      * Math.min(1, t * 100, (10 - t) * 20);
+      * Math.min(1, t * 100, (duration / rate - t) * 20);
   }
   const audio = new Map([['background.wav', [bed]]]);
   const keys = Array.from({ length: 6 }, (_, lane) => {
@@ -95,7 +114,7 @@ export function demoSong() {
     audio.set(file, [wav]);
     return { id, file, frames };
   });
-  const chart = [[1, 1], [1, 3], [1.5, 2], [2, 6], [2.5, 4], [3, 5], [3.5, 1], [4, 2], [4.5, 3], [4.75, 6],
+  const chart = practice?.chart ?? [[1, 1], [1, 3], [1.5, 2], [2, 6], [2.5, 4], [3, 5], [3.5, 1], [4, 2], [4.5, 3], [4.75, 6],
     [5, 4], [5, 5], [5.5, 1], [6, 2], [6.5, 3], [7, 6], [7.5, 5], [8, 1], [8, 4], [8.5, 2], [9, 6]];
   const reference = bed.slice();
   const notes = chart.map(([seconds, lane], i) => {
@@ -106,6 +125,6 @@ export function demoSong() {
       sliceStartSample: 0, sliceLengthSamples: key.frames, gain: 1, sourceCutStartSample: frame, sourceCutLengthSamples: key.frames };
   });
   audio.set('auto.wav', [reference]);
-  return { ...parseSong({ format: 'rhythm-audio-lab-song', version: 2, title: 'LAB DEMO', bpm: 120, sampleRate: rate, channels: 1,
+  return { ...parseSong({ format: 'rhythm-audio-lab-song', version: 2, title: practice ? `練習 · ${practice.title}` : 'LAB DEMO', bpm: 120, sampleRate: rate, channels: 1,
     durationSamples: duration, chartOffsetSamples: 0, background: 'background.wav', autoReference: 'auto.wav', keySounds: keys, notes }), audio };
 }
