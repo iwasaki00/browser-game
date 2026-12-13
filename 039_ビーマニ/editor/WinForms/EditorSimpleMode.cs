@@ -52,11 +52,11 @@ internal sealed partial class EditorForm
 
     private void UpdateSimpleMode()
     {
-        stepSummary.Visible = stepGuide.Visible = Simple;
-        foreach (var pad in pads) pad.Visible = !Simple || output.Active && output.Mode == PreviewMode.Manual;
-        manualFeedback.Visible = !Simple || output.Active && output.Mode == PreviewMode.Manual;
-        stepBack.Visible = Simple && tutorial is null;
-        stepNext.Visible = Simple && tutorial is null;
+        var compact = Simple && assistOpen && assistPanel!.VerticalMode && CurrentLesson?.Id is not ("original" or "background" or "auto" or "manual" or "miss");
+        stepSummary.Visible = Simple && !compact && tutorial is not null;
+        stepGuide.Visible = Simple;
+        stepBack.Visible = Simple && tutorial is null && !compact;
+        stepNext.Visible = Simple && tutorial is null && !compact;
         var maximum = original is null ? 0 : notes.Length > 0 ? 4 : stems.Any(stem => stem.Aligned is not null) ? 2 : 1;
         simpleStep = Math.Min(simpleStep, maximum);
         var stage = CurrentLesson?.Id switch
@@ -67,15 +67,21 @@ internal sealed partial class EditorForm
             null => simpleStep,
             _ => 3,
         };
+        var reopenAdoptedReview = !assistOpen && CurrentLesson?.Id == "compare" && tutorial is { } state
+            && !state.Has("compare") && (!state.Has("show-keys") || !state.Has("play-keys"));
         for (var i = 0; i < simpleControls.Length; i++)
-            simpleControls[i].Visible = !Simple || i == stage;
-        openPlayerLink.Visible = !Simple || stage == 4;
-        previewOriginal.Visible = !Simple || original is not null;
-        previewBed.Visible = previewAuto.Visible = !Simple || stage >= 3;
-        previewManual.Visible = !Simple || tutorial is not null && stage == 3;
+            simpleControls[i].Visible = !Simple || i == stage || tutorial is null && (i < 2 || i == 3 && notes.Length > 0) || i == 1 && compact || i == 4 && compact && notes.Length > 0 || i == 2 && reopenAdoptedReview;
+        if (compact && tutorial is null) openAssist.Visible = false;
+        openPlayerLink.Visible = !Simple || stage == 4 || compact && tutorial is null && notes.Length > 0;
+        previewOriginal.Visible = !Simple || !compact && original is not null;
+        previewBed.Visible = previewAuto.Visible = !Simple || !compact && stage >= 3;
+        var showManual = !Simple || tutorial is not null && stage == 3;
+        previewManual.Visible = manualFeedback.Visible = showManual;
+        foreach (var pad in pads) pad.Visible = showManual;
         sectionManager.Visible = !Simple || CurrentLesson?.Id is "own" or "sections";
         if (Simple) sectionManager.Enabled = !busy && (CurrentLesson?.Id == "own" || CurrentLesson?.Id == "sections" && original is not null);
-        pause.Visible = stop.Visible = !Simple || original is not null;
+        pause.Visible = stop.Visible = !Simple || !compact && original is not null;
+        UpdateNavigation();
         if (!Simple) return;
         stepSummary.Text = $"{(tutorial is null ? "" : "編集工程 ")}{stage + 1} / 5　{StepTitles[stage]}";
         if (tutorial is not null)

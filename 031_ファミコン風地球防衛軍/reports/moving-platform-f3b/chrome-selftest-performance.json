@@ -1,0 +1,456 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "1.3.0-F3B",
+  "executedAt": "2026-12-06T12:31:34.736Z",
+  "environment": {
+    "browserUA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "platformHint": "Windows",
+    "viewport": [
+      1100,
+      800
+    ],
+    "orientation": "landscape",
+    "dpr": 1,
+    "touchPoints": 0,
+    "visibility": "visible",
+    "canvas": [
+      320,
+      180
+    ],
+    "kind": "PC / 実機は利用者確認",
+    "memory": "NOT AVAILABLE"
+  },
+  "diagnosticMode": "PERFORMANCE",
+  "initializationStages": [
+    {
+      "id": "HTML",
+      "startedMs": 0,
+      "endedMs": 17560.69999998808,
+      "actual": "親ページが解析された"
+    },
+    {
+      "id": "MINIMAL_JS",
+      "startedMs": 17563.19999998808,
+      "endedMs": 17563.19999998808,
+      "actual": "診断モジュール実行"
+    },
+    {
+      "id": "DOM",
+      "startedMs": 17564,
+      "endedMs": 17604,
+      "actual": "interactive"
+    },
+    {
+      "id": "CONTEXT",
+      "startedMs": 17564,
+      "endedMs": 17604.100000023842,
+      "actual": "2d"
+    },
+    {
+      "id": "GAME_MODULE",
+      "startedMs": 17605,
+      "endedMs": 17874.69999998808,
+      "actual": "1.3.0-F3B"
+    },
+    {
+      "id": "GAME_INITIALIZATION",
+      "startedMs": 235.39999997615814,
+      "endedMs": 18272.30000001192,
+      "actual": 680.1999999880791
+    },
+    {
+      "id": "CONTINUOUS_RAF",
+      "startedMs": 18273,
+      "endedMs": 18403.600000023842,
+      "actual": 32
+    },
+    {
+      "id": "FIRST_UPDATE",
+      "startedMs": 18404.80000001192,
+      "endedMs": 18911.30000001192,
+      "actual": 0.4833333333333333
+    },
+    {
+      "id": "GAME_DRAW",
+      "startedMs": 18404.80000001192,
+      "endedMs": 18911.30000001192,
+      "actual": "Canvas pixel difference"
+    },
+    {
+      "id": "OPERATIONS",
+      "startedMs": 18912.19999998808,
+      "endedMs": 18912.19999998808,
+      "actual": "PERFORMANCE"
+    },
+    {
+      "id": "OUTPUT",
+      "startedMs": 38715.80000001192,
+      "endedMs": 38715.80000001192,
+      "actual": "finished"
+    }
+  ],
+  "testResults": [
+    {
+      "testId": "JAVASCRIPT",
+      "name": "JavaScript",
+      "status": "PASS",
+      "conditions": "親診断モジュール",
+      "expected": "Promiseと診断出力",
+      "startedAt": "2026-12-06T12:31:34.736Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    },
+    {
+      "testId": "DOM",
+      "name": "DOM",
+      "status": "PASS",
+      "conditions": "同一オリジンの子ゲーム",
+      "expected": "ゲームDOMとCanvas取得",
+      "startedAt": "2026-12-06T12:31:34.739Z",
+      "actual": "期待条件を確認",
+      "duration": 40
+    },
+    {
+      "testId": "BOOT",
+      "name": "ゲーム初期化",
+      "status": "PASS",
+      "conditions": "実ゲームモジュールとPNG",
+      "expected": "同一版のゲーム初期化",
+      "startedAt": "2026-12-06T12:31:34.780Z",
+      "actual": "期待条件を確認",
+      "duration": 667
+    },
+    {
+      "testId": "CANVAS",
+      "name": "Canvas描画",
+      "status": "PASS",
+      "conditions": "COURSE15 実表示",
+      "expected": "描画画素とゲーム時刻が変化",
+      "startedAt": "2026-12-06T12:31:35.580Z",
+      "actual": "期待条件を確認",
+      "evidence": "ゲームCanvasの二時点サンプル",
+      "duration": 507
+    },
+    {
+      "testId": "RAF",
+      "name": "継続描画",
+      "status": "PASS",
+      "conditions": "前景での実requestAnimationFrame",
+      "expected": "連続した描画フレーム",
+      "startedAt": "2026-12-06T12:31:35.448Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "frameDelta": 8
+      },
+      "duration": 131
+    },
+    {
+      "testId": "INPUT",
+      "name": "DOM入力",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "FIXED",
+      "name": "固定ワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "MOVING",
+      "name": "移動足場ワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "CAMPAIGN_MOVING",
+      "name": "M04本編の輸送足場",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "BOSS",
+      "name": "ボスワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "BREAK",
+      "name": "部位破壊",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "PHASE",
+      "name": "形態切替",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "DEFEAT",
+      "name": "ボス撃破",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "RETRY",
+      "name": "リトライ",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "EXIT",
+      "name": "LAB終了",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "STORAGE",
+      "name": "保存隔離",
+      "status": "PASS",
+      "conditions": "起動前に選んだインメモリアダプター",
+      "expected": "通常保存・タブ保存に書き込まず実行",
+      "startedAt": "2026-12-06T12:31:55.887Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "adapter": "MEMORY",
+        "reads": 3,
+        "writes": 1
+      },
+      "duration": 0
+    },
+    {
+      "testId": "FPS",
+      "name": "前景フレーム計測",
+      "status": "PASS",
+      "conditions": "前景のウォームアップ後、各3秒",
+      "expected": "RAFの実時間と処理時間",
+      "startedAt": "2026-12-06T12:31:36.087Z",
+      "actual": "期待条件を確認",
+      "metrics": {
+        "scenarios": 5
+      },
+      "duration": 19798
+    },
+    {
+      "testId": "MANUAL",
+      "name": "人手入力",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "ERRORS",
+      "name": "例外監視",
+      "status": "PASS",
+      "conditions": "ゲーム・ブラウザ例外監視",
+      "expected": "未処理例外なし",
+      "startedAt": "2026-12-06T12:31:55.889Z",
+      "actual": "期待条件を確認",
+      "duration": 0
+    }
+  ],
+  "inputResults": [],
+  "performanceResults": [
+    {
+      "scenario": "通常移動",
+      "status": "MEASURED",
+      "samples": 179,
+      "excluded": 0,
+      "observedMs": 2983.2000000000003,
+      "fps": 60.00268168409761,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.800000000000182,
+      "maxMs": 16.800000000000182,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "averageUpdateMs": 0.2502793296755359,
+      "averageDrawMs": 0.6117318429094453,
+      "wallMs": 3004.2000000476837,
+      "before": {
+        "enemies": 2,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 0,
+        "wire": null
+      },
+      "after": {
+        "enemies": 2,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 0,
+        "wire": null
+      },
+      "resolution": [
+        320,
+        180
+      ],
+      "orientation": "landscape",
+      "interruptions": []
+    },
+    {
+      "scenario": "固定ワイヤー",
+      "status": "MEASURED",
+      "samples": 180,
+      "excluded": 0,
+      "observedMs": 3000,
+      "fps": 60,
+      "medianMs": 16.699999999999818,
+      "p95Ms": 16.799999999999272,
+      "p99Ms": 16.800000000000182,
+      "maxMs": 16.80000000000109,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "averageUpdateMs": 0.20555555191304947,
+      "averageDrawMs": 0.49611111316416,
+      "wallMs": 3004.900000035763,
+      "before": {
+        "enemies": 2,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 0,
+        "wire": "STATIC"
+      },
+      "after": {
+        "enemies": 2,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 0,
+        "wire": "STATIC"
+      },
+      "resolution": [
+        320,
+        180
+      ],
+      "orientation": "landscape",
+      "interruptions": []
+    },
+    {
+      "scenario": "移動足場",
+      "status": "MEASURED",
+      "samples": 180,
+      "excluded": 0,
+      "observedMs": 2999.8999999999996,
+      "fps": 60.0020000666689,
+      "medianMs": 16.69999999999891,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.80000000000109,
+      "maxMs": 16.80000000000109,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "averageUpdateMs": 0.23277777996328142,
+      "averageDrawMs": 0.3783333341280619,
+      "wallMs": 3009,
+      "before": {
+        "enemies": 0,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 1,
+        "wire": "MOVING_PLATFORM"
+      },
+      "after": {
+        "enemies": 0,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 1,
+        "wire": "MOVING_PLATFORM"
+      },
+      "resolution": [
+        320,
+        180
+      ],
+      "orientation": "landscape",
+      "interruptions": []
+    },
+    {
+      "scenario": "ボス",
+      "status": "MEASURED",
+      "samples": 180,
+      "excluded": 0,
+      "observedMs": 2999.9000000000015,
+      "fps": 60.00200006666886,
+      "medianMs": 16.69999999999891,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.799999999999272,
+      "maxMs": 16.80000000000109,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "averageUpdateMs": 0.3438888907432556,
+      "averageDrawMs": 0.5394444425900777,
+      "wallMs": 3010,
+      "before": {
+        "enemies": 1,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 3,
+        "wire": "BOSS_PART"
+      },
+      "after": {
+        "enemies": 1,
+        "shots": 0,
+        "effects": 0,
+        "anchors": 3,
+        "wire": "BOSS_PART"
+      },
+      "resolution": [
+        320,
+        180
+      ],
+      "orientation": "landscape",
+      "interruptions": []
+    },
+    {
+      "scenario": "200体",
+      "status": "MEASURED",
+      "samples": 179,
+      "excluded": 0,
+      "observedMs": 2983.2000000000007,
+      "fps": 60.002681684097595,
+      "medianMs": 16.69999999999709,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.799999999999272,
+      "maxMs": 16.799999999999272,
+      "over33": 0,
+      "over50": 0,
+      "over100": 0,
+      "averageUpdateMs": 1.0379888272152267,
+      "averageDrawMs": 1.65139664684594,
+      "wallMs": 3000.7000000476837,
+      "before": {
+        "enemies": 200,
+        "shots": 1,
+        "effects": 1,
+        "anchors": 0
+      },
+      "after": {
+        "enemies": 200,
+        "shots": 4,
+        "effects": 2,
+        "anchors": 0
+      },
+      "resolution": [
+        320,
+        180
+      ],
+      "orientation": "landscape",
+      "interruptions": []
+    }
+  ],
+  "exceptions": [],
+  "storageIsolation": {
+    "adapter": "MEMORY",
+    "reads": 3,
+    "writes": 1
+  },
+  "skippedTests": [
+    "INPUT",
+    "FIXED",
+    "MOVING",
+    "CAMPAIGN_MOVING",
+    "BOSS",
+    "BREAK",
+    "PHASE",
+    "DEFEAT",
+    "RETRY",
+    "EXIT",
+    "MANUAL"
+  ],
+  "knownLimitations": [
+    "DOM合成イベントと実機の指操作は別扱い",
+    "前景実測FPSは実行環境ごとの参考値"
+  ],
+  "overallStatus": "CONDITIONAL"
+}

@@ -1,6 +1,14 @@
 # E5 — 固定地形ワイヤーの残課題
 
-**HIGH / 実機再確認待ち**。F3A2のiPhone実機で方向パッドが操作不能。F3A2-I1でCSSの入力領域とキャプチャ失敗時の処理を修正。iPhone実機の再確認までF3B・F3Cの本編有効化を保留する。[原因と実機手順](IOS_INPUT_HOTFIX.md)
+RC1-Aで描画とゲーム乱数の共有を修正した。初版のiPhone受入、実機での音声・性能・複数指操作、人手の通常難易度検証は継続する。F3Dの受入判定と本編での巨大ボス接続可否は従来の手順に従う。[RC1-A試験結果](../reports/wire-action-rc1-a/README.md)
+
+RC1設計調査で、現行の画面揺れ描画がゲーム判定と同じ乱数列を消費することを確認。LEVEL比較の決定論を担保するため、RC1着手時の先行項目とする。M03の2つ目の隙間では地上3兵科の既存ジャンプ・落下復帰を再確認した。[調査結果](../reports/wire-action-rc1/README.md)
+
+F3DでB-01・B-03の左右間空中再接続を実地形で6件確認。他ボスの外装への空中乗り継ぎ、異なるアンカー種別間の未確認経路、iPhone Safariでの受入が残る。接地を挟む再接続は正常経路として記録した。[F3D検証結果](../reports/wire-campaign-f3d/README.md)
+
+F3Cのボス候補は隔離QAでのみ使用できる。F3B・F3CのiPhone実機受入、対象別の複合回避、実地形での空中再接続、長時間試験の一部負荷目標が残る。[統合判定](WIRE_BOSS_ANCHOR_MATRIX.md) · [RC1引継ぎ](WIRE_RC1_IMPROVEMENT_PLAN.md)
+
+**F3A2-I1入力修正は実機受入済み（利用者報告8/8）**。F3B本編のiPhone実機、直接空中乗り継ぎ、無敵なしの人手攻略、実機性能は今後の確認対象。[F3B実機手順](WIRE_MOVING_PLATFORM_CAMPAIGN.md)
 
 F3A2ではM04の地上3兵科による輸送足場2基の接地往復を確認した。GUARDIANのCOURSE32未確認2方向は個別入力で成立。COURSE36共通巡回でGUARDIANの一部負荷回数が未達のため、人手・実地形の複合危険条件を引き続き確認する。[F3A2結果](../reports/dynamic-integration-f3a2/README.md)
 

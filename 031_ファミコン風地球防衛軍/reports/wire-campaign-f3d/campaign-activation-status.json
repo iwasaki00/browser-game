@@ -1,0 +1,22 @@
+{
+  "version": "1.3.0-F3D-ACCEPTANCE",
+  "stage": "ACCEPTANCE READY",
+  "normal": {},
+  "debug2": {},
+  "public": {},
+  "bossActivation": "NO GO",
+  "postActivationRegression": "NOT RUN",
+  "iphoneF3b": "NOT RUN",
+  "iphoneF3c": "NOT RUN",
+  "activeMovingAnchors": [
+    {
+      "mission": "M04",
+      "area": "AREA03",
+      "parts": [
+        "transport-1",
+        "transport-2"
+      ]
+    }
+  ],
+  "rc1Design": "CONDITIONAL GO"
+}

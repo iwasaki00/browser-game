@@ -1,6 +1,16 @@
 # F3 動的ワイヤー本編統合の順序
 
-F3A2-I1では、iPhone Safari実機の方向操作を再確認するまでF3B・F3Cの本編有効化を保留する。対象候補と既存の統合条件は下記を引き継ぐ。[実機再確認](IOS_INPUT_HOTFIX.md)
+## F3D
+
+第1段階 **ACCEPTANCE READY**。受入用起動、記録、計測を追加。第2段階はF3B・F3C相当の実機証拠を受領後、候補の対象固有の試験結果を確認してから実施する。[有効化の条件](WIRE_CAMPAIGN_ACTIVATION.md)
+
+## F3C
+
+ボス外装の候補を隔離キャンペーンで検証できるようにした。本編許可表は空。B-06と戦闘用の必須装置・弱点には接続を許可しない。PC Chromeと隔離Nodeの証拠、F3B・F3Cの実機受入、残る戦闘試験を個別に追跡する。[候補一覧](WIRE_BOSS_ANCHOR_MATRIX.md) · [検証結果](../reports/boss-campaign-f3c/README.md)
+
+## F3B
+
+I1のiPhone入力修正は、利用者報告により8/8項目を受入済み。F3Bでは **M04 AREA03の `transport-1`／`transport-2`** を対象IDで許可する。その他の移動地形は追加検証の対象。F3Cは **CONDITIONAL GO（設計・追加LABまで）**。B-01／02／03／04／05／07／08はボスID・部位IDでの個別評価を引き継ぐ。B-06、コア・弱点、必須装置、遷移中の接続は候補から除外。F3B実機と、各ボスの接続中の被弾・攻略条件を次のゲートとする。[本編統合と試験](WIRE_MOVING_PLATFORM_CAMPAIGN.md)
 
 ## F3A2からの移行判断
 

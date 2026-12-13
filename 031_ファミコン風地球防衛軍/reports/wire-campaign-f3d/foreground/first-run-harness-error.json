@@ -1,0 +1,80 @@
+{
+  "version": "1.3.0-F3D-ACCEPTANCE",
+  "browser": "chrome",
+  "headless": true,
+  "transport": "WebSocket",
+  "checks": [
+    {
+      "id": "Browser.getVersion",
+      "result": "PASS",
+      "ms": 67
+    },
+    {
+      "id": "Target.getTargets",
+      "result": "PASS",
+      "ms": 28
+    },
+    {
+      "id": "Target.attachToTarget",
+      "result": "PASS",
+      "ms": 39
+    },
+    {
+      "id": "Minimal renderer JavaScript evaluation",
+      "result": "PASS",
+      "ms": 29
+    },
+    {
+      "id": "Minimal HTML load",
+      "result": "PASS",
+      "ms": 397
+    },
+    {
+      "id": "Minimal page JavaScript",
+      "result": "PASS",
+      "ms": 7
+    },
+    {
+      "id": "Minimal Canvas",
+      "result": "PASS",
+      "ms": 19
+    },
+    {
+      "id": "Page.enable",
+      "result": "PASS",
+      "ms": 39
+    },
+    {
+      "id": "Runtime.enable",
+      "result": "PASS",
+      "ms": 17
+    },
+    {
+      "id": "Log.enable",
+      "result": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "Network.enable",
+      "result": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "WIRE FINAL CHECK · menu, isolation and play",
+      "result": "FAIL",
+      "ms": 33406,
+      "error": "reportNow is not defined"
+    },
+    {
+      "id": "Real-time browser self-diagnostics",
+      "result": "FAIL",
+      "ms": 33777,
+      "error": "reportNow is not defined"
+    }
+  ],
+  "errors": [],
+  "step": "WIRE FINAL CHECK · menu, isolation and play",
+  "product": "Chrome/158.0.8127.108",
+  "status": "FAIL",
+  "error": "reportNow is not defined"
+}

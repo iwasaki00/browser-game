@@ -1,0 +1,1734 @@
+{
+  "version": "1.3.0-RC2",
+  "seed": 10417,
+  "cases": [
+    {
+      "mission": "M01",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 4412,
+        "y": 112.4052335974432,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 25,
+      "preInvuln": 0.9499999999999998,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -47.5039219159169,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": false,
+        "time": 0.21666666666666665
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M01",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 4436,
+        "y": 112.4052335974432,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 25,
+      "preInvuln": 0.9499999999999998,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -47.5039219159169,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": false,
+        "time": 0.21666666666666665
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M01",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 4412,
+        "y": 112.41224281519875,
+        "anchor": "WEST"
+      },
+      "hp": 50,
+      "contact": 25,
+      "preInvuln": 0.9499999999999998,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -47.27705923916298,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": false,
+        "time": 0.18333333333333332
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M01",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 4436,
+        "y": 112.41224281519875,
+        "anchor": "EAST"
+      },
+      "hp": 50,
+      "contact": 25,
+      "preInvuln": 0.9499999999999998,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -47.27705923916298,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": false,
+        "time": 0.18333333333333332
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M01",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 4412,
+        "y": 114.2333876999445,
+        "anchor": "WEST"
+      },
+      "hp": 181.25,
+      "contact": 18.75,
+      "preInvuln": 0.9333333333333331,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": 2.711553841940297,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.31666666666666665
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M01",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 4436,
+        "y": 114.2333876999445,
+        "anchor": "EAST"
+      },
+      "hp": 181.25,
+      "contact": 18.75,
+      "preInvuln": 0.9333333333333331,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": 2.711553841940297,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.31666666666666665
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M02",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 5250,
+        "y": 111.53122157424322,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 25,
+      "preInvuln": 0.9333333333333331,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -37.16441554468755,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.1666666666666674
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M02",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 5312,
+        "y": 111.53122157424322,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 25,
+      "preInvuln": 0.9333333333333331,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -37.16441554468755,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.1666666666666674
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M02",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 5250,
+        "y": 111.9833333333333,
+        "anchor": "WEST"
+      },
+      "hp": 50,
+      "contact": 25,
+      "preInvuln": 0.9499999999999998,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -147.85590154967468,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.2166666666666672
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M02",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 5312,
+        "y": 111.9833333333333,
+        "anchor": "EAST"
+      },
+      "hp": 50,
+      "contact": 25,
+      "preInvuln": 0.9499999999999998,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -147.85590154967468,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.2166666666666672
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M02",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 5250,
+        "y": 114.20071666562787,
+        "anchor": "WEST"
+      },
+      "hp": 181.25,
+      "contact": 18.75,
+      "preInvuln": 0.9166666666666664,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": 12.385220757959852,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.266666666666667
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M02",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 5312,
+        "y": 114.20071666562787,
+        "anchor": "EAST"
+      },
+      "hp": 181.25,
+      "contact": 18.75,
+      "preInvuln": 0.9166666666666664,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": 12.385220757959852,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.266666666666667
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M03",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 6018,
+        "y": 110.08645833333328,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 25,
+      "preInvuln": 0.9166666666666664,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -88.07808255346926,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8166666666666675
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M03",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 6102,
+        "y": 110.08645833333328,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 25,
+      "preInvuln": 0.9166666666666664,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -88.07808255346926,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8166666666666675
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M03",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 6018,
+        "y": 110.16909722222219,
+        "anchor": "WEST"
+      },
+      "hp": 50,
+      "contact": 25,
+      "preInvuln": 0.9333333333333331,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -147.85590154967468,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": false,
+        "time": 0.6833333333333338
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M03",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 6102,
+        "y": 110.16909722222219,
+        "anchor": "EAST"
+      },
+      "hp": 50,
+      "contact": 25,
+      "preInvuln": 0.9333333333333331,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -147.85590154967468,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": false,
+        "time": 0.6833333333333338
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M03",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 6018,
+        "y": 113.11666666666666,
+        "anchor": "WEST"
+      },
+      "hp": 181.25,
+      "contact": 18.75,
+      "preInvuln": 0.8999999999999997,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -52.86086566564595,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.1666666666666674
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M03",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 6102,
+        "y": 113.11666666666666,
+        "anchor": "EAST"
+      },
+      "hp": 181.25,
+      "contact": 18.75,
+      "preInvuln": 0.8999999999999997,
+      "hit": {
+        "damage": 0,
+        "bulletHits": 0,
+        "vx": 0,
+        "vy": -52.86086566564595,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.1666666666666674
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M04",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 6602,
+        "y": 114.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.7166666666666672
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M04",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 6698,
+        "y": 114.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.9000000000000011
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M04",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 6602,
+        "y": 113.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.5833333333333335
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M04",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 6698,
+        "y": 113.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8000000000000008
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M04",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 6602,
+        "y": 115.45833333333334,
+        "anchor": "WEST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.850000000000001
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M04",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 6698,
+        "y": 115.45833333333334,
+        "anchor": "EAST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.0500000000000012
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M05",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 7432,
+        "y": 114.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.7166666666666672
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M05",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 7528,
+        "y": 114.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.9000000000000011
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M05",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 7432,
+        "y": 113.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.5833333333333335
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M05",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 7528,
+        "y": 113.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8000000000000008
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M05",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 7432,
+        "y": 115.45833333333334,
+        "anchor": "WEST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.850000000000001
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M05",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 7528,
+        "y": 115.45833333333334,
+        "anchor": "EAST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.0500000000000012
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M07",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 8452,
+        "y": 114.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.7166666666666672
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M07",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 8548,
+        "y": 114.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.9000000000000011
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M07",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 8452,
+        "y": 113.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.5833333333333335
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M07",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 8548,
+        "y": 113.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8000000000000008
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M07",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 8452,
+        "y": 115.45833333333334,
+        "anchor": "WEST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.850000000000001
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M07",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 8548,
+        "y": 115.45833333333334,
+        "anchor": "EAST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.0500000000000012
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 114.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.6833333333333338
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 1,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 114.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.9000000000000011
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 113.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.5666666666666668
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 1,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 113.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8000000000000008
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 115.45833333333334,
+        "anchor": "WEST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.850000000000001
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 1,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 115.45833333333334,
+        "anchor": "EAST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.0500000000000012
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 2,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 114.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.6833333333333338
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 2,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 114.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.9000000000000011
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 2,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 113.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.5666666666666668
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 2,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 113.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8000000000000008
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 2,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 115.45833333333334,
+        "anchor": "WEST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.850000000000001
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 2,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 115.45833333333334,
+        "anchor": "EAST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.0500000000000012
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 3,
+      "classId": "RANGER",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 114.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.6833333333333338
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 3,
+      "classId": "RANGER",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 114.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 100,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.9000000000000011
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 3,
+      "classId": "SCOUT",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 113.33333333333333,
+        "anchor": "WEST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.5666666666666668
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 3,
+      "classId": "SCOUT",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 113.33333333333333,
+        "anchor": "EAST"
+      },
+      "hp": 75,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 12,
+        "bulletHits": 1,
+        "vx": 60,
+        "vy": -90,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.8000000000000008
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 3,
+      "classId": "GUARDIAN",
+      "side": "WEST",
+      "attached": true,
+      "first": {
+        "x": 9154,
+        "y": 115.45833333333334,
+        "anchor": "WEST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "WEST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 0.850000000000001
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    },
+    {
+      "mission": "M08",
+      "form": 3,
+      "classId": "GUARDIAN",
+      "side": "EAST",
+      "attached": true,
+      "first": {
+        "x": 9246,
+        "y": 115.45833333333334,
+        "anchor": "EAST"
+      },
+      "hp": 200,
+      "contact": 0,
+      "preInvuln": 0,
+      "hit": {
+        "damage": 9,
+        "bulletHits": 1,
+        "vx": 33,
+        "vy": -49.50000000000001,
+        "attached": true
+      },
+      "reattached": {
+        "target": "EAST",
+        "type": "BOSS_PART",
+        "groundSinceRelease": true,
+        "time": 1.0500000000000012
+      },
+      "alive": true,
+      "numeric": 0,
+      "fault": false,
+      "normalWrites": 0
+    }
+  ]
+}

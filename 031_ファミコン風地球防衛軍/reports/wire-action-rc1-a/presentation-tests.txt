@@ -1,0 +1,16 @@
+✔ legacy draw consumes gameplay RNG; RC1-A draw never does (229.8748ms)
+✔ BASIC M05: simulation, aim and campaign RNG agree across levels and draw rates (1394.3042ms)
+✔ STATIC COURSE01: simulation, aim and campaign RNG agree across levels and draw rates (1196.0625ms)
+✔ TRANSPORT transport-1: simulation, aim and campaign RNG agree across levels and draw rates (1712.901ms)
+✔ B04 WEST: simulation, aim and campaign RNG agree across levels and draw rates (1884.6965ms)
+✔ B08 PHASE2: simulation, aim and campaign RNG agree across levels and draw rates (2352.7704ms)
+✔ wire effects are emitted once per transition, use pool caps, respect reduced motion and stop on pause (58.5192ms)
+✔ speed accents follow actual velocity and wire sparks use the shared crowded budget (24.5075ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 9717.132

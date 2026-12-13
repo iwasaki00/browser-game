@@ -3,11 +3,14 @@ import {readFileSync} from "node:fs";
 import {performance} from "node:perf_hooks";
 import * as data from "../../js/data.js";
 import * as wire from "../../js/wire.js";
+import * as wirePresentationModule from "../../js/wire-presentation.js";
 import * as movingAnchor from "../../js/moving-anchor.js";
 import * as bossAnchor from "../../js/boss-anchor.js";
 import * as integration from "../../js/dynamic-integration.js";
 import * as diagnosticStorage from "../../js/diagnostic-storage.js";
 import * as touchInputMonitor from "../../js/touch-input-monitor.js";
+import * as finalScenarios from "../../js/wire-final-scenarios.js";
+import * as finalTelemetry from "../../js/wire-final-telemetry.js";
 import * as challenges from "../../js/challenges.js";
 import * as achievementMaster from "../../js/achievement-master.js";
 import * as campaign from "../../js/campaign.js";
@@ -44,7 +47,7 @@ import * as mobilePlaytest from "../../js/mobile-playtest.js";
 import * as mobileAcceptance from "../../js/mobile-acceptance.js";
 
 const source=readFileSync(new URL("../../js/game.js",import.meta.url),"utf8").replace(/^import .*;\r?\n/gm,"");
-export function runtime(seed=null,{recordDraw=true,debug=false,search=debug?'?debug=1':'',storageEntries=[],randomSeed=12345,sourceText=source,modules={}}={}){
+export function runtime(seed=null,{recordDraw=true,debug=false,search=debug?'?debug=1':'',storageEntries=[],randomSeed=12345,sourceText=source,modules={},bossCampaignQaFrame=false,finalCheckFrame=false}={}){
   const elements=new Map(),timers=new Map(),listeners=new Map(),drawCalls=[];
   let nextTimer=0,rafCount=0;
   const context=new Proxy({},{get:(target,name)=>name in target?target[name]:(...args)=>{if(recordDraw)drawCalls.push([name,...args])},set:(target,name,value)=>{target[name]=value;return true}});
@@ -64,8 +67,9 @@ export function runtime(seed=null,{recordDraw=true,debug=false,search=debug?'?de
   const writes=[];const math=Object.create(Math);math.random=()=>((randomSeed=(randomSeed*1664525+1013904223)>>>0)/4294967296);
   const sandbox={...data,...challenges,...achievementMaster,...campaign,...campaignStats,...camera,...readability,...invasion,...playground,...impact,...player,...weapons,...mission02,...missionLab,...art,...mission03,...mission08,...finalArt,...campaignEnding,...mission07,...mothershipArt,...mission06,...livingArt,...mission05,...mobileArt,...mission04,...skyArt,...fortressUI,...coastalArt,...combatAudio,...gameplayUI,...mobilePlaytest,...mobileAcceptance,FrameProfiler,LiveProfiler,RunProfiler,Math:math,performance,document,navigator:{maxTouchPoints:0},matchMedia:()=>({matches:false}),localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>{writes.push({key:k,value:v});storage.set(k,v)}},location:{search},URLSearchParams,Image:class{},requestAnimationFrame:()=>++rafCount,setTimeout:fn=>{timers.set(++nextTimer,fn);return nextTimer},clearTimeout:id=>timers.delete(id)};
   sandbox.window={innerHeight:720,addEventListener:(name,fn)=>{(listeners.get(`window:${name}`)||listeners.set(`window:${name}`,[]).get(`window:${name}`)).push(fn)}};
+  if(bossCampaignQaFrame||finalCheckFrame)sandbox.window.frameElement={dataset:{bossCampaignQa:'1',wireFinalCheck:finalCheckFrame?'1':'0'}};
   Object.assign(sandbox,bossDefeat,modules);
-  Object.assign(sandbox,wire,movingAnchor,bossAnchor,integration,diagnosticStorage,touchInputMonitor);
+  Object.assign(sandbox,wire,wirePresentationModule,movingAnchor,bossAnchor,integration,diagnosticStorage,touchInputMonitor,finalScenarios,finalTelemetry,{innerWidth:1280,innerHeight:720});
   const scope=vm.createContext(sandbox);vm.runInContext(sourceText.replace(/^import .*;\r?\n/gm,""),scope);vm.runInContext("save.settings.sound=false",scope);
   const run=code=>vm.runInContext(code,scope),json=code=>JSON.parse(run(`JSON.stringify(${code})`));
   return {run,json,storage,writes,timers,drawCalls,get,rafCount:()=>rafCount,

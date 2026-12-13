@@ -1,0 +1,40 @@
+{
+  "version": "1.3.0-F3D-ACCEPTANCE",
+  "device": {
+    "platform": "iPhone Safari",
+    "evidence": "NOT RUN",
+    "i1PriorUserReport": "8/8",
+    "scope": "F3B and F3C not received for this build"
+  },
+  "scenarios": [
+    {
+      "id": "BASIC",
+      "status": "NOT RUN"
+    },
+    {
+      "id": "TRANSPORT",
+      "status": "NOT RUN"
+    },
+    {
+      "id": "B04",
+      "status": "NOT RUN"
+    },
+    {
+      "id": "B08_PHASE1",
+      "status": "NOT RUN"
+    },
+    {
+      "id": "B08_PHASE2",
+      "status": "NOT RUN"
+    },
+    {
+      "id": "B08_PHASE3",
+      "status": "NOT RUN"
+    },
+    {
+      "id": "PERFORMANCE",
+      "status": "NOT RUN"
+    }
+  ],
+  "activatedRegression": "NOT RUN"
+}

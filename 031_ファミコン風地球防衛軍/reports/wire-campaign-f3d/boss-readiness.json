@@ -1,0 +1,174 @@
+{
+  "version": "1.3.0-F3D-ACCEPTANCE",
+  "ready": [
+    {
+      "mission": "M01",
+      "area": "AREA05",
+      "boss": "B-01",
+      "form": 1,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M02",
+      "area": "AREA05",
+      "boss": "B-02",
+      "form": 1,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M03",
+      "area": "AREA05",
+      "boss": "B-03",
+      "form": 1,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M04",
+      "area": "AREA05",
+      "boss": "B-04",
+      "form": 1,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M05",
+      "area": "AREA05",
+      "boss": "B-05",
+      "form": 1,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M07",
+      "area": "AREA05",
+      "boss": "B-07",
+      "form": 1,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M08",
+      "area": "AREA05",
+      "boss": "B-08",
+      "form": 1,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M08",
+      "area": "AREA05",
+      "boss": "B-08",
+      "form": 2,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M08",
+      "area": "AREA05",
+      "boss": "B-08",
+      "form": 3,
+      "parts": [
+        {
+          "part": "WEST",
+          "status": "CONDITIONAL"
+        },
+        {
+          "part": "EAST",
+          "status": "CONDITIONAL"
+        }
+      ],
+      "activation": "DISABLED",
+      "inputDevice": "NOT RUN"
+    },
+    {
+      "mission": "M06",
+      "area": "AREA05",
+      "boss": "B-06",
+      "parts": [],
+      "status": "UNSUPPORTED"
+    }
+  ]
+}

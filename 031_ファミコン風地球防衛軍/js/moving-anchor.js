@@ -164,6 +164,25 @@ export function movePlatformBody(p,target,platforms,dx,dy,step){
  return false;
 }
 
+// Move only far enough to exit an overlapping platform. A roof or beam
+// on the way blocks the escape just like it would block ordinary movement.
+export function clearPlatformOverlap(p,target,platforms,step){
+ if(!overlap(p,target))return true;
+ const {y,vx,vy,onGround}=p;
+ target.active=false;
+ try{
+  for(const destination of [target.y+target.h,target.y-32]){
+   p.y=y;p.vx=0;p.vy=(destination-y)/step;
+   movePlayerBody(p,platforms,step,true);
+   if(!platforms.some(t=>t.active!==false&&overlap(p,t))&&!overlap(p,target))return true;
+  }
+  p.y=y;p.onGround=onGround;
+  return false;
+ }finally{
+  target.active=true;p.vx=vx;p.vy=vy;
+ }
+}
+
 export function movingDiagnostics(w,p){
  const lab=w?.movingLab, a=w?.anchor;
  if(!lab)return null;

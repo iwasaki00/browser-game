@@ -91,7 +91,8 @@ for(const scale of [1,2])for(const zoom of [.35,.5,.85])test(`${scale*320}/${zoo
   const r=lab();await r.run("setArtStyle('UNIFIED_01')");r.run(`setPreviewResolution(${scale});game.battleCamera.zoom=${zoom};syncCameraView();const snapshot=JSON.stringify(game);draw()`);
   assert.equal(r.run('JSON.stringify(game)'),r.run('snapshot'));assert.equal(r.get('game').width,scale*320);assert.equal(r.run('view.zoom'),zoom);assert.equal(r.run('ctx.imageSmoothingEnabled'),false);
   for(const w of WEAPONS)r.run(`game.lab.equipped[0]='${w.id}';game.player.shotCd=0;input.aimMode='touch';input.touchDx=1;input.touchDy=0;shoot()`);
-  assert.ok(r.run('game.shots.every(s=>Number.isFinite(s.x+s.y))'));r.run('game.areaTimer=0;drawHud(game)');assert.equal(r.run('ctx.font'),'7px monospace');
+  assert.ok(r.run('game.shots.every(s=>Number.isFinite(s.x+s.y))'));r.run('game.areaTimer=0;drawHud(game)');
+  assert.deepEqual(r.drawCalls.findLast(c=>c[0]==='fillText'&&c[1]==='HP')?.slice(1),['HP',8,29]);
 });
 test('U ORIGINAL simulations remain identical: four classes, 200 mobs, deaths, shots and terrain',async()=>{
   for(const id of ['RANGER','SCOUT','GUARDIAN','WING']){

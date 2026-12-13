@@ -48,7 +48,7 @@ try{
   child.stdout.setEncoding('utf8').on('data',chunk=>{if(dom.length<2_000_000)dom+=chunk});
   child.stderr.setEncoding('utf8').on('data',chunk=>{if(errors.length<2000)errors+=chunk});
   const finish=await Promise.race([once(child,'close').then(([code])=>({code})),new Promise(resolve=>{const timer=setTimeout(()=>resolve({timeout:true}),30000);timer.unref()})]);
-  const path=join(root,'reports','ios-input-hotfix-i1');mkdirSync(path,{recursive:true});
+  const path=join(root,'reports','final-acceptance-rc2');mkdirSync(path,{recursive:true});
   const output=dom.match(/<textarea\b[^>]*id="report"[^>]*>([\s\S]*?)<\/textarea>/)?.[1]?.replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&').trim();
   let report=null;try{if(output)report=JSON.parse(output)}catch{}
   if(report)writeFileSync(join(path,'browser-selftest-'+(process.argv.includes('--edge')?'edge':'chrome')+'.json'),JSON.stringify(report,null,2)+'\n');

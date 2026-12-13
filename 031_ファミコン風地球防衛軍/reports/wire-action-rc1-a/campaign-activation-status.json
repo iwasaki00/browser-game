@@ -1,0 +1,48 @@
+{
+  "version": "1.3.0-RC1-A",
+  "implementation": "PASS",
+  "release": "CONDITIONAL",
+  "campaign": {
+    "directBossAnchor": false,
+    "m04Transport": [
+      "transport-1",
+      "transport-2"
+    ]
+  },
+  "debug2": {
+    "directBossAnchor": false,
+    "m04Transport": [
+      "transport-1",
+      "transport-2"
+    ]
+  },
+  "b06Body": false,
+  "isolatedQa": "existing allowlist",
+  "f3dRuntime": {
+    "file": "f3d-acceptance-runtime.zip",
+    "version": "1.3.0-F3D-ACCEPTANCE",
+    "sha256": "ACD3CFA68DA9459BED8814F8097D3F5DA211419C673923ADA36860E398C6307F",
+    "httpSmoke": "PASS",
+    "archivedJsonValidator": "PASS",
+    "iphone": "NOT RUN"
+  },
+  "regression": {
+    "nodeRelated": 673,
+    "campaign": {
+      "total": 156,
+      "pass": 140,
+      "fail": 0,
+      "notCleared": 8,
+      "unperformed": 8,
+      "blocker": 0,
+      "high": 0,
+      "medium": 0,
+      "low": 0
+    },
+    "fixedAnchors": 120,
+    "repeated": 900,
+    "assistedFull": 80,
+    "actualAttachedDefeat": 7
+  },
+  "iphone": "NOT RUN"
+}

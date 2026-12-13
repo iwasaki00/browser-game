@@ -1,0 +1,27 @@
+{
+  "version": "1.3.0-F3B",
+  "mission": "M04",
+  "area": 3,
+  "targets": [
+    {
+      "id": "transport-1",
+      "enabled": true,
+      "status": "READY",
+      "hitCases": 3,
+      "pressureCases": 2
+    },
+    {
+      "id": "transport-2",
+      "enabled": true,
+      "status": "READY",
+      "hitCases": 3,
+      "nativeNarrowInlet": false
+    }
+  ],
+  "otherPlatformsEnabled": false,
+  "conditions": [
+    "???Node??PC????",
+    "F3B iPhone?????",
+    "???????????"
+  ]
+}

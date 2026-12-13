@@ -8,7 +8,75 @@ internal static class PlaybackStartTests
         ("PCM16 attacks at 0, 20, 100 and 500 ms survive cold and repeated preview in A/B/C/D", PreserveAttacks),
         ("mid-song and loop boundaries keep their anti-click fade", BoundaryFades),
         ("WinMM queue waits for device progress and preserves PCM16 across buffer boundaries", VerifyDeviceGate),
+        ("note audition distinguishes quiet, silent and two-frame clips, preserving PCM and headroom", VerifyNoteAudition),
+        ("44.1 kHz mono source maps to 48 kHz stereo, guarded repeat and keys-only keep exact frames", VerifyPreviewSources),
     ];
+
+    private static void VerifyPreviewSources()
+    {
+        var native = new AudioTrack("UVR fixture", 44100, 1, new float[44100 / 2]);
+        for (var frame = 4410; frame < 6615; frame++) native.Samples[frame] = .35f * MathF.Sin((frame - 4410) * .1f);
+        var original = new AudioTrack("original", 48000, 2, Enumerable.Repeat(.22f, 48000).ToArray());
+        const int offset = 480;
+        var aligned = Alignment.Fit(original, native, offset);
+        var cut = new FrameRange(5280, 7680);
+        if (PreviewAudio.MapFrame(cut.Start - offset, original.Rate, native.Rate) != 4410
+            || aligned.Track.Channels != 2 || aligned.Track.Samples[10600] != aligned.Track.Samples[10601]
+            || SignalLevel.Measure(aligned.Track.Samples.AsSpan(10600, 4096)).Peak < .25)
+            throw new InvalidOperationException("native clock or stereo alignment changed");
+        var first = new ChartNote(1, 1, cut.Start, cut.Length, 0, 0, 1);
+        var second = first with { Id = 2, Lane = 2, Start = cut.Start + 480, CutStart = cut.Start, TimingOffset = -240 };
+        var mixed = Reconstructor.Build(original, aligned, [first, second], new());
+        var only = PreviewAudio.AdoptedOnly(mixed);
+        for (var i = 0; i < only.Samples.Length; i++)
+            if (Math.Abs(only.Samples[i] - (mixed.Auto.Samples[i] - mixed.Background.Samples[i])) > 0.000001)
+                throw new InvalidOperationException("keys-only does not match the overlap in reconstruction");
+        if (only.Samples[0] != 0 || SignalLevel.Measure(only.Samples).Peak <= 0) throw new InvalidOperationException("keys-only contains original or no keys");
+        var impulse = new AudioTrack("two frames", 48000, 1, [.17f, .17f]);
+        var padded = PreviewAudio.PadClip(impulse, 1, 3);
+        var lead = impulse.FramesFromMs(90);
+        var repeat = impulse.FramesFromMs(280) + impulse.Frames;
+        if (padded.Samples[lead] != impulse.Samples[0] || padded.Samples[lead + repeat] != impulse.Samples[0]
+            || padded.Samples[lead + repeat * 2] != impulse.Samples[0]
+            || Math.Abs(padded.Samples[lead] - padded.Samples[lead - 1]) > .001 || padded.Samples[lead + repeat / 2] != 0)
+            throw new InvalidOperationException("short-clip guards or continuous repeat alignment changed");
+        try { PreviewAudio.Cut(native, new(-1, 5), "invalid"); }
+        catch (ArgumentOutOfRangeException) { return; }
+        throw new InvalidOperationException("invalid audio cut accepted");
+    }
+
+    private static void VerifyNoteAudition()
+    {
+        const int rate = 48000;
+        var data = new float[rate / 10];
+        data[51] = .00002f;
+        var track = new AudioTrack("小音量の短い発音", rate, 1, data);
+        var range = new FrameRange(50, 52);
+        var candidate = new NoteCandidate(1, "stem", 0, 1, 51, range, .1, 1, 51, 0, 0, false, true);
+        var clip = ChartAssist.Preview(track, candidate);
+        var audition = new NoteAudition(track, clip, range, candidate.Onset, 0, 0, range.Start);
+        if (audition.SourceLevel.Peak != data[51] || audition.ClipLevel.Peak != data[51]
+            || audition.ClipLevel.Rms <= 0 || audition.Gain(true) != 4 || audition.Gain(false) != 1)
+            throw new InvalidOperationException("quiet signal and gain could not be measured");
+        var before = new AudioTrack("境界フェードの再現", rate, 1, new float[128]);
+        before.Samples[^1] = .1f;
+        var oldEdge = new PreviewProvider(before, before.Extent, 1, edgeFade: 96, preserveSongStart: true);
+        var floats = new float[before.Frames];
+        oldEdge.Read(floats, 0, floats.Length);
+        if (floats[^1] != 0) throw new InvalidOperationException("the legacy end fade did not reproduce the lost edge attack");
+        var pcm = new PreviewProvider(clip, clip.Extent, audition.Gain(true), preserveSongStart: true).ToWaveProvider16();
+        var bytes = new byte[4];
+        if (pcm.Read(bytes, 0, bytes.Length) != 4 || BitConverter.ToInt16(bytes, 0) != 0 || BitConverter.ToInt16(bytes, 2) == 0)
+            throw new InvalidOperationException("boosted short signal lost at the exact source frame");
+        var silent = ChartAssist.Preview(track, candidate with { Cut = new(52, 54) });
+        if (new NoteAudition(track, silent, new(52, 54), null, 0, 0, 52).Gain(true) != 1 || silent.Samples.Any(sample => sample != 0))
+            throw new InvalidOperationException("silence was changed by audition gain");
+        var louderTrack = track with { Samples = Enumerable.Repeat(1f, track.Frames).ToArray() };
+        var full = new NoteAudition(louderTrack, ChartAssist.Preview(louderTrack, candidate), range, 51, 0, 0, 50);
+        if (SignalLevel.Measure(full.WithOriginal(louderTrack, new(40, 65), true).Samples).Peak > .950001f
+            || full.Gain(true) * full.ClipLevel.Peak > .95f || audition.Clip.Samples[1] != .00002f)
+            throw new InvalidOperationException("audition clipped or altered its underlying PCM");
+    }
 
     private static void PreserveAttacks()
     {

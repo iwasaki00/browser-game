@@ -1,0 +1,72 @@
+{
+  "sourceName": "drums.wav",
+  "nativeRange": {
+    "Start": 14568,
+    "End": 24912,
+    "Length": 10344
+  },
+  "projectOffset": 0,
+  "projectCut": {
+    "Start": 18888,
+    "End": 20592,
+    "Length": 1704
+  },
+  "Onset": 19080,
+  "PlayAt": 18888,
+  "FadeIn": 48,
+  "FadeOut": 336,
+  "SourceLevel": {
+    "Peak": 0.27999878,
+    "Rms": 0.056110821597159924
+  },
+  "ClipLevel": {
+    "Peak": 0.27999878,
+    "Rms": 0.05610990596781664
+  },
+  "gain": 1.0000044,
+  "repeats": 3,
+  "leadFrames": 2160,
+  "A": {
+    "rate": 24000,
+    "channels": 1,
+    "frames": 10344,
+    "samples": 10344,
+    "lengthMs": 431,
+    "Peak": 0.27999878,
+    "Rms": 0.02277388729976075,
+    "nonZero": 1333,
+    "clipped": 0,
+    "maxSampleJump": 0.27999878,
+    "leadingSilenceFrames": 4512,
+    "trailingSilenceFrames": 4499
+  },
+  "B": {
+    "rate": 24000,
+    "channels": 1,
+    "frames": 1704,
+    "samples": 1704,
+    "lengthMs": 71,
+    "Peak": 0.27999878,
+    "Rms": 0.05610990596781664,
+    "nonZero": 1333,
+    "clipped": 0,
+    "maxSampleJump": 0.27999878,
+    "leadingSilenceFrames": 192,
+    "trailingSilenceFrames": 179
+  },
+  "C": {
+    "rate": 24000,
+    "channels": 1,
+    "frames": 24552,
+    "samples": 24552,
+    "lengthMs": 1023,
+    "Peak": 0.27996826,
+    "Rms": 0.025596143755409754,
+    "nonZero": 3993,
+    "clipped": 0,
+    "maxSampleJump": 0.27996826,
+    "leadingSilenceFrames": 2352,
+    "trailingSilenceFrames": 4019
+  },
+  "phase": "C\u306FWindows\u306E\u5148\u884C\u7121\u97F3\u3092\u52A0\u3048\u308B\u524D\u306EPCM16\u3067\u3059\u3002"
+}

@@ -1,4 +1,4 @@
-import {MOVING_DEFAULTS,movingPose,partWorld} from './moving-anchor.js?v=1.3.0-F3A2-I1';
+import {MOVING_DEFAULTS,movingPose,partWorld} from './moving-anchor.js?v=1.3.0-RC1-A';
 import {INTEGRATION_COURSES,extendIntegrationCourse} from './dynamic-integration.js';
 
 export const BOSS_COURSES=Object.freeze({
@@ -15,6 +15,33 @@ export const REAL_BOSS_ANCHORS=Object.freeze({
  M08:{type:'overmind',rings:[[-46,24],[46,24]],core:[0,32]}
 });
 export const BOSS_DEFAULTS=Object.freeze({enabled:true,speed:40,pattern:'COURSE',angular:90,rotation:'CONSTANT',phase:1,change:'KEEP',event:'MANUAL'});
+// Public activation requires a separate acceptance decision. These candidates are only for isolated QA.
+export const CAMPAIGN_BOSS_ANCHORS=Object.freeze({});
+export const CAMPAIGN_BOSS_QA=Object.freeze(Object.fromEntries(
+ Object.entries(REAL_BOSS_ANCHORS).map(([mission,entry])=>[mission,Object.freeze({
+  area:4,bossId:'B-'+mission.slice(1),type:entry.type,parts:Object.freeze(['WEST','EAST']),
+  forms:Object.freeze(mission==='M08'?[1,2,3]:[1]),
+  phases:Object.freeze(['M03','M04','M05','M07','M08'].includes(mission)?[1,2,3]:[1]),
+  // B-01's lower LAB pads leave less than one minimum rope length above the real arena floor.
+  rings:mission==='M01'?Object.freeze([Object.freeze([-8,14]),Object.freeze([16,14])]):undefined,
+  phaseKey:{M03:'coastPhase',M04:'skyPhase',M05:'mobilePhase',M07:'hpPhase',M08:'form'}[mission]
+ })])
+));
+
+export function campaignBossCandidate(game,isolated){
+ if(game.lab||!game.campaignWire||!game.bossStarted||game.clear||game.player.dead)return null;
+ const candidate=(isolated?CAMPAIGN_BOSS_QA:CAMPAIGN_BOSS_ANCHORS)[game.missionId];
+ return candidate?.area===game.area?candidate:null;
+}
+
+export function createCampaignBossTrial(lab,game,actor,candidate){
+ const boss=createBossTrial(lab,actor,null,BOSS_DEFAULTS,game.missionId,null,candidate.rings);
+ boss.candidate=candidate;
+ boss.mission=game.missionId;
+ boss.phase=actor[candidate.phaseKey]??1;
+ for(const part of boss.parts)part.wire=candidate.parts.includes(part.partId);
+ return boss;
+}
 
 export function bossCourse(id){
  const integration=Object.hasOwn(INTEGRATION_COURSES,id);
@@ -42,9 +69,9 @@ function partOf(actor,bossId,id,dx,dy,w,h,wire=true,entity=null){
   angle:0,w,h,wire,bossPart:true,moving:true,active:true,entity};
 }
 
-export function createBossTrial(lab,actor,course,options,mission,trialPart){
+export function createBossTrial(lab,actor,course,options,mission,trialPart,rings){
  const real=REAL_BOSS_ANCHORS[mission],bossId=real?'B-0'+Number(mission.slice(1)):'LAB BOSS';
- const armor=real?real.rings.map(([x,y],i)=>partOf(actor,bossId,i?'EAST':'WEST',x,y,14,10)):
+ const armor=real?(rings??real.rings).map(([x,y],i)=>partOf(actor,bossId,i?'EAST':'WEST',x,y,14,10)):
   [partOf(actor,bossId,'WEST',-56,8,course==='26'?48:44,12,true,trialPart),partOf(actor,bossId,'EAST',48,18,42,12)];
  if(course==='31'||Object.hasOwn(INTEGRATION_COURSES,course))armor.push(partOf(actor,bossId,'AFT',104,5,36,12));
  const core=real?.core??(!real?[14,23]:null);
@@ -80,7 +107,7 @@ export function refreshBossTrial(lab,g,dt,afterCombat=false){
  const b=lab?.boss;
  if(!b||b.defeated)return;
  const e=b.actor;
- if(e.dead||!g.enemies.includes(e)){
+ if(e.dead||!g.enemies.includes(e)||b.candidate&&(g.missionId!==b.mission||g.area!==b.candidate.area||!g.bossStarted)){
   b.defeated=true;b.endPending=!b.real;
   for(const part of b.parts){
    lab.targets.delete(part.id);lab.generations.delete(part);lab.frames.delete(part);lab.lastVelocity?.delete(part);
@@ -90,7 +117,8 @@ export function refreshBossTrial(lab,g,dt,afterCombat=false){
   return 'BOSS_DEFEATED';
  }
  if(b.real){
-  if(e.form&&e.form!==b.phase){b.phase=e.form;b.phaseChanges++;for(const p of b.parts)lab.generations.set(p,lab.generations.get(p)+1)}
+  const phase=b.candidate?e[b.candidate.phaseKey]??1:e.form;
+  if(phase&&phase!==b.phase){b.phase=phase;b.phaseChanges++;for(const p of b.parts)lab.generations.set(p,lab.generations.get(p)+1)}
  }else if(!afterCombat){
   if(!b.automatic&&b.options.event==='TIMED'&&g.time>=3){
    b.automatic=true;
@@ -114,7 +142,7 @@ export function refreshBossTrial(lab,g,dt,afterCombat=false){
    part.angle=(rotation%360)*Math.PI/180;
    if(part.entity)Object.assign(part.entity,{x:part.x,y:part.y-part.h/2});
   }
-  if(b.real&&e.transitionLeft>0)part.invalidReason='BOSS_PHASE_INVALIDATED';
+  if(b.real&&(e.transitionLeft>0||b.candidate&&!b.candidate.phases.includes(b.phase)))part.invalidReason='BOSS_PHASE_INVALIDATED';
   else if(b.real)part.invalidReason=null;
  }
  return null;
@@ -122,7 +150,8 @@ export function refreshBossTrial(lab,g,dt,afterCombat=false){
 
 export function bossPartReason(lab,target){
  const b=lab.boss;
- if(!b||b.defeated||target.actor.dead)return 'BOSS_DEFEATED';
+ if(!b||b.defeated||b.actor!==target.actor||target.actor.dead)return 'BOSS_DEFEATED';
+ if(b.candidate&&(target.bossId!==b.candidate.bossId||!b.candidate.parts.includes(target.partId)))return 'TARGET_INVALID';
  if(target.invalidReason)return target.invalidReason;
  if(lab.targets.get(target.id)!==target)return 'BOSS_PART_REPLACED';
  if(!target.active)return 'BOSS_PART_LOST';

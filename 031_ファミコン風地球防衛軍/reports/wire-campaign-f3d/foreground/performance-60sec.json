@@ -1,0 +1,58 @@
+[
+  {
+    "scenario": "LAB200",
+    "status": "MEASURED",
+    "samples": 3599,
+    "excluded": 0,
+    "observedMs": 59980.89999999695,
+    "fps": 60.00243410819416,
+    "medianMs": 16.69999999999709,
+    "p95Ms": 16.700000000004366,
+    "p99Ms": 16.80000000000291,
+    "maxMs": 16.80000000000291,
+    "over33": 0,
+    "over50": 0,
+    "over100": 0,
+    "averageUpdateMs": 0.7187829949551736,
+    "averageDrawMs": 1.1359266457076733,
+    "requestedMs": 60000,
+    "elapsedMs": 60000,
+    "warmupMs": 750,
+    "interruptions": [],
+    "initial": {
+      "enemies": 200,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 87,
+      "shots": 5,
+      "effects": 2,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": true
+  }
+]

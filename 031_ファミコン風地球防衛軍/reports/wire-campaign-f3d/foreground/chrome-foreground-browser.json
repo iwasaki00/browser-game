@@ -1,0 +1,112 @@
+{
+  "version": "1.3.0-F3D-ACCEPTANCE",
+  "browser": "chrome",
+  "headless": true,
+  "transport": "WebSocket",
+  "checks": [
+    {
+      "id": "Browser.getVersion",
+      "result": "PASS",
+      "ms": 11
+    },
+    {
+      "id": "Target.getTargets",
+      "result": "PASS",
+      "ms": 22
+    },
+    {
+      "id": "Target.attachToTarget",
+      "result": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "Minimal renderer JavaScript evaluation",
+      "result": "PASS",
+      "ms": 25
+    },
+    {
+      "id": "Minimal HTML load",
+      "result": "PASS",
+      "ms": 71
+    },
+    {
+      "id": "Minimal page JavaScript",
+      "result": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "Minimal Canvas",
+      "result": "PASS",
+      "ms": 3
+    },
+    {
+      "id": "Page.enable",
+      "result": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "Runtime.enable",
+      "result": "PASS",
+      "ms": 6
+    },
+    {
+      "id": "Log.enable",
+      "result": "PASS",
+      "ms": 20
+    },
+    {
+      "id": "Network.enable",
+      "result": "PASS",
+      "ms": 2
+    },
+    {
+      "id": "GROUND 30sec",
+      "result": "PASS",
+      "fps": 60.00246813932275,
+      "samples": 1799,
+      "excluded": 0
+    },
+    {
+      "id": "TRANSPORT 30sec",
+      "result": "PASS",
+      "fps": 59.96911490522642,
+      "samples": 1798,
+      "excluded": 0
+    },
+    {
+      "id": "FINAL 30sec",
+      "result": "PASS",
+      "fps": 60.002268012353625,
+      "samples": 1799,
+      "excluded": 0
+    },
+    {
+      "id": "LAB200 30sec",
+      "result": "PASS",
+      "fps": 60.00246813932274,
+      "samples": 1799,
+      "excluded": 0
+    },
+    {
+      "id": "LAB200 60sec",
+      "result": "PASS",
+      "fps": 60.00243410819416,
+      "samples": 3599,
+      "excluded": 0
+    },
+    {
+      "id": "WIRE FINAL CHECK · menu, isolation and play",
+      "result": "PASS",
+      "ms": 191642
+    },
+    {
+      "id": "Real-time browser self-diagnostics",
+      "result": "PASS",
+      "ms": 191883
+    }
+  ],
+  "errors": [],
+  "step": "WIRE FINAL CHECK · menu, isolation and play",
+  "product": "Chrome/158.0.8127.108",
+  "status": "CONDITIONAL"
+}

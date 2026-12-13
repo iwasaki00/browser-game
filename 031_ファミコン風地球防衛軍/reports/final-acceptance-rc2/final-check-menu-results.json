@@ -1,0 +1,1632 @@
+{
+  "schemaVersion": 1,
+  "gameVersion": "1.3.0-RC2",
+  "executedAt": "2026-12-09T13:20:58.606Z",
+  "environment": {
+    "browserUA": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+    "platformHint": "Windows",
+    "viewport": [
+      1100,
+      800
+    ],
+    "dpr": 1,
+    "touchPoints": 0,
+    "visibility": "visible",
+    "kind": "環境情報 / 実機の結果は自己申告",
+    "canvas": [
+      320,
+      180
+    ]
+  },
+  "diagnosticMode": "WIRE_FINAL_CHECK",
+  "initializationStages": [],
+  "testResults": [
+    {
+      "testId": "JAVASCRIPT",
+      "name": "JavaScript",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "DOM",
+      "name": "DOM",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "BOOT",
+      "name": "ゲーム初期化",
+      "status": "PASS",
+      "actual": "隔離ゲームを起動"
+    },
+    {
+      "testId": "CANVAS",
+      "name": "Canvas描画",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "RAF",
+      "name": "継続描画",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "INPUT",
+      "name": "DOM入力",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "FIXED",
+      "name": "固定ワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "MOVING",
+      "name": "移動足場ワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "CAMPAIGN_MOVING",
+      "name": "M04本編の輸送足場",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "CAMPAIGN_BOSS",
+      "name": "隔離キャンペーンのボス接続",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "BOSS",
+      "name": "ボスワイヤー",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "BREAK",
+      "name": "部位破壊",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "PHASE",
+      "name": "形態切替",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "DEFEAT",
+      "name": "ボス撃破",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "RETRY",
+      "name": "リトライ",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "EXIT",
+      "name": "LAB終了",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "STORAGE",
+      "name": "保存隔離",
+      "status": "PASS",
+      "actual": "隔離アダプター MEMORY"
+    },
+    {
+      "testId": "FPS",
+      "name": "前景フレーム計測",
+      "status": "NOT RUN"
+    },
+    {
+      "testId": "MANUAL",
+      "name": "人手入力",
+      "status": "NOT RUN",
+      "actual": "端末の自己申告は attempts[].userResult を参照"
+    },
+    {
+      "testId": "ERRORS",
+      "name": "例外監視",
+      "status": "PASS",
+      "actual": "記録した例外 0件"
+    }
+  ],
+  "inputResults": [
+    {
+      "type": "keydown",
+      "trusted": false,
+      "at": 924,
+      "key": "ArrowUp",
+      "orientation": "landscape",
+      "size": [
+        1100,
+        800
+      ],
+      "target": null,
+      "owners": [],
+      "direction": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "buttons": []
+    },
+    {
+      "type": "keyup",
+      "trusted": false,
+      "at": 1039,
+      "key": "ArrowUp",
+      "orientation": "landscape",
+      "size": [
+        1100,
+        800
+      ],
+      "target": null,
+      "owners": [],
+      "direction": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "buttons": []
+    }
+  ],
+  "performanceResults": [],
+  "exceptions": [],
+  "storageIsolation": {
+    "adapter": "MEMORY",
+    "reads": 2,
+    "writes": 8
+  },
+  "skippedTests": [
+    "JAVASCRIPT",
+    "DOM",
+    "CANVAS",
+    "RAF",
+    "INPUT",
+    "FIXED",
+    "MOVING",
+    "CAMPAIGN_MOVING",
+    "CAMPAIGN_BOSS",
+    "BOSS",
+    "BREAK",
+    "PHASE",
+    "DEFEAT",
+    "RETRY",
+    "EXIT",
+    "FPS",
+    "MANUAL"
+  ],
+  "knownLimitations": [
+    "DOM合成イベントと実機の指操作は別扱い",
+    "前景実測FPSは実行環境ごとの参考値"
+  ],
+  "overallStatus": "CONDITIONAL",
+  "buildIdentifier": "1.3.0-RC2",
+  "attempts": [
+    {
+      "choice": {
+        "menu": "BASIC",
+        "variant": "M05",
+        "classId": "RANGER",
+        "assist": false,
+        "level": 1
+      },
+      "initial": {
+        "menu": "BASIC",
+        "variant": "M05",
+        "classId": "RANGER",
+        "assist": false,
+        "level": 1,
+        "mission": "M05",
+        "area": 1,
+        "position": [
+          64,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": null
+      },
+      "elapsedMs": 1459,
+      "reason": "RETRY",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 1337,
+          "key": "ArrowRight",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "pointerdown",
+          "trusted": false,
+          "at": 1348,
+          "pointerId": 0,
+          "pointerType": "mouse",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": "game",
+          "owners": [],
+          "direction": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "pointerup",
+          "trusted": false,
+          "at": 1454,
+          "pointerId": 0,
+          "pointerType": "mouse",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            true,
+            false,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1457,
+          "key": "ArrowRight",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "pointerdown": 1,
+        "pointerup": 1,
+        "keyup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "BASIC",
+          "variant": "M05",
+          "classId": "RANGER",
+          "assist": false,
+          "level": 1,
+          "mission": "M05",
+          "area": 1,
+          "position": [
+            64,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": null
+        },
+        "state": "play",
+        "time": 0.7833333333333341,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 0,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 1,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 0,
+        "payoutFrames": 0,
+        "attachments": [],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": null,
+            "time": 0.016666666666666666
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 7
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "BASIC",
+        "variant": "M05",
+        "classId": "RANGER",
+        "assist": false,
+        "level": 1
+      },
+      "initial": {
+        "menu": "BASIC",
+        "variant": "M05",
+        "classId": "RANGER",
+        "assist": false,
+        "level": 1,
+        "mission": "M05",
+        "area": 1,
+        "position": [
+          64,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": null
+      },
+      "elapsedMs": 773,
+      "reason": "BACK",
+      "retry": true,
+      "userResult": "NOT RUN",
+      "events": [],
+      "eventCounts": {},
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "BASIC",
+          "variant": "M05",
+          "classId": "RANGER",
+          "assist": false,
+          "level": 1,
+          "mission": "M05",
+          "area": 1,
+          "position": [
+            64,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": null
+        },
+        "state": "play",
+        "time": 0.15,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 0,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 0,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 0,
+        "payoutFrames": 0,
+        "attachments": [],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": null,
+            "time": 0
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 7
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "STATIC",
+        "variant": "COURSE01",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1
+      },
+      "initial": {
+        "menu": "STATIC",
+        "variant": "COURSE01",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1,
+        "mission": "M01",
+        "area": 1,
+        "position": [
+          64,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": null
+      },
+      "elapsedMs": 1113,
+      "reason": "FINISHED",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 908,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1111,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "keyup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "STATIC",
+          "variant": "COURSE01",
+          "classId": "RANGER",
+          "assist": true,
+          "level": 1,
+          "mission": "M01",
+          "area": 1,
+          "position": [
+            64,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": null
+        },
+        "state": "play",
+        "time": 0.5666666666666668,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 1,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 0,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 0,
+        "payoutFrames": 0,
+        "attachments": [],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": null,
+            "time": 0
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 3,
+        "writes": 1
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "TRANSPORT",
+        "variant": "transport-1",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1
+      },
+      "initial": {
+        "menu": "TRANSPORT",
+        "variant": "transport-1",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1,
+        "mission": "M04",
+        "area": 3,
+        "position": [
+          3008,
+          140
+        ],
+        "hp": 100,
+        "gameTime": 2,
+        "phase": null
+      },
+      "elapsedMs": 1152,
+      "reason": "FINISHED",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 888,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1008,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "keyup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "TRANSPORT",
+          "variant": "transport-1",
+          "classId": "RANGER",
+          "assist": true,
+          "level": 1,
+          "mission": "M04",
+          "area": 3,
+          "position": [
+            3008,
+            140
+          ],
+          "hp": 100,
+          "gameTime": 2,
+          "phase": null
+        },
+        "state": "play",
+        "time": 2.6166666666666645,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 1,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 0,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 0,
+        "payoutFrames": 0,
+        "attachments": [
+          {
+            "target": "transport-1",
+            "type": "MOVING_PLATFORM",
+            "sequence": 1,
+            "time": 2.383333333333332
+          }
+        ],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": null,
+            "time": 2.0166666666666666
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 7
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "B04",
+        "variant": "WEST",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1
+      },
+      "initial": {
+        "menu": "B04",
+        "variant": "WEST",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1,
+        "mission": "M04",
+        "area": 5,
+        "position": [
+          6602,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": null
+      },
+      "elapsedMs": 1517,
+      "reason": "FINISHED",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 1142,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1254,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "pointerdown",
+          "trusted": false,
+          "at": 1256,
+          "pointerId": 0,
+          "pointerType": "mouse",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": "game",
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "pointerup",
+          "trusted": false,
+          "at": 1367,
+          "pointerId": 0,
+          "pointerType": "mouse",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "keyup": 1,
+        "pointerdown": 1,
+        "pointerup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "B04",
+          "variant": "WEST",
+          "classId": "RANGER",
+          "assist": true,
+          "level": 1,
+          "mission": "M04",
+          "area": 5,
+          "position": [
+            6602,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": null
+        },
+        "state": "play",
+        "time": 0.7666666666666674,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 1,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 1,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 3,
+        "payoutFrames": 0,
+        "attachments": [
+          {
+            "target": "B-04:1:WEST",
+            "type": "BOSS_PART",
+            "sequence": 1,
+            "time": 0.4333333333333333
+          }
+        ],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": 1,
+            "time": 0
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 8
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "B08",
+        "variant": "PHASE1",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1
+      },
+      "initial": {
+        "menu": "B08",
+        "variant": "PHASE1",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1,
+        "mission": "M08",
+        "area": 5,
+        "position": [
+          9154,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": 1
+      },
+      "elapsedMs": 1611,
+      "reason": "FINISHED",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 1497,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1610,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "keyup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "B08",
+          "variant": "PHASE1",
+          "classId": "RANGER",
+          "assist": true,
+          "level": 1,
+          "mission": "M08",
+          "area": 5,
+          "position": [
+            9154,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": 1
+        },
+        "state": "play",
+        "time": 0.9000000000000011,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 1,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 0,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 2,
+        "payoutFrames": 0,
+        "attachments": [
+          {
+            "target": "B-08:5:WEST",
+            "type": "BOSS_PART",
+            "sequence": 1,
+            "time": 0.850000000000001
+          }
+        ],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": 1,
+            "time": 0.016666666666666666
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 8
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "B08",
+        "variant": "PHASE2",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1
+      },
+      "initial": {
+        "menu": "B08",
+        "variant": "PHASE2",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1,
+        "mission": "M08",
+        "area": 5,
+        "position": [
+          9154,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": 2
+      },
+      "elapsedMs": 1096,
+      "reason": "FINISHED",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 975,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1088,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "keyup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "B08",
+          "variant": "PHASE2",
+          "classId": "RANGER",
+          "assist": true,
+          "level": 1,
+          "mission": "M08",
+          "area": 5,
+          "position": [
+            9154,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": 2
+        },
+        "state": "play",
+        "time": 0.55,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 1,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 0,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 2,
+        "payoutFrames": 0,
+        "attachments": [
+          {
+            "target": "B-08:5:WEST",
+            "type": "BOSS_PART",
+            "sequence": 1,
+            "time": 0.49999999999999994
+          }
+        ],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": 2,
+            "time": 0.016666666666666666
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 8
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "B08",
+        "variant": "PHASE3",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1
+      },
+      "initial": {
+        "menu": "B08",
+        "variant": "PHASE3",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1,
+        "mission": "M08",
+        "area": 5,
+        "position": [
+          9154,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": 3
+      },
+      "elapsedMs": 1606,
+      "reason": "FINISHED",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 1326,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1443,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "keyup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "B08",
+          "variant": "PHASE3",
+          "classId": "RANGER",
+          "assist": true,
+          "level": 1,
+          "mission": "M08",
+          "area": 5,
+          "position": [
+            9154,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": 3
+        },
+        "state": "play",
+        "time": 1.0000000000000013,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 1,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 0,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 3,
+        "payoutFrames": 0,
+        "attachments": [
+          {
+            "target": "B-08:5:WEST",
+            "type": "BOSS_PART",
+            "sequence": 1,
+            "time": 0.7833333333333341
+          }
+        ],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": 3,
+            "time": 0.016666666666666666
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 8
+      },
+      "exceptions": []
+    },
+    {
+      "choice": {
+        "menu": "B08",
+        "variant": "CONTINUOUS",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1
+      },
+      "initial": {
+        "menu": "B08",
+        "variant": "CONTINUOUS",
+        "classId": "RANGER",
+        "assist": true,
+        "level": 1,
+        "mission": "M08",
+        "area": 5,
+        "position": [
+          9154,
+          116
+        ],
+        "hp": 100,
+        "gameTime": 0,
+        "phase": 1
+      },
+      "elapsedMs": 1050,
+      "reason": "FINISHED",
+      "retry": false,
+      "userResult": "NOT RUN",
+      "events": [
+        {
+          "type": "keydown",
+          "trusted": false,
+          "at": 924,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            true,
+            false
+          ],
+          "buttons": []
+        },
+        {
+          "type": "keyup",
+          "trusted": false,
+          "at": 1039,
+          "key": "ArrowUp",
+          "orientation": "landscape",
+          "size": [
+            1100,
+            800
+          ],
+          "target": null,
+          "owners": [],
+          "direction": [
+            false,
+            false,
+            false,
+            false
+          ],
+          "buttons": []
+        }
+      ],
+      "eventCounts": {
+        "keydown": 1,
+        "keyup": 1
+      },
+      "truncatedEvents": 0,
+      "observed": {
+        "initial": {
+          "menu": "B08",
+          "variant": "CONTINUOUS",
+          "classId": "RANGER",
+          "assist": true,
+          "level": 1,
+          "mission": "M08",
+          "area": 5,
+          "position": [
+            9154,
+            116
+          ],
+          "hp": 100,
+          "gameTime": 0,
+          "phase": 1
+        },
+        "state": "play",
+        "time": 0.36666666666666664,
+        "hp": 100,
+        "dead": false,
+        "wireShots": 1,
+        "releases": 0,
+        "reconnections": 0,
+        "weaponsFired": 0,
+        "hits": 0,
+        "damage": 0,
+        "lastDamage": null,
+        "rewindFrames": 2,
+        "payoutFrames": 0,
+        "attachments": [
+          {
+            "target": "B-08:5:WEST",
+            "type": "BOSS_PART",
+            "sequence": 1,
+            "time": 0.31666666666666665
+          }
+        ],
+        "transitions": [
+          {
+            "state": "play",
+            "phase": 1,
+            "time": 0.016666666666666666
+          }
+        ],
+        "releaseEvents": []
+      },
+      "monitor": {
+        "counts": {},
+        "events": [],
+        "geometry": {
+          "viewport": [
+            878,
+            622
+          ],
+          "dpr": 1,
+          "visualViewport": {
+            "width": 878,
+            "height": 622,
+            "scale": 1,
+            "x": 0,
+            "y": 0
+          },
+          "canvas": [
+            320,
+            180,
+            2,
+            40,
+            874,
+            580
+          ]
+        }
+      },
+      "performance": null,
+      "storage": {
+        "adapter": "MEMORY",
+        "reads": 2,
+        "writes": 8
+      },
+      "exceptions": []
+    }
+  ]
+}

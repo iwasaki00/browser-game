@@ -498,7 +498,7 @@ internal sealed partial class EditorForm
             var usable = chosen ?? editor.stems.FirstOrDefault(item => item.Spec.Active && item.Spec.IncludeInBackground);
             if (editor.original is null || usable is null)
                 return Call(() => throw new InvalidOperationException("原曲を読み込み、背景生成に使う分離音源を登録してください。"));
-            return CloseAndContinue(() => { editor.ShowAssistDialog(stemId: usable.Spec.Id, showGrid: gridTab); return Task.CompletedTask; });
+            return CloseAndContinue(() => { editor.ShowAssistPanel(stemId: usable.Spec.Id, showGrid: gridTab); return Task.CompletedTask; });
         }
 
         private Task GoMainCompare() => editor.original is null || editor.notes.Length == 0 || editor.settingsDirty
@@ -566,16 +566,8 @@ internal sealed partial class EditorForm
         }
         if (failure is not null) throw new InvalidOperationException("分離画面の試験が失敗しました。", failure);
         wave.Select(original!.Extent);
-        using (var dialog = new ChartAssistDialog(this, sourceId: selected))
-        {
-            dialog.Shown += async (_, _) =>
-            {
-                try { await dialog.ExerciseAsync(directory); }
-                catch (Exception error) { failure = error; }
-                finally { dialog.Close(); }
-            };
-            dialog.ShowDialog(this);
-        }
+        ShowAssistPanel(stemId: selected);
+        await assistPanel!.ExerciseAsync(directory);
         if (failure is not null || notes.Length == 0 || notes.Any(note => note.SourceId != selected))
             throw new InvalidOperationException("登録したドラムから候補を採用できませんでした。", failure);
         song.Text = "STEM WORKFLOW 自作デモ";

@@ -2,7 +2,7 @@ using NAudio.Wave;
 
 namespace RhythmAudioLab;
 
-public enum PreviewMode { Original, Background, Auto, Manual, Monitor }
+public enum PreviewMode { Original, Background, Auto, Manual, Monitor, Stem, Adopted }
 
 public sealed class PreviewProvider : ISampleProvider
 {
@@ -12,7 +12,7 @@ public sealed class PreviewProvider : ISampleProvider
     private readonly List<(NoteClip Clip, int Start)> hits = [];
     private int next;
     private readonly object gate = new();
-    private readonly float gain;
+    private volatile float gain;
     private readonly int edgeFade;
     private readonly bool preserveSongStart;
     private long clamped;
@@ -33,6 +33,7 @@ public sealed class PreviewProvider : ISampleProvider
 
     public WaveFormat WaveFormat { get; }
     public long ClampedSamples => Interlocked.Read(ref clamped);
+    public void SetGain(float value) => gain = value;
 
     public (int Id, int Error, int QueueDelay)? Hit(int lane, int audibleFrame)
     {
@@ -62,6 +63,7 @@ public sealed class PreviewProvider : ISampleProvider
         lock (gate)
         {
             var channels = audio.Channels;
+            var volume = gain;
             var end = Math.Min(range.End, next + count / channels);
             var sampleCount = (end - next) * channels;
             Array.Copy(audio.Samples, next * channels, buffer, offset, sampleCount);
@@ -80,7 +82,7 @@ public sealed class PreviewProvider : ISampleProvider
                 for (var c = 0; c < channels; c++)
                 {
                     var i = offset + (frame - next) * channels + c;
-                    var sample = buffer[i] * gain * edge;
+                    var sample = buffer[i] * volume * edge;
                     if (Math.Abs(sample) > 1) Interlocked.Increment(ref clamped);
                     buffer[i] = Math.Clamp(sample, -1, 1);
                 }

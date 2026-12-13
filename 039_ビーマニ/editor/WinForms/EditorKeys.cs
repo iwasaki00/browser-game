@@ -45,6 +45,7 @@ internal sealed partial class EditorForm
         lanes.EndUpdate();
         manualFeedback.Text = $"手動再演奏の入力 {KeyHelp}";
         keySummary.Text = $"現在のキー設定　KEY: {string.Join(" / ", laneKeys.Take(5).Select(KeyLabel))}　　SCR: {KeyLabel(laneKeys[5])}";
+        assistPanel?.SetVerticalKeys();
         UpdateTutorial();
     }
 

@@ -7,15 +7,21 @@
 <link rel="icon" href="assets/game-icon.svg" type="image/svg+xml">
 <style>
 body{margin:0;background:#10191f;color:#e9f2f3;font:16px system-ui;touch-action:manipulation}
+[hidden]{display:none!important}
 main{max-width:72rem;margin:auto;padding:max(16px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
 h1{font-size:clamp(1.25rem,3vw,2rem);margin:0 0 .5rem}p{margin:.5rem 0}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}button{min-height:44px;padding:6px 12px;background:#234651;color:#fff;border:1px solid #62919a;border-radius:4px;font:inherit}
 button:disabled{opacity:.5}button:focus-visible{outline:2px solid #f7ce7a}
+select{min-height:44px;max-width:100%;background:#172a34;color:inherit;font:inherit}
+fieldset{min-width:0;border:1px solid #62919a;margin:12px 0;padding:8px 12px}
+.check-settings{display:flex;flex-wrap:wrap;gap:8px 16px}.check-settings label{display:grid;gap:4px}
+#finalActions{margin:8px 0}#finalStatus{overflow-wrap:anywhere}
 iframe{box-sizing:border-box;width:100%;max-width:880px;height:clamp(280px,58dvh,600px);border:1px solid #62919a;background:#060c10}
+#gameSlot.final-game iframe{height:clamp(260px,78dvh,650px)}
 textarea{box-sizing:border-box;background:#09141b;color:#e9f2f3;width:100%;min-height:8rem;font-family:monospace}
 ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:4px;list-style:none;padding:0}li{padding:5px 7px;background:#172a34}
 </style>
-<script type="module" src="./js/browser-selftest.js?v=1.3.0-F3A2-I1"></script>
+<script type="module" src="./js/browser-selftest.js?v=1.3.0-RC2"></script>
 </head>
 <body>
 <main id="selftestWorkspace">
@@ -25,8 +31,32 @@ ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:4px
 <button data-mode="QUICK">クイック診断</button><button data-mode="FULL">詳細診断</button>
 <button data-mode="MANUAL">手動入力診断</button><button data-mode="PERFORMANCE">負荷計測（最大200体）</button>
 <label>手動診断の兵科 <select id="touchMonitorClass"><option>RANGER</option><option>SCOUT</option><option>GUARDIAN</option><option>WING</option></select></label>
+<button id="finalOpen" aria-controls="finalCheck">WIRE FINAL CHECK</button>
 <button id="stop" disabled>停止</button><button id="copy" disabled>コピー</button><button id="download" disabled>JSON保存</button>
 </nav>
+<section id="finalCheck" hidden aria-labelledby="finalHeading">
+<h2 id="finalHeading">WIRE FINAL CHECK</h2>
+<p id="finalBuild"></p>
+<fieldset id="finalSetup">
+<legend>実機確認の設定</legend>
+<div class="check-settings">
+<label>試験 <select id="finalMenu"><option value="BASIC">01 BASIC CONTROL</option><option value="STATIC">02 STATIC WIRE</option><option value="TRANSPORT">03 M04 TRANSPORT</option><option value="B04">04 B04 BOSS BATTLE</option><option value="B08">05 B08 FINAL BATTLE</option><option value="PERFORMANCE">06 PERFORMANCE</option></select></label>
+<label>兵科 <select id="finalClass"><option>RANGER</option><option>SCOUT</option><option>GUARDIAN</option><option>WING</option></select></label>
+<label>戦闘補助 <select id="finalAssist"><option value="OFF">無敵 OFF</option><option value="ON">無敵 ON</option></select></label>
+<label>演出 <select id="finalLevel"><option value="1">LEVEL1 STANDARD</option><option value="2">LEVEL2 POWERFUL</option><option value="3">LEVEL3 EXTREME</option></select></label>
+<label>開始位置・計測条件 <select id="finalVariant"></select></label>
+<label id="finalDurationRow" hidden>測定時間 <select id="finalDuration"><option value="3000">3秒</option><option value="30000" selected>30秒</option><option value="60000">60秒</option></select></label>
+</div>
+<p id="finalHelp"></p>
+<nav aria-label="確認開始"><button id="finalStart">確認開始</button><button id="finalClose">自己診断へ戻る</button></nav>
+</fieldset>
+<div id="finalActions" hidden>
+<nav aria-label="試験操作"><button id="finalRetry">リトライ</button><button id="finalBack">確認メニューへ戻る</button><button id="finalMeasure" hidden>計測開始</button><button id="finalFinish">結果を確定</button></nav>
+<label>実機での自己申告 <select id="finalUser"><option>NOT RUN</option><option>OK</option><option>NG</option></select></label>
+<label><input id="finalTouch" type="checkbox"> TOUCH INPUT MONITOR</label>
+<p id="finalStatus" role="status"></p><p id="finalObserved"></p>
+</div>
+</section>
 <p id="progress" role="status">HTMLを読み込みました。JavaScriptの起動待ち。</p>
 <ul id="results" aria-label="診断項目"></ul>
 <div id="gameSlot"></div>

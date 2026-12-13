@@ -11,12 +11,13 @@ internal sealed partial class EditorForm
     private bool settingAssistTempo;
     private ChartAssistPanel? assistPanel;
     private int assistPanelHeight;
+    private bool fittingAssistSplit;
     private bool assistOpen => assistPanel is not null && !candidateSplit.Panel2Collapsed;
     private sealed record AssistEdit(AssistState State, ChartNote[] Notes, decimal Bpm);
 
     private void BindAssistActions()
     {
-        openAssist.Click += (_, _) => ShowAssistPanel(showGrid: CurrentLesson?.Id == "grid");
+        openAssist.Click += (_, _) => ShowAssistPanel(showGrid: CurrentLesson?.Id == "grid", vertical: CurrentLesson?.Id == "compare");
         undoAssist.Click += async (_, _) => await WorkAsync("譜面編集を元に戻しています。", () => TravelAssistAsync(true));
         redoAssist.Click += async (_, _) => await WorkAsync("譜面編集をやり直しています。", () => TravelAssistAsync(false));
         bpm.ValueChanged += (_, _) =>
@@ -27,13 +28,14 @@ internal sealed partial class EditorForm
         };
         wave.CandidatePicked += id => ShowAssistPanel(id);
         wave.RangeChanged += () => { if (!selectingNote && assistOpen) assistPanel!.UseWaveRange(); };
-        editMode.SelectedIndexChanged += (_, _) => assistPanel?.SetMode();
+        editMode.SelectedIndexChanged += (_, _) => assistPanel?.ResetViewMode();
         candidateSplit.Resize += (_, _) => FitAssistSplit();
+        candidateSplit.SplitterMoved += (_, _) => { if (assistOpen && !fittingAssistSplit && !candidateSplit.Panel1Collapsed) assistPanelHeight = candidateSplit.Panel2.Height; };
         FormClosing += (_, args) => { if (assistPanel?.Busy == true) args.Cancel = true; };
         FormClosed += (_, _) => assistPanel?.Dispose();
     }
 
-    private void ShowAssistPanel(int? candidateId = null, string? stemId = null, bool showGrid = false)
+    private void ShowAssistPanel(int? candidateId = null, string? stemId = null, bool showGrid = false, bool vertical = false)
     {
         if (!openAssist.Enabled || original is null) return;
         StopPlayback();
@@ -42,10 +44,24 @@ internal sealed partial class EditorForm
         {
             assistPanel = new ChartAssistPanel(this);
             candidateSplit.Panel2.Controls.Add(assistPanel);
+            if (tutorial is null && workspaceSettings.Chart is { } settings)
+                assistPanel.ApplyWorkspace(settings, restorePosition: false);
         }
-        candidateSplit.Panel2Collapsed = false;
-        if (opening) FitAssistSplit();
+        if (vertical) assistPanel.ShowVertical();
+        if (opening)
+        {
+            fittingAssistSplit = true;
+            try { candidateSplit.Panel2Collapsed = false; }
+            finally { fittingAssistSplit = false; }
+            FitAssistSplit();
+        }
         assistPanel.Open(candidateId, stemId, showGrid);
+        if (tutorial is null && candidateId is null && stemId is null && !workspacePositionApplied &&
+            workspaceSettings.Chart is { Project: { } project } saved && project == WorkspaceProject)
+        {
+            assistPanel.RestoreWorkspacePosition(saved);
+            workspacePositionApplied = true;
+        }
         UpdateTutorial();
     }
 
@@ -54,6 +70,8 @@ internal sealed partial class EditorForm
         if (!assistOpen || assistPanel!.Busy) return;
         assistPanelHeight = candidateSplit.Panel2.Height;
         assistPanel.StopTrial();
+        if (verticalListening) StopPlayback();
+        SetVerticalWorkspace(false);
         candidateSplit.Panel2Collapsed = true;
         RefreshAssist();
         UpdateTutorial();
@@ -61,14 +79,43 @@ internal sealed partial class EditorForm
 
     private void FitAssistSplit()
     {
-        if (!assistOpen) return;
+        if (!assistOpen || fittingAssistSplit) return;
+        SetVerticalWorkspace(assistPanel!.VerticalMode);
+        if (candidateSplit.Panel1Collapsed) return;
         var available = candidateSplit.ClientSize.Height - candidateSplit.SplitterWidth;
         if (available < 2) return;
-        var minimum = Math.Min(LogicalToDeviceUnits(132), available / 2);
-        candidateSplit.Panel1MinSize = minimum;
-        candidateSplit.Panel2MinSize = minimum;
-        var current = assistPanelHeight > 0 ? assistPanelHeight : available * 53 / 100;
-        candidateSplit.SplitterDistance = Math.Clamp(available - current, minimum, available - minimum);
+        var minimum = Math.Min(LogicalToDeviceUnits(150), available / 2);
+        fittingAssistSplit = true;
+        try
+        {
+            candidateSplit.Panel1MinSize = minimum;
+            candidateSplit.Panel2MinSize = minimum;
+            var current = assistPanelHeight > 0 ? assistPanelHeight : available * (assistPanel!.VerticalMode ? 76 : 53) / 100;
+            candidateSplit.SplitterDistance = Math.Clamp(available - current, minimum, available - minimum);
+        }
+        finally { fittingAssistSplit = false; }
+    }
+
+    private void SetVerticalWorkspace(bool enabled)
+    {
+        if (trackPane is null || fittingAssistSplit) return;
+        fittingAssistSplit = true;
+        try
+        {
+            if (enabled && trackPane.Parent != assistPanel!.TrackSlot)
+            {
+                assistPanel.TrackSlot.Controls.Add(trackPane);
+            }
+            if (!enabled && trackPane.Parent != horizontalWorkspace) horizontalWorkspace.Controls.Add(trackPane, 0, 0);
+            if (enabled && workspaceTransport.Parent != assistPanel!.WorkflowSlot)
+                assistPanel.WorkflowSlot.Controls.Add(workspaceTransport, 0, 0);
+            if (!enabled && workspaceTransport.Parent != workspaceShell)
+                workspaceShell.Controls.Add(workspaceTransport, 0, 1);
+            var collapse = enabled && !assistPanel!.ShowHorizontalWave;
+            if (candidateSplit.Panel1Collapsed != collapse) candidateSplit.Panel1Collapsed = collapse;
+            keySummary.Visible = false;
+        }
+        finally { fittingAssistSplit = false; }
     }
 
     private void RefreshAssist()
@@ -81,6 +128,7 @@ internal sealed partial class EditorForm
     private void UpdateAssistButtons()
     {
         openAssist.Enabled = !busy && original is not null && stems.Any(stem => stem.Aligned is not null);
+        if (openAssist.Enabled) RestoreOpenWorkspace();
         undoAssist.Enabled = !busy && assistUndo.Count > 0;
         redoAssist.Enabled = !busy && assistRedo.Count > 0;
     }
@@ -158,12 +206,15 @@ internal sealed partial class EditorForm
             editJudge = Number(0, 180000, 0, 3), editFadeHead = Number(0, 100, 2, 3), editFadeTail = Number(0, 250, 14, 3);
         private readonly TextBox cycle = new() { Text = "1,2,3,4,5", Dock = DockStyle.Fill };
         private readonly CheckBox snap = new() { Text = "判定位置を吸着", AutoSize = true }, showGrid = new() { Text = "拍グリッド表示", AutoSize = true, Checked = true };
-        private readonly Label feedback = Info("", 1080), counts = Info("", 1080), details = Info("候補を選ぶと編集できます。", 270);
+        private readonly Label feedback = new() { Dock = DockStyle.Fill, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft },
+            counts = new() { Dock = DockStyle.Fill, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft },
+            details = Info("候補を選ぶと編集できます。", 270);
         private readonly Button cancel = ButtonFor("解析をキャンセル");
         private readonly Button analyze, applyGrid, audition, adopt, exclude, resetState, compareDraft, undo, redo;
         private readonly ComboBox filter = Choice();
         private readonly TabControl tabs = new() { Dock = DockStyle.Fill };
         private readonly FlowLayoutPanel actions;
+        private readonly FlowLayoutPanel candidateHeader;
         private readonly CandidateGrid rows = new()
         {
             Dock = DockStyle.Fill, ReadOnly = true, MultiSelect = true, SelectionMode = DataGridViewSelectionMode.FullRowSelect,
@@ -183,7 +234,7 @@ internal sealed partial class EditorForm
         internal Control CandidateTarget => gridFrame;
         internal Button AnalyzeTarget => analyze;
         internal Button GridTarget => applyGrid;
-        internal Button AuditionTarget => audition;
+        internal Button AuditionTarget => VerticalMode ? notePlay : audition;
         internal Button ExcludeTarget => exclude;
         internal Button AdoptTarget => adopt;
         private CancellationTokenSource? processing;
@@ -199,8 +250,8 @@ internal sealed partial class EditorForm
             AutoScaleMode = AutoScaleMode.Dpi;
             rows.Columns.Add(new DataGridViewCheckBoxColumn { HeaderText = "選択", SortMode = DataGridViewColumnSortMode.NotSortable,
                 AutoSizeMode = DataGridViewAutoSizeColumnMode.None, Width = 44 });
-            foreach (var header in new[] { "ID", "発音 (ms)", "判定 (ms)", "切り抜き (ms)", "強度", "レーン", "状態", "余韻・重なり" })
-                rows.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = header, SortMode = DataGridViewColumnSortMode.Automatic });
+            foreach (var header in new[] { "ID", "発音 (ms)", "判定 (ms)", "切り抜き (ms)", "強度", "レーン", "状態", "音の長さ・重なり" })
+                rows.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = header, SortMode = DataGridViewColumnSortMode.Programmatic });
             foreach (var column in new[] { 1, 2, 3, 5 }) rows.Columns[column].DefaultCellStyle.Format = column == 5 ? "F4" : column == 1 ? "0" : "F2";
             rows.Columns[1].FillWeight = 42;
             rows.Columns[8].FillWeight = 155;
@@ -211,29 +262,35 @@ internal sealed partial class EditorForm
             layout.RowStyles.Add(new(SizeType.Percent, 100));
             layout.RowStyles.Add(new(SizeType.AutoSize));
             layout.RowStyles.Add(new(SizeType.AutoSize));
-            filter.Items.AddRange(["すべて", "未採用", "採用済み", "除外"]);
+            filter.Items.AddRange(["すべて", "保留", "採用", "除外"]);
             filter.SelectedIndex = 0;
             source.Width = 173; filter.Width = 90;
+            source.AccessibleName = "対象音源"; filter.AccessibleName = "候補の状態";
             analyze = ActionButton("発音を解析", AnalyzeAsync);
             applyGrid = ActionButton("拍グリッドを適用", ApplyGridAsync);
             var close = ActionButton("折りたたむ", () => { editor.HideAssistPanel(); return Task.CompletedTask; });
-            layout.Controls.Add(Buttons(Heading("ノート候補"), source, analyze, applyGrid, filter, close, cancel), 0, 0);
-            layout.SetColumnSpan(layout.GetControlFromPosition(0, 0)!, 2);
+            candidateHeader = Buttons(Heading("ノート候補"), Info("対象音源"), source, analyze, applyGrid, viewMode, Info("表示"), filter, close, cancel);
+            layout.Controls.Add(candidateHeader, 0, 0);
+            layout.SetColumnSpan(candidateHeader, 2);
             gridFrame.Controls.Add(rows);
             layout.Controls.Add(gridFrame, 0, 1);
             layout.Controls.Add(tabs, 1, 1);
             audition = ActionButton("選択を試聴", PlaySelectionAsync);
-            adopt = ActionButton("選択を採用", AdoptAsync);
-            exclude = ActionButton("選択を除外", () => SetStateAsync(CandidateStatus.Excluded));
-            resetState = ActionButton("選択を未採用へ戻す", () => SetStateAsync(CandidateStatus.Pending));
+            adopt = ActionButton("選択を採用 (F5)", AdoptAsync);
+            exclude = ActionButton("選択を除外 (F6)", () => SetStateAsync(CandidateStatus.Excluded));
+            resetState = ActionButton("保留に戻す (F7)", () => SetStateAsync(CandidateStatus.Pending));
             compareDraft = ActionButton("配置案 A/B/C 比較", CompareDraftAsync);
             undo = ActionButton("元に戻す", () => TravelAsync(true));
             redo = ActionButton("やり直す", () => TravelAsync(false));
             actions = Buttons(audition, ActionButton("試聴停止", () => { StopTrial(); return Task.CompletedTask; }), adopt, exclude, resetState,
-                ActionButton("全件選択", () => { SelectVisible(); return Task.CompletedTask; }),
-                ActionButton("選択解除", () => { selection.Clear(); ShowSelection(); return Task.CompletedTask; }), undo, redo, compareDraft);
+                ActionButton("表示分を全選択", () => { SelectVisible(); return Task.CompletedTask; }),
+                ActionButton("選択解除", () => { ClearDenseChoices(); selection.Clear(); ShowSelection(); return Task.CompletedTask; }), undo, redo, compareDraft);
             layout.Controls.Add(actions, 0, 2); layout.SetColumnSpan(actions, 2);
-            var messages = Buttons(counts, feedback);
+            var messages = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 2, RowCount = 1, Height = 24 };
+            messages.ColumnStyles.Add(new(SizeType.Percent, 58));
+            messages.ColumnStyles.Add(new(SizeType.Percent, 42));
+            messages.Controls.Add(counts, 0, 0);
+            messages.Controls.Add(feedback, 1, 0);
             layout.Controls.Add(messages, 0, 3); layout.SetColumnSpan(messages, 2);
             Controls.Add(layout);
             cancel.Visible = false;
@@ -245,14 +302,22 @@ internal sealed partial class EditorForm
             foreach (var list in new[] { chosenLane, editLane }) list.Items.AddRange(Enumerable.Range(0, 7).Select(lane => (object)LaneLabel(lane)).ToArray());
             policy.SelectedIndex = (int)LanePolicy.Cycle;
             chosenLane.SelectedIndex = 1;
-            ReadGrid();
             AddTabs();
-            SetMode();
+            BuildVertical();
+            editor.StyleTree(this);
+            ResetViewMode();
             source.SelectedIndexChanged += (_, _) => { if (!filling) { StopTrial(); RestoreSourceOptions(); Reload(); } };
             filter.SelectedIndexChanged += (_, _) => { if (!filling) Reload(); };
             rows.RowPressed += SelectRow;
             rows.SelectionChanged += (_, _) => { if (!filling) SyncKeyboardSelection(); };
-            rows.Sorted += (_, _) => ShowSelection();
+            rows.ColumnHeaderMouseClick += (_, args) =>
+            {
+                if (args.ColumnIndex <= 0 || rows.RowCount == 0) return;
+                var column = rows.Columns[args.ColumnIndex];
+                var order = rows.SortedColumn == column && rows.SortOrder == SortOrder.Ascending
+                    ? System.ComponentModel.ListSortDirection.Descending : System.ComponentModel.ListSortDirection.Ascending;
+                SortCandidates(column, order);
+            };
         }
 
         private static ComboBox Choice() => new() { DropDownStyle = ComboBoxStyle.DropDownList };
@@ -319,12 +384,15 @@ internal sealed partial class EditorForm
         private async Task GuardAsync(Func<Task> action, bool cancellable = false)
         {
             if (occupied || editor.busy || source.SelectedItem is null) return;
+            Control? editFocus = vertical.Focused ? vertical : rows.ContainsFocus ? rows : null;
             occupied = true;
             editor.busy = true;
             StopTrial();
             editor.StopPlayback();
             actions.Enabled = tabs.Enabled = source.Enabled = filter.Enabled = analyze.Enabled = applyGrid.Enabled = rows.Enabled = false;
+            viewMode.Enabled = false;
             editor.candidateSplit.Panel1.Enabled = false;
+            editor.trackPane.Enabled = false;
             cancel.Visible = cancellable;
             editor.SynchronizeButtons();
             editor.UpdateTutorial();
@@ -342,11 +410,14 @@ internal sealed partial class EditorForm
                 processing = null;
                 cancel.Visible = false;
                 actions.Enabled = tabs.Enabled = source.Enabled = filter.Enabled = analyze.Enabled = applyGrid.Enabled = rows.Enabled = true;
+                viewMode.Enabled = true;
                 editor.candidateSplit.Panel1.Enabled = true;
+                editor.trackPane.Enabled = true;
                 editor.busy = occupied = false;
                 UpdateAdoption();
                 editor.SynchronizeButtons();
                 editor.UpdateTutorial();
+                if (editFocus is not null && (editor.ContainsFocus || Form.ActiveForm == editor)) editFocus.Focus();
             }
         }
 
@@ -417,12 +488,19 @@ internal sealed partial class EditorForm
             var run = new AnalysisRun(editor.assist.Runs.Length + 1, stem.Spec.Id, aligned.OffsetFrames, options, DateTimeOffset.Now, found.Length, Bpm: bpm, Grid: grid);
             var next = ChartAssist.Merge(editor.assist with { Grid = grid }, run, found, raw.Rate);
             await editor.ApplyAssistAsync(next, bpm);
+            suggestions.Clear();
             editor.workflow = editor.workflow.Advance(WorkflowStep.Candidates);
             ZoomToRange();
             Reload();
-            if (found.Length > 0 && editor.CurrentLesson?.Id == "detect") editor.RecordTutorial("detect");
+            if (found.FirstOrDefault() is { } first && (first.Judge < verticalStart || first.Judge >= verticalStart + verticalSpan))
+                SetVerticalWindow(first.Judge);
+            if (editor.CurrentLesson?.Id == "detect")
+            {
+                if (found.Length > 0) editor.RecordTutorial("detect");
+                else editor.tutorial = editor.tutorial!.Retry("detect");
+            }
             Report(found.Length == 0 ? "候補が0件でした。波形で音のある範囲を選び直すか、詳細編集で感度とノイズ下限を調整してください。"
-                : $"解析 {found.Length}件。金色は未採用、緑は採用済みです。", found.Length == 0);
+                : $"解析 {found.Length}件。譜面上で使う音を選べます。", found.Length == 0);
         }, true);
 
         private Task ApplyGridAsync() => GuardAsync(async () =>
@@ -442,7 +520,8 @@ internal sealed partial class EditorForm
 
         private void ShowCandidate()
         {
-            var item = Selected;
+            var item = Selected is { } current && selection.Contains(current.Id) ? current : null;
+            focusedId = item?.Id;
             editingCandidate = item?.Id;
             if (item is not null)
             {
@@ -452,7 +531,14 @@ internal sealed partial class EditorForm
                 editLane.SelectedIndex = item.Lane;
             }
             else details.Text = "候補を選ぶと編集できます。";
-            waveform.ShowAssist(visibleCandidates.Values.ToArray(), editor.assist.Grid, editor.bpm.Value, item?.Id);
+            waveform.ShowAssist(editor.assist.Candidates, editor.assist.Grid, editor.bpm.Value, item?.Id);
+            if (item is not null && editor.assistOpen)
+            {
+                waveform.RevealStem(item.SourceId);
+                var view = waveform.View;
+                if (item.Onset < view.Start || item.Onset >= view.Start + view.Length)
+                    waveform.Pan(item.Onset - view.Length / 2);
+            }
         }
 
 
@@ -468,7 +554,7 @@ internal sealed partial class EditorForm
             if (item.SourceOffset != aligned.OffsetFrames || cut.Intersect(aligned.Coverage) != cut || judge >= raw.Frames
                 || Math.Abs(cut.Start - judge) > raw.Rate || head + tail > cut.Length || editLane.SelectedIndex < 0)
                 throw new InvalidOperationException("音源範囲、フェードの合計、判定と切り抜きの差（±1秒）を確認してください。");
-            var nextOnset = visibleCandidates.Values.Where(candidate => candidate.Onset > item.Onset).Select(candidate => candidate.Onset).DefaultIfEmpty(int.MaxValue).Min();
+            var nextOnset = SelectedSourceCandidates().Where(candidate => candidate.Onset > item.Onset).Select(candidate => candidate.Onset).DefaultIfEmpty(int.MaxValue).Min();
             var edited = item with { Lane = editLane.SelectedIndex, Judge = judge, Cut = cut, FadeIn = head, FadeOut = tail,
                 Edited = true, Overlap = nextOnset < cut.End, QuietTail = item.QuietTail && item.Cut == cut };
             var state = editor.assist with { Candidates = editor.assist.Candidates.Select(candidate => candidate.Id == item.Id ? edited : candidate).ToArray() };
@@ -477,24 +563,35 @@ internal sealed partial class EditorForm
             feedback.Text = $"候補 #{item.Id} を更新しました。";
         });
 
-        private HashSet<int> Selection(bool all = false) => all ? visibleCandidates.Keys.ToHashSet()
-            : rows.SelectedRows.Cast<DataGridViewRow>().Select(row => (int)row.Tag!).ToHashSet();
-
-        private Task SetStateAsync(CandidateStatus status) => GuardAsync(async () =>
+        private Task SetStateAsync(CandidateStatus status, Func<int, int, bool>? confirmRemoval = null) => GuardAsync(async () =>
         {
             var ids = Selection();
-            var changed = editor.assist.Candidates.Where(item => ids.Contains(item.Id) && item.Status != status && item.Status != CandidateStatus.Adopted)
-                .Select(item => item.Id).ToHashSet();
+            var changes = visibleCandidates.Values.Where(item => ids.Contains(item.Id) && item.Status != status).ToArray();
+            var changed = changes.Select(item => item.Id).ToHashSet();
             if (changed.Count == 0) return;
-            var state = editor.assist with { Candidates = editor.assist.Candidates.Select(item => changed.Contains(item.Id) ? item with { Status = status } : item).ToArray() };
-            await editor.ApplyAssistAsync(ChartAssist.Record(state, status == CandidateStatus.Excluded ? "除外" : "除外解除", changed));
+            var linked = changes.Where(item => item.Status == CandidateStatus.Adopted && item.ChartNoteId.HasValue)
+                .Select(item => item.ChartNoteId!.Value).ToHashSet();
+            var removed = editor.notes.Count(note => linked.Contains(note.Id));
+            if (removed != 0 && !(confirmRemoval?.Invoke(changed.Count, removed) ?? (MessageBox.Show(editor,
+                $"候補{changed.Count}件を変更します。採用済みのノート{removed}件を譜面から取り除きます。続けますか？",
+                "採用済みノートの変更", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes)))
+                return;
+            var state = editor.assist with { Candidates = editor.assist.Candidates.Select(item => changed.Contains(item.Id)
+                ? item with { Status = status, ChartNoteId = null } : item).ToArray() };
+            await editor.ApplyAssistAsync(ChartAssist.Record(state, status == CandidateStatus.Excluded ? "除外" : "未採用へ戻す", changed),
+                chart: removed == 0 ? null : editor.notes.Where(note => !linked.Contains(note.Id)).ToArray());
             Reload(Selected?.Id);
+            Report($"{changed.Count}件を{(status == CandidateStatus.Excluded ? "除外" : "未採用に変更")}しました。");
         });
 
-        private Task AdoptAsync(bool all) => GuardAsync(async () =>
+        private Task AdoptAsync() => AdoptAsync(Selection());
+
+        private Task AdoptAsync(IReadOnlySet<int> selectedIds) => GuardAsync(async () =>
         {
-            var selection = Selection(all);
-            var next = editor.PrepareAdoption(selection);
+            var pending = selectedIds.Where(id => visibleCandidates.GetValueOrDefault(id) is { Status: not CandidateStatus.Adopted }).ToHashSet();
+            if (pending.Count == 0) return;
+            Report($"{pending.Count}件を採用しています。");
+            var next = editor.PrepareAdoption(pending);
             var count = next.Notes.Length - editor.notes.Length;
             await editor.ApplyAssistAsync(next.State, chart: next.Notes, newId: next.NextId);
             editor.workflow = editor.workflow.Advance(WorkflowStep.Adopted);
@@ -531,7 +628,7 @@ internal sealed partial class EditorForm
             Audition[] sounds = [new("A 原曲", preview.Original), new("B 背景のみ", preview.Background), new("C オート", preview.Auto)];
             using var viewer = new CompareDialog(sounds, project, comparison, null, null, [], default, SelectedSource.Spec.Name, raw.Name,
                 variantCaption: "採用前の配置案。同じ区間の背景とオートを試聴できます。Dの手動再演奏は採用後にメイン画面で行います。");
-            viewer.ShowDialog(this);
+            viewer.ShowDialog(editor);
         });
 
         internal async Task ExerciseAsync(string directory)
@@ -546,8 +643,8 @@ internal sealed partial class EditorForm
             var ids = visibleCandidates.Keys.ToArray();
             var laneChange = editor.assist.Candidates.Single(item => item.Id == ids[1]);
             SelectCandidate(ids[0]);
-            await PlayCandidateAsync();
-            if (!trial.Active) throw new InvalidOperationException("候補を試聴できませんでした。");
+            await PlaySelectionAsync();
+            if (!feedback.Text.Contains("試聴が完了")) throw new InvalidOperationException("候補を試聴できませんでした。");
             await SetStateAsync(CandidateStatus.Excluded);
             SelectCandidate(ids[1]);
             tabs.SelectedIndex = 3;
@@ -559,8 +656,9 @@ internal sealed partial class EditorForm
                 || revised.Lane != 3 || revised.Cut != laneChange.Cut || revised.Judge != laneChange.Judge)
                 throw new InvalidOperationException("再解析で候補の修正が消えました。");
             tabs.SelectedIndex = 0;
-            CaptureControl(this, Path.Combine(directory, "chart-candidates.png"));
-            await AdoptAsync(true);
+            CaptureControl(editor, Path.Combine(directory, "chart-candidates.png"));
+            SelectVisible();
+            await AdoptAsync();
             var adopted = editor.notes.Length - initial;
             if (adopted < 9) throw new InvalidOperationException(feedback.Text);
             await TravelAsync(true);
@@ -577,20 +675,11 @@ internal sealed partial class EditorForm
         await LoadWavAsync(Path.Combine(directory, "fixture-original.wav"), false);
         await RegisterWavsAsync([Path.Combine(directory, "fixture-stem.wav")]);
         var raw = original!;
+        editMode.SelectedIndex = 1;
         song.Text = "CHART ASSIST デモ";
         wave.Select(raw.Extent);
-        using (var dialog = new ChartAssistDialog(this))
-        {
-            Exception? failure = null;
-            dialog.Shown += async (_, _) =>
-            {
-                try { await dialog.ExerciseAsync(directory); }
-                catch (Exception error) { failure = error; }
-                finally { dialog.Close(); }
-            };
-            dialog.ShowDialog(this);
-            if (failure is not null) throw new InvalidOperationException("候補画面のスモークテストに失敗しました。", failure);
-        }
+        ShowAssistPanel();
+        await assistPanel!.ExerciseAsync(directory);
         var result = mix!.Compare(raw.Extent);
         SelectList(notes[0].Id);
         ShowComparison(result);

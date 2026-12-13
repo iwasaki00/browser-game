@@ -19,6 +19,7 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     public bool Started => started;
     internal PlaybackDiagnostics? Diagnostics { get; private set; }
     public bool Paused => pausedBeforeStart || device?.PlaybackState == PlaybackState.Paused;
+    internal void SetGain(float gain) => provider?.SetGain(gain);
     public PreviewMode Mode { get; private set; }
     public int? Frame
     {
@@ -44,17 +45,18 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     }
     private long PlayedFrames => device!.GetPosition() / device.OutputWaveFormat.BlockAlign;
 
-    private PreviewProvider PreparePreview(PreviewMode mode, AudioTrack track, FrameRange selection, float gain, IReadOnlyList<NoteClip>? notes)
+    private PreviewProvider PreparePreview(PreviewMode mode, AudioTrack track, FrameRange selection, float gain, IReadOnlyList<NoteClip>? notes,
+        bool preparedClip)
     {
         Stop();
         range = selection;
         Mode = mode;
-        provider = new(track, range, gain, notes, track.FramesFromMs(2), preserveSongStart: true);
+        provider = new(track, range, gain, notes, preparedClip ? 0 : track.FramesFromMs(2), preserveSongStart: true);
         return provider;
     }
 
-    public Task<bool> StartAsync(PreviewMode mode, AudioTrack track, FrameRange selection, float gain, IReadOnlyList<NoteClip>? notes = null) =>
-        StartDevice(PreparePreview(mode, track, selection, gain, notes), false, true);
+    public Task<bool> StartAsync(PreviewMode mode, AudioTrack track, FrameRange selection, float gain, IReadOnlyList<NoteClip>? notes = null,
+        bool preparedClip = false, bool paused = false) => StartDevice(PreparePreview(mode, track, selection, gain, notes, preparedClip), paused, true);
 
     public void StartComparison(ComparePlayback stream, bool paused = false)
     {

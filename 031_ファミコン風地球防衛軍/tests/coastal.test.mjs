@@ -16,7 +16,9 @@ const route=`const p=game.player;input.right=true;input.left=false;
 
 test('old M02 clears unlock real M03; GAME OVER/retry keeps progress and M04 remains locked until M03 clears',()=>{
   const old=sanitizeSave({version:1,cleared:['M01','M02'],unlocked:['R-04'],equipped:['A-01','R-04']});assert.ok(canPlayMission('M03',old));assert.equal(missionStatus(MISSIONS[3],old),'LOCKED');assert.equal(canPlayMission('M04',old),false);
-  const r=runtime(old),saved=r.storage.get(SAVE_KEY);r.run("startMission('M03');game.player.hp=0;update(1/60)");r.flush();r.click('retry');assert.equal(r.run('game.missionId'),'M03');assert.equal(r.storage.get(SAVE_KEY),saved);assert.equal(r.run("startMission('M04')"),false);
+  const r=runtime(old),saved=JSON.parse(r.storage.get(SAVE_KEY));r.run("startMission('M03');game.player.hp=0;update(1/60)");r.flush();r.click('retry');assert.equal(r.run('game.missionId'),'M03');
+  const after=JSON.parse(r.storage.get(SAVE_KEY));for(const key of ['clearedMissions','unlockedMissions','unlocked','equipped'])assert.deepEqual(after[key],saved[key]);
+  assert.equal(after.campaignStats.classes.RANGER.gameOvers,1);assert.equal(r.run("startMission('M04')"),false);
 });
 
 for(const id of Object.keys(PLAYER_CLASSES))test(`M03 ${id}: A real movement reaches all five areas without a warp or water rescue`,t=>{
@@ -110,10 +112,10 @@ test('LAB 200 coastal mobs take radial explosions once, with bounded deaths/part
   const r=lab();r.click('lab-open');r.change('labEnemy','skyray');r.change('labCount','200');r.click('lab-spawn');assert.equal(r.run('game.liveEnemies'),200);r.run("for(const e of game.enemies){e.x=1250;e.y=100}game.grid.rebuild(game.enemies);explode({x:1250,y:112,radius:42,damage:100,type:'rocket'});const score=game.score;explode({x:1250,y:112,radius:42,damage:100,type:'rocket'})");assert.equal(r.run('game.kills'),200);assert.equal(r.run('game.score'),r.run('score'));assert.ok(r.run('game.impact.particles.length')<=48);r.run('for(let i=0;i<120;i++)updateEnemies(1/60)');assert.equal(r.run('game.enemies.length'),0);assert.equal(r.run('game.coast.formations.size'),0);
 });
 
-test('coastal assets have exact runtime dimensions, load failures remain safe and existing 5-tab UI gains only coastal controls',async()=>{
+test('coastal assets have exact dimensions and fallback; coastal controls remain in the five-tab LAB',async()=>{
   const m=JSON.parse(readFileSync(new URL('../assets/coastal-01/manifest.json',import.meta.url)));for(const [key,[path,w,h]] of Object.entries(COAST_FILES)){assert.deepEqual(m.assets[path].size,[w,h],key)}
   const pack=await loadCoastalArt(async()=>{throw Error('404')});assert.ok(Object.values(pack).every(x=>x===null));
   const r=runtime(seed());r.run("assetsReady=true;Object.keys(imageFiles).forEach(k=>images[k]='OLD:'+k);coastalArt=Object.fromEntries(Object.keys(COAST_FILES).map(k=>[k,'COAST:'+k]));startMission('M03');spawnEnemy('shorecrab',170);spawnEnemy('skyray',220,50);spawnEnemy('siegebeetle',270);var boss=spawnEnemy('leviathan',500,48);boss.hp=800;const snapshot=JSON.stringify(game);draw()");assert.equal(r.run('JSON.stringify(game)'),r.run('snapshot'));assert.ok(r.drawCalls.some(c=>c[0]==='drawImage'&&c[1]==='COAST:leviathan'));
   r.run('coastalArt=null;draw()');assert.equal(r.drawCalls.some(c=>c[0]==='drawImage'&&c[1]==null),false);assert.ok(r.drawCalls.every(c=>c.slice(1).every(v=>typeof v!=='number'||Number.isFinite(v))));
-  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.match(html,/lab-boss-3/);assert.match(html,/lab-coast-turrets/);assert.match(html,/E-09/);assert.equal((html.match(/role="tab"/g)||[]).length,5);
+  const html=readFileSync(new URL('../index.html',import.meta.url),'utf8');assert.match(html,/lab-boss-3/);assert.match(html,/lab-coast-turrets/);assert.match(html,/E-09/);assert.equal([...html.matchAll(/id="labTab-[\w-]+" role="tab"/g)].length,5);
 });

@@ -10,8 +10,33 @@ internal static class Program
             return TestQuality(args[1], args[2], args[3..]);
         if (args is ["--web-replay-test", var replayDirectory, var package, var log])
             return TestWebReplay(replayDirectory, package, log);
-        using var window = new EditorForm();
+        if (args is [var workspaceTest and ("--workspace-test" or "--workspace-restore-test"), var workspaceDirectory])
+        {
+            Directory.CreateDirectory(workspaceDirectory);
+            var restoring = workspaceTest == "--workspace-restore-test";
+            using var workspaceWindow = new EditorForm(true, Path.Combine(workspaceDirectory, "ui-settings.json"));
+            var workspaceExit = 0;
+            workspaceWindow.Shown += async (_, _) =>
+            {
+                try { await workspaceWindow.RunWorkspaceSmokeAsync(workspaceDirectory, restoring); }
+                catch (Exception error) { File.WriteAllText(Path.Combine(workspaceDirectory, "workspace-error.txt"), error.ToString()); workspaceExit = 1; }
+                workspaceWindow.Close();
+            };
+            Application.Run(workspaceWindow);
+            return workspaceExit;
+        }
+        using var window = new EditorForm(useLocalViewPreferences: args.Length == 0);
         var exitCode = 0;
+        if (args is ["--adopted-focus-test", var focusDirectory])
+        {
+            Directory.CreateDirectory(focusDirectory);
+            window.Shown += async (_, _) =>
+            {
+                try { await window.RunAdoptedFocusSmokeAsync(focusDirectory); }
+                catch (Exception error) { File.WriteAllText(Path.Combine(focusDirectory, "focus-error.txt"), error.ToString()); exitCode = 1; }
+                window.Close();
+            };
+        }
         if (args is [var audioOption and ("--audio-start-probe" or "--audio-start-probe-legacy-first"), var audioDirectory])
         {
             window.Shown += async (_, _) =>
@@ -69,6 +94,19 @@ internal static class Program
                 catch (Exception error)
                 {
                     File.WriteAllText(Path.Combine(workflowDirectory, "workflow-error.txt"), error.ToString());
+                    exitCode = 1;
+                }
+                window.Close();
+            };
+        }
+        if (args is ["--vertical-test", var verticalDirectory])
+        {
+            window.Shown += async (_, _) =>
+            {
+                try { await window.RunVerticalSmokeAsync(verticalDirectory); }
+                catch (Exception error)
+                {
+                    File.WriteAllText(Path.Combine(verticalDirectory, "vertical-error.txt"), error.ToString());
                     exitCode = 1;
                 }
                 window.Close();

@@ -1,0 +1,8 @@
+{
+  "method": "native --dump-dom, virtual time; no CDP and no real FPS",
+  "browser": "chrome.exe",
+  "documentReturned": false,
+  "reportReturned": false,
+  "code": 2147483651,
+  "errorPreview": "[88464:134988:1209/221351.991:ERROR:chrome\\installer\\util\\google_update_settings_win.cc:272] Failed opening key Software\\Google\\Update\\ClientStateMedium\\{8A69D345-D564-463c-AFF1-A69D9E530F96} to set usagestats; result: 5\r\n[88464:134928:1209/221352.243:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1034] GPU process exited unexpectedly: exit_code=-1073741790\r\n[88464:135512:1209/221352.244:ERROR:components\\viz\\host\\persistent_cache_sandboxed_file_factory.cc:157] Failed to open persistent cache files in directory \"[local path]\n\n[88464:134928:1209/221352.411:ERROR:content\\browser\\gpu\\gpu_process_host.cc:1034] GPU process exited unexpectedly: exit_code=-1073741790\r"
+}

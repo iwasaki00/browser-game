@@ -4,7 +4,7 @@ internal sealed partial class EditorForm
 {
     private readonly ComboBox stemPicker = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill, Width = 120 };
     private readonly ComboBox noteSource = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
-    private readonly Button editStem = ButtonFor("音源設定"), activateStem = ButtonFor("採用"), compareStems = ButtonFor("方式を比較"), removeStem = ButtonFor("登録解除");
+    private readonly Button editStem = ButtonFor("音源設定"), activateStem = ButtonFor("採用"), compareStems = ButtonFor("方式を比較"), removeStem = ButtonFor("登録音源を削除");
     private readonly Button history = ButtonFor("評価・測定履歴"), listeningHelp = ButtonFor("試聴の手順");
     private LoadedStem? FocusedStem => stemPicker.SelectedItem as LoadedStem;
     private sealed record StemChoice(string? Id, string Label) { public override string ToString() => Label; }
@@ -14,6 +14,7 @@ internal sealed partial class EditorForm
         stemPicker.SelectedIndexChanged += (_, _) =>
         {
             var stem = FocusedStem;
+            if (timelinePreview is { Mode: PreviewMode.Stem }) StopPlayback();
             sourceInfo.Text = stem is null ? "未登録" : $"{stem.Spec.Group} / {stem.Spec.Method}\n{(stem.Spec.Active ? "採用中" : "比較候補")} · {TrackInfo(stem.Raw)}";
             alignmentResult.Text = "選択範囲から補正の候補を求めます。";
             alignmentInfo.Text = AlignmentText();
@@ -31,16 +32,7 @@ internal sealed partial class EditorForm
                 SetStatus($"{chosen.Spec.Name} を採用。背景・ノート音を再生成しました。{MissingWarning()}");
             });
         };
-        removeStem.Click += async (_, _) =>
-        {
-            if (FocusedStem is not { } chosen) return;
-            if (notes.Any(note => note.SourceId == chosen.Spec.Id)) { SetStatus("この音源を参照するノートの割り当てを変更してから登録解除してください。", true); return; }
-            await WorkAsync("登録を解除しています。", async () =>
-            {
-                await SetStemLibraryAsync(EnsureActive(stems.Where(stem => stem.Spec.Id != chosen.Spec.Id).ToArray()), null);
-                SetStatus($"{chosen.Spec.Name} の登録を解除しました。WAVファイルは保持されています。");
-            });
-        };
+        removeStem.Click += async (_, _) => await RemoveFocusedStemAsync();
         compareStems.Click += async (_, _) => await CompareStemVariantsAsync();
         history.Click += (_, _) => ShowStudyHistory();
         listeningHelp.Click += (_, _) => MessageBox.Show(this,
@@ -50,6 +42,88 @@ internal sealed partial class EditorForm
             + "6. 手動再演奏を区間の最後まで流し、早押し・遅押し・同時押しも試します。\n"
             + "7. A/B/C/D 比較で背景と手動の自然さを別々に記録し、プロジェクトを保存します。\n\n"
             + "同じ楽器の候補には音源設定で同じグループ名を付け、「方式を比較」を使います。", "実楽曲での試聴の手順");
+    }
+
+    private async Task RemoveFocusedStemAsync(string? backupFolder = null, Action<Form>? inspectDialog = null)
+    {
+        if (busy || FocusedStem is not { } chosen) return;
+        var id = chosen.Spec.Id;
+        var state = original is null ? null : CaptureProject();
+        var current = state is null ? null : sectionProject?.Capture(state);
+        StemRemoval.Impact[] impacts = current is not null
+            ? current.Sections.Select(item => StemRemoval.Inspect(item.State, id, item.Name)).ToArray()
+            : state is null ? [new("編集中", chosen.Spec, 0, 0, null)] : [StemRemoval.Inspect(state, id, "編集中")];
+        var blocked = impacts.Any(item => item.Notes > 0);
+        using var confirm = new StemRemovalDialog(chosen.Spec.Name, impacts, blocked, state is not null);
+        if (inspectDialog is not null) confirm.Shown += (_, _) => inspectDialog(confirm);
+        if (confirm.ShowDialog(this) != DialogResult.Yes || blocked) return;
+        await WorkAsync("登録を解除しています。", async () =>
+        {
+            var updated = current is null ? null : StemRemoval.Remove(current, id);
+            var retained = state is null ? null : StemRemoval.Remove(state, id);
+            var specs = retained?.Stems ?? StemRemoval.Remaining(stems.Select(item => item.Spec).ToArray(), id);
+            var byId = specs.ToDictionary(item => item.Id);
+            var next = stems.Where(item => byId.ContainsKey(item.Spec.Id)).Select(item => item with { Spec = byId[item.Spec.Id] }).ToArray();
+            string? backup = null;
+            if (state is not null)
+            {
+                var directory = backupFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RhythmAudioLab", "Backups");
+                backup = Path.Combine(directory, $"before-stem-removal-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.json");
+                await Task.Run(() =>
+                {
+                    Directory.CreateDirectory(directory);
+                    if (current is not null) current.Save(backup);
+                    else StudyJson.Save(backup, StudyJson.RelativePaths(backup, state));
+                });
+            }
+            await SetStemLibraryAsync(next, null);
+            if (retained is not null)
+            {
+                assist = retained.ChartAssist ?? AssistState.Empty;
+                workflow = retained.Workflow ?? StemWorkflowState.Empty;
+                sectionProject = updated;
+                if (updated is not null) sectionCache.RetainMedia(updated);
+                RefreshAssist();
+            }
+            SetStatus($"{chosen.Spec.Name} の登録を削除しました。元のWAVは残っています。"
+                + (backup is null ? "" : $" 復元用の編集設定を保存しました。{backup}"));
+        });
+    }
+
+    private sealed class StemRemovalDialog : Form
+    {
+        internal StemRemovalDialog(string name, StemRemoval.Impact[] impacts, bool blocked, bool backup)
+        {
+            Text = blocked ? "登録音源を削除できません" : "登録音源の削除を確認";
+            AutoScaleMode = AutoScaleMode.Dpi;
+            StartPosition = FormStartPosition.CenterParent;
+            FormBorderStyle = FormBorderStyle.FixedDialog;
+            MaximizeBox = MinimizeBox = ShowInTaskbar = false;
+            ClientSize = new(540, 306);
+            var intro = new Label { Dock = DockStyle.Top, Height = 51, Padding = new(12, 8, 12, 0),
+                AutoEllipsis = true, Text = blocked
+                    ? $"分離音源「{name}」を参照するノートがあります。"
+                    : $"分離音源「{name}」のプロジェクト登録を削除します。\n元のWAVファイルはそのまま残ります。" };
+            var details = new TextBox { Dock = DockStyle.Fill, ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical,
+                Text = string.Join(Environment.NewLine, impacts.Where(item => item.Stem is not null || item.Candidates > 0 || item.Notes > 0)
+                    .Select(item => $"{item.Section}　候補 {item.Candidates}件 ／ 参照ノート {item.Notes}件"
+                        + (item.Stem is { } stem ? $"　{stem.Group}（{(stem.Active ? "採用中" : "比較用")}・背景生成{(stem.IncludeInBackground ? "対象" : "対象外")}）" : "")
+                        + (item.NextActive is { } next ? $"　次の採用音源「{next}」" : ""))) };
+            var footer = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 96, ColumnCount = 1, RowCount = 2, Padding = new(10, 6, 10, 6) };
+            var hint = new Label { Dock = DockStyle.Fill, Text = blocked
+                ? "参照ノートの元音源を編集するか、関連ノートを整理してから、もう一度お試しください。"
+                : "関連する候補と切り抜き設定も登録から外れます。" + (backup ? " 解除前の編集設定は復元用に保存します。" : "") };
+            var close = ButtonFor(blocked ? "閉じる" : "キャンセル");
+            var remove = ButtonFor("登録を削除");
+            close.DialogResult = DialogResult.No;
+            remove.DialogResult = DialogResult.Yes;
+            AcceptButton = CancelButton = close;
+            footer.Controls.Add(hint, 0, 0);
+            footer.Controls.Add(blocked ? Buttons(close) : Buttons(close, remove), 0, 1);
+            Controls.Add(details);
+            Controls.Add(footer);
+            Controls.Add(intro);
+        }
     }
 
     private void RefreshStemControls(string? focus)

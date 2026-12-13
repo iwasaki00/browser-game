@@ -1,0 +1,34 @@
+{
+  "version": "1.3.0-RC2",
+  "browser": "shell",
+  "headless": true,
+  "transport": "WebSocket",
+  "checks": [
+    {
+      "id": "Browser.getVersion",
+      "result": "PASS",
+      "ms": 13
+    },
+    {
+      "id": "Target.getTargets",
+      "result": "PASS",
+      "ms": 3
+    },
+    {
+      "id": "Target.attachToTarget",
+      "result": "PASS",
+      "ms": 8
+    },
+    {
+      "id": "Minimal renderer JavaScript evaluation",
+      "result": "FAIL",
+      "ms": 166,
+      "error": "DevTools WebSocket error"
+    }
+  ],
+  "errors": [],
+  "step": "Minimal renderer JavaScript evaluation",
+  "product": "HeadlessChrome/158.0.8127.18",
+  "status": "NOT RUN",
+  "error": "DevTools WebSocket error"
+}

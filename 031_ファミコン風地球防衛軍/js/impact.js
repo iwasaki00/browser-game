@@ -119,7 +119,7 @@ export function updateDeath(g,e,dt){
 function releaseDeath(g,e){if(e.deathTracked){e.deathTracked=false;g.impact.corpses=Math.max(0,g.impact.corpses-1)}e.deathTrail=null;e.trailCount=0}
 export function updateParticles(g,dt){
   const a=g.impact;let write=0;
-  for(const f of a.particles){f.life-=dt;if(f.life<=0){a.free.push(f);continue}f.x+=f.vx*dt;f.vy+=IMPACT.gravity*dt;f.y+=f.vy*dt;
+  for(const f of a.particles){f.life-=dt;if(f.life<=0){delete f.wireFx;a.free.push(f);continue}f.x+=f.vx*dt;f.vy+=IMPACT.gravity*dt;f.y+=f.vy*dt;
     if(f.y>WORLD.ground){f.y=WORLD.ground;f.vx*=.7;f.vy=0;f.life=Math.min(f.life,.08)}a.particles[write++]=f}
   a.particles.length=write;
 }

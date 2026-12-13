@@ -1,0 +1,194 @@
+[
+  {
+    "scenario": "GROUND",
+    "samples": 0,
+    "excluded": 1800,
+    "status": "NOT AVAILABLE",
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [
+      "ブラウザにフォーカスがありません",
+      "FOREGROUND_SAMPLE_GAP"
+    ],
+    "initial": {
+      "enemies": 0,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 6,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 0,
+      "shots": 8,
+      "effects": 1,
+      "anchors": 6,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": false
+  },
+  {
+    "scenario": "TRANSPORT",
+    "samples": 0,
+    "excluded": 1799,
+    "status": "NOT AVAILABLE",
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [
+      "ブラウザにフォーカスがありません",
+      "FOREGROUND_SAMPLE_GAP"
+    ],
+    "initial": {
+      "enemies": 4,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 12,
+      "wire": "MOVING_PLATFORM",
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 30,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 12,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": false
+  },
+  {
+    "scenario": "FINAL",
+    "samples": 0,
+    "excluded": 1800,
+    "status": "NOT AVAILABLE",
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [
+      "ブラウザにフォーカスがありません",
+      "FOREGROUND_SAMPLE_GAP"
+    ],
+    "initial": {
+      "enemies": 1,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 9,
+      "wire": "BOSS_PART",
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 1,
+      "shots": 0,
+      "effects": 1,
+      "anchors": 9,
+      "wire": "BOSS_PART",
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": false
+  },
+  {
+    "scenario": "LAB200",
+    "samples": 0,
+    "excluded": 1798,
+    "status": "NOT AVAILABLE",
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [
+      "ブラウザにフォーカスがありません",
+      "FOREGROUND_SAMPLE_GAP"
+    ],
+    "initial": {
+      "enemies": 200,
+      "shots": 4,
+      "effects": 0,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 145,
+      "shots": 4,
+      "effects": 2,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": false
+  }
+]

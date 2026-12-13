@@ -18,12 +18,12 @@ export class CombatAudio {
     let o,g,voice;try{
       o=c.createOscillator();g=c.createGain();o.type=type;o.frequency.value=Math.max(20,Math.min(4000,frequency));o.connect(g);g.connect(c.destination);
       const length=Math.max(.01,Math.min(.8,duration)),level=Math.max(.0001,Math.min(.05,volume));g.gain.setValueAtTime(level,now);g.gain.exponentialRampToValueAtTime(.0001,now+length);
-      voice={o,g,until:now+length};this.voices.add(voice);this.peak=Math.max(this.peak,this.voices.size);this.starts++;this.events.set(event,now);
+      voice={o,g,until:now+length,event};this.voices.add(voice);this.peak=Math.max(this.peak,this.voices.size);this.starts++;this.events.set(event,now);
       o.onended=()=>{this.voices.delete(voice);try{o.disconnect();g.disconnect()}catch{}};
       o.start();o.stop(now+length);return true;
     }catch{if(voice)this.voices.delete(voice);try{o?.disconnect();g?.disconnect()}catch{}this.status='unavailable';return false}
   }
-  stop(){for(const v of this.voices){try{v.o.stop();v.o.disconnect();v.g.disconnect()}catch{}}this.voices.clear()}
+  stop(prefix=''){for(const v of this.voices)if(v.event.startsWith(prefix)){try{v.o.stop();v.o.disconnect();v.g.disconnect()}catch{}this.voices.delete(v)}}
   prune(now){for(const v of this.voices)if(v.until<=now){this.voices.delete(v);try{v.o.disconnect();v.g.disconnect()}catch{}}}
   snapshot(){this.prune(this.context?.currentTime??0);return {voices:this.voices.size,peak:this.peak,dropped:this.dropped,status:this.status==='blocked'||this.status==='unavailable'?this.status:this.context?.state??this.status,limit:AUDIO_LIMITS.voices}}
 }

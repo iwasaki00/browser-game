@@ -1,0 +1,131 @@
+{
+  "version": "1.3.0-RC1-A",
+  "environment": "Windows Chrome Headless 158 / 320x180 logical Canvas",
+  "baseline": "../wire-campaign-f3d/foreground/performance-30sec.json",
+  "candidate": "performance-30sec.json",
+  "sessions": [
+    {
+      "scenario": "TRANSPORT",
+      "level": 1,
+      "samples": 1798,
+      "excluded": 0,
+      "fps": 59.96911490522644,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.800000000000182,
+      "drawMs": 1.0432703002408827,
+      "baselineDrawMs": 1.0456618454817006,
+      "peakParticles": 1,
+      "peakVoices": 1
+    },
+    {
+      "scenario": "FINAL",
+      "level": 1,
+      "samples": 1799,
+      "excluded": 0,
+      "fps": 60.00266826762694,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.800000000000182,
+      "drawMs": 1.1870483607633568,
+      "baselineDrawMs": 1.2619232893520227,
+      "peakParticles": 0,
+      "peakVoices": 3
+    },
+    {
+      "scenario": "LAB200",
+      "level": 1,
+      "samples": 1799,
+      "excluded": 0,
+      "fps": 60.00246813932278,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.800000000000182,
+      "drawMs": 1.1389105051606812,
+      "baselineDrawMs": 0.987604223966201,
+      "peakParticles": 2,
+      "peakVoices": 4
+    },
+    {
+      "scenario": "TRANSPORT",
+      "level": 2,
+      "samples": 1799,
+      "excluded": 0,
+      "fps": 60.00246813932278,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.800000000000182,
+      "drawMs": 1.079210672065773,
+      "baselineDrawMs": 1.0456618454817006,
+      "peakParticles": 3,
+      "peakVoices": 1
+    },
+    {
+      "scenario": "FINAL",
+      "level": 2,
+      "samples": 1799,
+      "excluded": 0,
+      "fps": 60.002268012353696,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.800000000000182,
+      "drawMs": 1.1724847136702121,
+      "baselineDrawMs": 1.2619232893520227,
+      "peakParticles": 0,
+      "peakVoices": 3
+    },
+    {
+      "scenario": "LAB200",
+      "level": 2,
+      "samples": 1799,
+      "excluded": 0,
+      "fps": 60.002468139322765,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.80000000000109,
+      "drawMs": 1.1994441356044003,
+      "baselineDrawMs": 0.987604223966201,
+      "peakParticles": 3,
+      "peakVoices": 5
+    },
+    {
+      "scenario": "TRANSPORT",
+      "level": 3,
+      "samples": 1799,
+      "excluded": 0,
+      "fps": 60.002268012353596,
+      "p95Ms": 16.799999999999272,
+      "p99Ms": 16.80000000000109,
+      "drawMs": 1.031851028587634,
+      "baselineDrawMs": 1.0456618454817006,
+      "peakParticles": 5,
+      "peakVoices": 1
+    },
+    {
+      "scenario": "FINAL",
+      "level": 3,
+      "samples": 1800,
+      "excluded": 0,
+      "fps": 60.00240009600369,
+      "p95Ms": 16.799999999995634,
+      "p99Ms": 16.80000000000109,
+      "drawMs": 0.9921111103892326,
+      "baselineDrawMs": 1.2619232893520227,
+      "peakParticles": 0,
+      "peakVoices": 3
+    },
+    {
+      "scenario": "LAB200",
+      "level": 3,
+      "samples": 1799,
+      "excluded": 0,
+      "fps": 60.00226801235368,
+      "p95Ms": 16.700000000000728,
+      "p99Ms": 16.800000000000182,
+      "drawMs": 1.189827681382939,
+      "baselineDrawMs": 0.987604223966201,
+      "peakParticles": 5,
+      "peakVoices": 5
+    }
+  ],
+  "representative60sec": {
+    "status": "NOT RUN",
+    "reason": "Initial runner timed out after the nine valid 30s measurements; subsequent attempts failed during the DevTools renderer probe."
+  },
+  "fixedOnly30sec": "NOT RUN",
+  "iPhone": "NOT RUN"
+}

@@ -8,10 +8,18 @@ import {tmpdir} from 'node:os';
 import {resolve,join,relative,sep,extname} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {setTimeout as delay} from 'node:timers/promises';
-import {VERSION} from '../js/data.js';
+import {SAVE_KEY,VERSION} from '../js/data.js';
 
-const ios=process.argv.includes('--ios-hotfix'),f3a2=process.argv.includes('--f3a2'),f3a=ios||f3a2||process.argv.includes('--f3a'),f2=process.argv.includes('--f2'),f1=process.argv.includes('--f1')||f2||f3a,websocket=process.argv.includes('--websocket');
-const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports',ios?'ios-input-hotfix-i1':f3a2?'dynamic-integration-f3a2':f3a?'dynamic-integration-f3a':f2?'boss-anchor-f2':f1?'moving-anchor-f1':'wire-campaign-e5');
+const rc1a=process.argv.includes('--rc1-a')||(VERSION==='1.3.0-RC1-A'&&process.argv.includes('--f3d'));
+const rc2=process.argv.includes('--rc2');
+const representativeOnly=(rc1a||rc2)&&process.argv.includes('--representative-only');
+const benchmarkSeconds=process.argv.includes('--fallback-30sec')?30:60;
+const skipPerformance=process.argv.includes('--skip-performance');
+const f3d=rc1a||rc2||process.argv.includes('--f3d');
+const performanceOnly=f3d&&process.argv.includes('--performance-only');
+const f3c=f3d||process.argv.includes('--f3c');
+const f3b=f3c||process.argv.includes('--f3b'),captureOnly=f3b&&process.argv.includes('--capture-only'),ios=process.argv.includes('--ios-hotfix'),f3a2=process.argv.includes('--f3a2'),f3a=f3b||ios||f3a2||process.argv.includes('--f3a'),f2=process.argv.includes('--f2'),f1=process.argv.includes('--f1')||f2||f3a,websocket=process.argv.includes('--websocket');
+const root=fileURLToPath(new URL('..',import.meta.url)),output=join(root,'reports',rc2?'final-acceptance-rc2':rc1a?'wire-action-rc1-a':performanceOnly?'wire-campaign-f3d/foreground':f3d?'wire-campaign-f3d':f3c?'boss-campaign-f3c':f3b?'moving-platform-f3b':ios?'ios-input-hotfix-i1':f3a2?'dynamic-integration-f3a2':f3a?'dynamic-integration-f3a':f2?'boss-anchor-f2':f1?'moving-anchor-f1':'wire-campaign-e5');
 const cache=join(process.env.LOCALAPPDATA??tmpdir(),'ms-playwright');
 const cachedShell=existsSync(cache)?readdirSync(cache).filter(name=>/^chromium_headless_shell-\d+$/.test(name)).sort().reverse()
  .map(name=>join(cache,name,'chrome-headless-shell-win64','chrome-headless-shell.exe')):[];
@@ -47,7 +55,7 @@ window.wireQaStatus=()=>({version:VERSION,state, classId:game?.player.classId,mi
 });
 let child,socket,enteredPage=false;
 await mkdir(output,{recursive:true});
-const timed=AbortSignal.timeout(ios?110_000:70_000);
+const timed=AbortSignal.timeout(rc1a?560_000:f3d?360_000:ios||f3b?110_000:70_000);
 try{
  server.listen(0,'127.0.0.1');await once(server,'listening', {signal:timed});
  const url='http://127.0.0.1:'+server.address().port+'/?debug=1';
@@ -133,18 +141,170 @@ try{
    await cmd('Page.navigate',{url:new URL('/selftest.html',url).href});
    await wait('document.querySelector("#progress")?.textContent.startsWith("JavaScript起動済み")','selftest boot');
    enteredPage=true;
-   for(const mode of ios?['QUICK','FULL']:['QUICK','FULL','PERFORMANCE']){
+   for(const mode of performanceOnly?[]:captureOnly?['QUICK']:ios||f3d?['QUICK','FULL']:['QUICK','FULL','PERFORMANCE']){
     await evaluate(`document.querySelector('[data-mode="${mode}"]').click()`);
     await wait('document.querySelector("#progress")?.textContent.startsWith("診断終了")','diagnostic '+mode,470);
     const result=await evaluate('JSON.parse(document.querySelector("#report").value)');
-    await writeFile(join(output,browser+'-selftest-'+mode.toLowerCase()+'.json'),JSON.stringify(result,null,2)+'\n');
-    if(mode==='QUICK'){
+    if(!captureOnly)await writeFile(join(output,browser+'-selftest-'+mode.toLowerCase()+'.json'),JSON.stringify(result,null,2)+'\n');
+    if(mode==='QUICK'&&!captureOnly){
      const image=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
      await writeFile(join(output,browser+'-diagnostics.png'),Buffer.from(image.data,'base64'));
     }
     checks.push({id:mode,result:result.overallStatus,rows:result.testResults.map(t=>[t.testId,t.status,t.error])});
    }
-   if(ios){
+   if(f3d){
+    await stage('WIRE FINAL CHECK · menu, isolation and play',async()=>{
+     await evaluate(`localStorage.setItem(${JSON.stringify(SAVE_KEY)},'final-check-normal-sentinel');
+      localStorage.setItem(${JSON.stringify(SAVE_KEY+'-debug2')},'final-check-debug2-sentinel')`);
+     const before=await evaluate(`JSON.stringify(Object.entries(localStorage))`);
+     const frame='document.querySelector("#gameSlot iframe")';
+     const api=frame+'?.contentWindow.__PDF_SELFTEST__';
+     const s=api+'?.snapshot()';
+     const press=(name,pressed)=>evaluate(`(()=>{const w=${frame}.contentWindow;w.dispatchEvent(new w.KeyboardEvent(${JSON.stringify(pressed?'keydown':'keyup')},{key:${JSON.stringify(name)},cancelable:true}));})()`);
+     const button=id=>evaluate(`document.getElementById(${JSON.stringify(id)}).click()`);
+     const reportNow=()=>evaluate('JSON.parse(document.querySelector("#report").value)');
+     const shot=async filename=>{
+      const img=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+      await writeFile(join(output,filename),Buffer.from(img.data,'base64'));
+     };
+     const start=async(menu,variant,assist=true)=>{
+      await setting('finalMenu',menu);await setting('finalVariant',variant);await setting('finalAssist',assist?'ON':'OFF');
+      await button('finalStart');
+      await wait(`${api}?.finalObservation()?.initial?.variant===${JSON.stringify(variant)} && !document.querySelector("#finalRetry").disabled`,'final scenario '+variant,200);
+      await delay(160,undefined,{signal:timed});
+     };
+     const cast=async type=>{
+      await press('ArrowUp',true);
+      await wait(`${s}?.wire?.type===${JSON.stringify(type)}`,type+' attachment',25);
+      await press('ArrowUp',false);
+     };
+     const fire=pressed=>evaluate(`(()=>{const f=${frame},w=f.contentWindow,c=f.contentDocument.querySelector('#game'),r=c.getBoundingClientRect();( ${pressed} ? c:w).dispatchEvent(new w.PointerEvent(${JSON.stringify(pressed?'pointerdown':'pointerup')},{pointerType:'mouse',button:0,clientX:r.right-45,clientY:r.top+r.height*.55,bubbles:true}));})()`);
+     if(!performanceOnly){
+     await button('finalOpen');await shot('wire-final-check-menu.png');
+     await start('BASIC','M05',false);
+     await press('ArrowRight',true);await fire(true);
+     await wait(`${s}?.player.x>75`,'basic movement');
+     await fire(false);await press('ArrowRight',false);
+     await button('finalRetry');
+     await wait(`${api}?.finalObservation()?.initial?.variant==="M05" && !document.querySelector("#finalRetry").disabled`,'retry');
+     await button('finalBack');
+     await start('STATIC','COURSE01');await cast('STATIC');await button('finalFinish');
+     await start('TRANSPORT','transport-1');await cast('MOVING_PLATFORM');
+     assert.equal((await evaluate(s)).wire.moving.id,'transport-1');await shot('wire-final-check-transport.png');await button('finalFinish');
+     await start('B04','WEST');await cast('BOSS_PART');await fire(true);
+     await wait(`${api}?.finalObservation()?.weaponsFired>0`,'attached weapon fire');
+     await fire(false);await shot('wire-final-check-b04.png');await button('finalFinish');
+     for(const phase of ['PHASE1','PHASE2','PHASE3','CONTINUOUS']){
+      await start('B08',phase);await cast('BOSS_PART');
+      if(phase==='PHASE3')await shot('wire-final-check-b08.png');
+      await button('finalFinish');
+     }
+     const menuReport=await reportNow();
+     assert(menuReport.attempts.length===9&&menuReport.attempts.every(a=>a.userResult==='NOT RUN'&&a.storage.adapter==='MEMORY'));
+     assert(menuReport.attempts.some(a=>a.retry&&a.reason==='BACK'));
+     assert(menuReport.attempts.some(a=>a.events.some(e=>e.type==='pointerdown')));
+     if(rc1a)for(const level of [1,2,3]){
+      await setting('finalLevel',String(level));
+      await start('B04','WEST');await cast('BOSS_PART');
+      await shot('wire-b04-level-'+level+'.png');await button('finalFinish');
+     }
+     await writeFile(join(output,'final-check-menu-results.json'),JSON.stringify(await reportNow(),null,2)+'\n');
+     await cmd('Browser.setDownloadBehavior',{behavior:'allow',downloadPath:output});
+     await button('download');
+     let downloaded;
+     for(let n=0;n<25&&!downloaded;n++){
+      downloaded=readdirSync(output).filter(s=>s.startsWith(`PIXEL_DEFENSE_FRONT_FINAL_CHECK_${VERSION}_`)&&s.endsWith('.json')).sort().at(-1);
+      if(!downloaded)await delay(200,undefined,{signal:timed});
+     }
+     assert(downloaded,'diagnostic JSON download');
+     assert.equal(JSON.parse(await readFile(join(output,downloaded),'utf8')).diagnosticMode,'WIRE_FINAL_CHECK');
+     await rm(join(output,downloaded));
+     await button('finalClose');
+     for(const [width,height] of [[844,390],[390,844]]){
+      await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:2,mobile:true});
+      await cmd('Emulation.setTouchEmulationEnabled',{enabled:true});
+      await button('finalOpen');
+      await start('TRANSPORT','transport-1');
+      const fits=await evaluate(`document.documentElement.scrollWidth<=innerWidth
+       && ${frame}.getBoundingClientRect().width<=innerWidth`);
+      assert(fits,'final check viewport '+width+'x'+height);
+      const pad=await evaluate(`(()=>{const f=${frame};f.scrollIntoView({block:'center'});
+       const r=f.getBoundingClientRect(),p=f.contentDocument.querySelector('#directionPad').getBoundingClientRect();
+       return {x:r.left+1+p.left+p.width*.5,y:r.top+1+p.top+p.height*.16};})()`);
+      await cmd('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...pad,id:1}]});
+      try{await wait(`${s}?.wire?.type==="MOVING_PLATFORM"`,'emulated touch cast '+width,30)}
+      finally{await cmd('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})}
+      await shot('wire-final-check-'+width+'x'+height+'.png');
+      await button('finalFinish');
+      const attempt=(await reportNow()).attempts.at(-1);
+      assert(attempt.events.some(e=>e.trusted&&e.pointerType==='touch'));
+      checks.push({id:'final menu viewport '+width+'x'+height,result:'PASS',input:'CDP emulated touch'});
+      await button('finalClose');
+     }
+     await cmd('Emulation.setTouchEmulationEnabled',{enabled:false});
+     await cmd('Emulation.setDeviceMetricsOverride',{width:1100,height:800,deviceScaleFactor:1,mobile:false});
+     assert.equal(await evaluate('JSON.stringify(Object.entries(localStorage))'),before);
+     }
+     if(captureOnly||skipPerformance)return;
+     await cmd('Page.bringToFront');
+     await button('finalOpen');
+     const scenarios=representativeOnly?[['LAB200',benchmarkSeconds,null,3]]:rc1a||rc2?[...[1,2,3].flatMap(level=>[
+      ['TRANSPORT',30,'MOVING_PLATFORM',level],['FINAL',30,'BOSS_PART',level],['LAB200',30,null,level]]),['LAB200',60,null,3]]:
+      [['GROUND',30,null],['TRANSPORT',30,'MOVING_PLATFORM'],['FINAL',30,'BOSS_PART'],['LAB200',30,null],['LAB200',60,null]];
+     for(const [variant,seconds,type,level] of scenarios){
+      if(rc1a||rc2)await setting('finalLevel',String(level));
+      await setting('finalDuration',String(seconds*1000));
+      await start('PERFORMANCE',variant);
+      if(type)await cast(type);
+      const point=await evaluate(`(()=>{const f=${frame};f.scrollIntoView({block:'center'});
+       const r=f.getBoundingClientRect(),c=f.contentDocument.querySelector('#game').getBoundingClientRect();
+       return {x:r.left+1+c.left+c.width/2,y:r.top+1+c.top+c.height/2};})()`);
+      await cmd('Input.dispatchMouseEvent',{type:'mousePressed',...point,button:'left',clickCount:1});
+      await cmd('Input.dispatchMouseEvent',{type:'mouseReleased',...point,button:'left',clickCount:1});
+      await wait(`${frame}.contentDocument.hasFocus()&&${frame}.contentDocument.visibilityState==="visible"`,'foreground canvas focus',12);
+      await button('finalMeasure');
+      if(!['TRANSPORT'].includes(variant))await fire(true);
+      await wait('document.querySelector("#finalStatus").dataset.measurement==="complete"||document.querySelector("#finalStatus").dataset.measurement==="interrupted"',variant+' '+seconds+' sec',Math.ceil((seconds+16)*1000/90));
+      if(!['TRANSPORT'].includes(variant))await fire(false);
+      await button('finalFinish');
+      const last=(await reportNow()).performanceResults.at(-1);
+      checks.push({id:variant+' '+seconds+'sec',result:last.completed?'PASS':'CONDITIONAL',fps:last.fps,samples:last.samples,excluded:last.excluded});
+      await writeFile(join(output,'performance-'+seconds+'sec.json'),JSON.stringify((await reportNow()).performanceResults.filter(r=>r.requestedMs===seconds*1000),null,2)+'\n');
+     }
+     await button('finalClose');
+     assert.equal(await evaluate('JSON.stringify(Object.entries(localStorage))'),before);
+    });
+   }else if(f3c){
+    const api='document.querySelector("iframe").contentWindow.__PDF_SELFTEST__',game=api+'.snapshot()';
+    for(const id of ['M04','M08']){
+     assert(await evaluate(api+'.openCampaignBoss('+JSON.stringify(id)+')'));
+     await wait(game+'.time>=.04',id+' screenshot input');
+     await evaluate(`(()=>{const frame=document.querySelector("iframe"),w=frame.contentWindow;
+      frame.scrollIntoView({block:'center'});
+      w.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowUp',cancelable:true}));})()`);
+     const attached=`(()=>{const frame=document.querySelector('iframe'),s=${game},label=frame.contentDocument.querySelector('#wireDiagnostics');
+      return s.mission===${JSON.stringify(id)}&&!s.lab&&s.wire?.type==='BOSS_PART'&&!label.hidden&&label.textContent.includes(s.wire.moving.id)})()`;
+     await wait(attached,id+' boss attachment');
+     const image=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+     assert(await evaluate(attached));
+     await writeFile(join(output,id.toLowerCase()+'-campaign-boss-anchor.png'),Buffer.from(image.data,'base64'));
+     checks.push({id:id+' boss screenshot',result:'PASS',wire:(await evaluate(game)).wire.moving});
+    }
+   }else if(f3b){
+    const api='document.querySelector("iframe").contentWindow.__PDF_SELFTEST__',game=api+'.snapshot()';
+    const attached=`(()=>{const s=${game};return s.mission==='M04'&&!s.lab&&s.wire?.moving?.id==='transport-1'&&s.wire.state==='ATTACHED'})()`;
+    assert(await evaluate(api+'.openCampaignTransport("transport-1")'));
+    await wait(game+'.time>=2.02','M04 screenshot input');
+    await evaluate(`(()=>{const frame=document.querySelector("iframe"),w=frame.contentWindow;
+     frame.scrollIntoView({block:'center'});
+     w.dispatchEvent(new w.KeyboardEvent('keydown',{key:'ArrowUp',cancelable:true}));})()`);
+    await wait(attached,'M04 native moving platform');
+    const image=await cmd('Page.captureScreenshot',{format:'png',captureBeyondViewport:false});
+    assert(await evaluate(attached));
+    await writeFile(join(output,'m04-campaign-moving-platform.png'),Buffer.from(image.data,'base64'));
+    checks.push({id:'M04 screenshot',result:'PASS',wire:(await evaluate(game)).wire.moving});
+   }
+   if(!captureOnly&&!performanceOnly&&(ios||f3b)){
     const manual=async(touch,dpr,width,height)=>{
      await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:dpr,mobile:touch});
      await cmd('Emulation.setTouchEmulationEnabled',{enabled:touch,...(touch?{maxTouchPoints:5}:{})});
@@ -274,6 +434,12 @@ try{
 }catch(error){
  report.status=enteredPage?'FAIL':'NOT RUN';report.error=error.message;process.exitCode=1;
 }finally{
+ if(socket?.readyState===WebSocket.OPEN&&child?.exitCode===null){
+  try{
+   socket.send(JSON.stringify({id:2147483000,method:'Browser.close'}));
+   await Promise.race([once(child,'exit'),delay(1800)]);
+  }catch{}
+ }
  socket?.close();
  if(child&&child.exitCode===null&&child.pid){child.kill();await Promise.race([once(child,'exit'),delay(2500)]);}
  await new Promise(resolve=>server.close(resolve));
@@ -282,6 +448,6 @@ try{
   try{await rm(profile,{recursive:true,force:true,maxRetries:6,retryDelay:250})}
   catch(error){report.cleanupError=error.code;process.exitCode=1;}
  }
- await writeFile(join(output,browser+(websocket?'-websocket':'')+'-browser.json'),JSON.stringify(report,null,2)+'\n');
+ await writeFile(join(output,browser+(performanceOnly?'-foreground':captureOnly?'-capture':websocket?'-websocket':'')+'-browser.json'),JSON.stringify(report,null,2)+'\n');
  console.log(JSON.stringify(report));
 }

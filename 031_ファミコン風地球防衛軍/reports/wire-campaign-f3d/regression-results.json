@@ -1,0 +1,29 @@
+{
+  "version": "1.3.0-F3D-ACCEPTANCE",
+  "wireTests": {
+    "executed": 627,
+    "pass": 627,
+    "fail": 0
+  },
+  "campaign": {
+    "total": 156,
+    "pass": 140,
+    "fail": 0,
+    "notCleared": 8,
+    "unperformed": 8,
+    "blocker": 0,
+    "high": 0,
+    "medium": 0,
+    "low": 0
+  },
+  "relatedEngine": 847,
+  "fixedAnchors": 120,
+  "repeated": 900,
+  "assistedFull": 80,
+  "browser": [
+    "chrome-selftest-full.json",
+    "chrome-capture-browser.json",
+    "foreground/chrome-foreground-browser.json"
+  ],
+  "manualIphone": "NOT RUN"
+}

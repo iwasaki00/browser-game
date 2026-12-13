@@ -7,13 +7,13 @@
   <meta name="description" content="ドット防衛戦線 — 8bit風横スクロール防衛アクションシューティング">
   <title>ドット防衛戦線 | PIXEL DEFENSE FRONT</title>
   <link rel="icon" href="assets/game-icon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=1.3.0-F3A2-I1">
+  <link rel="stylesheet" href="styles.css?v=1.3.0-RC2">
 </head>
 <body>
   <main id="app" aria-label="ドット防衛戦線">
     <header class="site-bar">
       <button id="titleButton" class="title-button" type="button" data-action="title" aria-label="ゲームのタイトル画面へ戻る">← TITLE</button>
-      <span>PIXEL DEFENSE FRONT <b>v1.3.0-F3A2-I1</b></span>
+      <span>PIXEL DEFENSE FRONT <b>v1.3.0-RC2</b></span>
       <output id="acceptanceHUD" class="acceptance-hud" aria-label="実機診断HUD" aria-live="off" hidden></output>
       <small class="orientation-note">横向き推奨</small>
       <button id="pauseButton" type="button" data-action="pause-game" aria-label="一時停止（再開できます）" hidden>Ⅱ PAUSE</button>
@@ -64,7 +64,7 @@
         <div class="button-row"><button class="menu-button" data-action="back-mission">戻る</button><button class="menu-button menu-button--primary" data-action="deploy">出撃</button></div>
       </div>
       <div id="screenHowto" class="screen screen--panel">
-        <p class="eyebrow">CONTROLS</p><h2>操作方法</h2><p>M01〜M08の地上3兵科は ↑／斜め上で射出。接続中は ↑で巻取、↓で繰出。JUMP（PCはSpace）で解除、FIREでぶら下がり射撃。</p>
+        <p class="eyebrow">CONTROLS</p><h2>操作方法</h2><p>地上3兵科は、まず梁の真下で ↑。明るい接続点が斜めに見えるときは、その方向へ射出します。外したら ↑を離して押し直せます。つないだら ↑で巻取、↓で繰出、左右で振り子。着地点へ向かう途中でJUMP（PCはSpace）を押すと解除できます。接続中もFIREで射撃できます。M04では輸送足場にも接続できます。</p>
         <div class="howto-grid"><div><b>移動</b><span>A / D・← / →</span></div><div><b>ジャンプ</b><span>W / ↑ / SPACE</span></div><div><b>照準・射撃</b><span>マウス</span></div><div><b>武器切替</b><span>Q / E / SHIFT</span></div><div><b>ポーズ</b><span>ESC / P</span></div><div><b>スマホ：横向き推奨</b><span>左：移動・JUMP／右：SW・FIRE<br>FIREを押して射撃、ドラッグで照準。縦向きも操作可能</span></div></div>
         <button class="menu-button menu-button--primary" data-action="close-howto">了解</button>
         <p class="class-help">SCOUT：C / DASHで短距離ダッシュ（無敵なし）<br>WING：W / ↑ / FLY長押しで上昇、離すと緩やかに下降<br>Space / HOLDでホバー、S / ↓で下降。着地で飛行EN回復</p>
@@ -316,6 +316,6 @@
     </section>
     <footer class="help-line"><span>MOVE <b>WASD</b></span><span>AIM / FIRE <b>MOUSE</b></span><span>SWITCH <b>Q / E</b></span><span>PAUSE <b>ESC</b></span></footer>
   </main>
-  <script type="module" src="js/game.js?v=1.3.0-F3A2-I1"></script>
+  <script type="module" src="js/game.js?v=1.3.0-RC2"></script>
 </body>
 </html>

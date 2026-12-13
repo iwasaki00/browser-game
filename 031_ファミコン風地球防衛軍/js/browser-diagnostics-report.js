@@ -1,7 +1,7 @@
 export const DIAGNOSTIC_SCHEMA=1;
 export const DIAGNOSTIC_TESTS=Object.freeze({
  JAVASCRIPT:'JavaScript', DOM:'DOM', BOOT:'ゲーム初期化', CANVAS:'Canvas描画', RAF:'継続描画',
- INPUT:'DOM入力', FIXED:'固定ワイヤー', MOVING:'移動足場ワイヤー', BOSS:'ボスワイヤー',
+ INPUT:'DOM入力', FIXED:'固定ワイヤー', MOVING:'移動足場ワイヤー', CAMPAIGN_MOVING:'M04本編の輸送足場', CAMPAIGN_BOSS:'隔離キャンペーンのボス接続', BOSS:'ボスワイヤー',
  BREAK:'部位破壊', PHASE:'形態切替', DEFEAT:'ボス撃破', RETRY:'リトライ', EXIT:'LAB終了',
  STORAGE:'保存隔離', FPS:'前景フレーム計測', MANUAL:'人手入力', ERRORS:'例外監視'
 });
@@ -51,7 +51,7 @@ export function validateDiagnosticReport(report,version){
  if(report.schemaVersion!==DIAGNOSTIC_SCHEMA)failures.push('unsupported schemaVersion');
  if(report.gameVersion!==version)failures.push('gameVersion differs from current source');
  if(typeof report.executedAt!=='string'||!Number.isFinite(Date.parse(report.executedAt)))failures.push('invalid executedAt');
- if(!['QUICK','FULL','MANUAL','PERFORMANCE'].includes(report.diagnosticMode))failures.push('invalid diagnosticMode');
+ if(!['QUICK','FULL','MANUAL','PERFORMANCE','WIRE_FINAL_CHECK'].includes(report.diagnosticMode))failures.push('invalid diagnosticMode');
  if(!report.environment||typeof report.environment!=='object'||Array.isArray(report.environment))failures.push('missing environment');
  if(!STATUSES.includes(report.overallStatus))failures.push('invalid overallStatus');
  for(const key of ['initializationStages','inputResults','performanceResults','exceptions','skippedTests','knownLimitations'])
@@ -64,5 +64,13 @@ export function validateDiagnosticReport(report,version){
  }
  for(const id of Object.keys(DIAGNOSTIC_TESTS))if(!present.has(id))warnings.push('missing test '+id);
  if(report.diagnosticMode==='PERFORMANCE'&&!report.performanceResults?.some(r=>r?.status==='MEASURED'&&Number.isFinite(r.fps)))warnings.push('no valid measured FPS');
+ if(report.diagnosticMode==='WIRE_FINAL_CHECK'){
+  if(typeof report.buildIdentifier!=='string'||!report.buildIdentifier||!Array.isArray(report.attempts)||!report.attempts.length)
+   failures.push('missing final check build or attempts');
+  else for(const attempt of report.attempts){
+   if(!attempt||!['OK','NG','NOT RUN'].includes(attempt.userResult)||!attempt.choice||!Array.isArray(attempt.events))
+    failures.push('invalid final check attempt');
+  }
+ }
  return {failures,warnings};
 }

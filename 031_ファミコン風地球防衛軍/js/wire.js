@@ -1,8 +1,8 @@
 import {WORLD,PLAYER_CLASSES,clamp} from './data.js';
 import {moveClassPlayer,movePlayerBody} from './player.js';
 import {segmentEntry} from './weapons.js';
-import {anchorPosition,movePlatformBody,platformContact} from './moving-anchor.js?v=1.3.0-F3A2-I1';
-import {bossPartReason,bossRenderEndpoint} from './boss-anchor.js?v=1.3.0-F3A2-I1';
+import {anchorPosition,clearPlatformOverlap,createMovingLab,MOVING_DEFAULTS,movePlatformBody,platformContact} from './moving-anchor.js?v=1.3.0-RC1-A';
+import {bossPartReason,bossRenderEndpoint} from './boss-anchor.js?v=1.3.0-RC1-A';
 export const WIRE=Object.freeze({max:180,min:24,shot:600,reel:100,payout:120,accel:240,speed:320,retain:1,boost:0,rearm:.08,settle:.025});
 export const WIRE_MODES=Object.freeze({CLASSIC:{accel:360,drag:4,reverse:1.5,retain:.85,boost:60,air:1.5},PHYSICS:{accel:240,drag:.2,reverse:1,retain:1,boost:0,air:.35},HYBRID:{accel:300,drag:1,reverse:1.6,retain:1,boost:40,air:.8},'A-BASELINE':{accel:240,drag:0,reverse:1,retain:1,boost:0,air:1}});
 export const WIRE_TECHNIQUE=Object.freeze({
@@ -66,6 +66,21 @@ const campaignAnchorKinds={
 export function campaignWireAvailable(mission,classId){
  return CAMPAIGN_WIRE_MISSIONS.includes(mission)&&Object.hasOwn(CAMPAIGN_WIRE_CLASSES,classId);
 }
+export const CAMPAIGN_MOVING_PLATFORMS=Object.freeze({
+ M04:Object.freeze({3:Object.freeze(['transport-1','transport-2'])})
+});
+
+export function configureCampaignMovingWire(game){
+ const w=game.campaignWire;
+ if(!w)return;
+ const ids=CAMPAIGN_MOVING_PLATFORMS[game.missionId]?.[game.area+1];
+ if(!ids||!game.campaignMovingPlatforms?.length)return;
+ const targets=game.campaignMovingPlatforms.filter(tile=>ids.includes(tile.id));
+ if(targets.length){
+  w.movingLab=createMovingLab(targets,MOVING_DEFAULTS);
+  w.movingLab.campaign=true;
+ }
+}
 export function setupCampaignWire(game){
  if(!campaignWireAvailable(game.missionId,game.player.classId))return;
  if(game.missionId==='M01')game.platforms.push(...cityArenaAnchors.map(tile=>({...tile})));
@@ -82,6 +97,15 @@ export function setupCampaignWire(game){
   game.wireGeometry=[...game.platforms,...game.wireStructures];
  }
  game.campaignWire=freshCampaignWire(game.player.classId);
+ const ids=Object.values(CAMPAIGN_MOVING_PLATFORMS[game.missionId]??{}).flat();
+ if(ids.length)game.campaignMovingPlatforms=game.platforms.filter(tile=>tile.moving&&tile.kind==='transport'&&ids.includes(tile.id));
+ configureCampaignMovingWire(game);
+}
+
+export function campaignWireSweepsPlayer(w,p,input,dt){
+ if(w.state!=='READY'&&(w.state!=='RELEASED'||!p.onGround))return true;
+ if(w.state==='RELEASED'&&w.pending&&w.wait<=dt)return true;
+ return !!input.up&&!w.upHeld&&w.wait<=dt&&w.confirm+dt>=w.settings.settle;
 }
 export function drawCampaignWireStructures(ctx,tiles,bounds){
  for(const t of tiles??[]){
@@ -187,10 +211,12 @@ function origin(p){return {x:p.x,y:p.y+12}}
 function hit(a,b,platforms,ignore=null){let best=null;for(const t of platforms){if(t===ignore||t.active===false||t.moving||t.wire===false)continue;const h=segmentEntry(a.x,a.y,b.x,b.y,t.x,t.y,t.x+t.w,t.y+t.h);if(h&&(!best||h.t<best.t))best={...h,target:t,x:a.x+(b.x-a.x)*h.t,y:a.y+(b.y-a.y)*h.t}}return best}
 export function releaseWire(w,p,reason='USER_RELEASE'){
  const a=w.anchor,moving=a?.localX!=null;
+ if(a)w.onFx?.('release',a.x,a.y,reason);
+ const dynamicRelease=moving||w.movingLab&&!w.campaign;
  if(w.movingLab)w.movingLab.lastRelease={reason,id:a?.targetId??w.target?.id??null,before:[p.vx,p.vy],anchor:[a?.vx??0,a?.vy??0]};
  w.stats.releases++;w.state='RELEASED';w.target=null;w.wait=w.settings.rearm;w.tension=false;
- if(!(moving||w.movingLab)||reason==='USER_RELEASE'){p.vx*=w.settings.retain;p.vy=p.vy*w.settings.retain-w.settings.boost}
- if(moving||w.movingLab)w.anchor=null;
+ if(!dynamicRelease||reason==='USER_RELEASE'){p.vx*=w.settings.retain;p.vy=p.vy*w.settings.retain-w.settings.boost}
+ if(dynamicRelease)w.anchor=null;
  if(w.movingLab)w.movingLab.lastRelease.after=[p.vx,p.vy];
 }
 export function clearWireInput(w){
@@ -221,15 +247,18 @@ function traceWire(a,b,platforms,ignore=null,lab=null,from=0,to=0){
 }
 const dynamicTarget=(t,w)=>{
  const lab=w?.movingLab;
- return lab&&w.mode!=='A-BASELINE'&&t.moving&&t.wire!==false&&
+ return lab&&w.mode!=='A-BASELINE'&&t.moving&&(t.wire!==false||lab.campaign)&&
   (t.bossPart?lab.boss.options.enabled&&!bossPartReason(lab,t):lab.enabled)&&
   lab.targets.get(t.id)===t&&lab.frames.has(t)&&!lab.frames.get(t).teleport;
 };
-const anchorable=(contact,w)=>contact&&contact.target.wire!==false&&(!contact.target.moving||dynamicTarget(contact.target,w));
+const anchorable=(contact,w)=>contact&&(contact.target.moving?dynamicTarget(contact.target,w):contact.target.wire!==false);
 
 export function syncBossWire(w,p,reason=null){
  if(!w?.movingLab?.boss)return;
- if(!reason&&w.target?.bossPart)reason=bossPartReason(w.movingLab,w.target);
+ if(!reason&&w.target?.bossPart){
+  reason=bossPartReason(w.movingLab,w.target);
+  if(!reason&&w.state==='ATTACHED'&&w.anchor.generation!==w.movingLab.generations.get(w.target))reason='BOSS_PHASE_INVALIDATED';
+ }
  if(!reason)return;
  if(w.state==='ATTACHED')releaseWire(w,p,reason);
  else if(reason==='BOSS_DEFEATED'){w.state='READY';w.anchor=null;w.target=null}
@@ -264,6 +293,7 @@ function launchWire(p,w,side,platforms){
  w.reShot=!p.onGround&&w.releasedAt!=null;
  if(w.reShot&&w.stats.reShots!=null)w.stats.reShots++;
  w.recoveryStart=!p.onGround&&p.vy>85?p.y:null;
+ w.onFx?.('shot',w.start.x,w.start.y);
 }
 
 function ledgeCandidate(p,w,side,platforms){
@@ -309,6 +339,7 @@ function advanceClimb(p,w,platforms,step,carryX=0,carryY=0){
  if(Math.abs(p.x-point.x)+Math.abs(p.y-point.y)>.001)return;
  if(++climb.index<climb.points.length)return;
  w.stats.climbs++;
+ w.onFx?.('climb',p.x,p.y+28);
  w.stats.climbTime=climb.time;
  w.stats.releases++;
  if(climb.local)w.movingLab.lastRelease={reason:'LEDGE_LANDED',id:climb.target.id,before:[p.vx,p.vy],after:[0,0]};
@@ -317,8 +348,18 @@ function advanceClimb(p,w,platforms,step,carryX=0,carryY=0){
 }
 export function moveWire(p,input,platforms,w,dt,applyDrift){
  const frames=w.movingLab?.frames;
+ const target=w.target,length=w.length;
  try{return stepWire(p,input,platforms,w,dt,applyDrift)}
- finally{if(frames)for(const [tile,f] of frames){
+ finally{if(w.onFx){
+  const delta=target&&target===w.target&&w.state==='ATTACHED'?w.length-length:0;
+  const motion=delta<-.0001?'reel':delta>.0001?'extend':null;
+  if(motion!==w.fxMotion){
+   if(w.fxMotion)w.onFx('stopMotion',p.x,p.y,w.fxMotion);
+   if(motion)w.onFx(motion,p.x,p.y+12);
+   w.fxMotion=motion;
+  }
+ }
+ if(frames)for(const [tile,f] of frames){
   tile.x=f.endX;tile.y=f.endY;
   if(tile.bossPart){tile.angle=f.endAngle;Object.assign(tile.physics??={}, {x:f.endX,y:f.endY,angle:f.endAngle})}
  }}
@@ -359,8 +400,11 @@ function stepWire(p,input,platforms,w,dt,applyDrift){
    }
   }
  }
- if(freshUp&&s.buffer>0&&w.state==='RELEASED'&&w.wait>0)w.pending={side,remaining:s.buffer};
- if(w.pending&&w.wait===0&&w.state==='RELEASED'){
+ if(freshUp&&s.buffer>0&&(w.state==='RETRACTING'||w.state==='RELEASED'&&w.wait>0)){
+  const returnTime=w.state==='RETRACTING'?s.max/s.shot:0;
+  w.pending={side,remaining:s.buffer+returnTime};
+ }
+ if(w.pending&&w.wait===0&&(w.state==='RELEASED'||w.state==='READY')){
   if(up&&side===w.pending.side)w.pending=null; // Held requests already use normal confirmation.
   else launchWire(p,w,w.pending.side,platforms);
  }
@@ -368,7 +412,7 @@ function stepWire(p,input,platforms,w,dt,applyDrift){
   w.confirm+=dt;if(w.confirm>=s.settle)launchWire(p,w,side,platforms);
  }else if(!up)w.confirm=0;
  w.jumpHeld=jump;
- if(w.campaign&&!lab&&(w.state==='READY'||w.state==='RELEASED'&&p.onGround)){
+ if(w.campaign&&(!lab||!lab.sweepPlayer)&&(w.state==='READY'||w.state==='RELEASED'&&p.onGround)){
   w.state='READY';w.chain=0;w.releasedAt=null;w.jumpOrigin=null;
   moveClassPlayer(p,input,platforms,dt);
   applyDrift?.(dt);
@@ -392,7 +436,8 @@ function stepWire(p,input,platforms,w,dt,applyDrift){
    for(const [tile,f] of lab.frames){
     if(tile.bossPart||f.teleport||tile.active===false||!platforms.includes(tile))continue;
     const share=to-from;
-    if(!movePlatformBody(p,tile,platforms,f.dx*share,f.dy*share,step)){
+     if((!lab.campaign||lab.sweepPlayer)&&!movePlatformBody(p,tile,platforms,f.dx*share,f.dy*share,step)){
+     if(lab.campaign)clearPlatformOverlap(p,tile,platforms,step);
      if(!lab.crushPending)lab.counters.crushes++;
      lab.crushPending=true;
      if(w.state==='ATTACHED'){w.climb=null;releaseWire(w,p,'CRUSH_RISK')}
@@ -429,9 +474,11 @@ function stepWire(p,input,platforms,w,dt,applyDrift){
        previousX:contact.x,previousY:contact.y,vx:frame.vx,vy:frame.vy});
      }
     }
+    if(w.state==='ATTACHED')w.onFx?.(w.reShot?'reattach':'attach',w.anchor.x,w.anchor.y,w.anchor.type??'STATIC');
    }else{
     w.anchor=contact?{x:contact.x,y:contact.y}:next;
-    if(contact||w.travel>=s.max){w.stats.failed++;w.state='RETRACTING';w.recoveryStart=null}
+    if(contact||w.travel>=s.max){w.stats.failed++;w.state='RETRACTING';w.recoveryStart=null;
+     w.onFx?.('miss',w.anchor.x,w.anchor.y,contact?'OCCLUDED':'OUT_OF_RANGE')}
    }
   }
   if(w.state==='RETRACTING'){const o=origin(p),d=Math.hypot(o.x-w.anchor.x,o.y-w.anchor.y);if(d<s.shot*step){w.state='READY';w.anchor=null}else{w.anchor.x+=(o.x-w.anchor.x)/d*s.shot*step;w.anchor.y+=(o.y-w.anchor.y)/d*s.shot*step}}
@@ -536,7 +583,52 @@ function stepWire(p,input,platforms,w,dt,applyDrift){
  if(!Number.isFinite(p.x+p.y+p.vx+p.vy)){w.stats.numericFaults++;p.x=64;p.y=116;p.vx=p.vy=0;w.state='READY';w.target=null}
  w.collision=p.onGround?'GROUND':platforms.some(t=>t.active!==false&&p.x+7>=t.x&&p.x-7<=t.x+t.w&&p.y+32>=t.y&&p.y<=t.y+t.h)?'CONTACT':'AIR';w.stats.maxSpeed=Math.max(w.stats.maxSpeed,Math.hypot(p.vx,p.vy));w.stats.highest=Math.min(w.stats.highest,p.y);w.stats.airTime=p.onGround?0:w.stats.airTime+dt;w.stats.maxAirTime=Math.max(w.stats.maxAirTime,w.stats.airTime);
 }
-export function drawWire(c,p,w){if(w.course==='04'){c.save();c.fillStyle='#9e4138';c.fillRect(0,190,2400,3);for(let x=0;x<2400;x+=24)c.fillRect(x,187,10,3);c.restore()}if(!w.anchor||!['FIRING','ATTACHED','RETRACTING'].includes(w.state)||w.climb?.local&&w.climb.index===2)return;const o=origin(p),endpoint=bossRenderEndpoint(w)??w.anchor;c.save();c.strokeStyle=w.tension?'#ffe5a0':'#78cbd4';c.lineWidth=1;c.beginPath();c.moveTo(Math.round(o.x),Math.round(o.y));c.lineTo(Math.round(endpoint.x),Math.round(endpoint.y));c.stroke();c.fillStyle=w.spark?'#fff6cc':'#d4e5dd';c.fillRect(Math.round(endpoint.x)-2,Math.round(endpoint.y)-2,4,4);c.restore()}
+export function drawWire(c,p,w,level=1){
+ if(w.course==='04'){c.save();c.fillStyle='#9e4138';c.fillRect(0,190,2400,3);for(let x=0;x<2400;x+=24)c.fillRect(x,187,10,3);c.restore()}
+ if(!w.anchor||!['FIRING','ATTACHED','RETRACTING'].includes(w.state)||w.climb?.local&&w.climb.index===2)return;
+ const o=origin(p),endpoint=bossRenderEndpoint(w)??w.anchor,dx=endpoint.x-o.x,dy=endpoint.y-o.y;
+ const span=Math.hypot(dx,dy)||1,x=Math.round(endpoint.x),y=Math.round(endpoint.y);
+ c.save();c.strokeStyle=w.tension?'#ffe5a0':'#78cbd4';c.lineWidth=1;
+ c.beginPath();c.moveTo(Math.round(o.x),Math.round(o.y));c.lineTo(x,y);c.stroke();
+ if(w.state==='FIRING'&&level>1){
+  c.globalAlpha=.5;c.strokeStyle='#d0ece8';const tail=Math.min(span,(level-1)*9);
+  c.beginPath();c.moveTo(x,y);c.lineTo(Math.round(endpoint.x-dx/span*tail),Math.round(endpoint.y-dy/span*tail));c.stroke();c.globalAlpha=1;
+ }
+ if(w.state==='ATTACHED'&&w.fxMotion){
+  const time=w.stats.time*(w.fxMotion==='reel'?-60:48),shift=((time%16)+16)%16;
+  c.fillStyle=w.fxMotion==='reel'?'#ffdf9d':'#a9efe8';
+  for(let s=shift+8;s<span-5;s+=16)c.fillRect(Math.round(o.x+dx*s/span),Math.round(o.y+dy*s/span),2,1);
+ }
+ const size=w.spark&&level>1?level+2:3;
+ c.fillStyle=w.spark?'#fff6cc':'#d4e5dd';c.fillRect(x-Math.floor(size/2),y-Math.floor(size/2),size,size);
+ c.restore();
+}
+export function drawWireSupportMarks(c,p,w,platforms){
+ if(w.debug)return;
+ const radius=w.settings.max+22;
+ c.save();c.fillStyle='#8ab8b5';
+ for(const t of platforms){
+  if(t.w<8||t.active===false||(t.moving?!dynamicTarget(t,w):t.wire===false))continue;
+  if(p.x<t.x-radius||p.x>t.x+t.w+radius||Math.abs(p.y+12-t.y)>radius)continue;
+  const x=Math.round(clamp(p.x,t.x+3,t.x+t.w-5)),y=Math.round(t.y+t.h-2);
+  c.fillRect(x,y,5,1);c.fillRect(x+1,y-1,3,1);
+ }
+ for(const part of w.movingLab?.boss?.parts??[]){
+  if(!dynamicTarget(part,w)||Math.hypot(p.x-part.x,p.y+12-part.y)>radius)continue;
+  const x=Math.round(part.x),y=Math.round(part.y);
+  c.fillRect(x-3,y-1,2,3);c.fillRect(x+2,y-1,2,3);
+ }
+ if(w.state==='READY'&&w.mode!=='A-BASELINE'&&!w.upHeld){
+  const a=origin(p),side=w.direction?.[0]??0,span=Math.hypot(side,1);
+  const hit=traceWire(a,{x:a.x+side/span*w.settings.max,y:a.y-w.settings.max/span},platforms,null,w.movingLab);
+  if(anchorable(hit,w)){
+   const x=Math.round(hit.x),y=Math.round(hit.y);
+   c.fillStyle='#07151d';c.fillRect(x-4,y-2,9,5);
+   c.fillStyle='#c8f4e9';c.fillRect(x-3,y,7,1);c.fillRect(x,y-1,1,3);
+  }
+ }
+ c.restore();
+}
 export function drawWireTargets(c,p,w,platforms){
  if(!w.debug)return;
  c.save();

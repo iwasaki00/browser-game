@@ -3,7 +3,7 @@ import {runtime} from '../tests/helpers/runtime.mjs';
 import {VERSION,SAVE_KEY} from '../js/data.js';
 
 const analyze=process.argv.includes('--scout-analysis');
-const outputDirectory=process.argv.includes('--ios-hotfix')?'ios-input-hotfix-i1':process.argv.includes('--f3a2')?'dynamic-integration-f3a2':process.argv.includes('--f3a')?'dynamic-integration-f3a':analyze?'boss-anchor-f2':'moving-anchor-f1';
+const outputDirectory=process.argv.includes('--rc1-a')?'wire-action-rc1-a/moving-600sec':process.argv.includes('--f3d')?'wire-campaign-f3d/moving-600sec':process.argv.includes('--f3b')?'moving-platform-f3b':process.argv.includes('--ios-hotfix')?'ios-input-hotfix-i1':process.argv.includes('--f3a2')?'dynamic-integration-f3a2':process.argv.includes('--f3a')?'dynamic-integration-f3a':analyze?'boss-anchor-f2':'moving-anchor-f1';
 const out=new URL(`../reports/${outputDirectory}/`,import.meta.url);
 mkdirSync(out,{recursive:true});
 const rows=[];

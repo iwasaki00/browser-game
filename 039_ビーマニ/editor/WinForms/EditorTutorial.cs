@@ -19,7 +19,7 @@ internal sealed partial class EditorForm
     {
         var header = Stack();
         header.Dock = DockStyle.Fill;
-        AddRow(header, Buttons(heading, editMode, learn, configureKeys));
+        AddRow(header, Buttons(heading, editMode, learn, configureKeys, resetWorkspace));
         AddRow(header, stepSummary);
         learn.Click += async (_, _) => await ShowTutorialMenuAsync();
         stemPicker.SelectionChangeCommitted += (_, _) =>
@@ -74,6 +74,7 @@ internal sealed partial class EditorForm
 
     private async Task StartTutorialInEditorAsync(string folder, int course, bool reset)
     {
+        if (restoreWorkspace is null) beforeTutorialView = assistPanel?.CaptureWorkspace() ?? workspaceSettings.Chart;
         restoreWorkspace ??= SuspendWorkspace();
         try
         {
@@ -139,6 +140,8 @@ internal sealed partial class EditorForm
     {
         tutorialRoot = root;
         tutorial = reset ? TutorialProgress.Start(course) : Tutorial.Read(root, course) ?? TutorialProgress.Start(course);
+        assistPanel?.ApplyWorkspace(new(), restorePosition: false);
+        assistPanel?.SetAdoptedFocus(tutorial.Has("show-keys"));
         Directory.CreateDirectory(TutorialFolder);
         Tutorial.Save(root, tutorial);
         learn.Visible = false;
@@ -157,7 +160,6 @@ internal sealed partial class EditorForm
     {
         "demo" or "own" => original is not null,
         "stems" => stems.Length > 0,
-        "detect" => assist.Candidates.Length > 0,
         "exclude" => assist.Candidates.Any(candidate => candidate.Status == CandidateStatus.Excluded),
         "adopt" => notes.Length > 0 && assist.Candidates.Any(candidate => candidate.Status == CandidateStatus.Adopted),
         "export" => tutorial.Package is { } package && File.Exists(Path.Combine(package, "song.json")),
@@ -173,6 +175,26 @@ internal sealed partial class EditorForm
         var instruction = step?.Instruction ?? "「終了」で元の編集に戻ります。次に試す操作は「その他」から選べます。";
         if (step?.Id == "manual") instruction += $" 現在のキーは {KeyHelp} です。";
         var ready = step is not null && LessonReady(step.Id);
+        var showKeys = step?.Id == "compare" && !ready && !state.Has("show-keys");
+        var playKeys = step?.Id == "compare" && !ready && !showKeys && !state.Has("play-keys");
+        assistPanel?.SetTutorial(assistOpen ? step?.Id : null, ready);
+        if (assistOpen && !ready && step?.Id == "detect")
+            instruction = assistPanel!.VerticalMode ? "左の「ノート候補」で「発音を解析」を押してください。"
+                : "下の「ノート候補」パネルで「発音を解析」を押してください。";
+        if (assistOpen && assistPanel!.VerticalMode && !ready)
+            instruction = step?.Id switch
+            {
+                "audition" => "左の「選択音源を再生」でパートを聞けます。譜面をクリックし、右の「試聴」で候補音を確認してください。",
+                "exclude" => "縦型譜面で使わない音を選び、「選択を除外」を押してください。",
+                "adopt" => "縦型譜面で使う音を選び、「選択を採用 (F5)」を押してください。F5キーでも採用できます。",
+                "lanes" => "採用した音を左右にドラッグして、6つのレーンすべてに音を置いてください。",
+                "compare" when showKeys => "左の「表示設定」で「採用ノートのみ表示」にチェックを入れて、使う音だけを確認しましょう。",
+                "compare" when playKeys => "「採用ノートのみ再生」を押して、使う音だけを聴きましょう。",
+                "compare" => "「A/B/C/D 比較」を開き、「B 背景のみ」と「C オート・現在」を聴き比べてください。",
+                _ => instruction,
+            };
+        if ((showKeys || playKeys) && (!assistOpen || !assistPanel!.VerticalMode))
+            instruction = "「ノート候補生成」を開き、「縦型譜面」に切り替えてください。";
         tutorialStemField.BackColor = step?.Id == "drums" && !ready ? Color.OrangeRed : SystemColors.Control;
         if (tutorialStemField.Controls.Count > 0) tutorialStemField.Controls[0].BackColor = SystemColors.Control;
         tutorialTake.Visible = step?.Id == "web";
@@ -181,7 +203,16 @@ internal sealed partial class EditorForm
         {
             "demo" => loadDemo, "own" => loadOriginal, "stems" => loadStem,
             "original" => previewOriginal, "background" => previewBed, "auto" => previewAuto, "manual" or "miss" => previewManual,
-            "detect" or "grid" or "audition" or "exclude" or "adopt" => openAssist, "lanes" => update,
+            "detect" => assistOpen ? assistPanel!.AnalyzeTarget : openAssist,
+            "grid" => assistOpen ? assistPanel!.GridTarget : openAssist,
+            "audition" => assistOpen ? assistPanel!.AuditionTarget : openAssist,
+            "exclude" => assistOpen ? assistPanel!.ExcludeTarget : openAssist,
+            "adopt" => assistOpen ? assistPanel!.AdoptTarget : openAssist,
+            "lanes" when assistOpen && assistPanel!.VerticalMode => null,
+            "lanes" => update,
+            "compare" when (showKeys || playKeys) && !assistOpen => openAssist,
+            "compare" when playKeys && assistOpen && assistPanel!.VerticalMode => assistPanel.PlayAdoptedTarget,
+            "compare" when showKeys || playKeys => null,
             "compare" or "manual-review" => openCompare, "sections" => sectionManager, "export" => exportPlayer,
             "web" => tutorialWebOpened && tutorialTake.Enabled ? tutorialTake : openPlayerLink, _ => null,
         };
@@ -202,7 +233,17 @@ internal sealed partial class EditorForm
             step is null, state.Step > 0 && !busy, step is not null && !busy, ready,
             !busy && step?.Id is ("demo" or "drums" or "original" or "background" or "auto" or "miss"),
             state.Course != 2 && File.Exists(Path.Combine(TutorialFolder, "lesson-reference.json")));
-        tutorialGuide?.RevealTarget(step?.Id == "drums" && !ready ? tutorialStemField : button);
+        var reveal = step?.Id switch
+        {
+            "drums" when !ready => tutorialStemField,
+            "compare" when showKeys && assistOpen && assistPanel!.VerticalMode => assistPanel.AdoptedFocusTarget,
+            "detect" or "audition" or "exclude" or "adopt" or "lanes" when assistOpen && assistPanel!.VerticalMode => button ?? assistPanel.VerticalTarget,
+            "detect" when ready && assistOpen => (Control?)assistPanel,
+            "audition" or "exclude" or "adopt" when assistOpen => assistPanel,
+            _ => button,
+        };
+        if (reveal is not null) assistPanel?.RevealWorkspaceControl(reveal);
+        tutorialGuide?.RevealTarget(reveal);
     }
 
     private void MoveTutorial(int direction, bool skip = false)
@@ -216,6 +257,8 @@ internal sealed partial class EditorForm
             Tutorial.Save(tutorialRoot!, tutorial);
             retryResult = null;
             lessonFeedback = skip ? "このステップをスキップしました。「戻る」で再挑戦できます。" : "";
+            if (CurrentLesson?.Id == "compare" && assistOpen && assistPanel!.AdoptedFocusActive)
+                RecordTutorial("show-keys");
             UpdateTutorial();
         }
         catch (Exception error) { TutorialError(error.Message); }
@@ -305,7 +348,7 @@ internal sealed partial class EditorForm
                     if (original is { } track) { wave.Select(new(0, Math.Min(track.Frames, 3 * track.Rate)), true); await PlayAsync(PreviewMode.Manual); }
                     break;
                 case "grid": case "detect": case "audition": case "exclude": case "adopt":
-                    if (openAssist.Enabled) ShowAssistDialog(showGrid: step.Id == "grid"); else TutorialError(step.Hint);
+                    if (openAssist.Enabled) ShowAssistPanel(showGrid: step.Id == "grid"); else TutorialError(step.Hint);
                     break;
                 case "lanes":
                     inspectorTabs.SelectedIndex = 0;
@@ -460,10 +503,10 @@ internal sealed partial class EditorForm
 
     private static void ResetTutorialButton(Button button)
     {
-        button.FlatStyle = FlatStyle.Standard;
+        button.FlatStyle = FlatStyle.Flat;
         button.FlatAppearance.BorderSize = 1;
-        button.BackColor = SystemColors.Control;
-        button.UseVisualStyleBackColor = true;
+        button.FlatAppearance.BorderColor = Color.FromArgb(193,206,224);
+        button.BackColor = CommandColor(button.Text, Describe(button.Text).Icon);
     }
 
     private void ClearTutorialHighlight()
@@ -505,6 +548,9 @@ internal sealed partial class EditorForm
         ResetTutorialButton(stepNext);
         retryResult = null;
         tutorial = null;
+        assistPanel?.SetTutorial(null, false);
+        assistPanel?.SetAdoptedFocus(normalAdoptedFocus);
+        HideAssistPanel();
         tutorialTake.Visible = false;
         if (tutorialGuide is not null)
         {
@@ -515,6 +561,8 @@ internal sealed partial class EditorForm
         }
         var restore = restoreWorkspace;
         restoreWorkspace = null;
+        var view = beforeTutorialView;
+        beforeTutorialView = null;
         if (!keepPractice && restore is not null)
         {
             StopPlayback();
@@ -524,6 +572,11 @@ internal sealed partial class EditorForm
         }
         learn.Visible = true;
         SynchronizeButtons();
+        if (view is not null && assistPanel is not null)
+        {
+            assistPanel.ApplyWorkspace(view, restorePosition: !keepPractice);
+            if (view.Open && original is not null && openAssist.Enabled) ShowAssistPanel();
+        }
         SetStatus(keepPractice ? "練習の内容で編集を続けます。" : "元の編集画面に戻りました。");
     }
 
@@ -592,23 +645,10 @@ internal sealed partial class EditorForm
         Size = priorSize;
         CaptureControl(this, Path.Combine(directory, "tutorial-highlighted-editor.png"));
 
-        Exception? failure = null;
-        using (var assistDialog = new ChartAssistDialog(this, sourceId: "drums"))
-        {
-            assistDialog.Shown += async (_, _) =>
-            {
-                try { await assistDialog.ExerciseAsync(directory); }
-                catch (Exception error) { failure = error; }
-                finally { assistDialog.Close(); }
-            };
-            assistDialog.ShowDialog(this);
-        }
-        if (failure is not null) throw failure;
-        foreach (var id in new[] { "detect", "audition", "exclude", "adopt" })
-        {
-            if (CurrentLesson?.Id != id || !LessonReady(id)) throw new InvalidOperationException($"{id} の判定が失敗しました。");
-            MoveTutorial(1);
-        }
+        openAssist.PerformClick();
+        if (!assistOpen || Application.OpenForms.Cast<Form>().Any(form => form.Modal))
+            throw new InvalidOperationException("候補がメイン画面に表示されません。");
+        await assistPanel!.ExerciseTutorialAsync(directory);
         if (LessonReady("lanes")) throw new InvalidOperationException("レーン操作前に完了扱いになりました。");
         var assigned = notes.GroupBy(note => note.Lane).First(group => group.Count() > 1).First();
         SelectList(assigned.Id);
@@ -616,6 +656,20 @@ internal sealed partial class EditorForm
         await StoreNoteAsync(true);
         if (!LessonReady("lanes")) throw new InvalidOperationException("実際のレーン更新を確認できません。");
         MoveTutorial(1);
+        if (CurrentLesson?.Id != "compare" || tutorial!.Has("show-keys") || highlight != openAssist || !openAssist.Visible)
+            throw new InvalidOperationException("採用ノート確認の案内に進みません。");
+        openAssist.PerformClick();
+        if (!assistOpen || !assistPanel.VerticalMode) throw new InvalidOperationException("採用ノートの縦型譜面を開けません。");
+        var focusToggle = (CheckBox)assistPanel.AdoptedFocusTarget;
+        CaptureEditorAndGuide(Path.Combine(directory, "adopted-tutorial.png"));
+        focusToggle.Checked = true;
+        if (!tutorial.Has("show-keys") || highlight != assistPanel.PlayAdoptedTarget)
+            throw new InvalidOperationException("採用ノート表示後に再生ボタンが案内されません。");
+        assistPanel.PlayAdoptedTarget.PerformClick();
+        for (var i = 0; i < 160 && !tutorial.Has("play-keys"); i++) await Task.Delay(20);
+        if (!tutorial.Has("play-keys") || highlight != openCompare)
+            throw new InvalidOperationException("採用ノートの再生後に聴き比べの案内に進みません。");
+        StopPlayback();
         wave.Select(new(0, original!.Rate * 6));
         var state = CaptureProject(false);
         using (var compare = new CompareDialog(BuildChoices(mix!, null, state, [], default), state,

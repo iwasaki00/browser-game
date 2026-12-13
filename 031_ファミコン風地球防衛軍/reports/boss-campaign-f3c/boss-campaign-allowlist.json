@@ -1,0 +1,288 @@
+{
+  "version": "1.3.0-F3C",
+  "normalCampaign": {},
+  "debug2": {},
+  "candidates": [
+    {
+      "mission": "M01",
+      "area": 4,
+      "bossId": "B-01",
+      "type": "boss",
+      "parts": [
+        "WEST",
+        "EAST"
+      ],
+      "forms": [
+        1
+      ],
+      "phases": [
+        1
+      ],
+      "rings": [
+        [
+          -8,
+          14
+        ],
+        [
+          16,
+          14
+        ]
+      ],
+      "areaId": "AREA05",
+      "supportedSize": [
+        14,
+        10
+      ],
+      "unassistedCastCases": 6,
+      "readiness": "CONDITIONAL",
+      "activeIn": [
+        "ISOLATED_CAMPAIGN_QA"
+      ]
+    },
+    {
+      "mission": "M02",
+      "area": 4,
+      "bossId": "B-02",
+      "type": "queen",
+      "parts": [
+        "WEST",
+        "EAST"
+      ],
+      "forms": [
+        1
+      ],
+      "phases": [
+        1
+      ],
+      "rings": [
+        [
+          -30,
+          43
+        ],
+        [
+          32,
+          43
+        ]
+      ],
+      "areaId": "AREA05",
+      "supportedSize": [
+        14,
+        10
+      ],
+      "unassistedCastCases": 6,
+      "readiness": "CONDITIONAL",
+      "activeIn": [
+        "ISOLATED_CAMPAIGN_QA"
+      ]
+    },
+    {
+      "mission": "M03",
+      "area": 4,
+      "bossId": "B-03",
+      "type": "leviathan",
+      "parts": [
+        "WEST",
+        "EAST"
+      ],
+      "forms": [
+        1
+      ],
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "rings": [
+        [
+          -42,
+          41
+        ],
+        [
+          42,
+          41
+        ]
+      ],
+      "phaseKey": "coastPhase",
+      "areaId": "AREA05",
+      "supportedSize": [
+        14,
+        10
+      ],
+      "unassistedCastCases": 6,
+      "readiness": "CONDITIONAL",
+      "activeIn": [
+        "ISOLATED_CAMPAIGN_QA"
+      ]
+    },
+    {
+      "mission": "M04",
+      "area": 4,
+      "bossId": "B-04",
+      "type": "fortress",
+      "parts": [
+        "WEST",
+        "EAST"
+      ],
+      "forms": [
+        1
+      ],
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "rings": [
+        [
+          -48,
+          24
+        ],
+        [
+          48,
+          24
+        ]
+      ],
+      "phaseKey": "skyPhase",
+      "areaId": "AREA05",
+      "supportedSize": [
+        14,
+        10
+      ],
+      "unassistedCastCases": 6,
+      "readiness": "CONDITIONAL",
+      "activeIn": [
+        "ISOLATED_CAMPAIGN_QA"
+      ]
+    },
+    {
+      "mission": "M05",
+      "area": 4,
+      "bossId": "B-05",
+      "type": "reactor",
+      "parts": [
+        "WEST",
+        "EAST"
+      ],
+      "forms": [
+        1
+      ],
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "rings": [
+        [
+          -48,
+          24
+        ],
+        [
+          48,
+          24
+        ]
+      ],
+      "phaseKey": "mobilePhase",
+      "areaId": "AREA05",
+      "supportedSize": [
+        14,
+        10
+      ],
+      "unassistedCastCases": 6,
+      "readiness": "CONDITIONAL",
+      "activeIn": [
+        "ISOLATED_CAMPAIGN_QA"
+      ]
+    },
+    {
+      "mission": "M07",
+      "area": 4,
+      "bossId": "B-07",
+      "type": "commandcore",
+      "parts": [
+        "WEST",
+        "EAST"
+      ],
+      "forms": [
+        1
+      ],
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "rings": [
+        [
+          -48,
+          24
+        ],
+        [
+          48,
+          24
+        ]
+      ],
+      "phaseKey": "hpPhase",
+      "areaId": "AREA05",
+      "supportedSize": [
+        14,
+        10
+      ],
+      "unassistedCastCases": 6,
+      "readiness": "CONDITIONAL",
+      "activeIn": [
+        "ISOLATED_CAMPAIGN_QA"
+      ]
+    },
+    {
+      "mission": "M08",
+      "area": 4,
+      "bossId": "B-08",
+      "type": "overmind",
+      "parts": [
+        "WEST",
+        "EAST"
+      ],
+      "forms": [
+        1,
+        2,
+        3
+      ],
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "rings": [
+        [
+          -46,
+          24
+        ],
+        [
+          46,
+          24
+        ]
+      ],
+      "phaseKey": "form",
+      "areaId": "AREA05",
+      "supportedSize": [
+        14,
+        10
+      ],
+      "unassistedCastCases": 18,
+      "readiness": "CONDITIONAL",
+      "activeIn": [
+        "ISOLATED_CAMPAIGN_QA"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "mission": "M06",
+      "bossId": "B-06",
+      "readiness": "UNSUPPORTED",
+      "reason": "No stable opaque support in surveyed near/far artwork"
+    }
+  ],
+  "activation": "DISABLED",
+  "iphoneF3b": "NOT RUN",
+  "iphoneF3c": "NOT RUN",
+  "rc1": "CONDITIONAL GO"
+}

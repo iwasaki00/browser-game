@@ -1,5 +1,9 @@
 # WIRE ACTION試作仕様
 
+1.3.0-F3Cではボス外装の接続を隔離キャンペーンで検証する。上入力で射出・巻き取り、下入力で繰り出し、JUMPで解除する。戦闘用の当たり判定とアンカー面は独立。候補と起動条件は[ボス本編統合仕様](WIRE_BOSS_ANCHOR_CAMPAIGN.md)を参照。
+
+1.3.0-F3BではM04 AREA03の輸送足場1・2を、本編で利用できる動的アンカーに追加した。操作は既存のワイヤーと同じ。[許可範囲と乗継経路](WIRE_MOVING_PLATFORM_CAMPAIGN.md)
+
 1.3.0-F3Aでは、固定梁・移動足場・ボス外装間の遷移と、遮断・部位消失・落下からの再接続をCOURSE32〜36で確認できる。B-04／05／07の追加面もLABで選択する。[コースと操作](WIRE_DYNAMIC_INTEGRATION_LAB.md)
 
 1.3.0-F2ではTEST LABにボス装甲面を追加した。接続点は部位の座標変換に追従する。 [実装仕様](WIRE_BOSS_ANCHOR_SPEC.md) ／ [対象ボス](WIRE_BOSS_ANCHOR_MATRIX.md)

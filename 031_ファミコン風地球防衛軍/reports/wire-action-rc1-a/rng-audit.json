@@ -1,0 +1,53 @@
+{
+  "version": "1.3.0-RC1-A",
+  "game": [
+    {
+      "file": "js/game.js",
+      "use": [
+        "enemy drops",
+        "B-01 attacks",
+        "crate and mission rewards"
+      ]
+    },
+    {
+      "file": "js/data.js",
+      "symbol": "pickReward",
+      "use": [
+        "unowned weapon selection"
+      ]
+    }
+  ],
+  "visual": [
+    {
+      "file": "js/wire-presentation.js",
+      "method": "stateless integer hash",
+      "use": [
+        "backdrop shake",
+        "wire particles"
+      ]
+    },
+    {
+      "file": "js/impact.js",
+      "method": "existing deterministic noise",
+      "use": [
+        "impact debris"
+      ]
+    }
+  ],
+  "audio": {
+    "file": "js/combat-audio.js",
+    "method": "fixed waves and pitch ratios"
+  },
+  "tests": {
+    "legacySharedSequence": "REPRODUCED",
+    "scenarioStateMatches": 5,
+    "seed": 10417,
+    "ticksPerConfiguration": 240,
+    "drawsPerUpdate": [
+      0,
+      1,
+      3
+    ],
+    "report": "wire-tests.txt"
+  }
+}

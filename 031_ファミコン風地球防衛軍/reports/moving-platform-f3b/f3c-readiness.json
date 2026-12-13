@@ -1,0 +1,24 @@
+{
+  "version": "1.3.0-F3B",
+  "decision": "CONDITIONAL GO",
+  "scope": "DESIGN_AND_LAB_ONLY",
+  "candidates": [
+    "B-01",
+    "B-02",
+    "B-03",
+    "B-04",
+    "B-05",
+    "B-07",
+    "B-08"
+  ],
+  "excluded": [
+    "B-06",
+    "CORE",
+    "REQUIRED_DEVICES",
+    "TRANSITION"
+  ],
+  "remaining": [
+    "iPhone F3B??",
+    "???????????????????????????"
+  ]
+}

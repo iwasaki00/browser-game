@@ -1,0 +1,50 @@
+[
+  {
+    "scenario": "LAB200",
+    "samples": 0,
+    "excluded": 3599,
+    "status": "NOT AVAILABLE",
+    "requestedMs": 60000,
+    "elapsedMs": 60000,
+    "warmupMs": 750,
+    "interruptions": [
+      "ブラウザにフォーカスがありません",
+      "FOREGROUND_SAMPLE_GAP"
+    ],
+    "initial": {
+      "enemies": 200,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 87,
+      "shots": 5,
+      "effects": 3,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": false
+  }
+]

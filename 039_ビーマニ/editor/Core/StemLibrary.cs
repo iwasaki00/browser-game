@@ -4,8 +4,10 @@ public sealed record StemSpec(string Id, string Group, string Name, string Metho
     float Gain = 1, bool Mute = false, bool Solo = false, double OffsetMs = 0, bool IncludeInBackground = true,
     bool Active = true, bool Invert = false, string Category = "", StemOrigin? Origin = null);
 
-public sealed record LoadedStem(StemSpec Spec, AudioTrack Raw, AlignedTarget? Aligned = null)
+public sealed record LoadedStem(StemSpec Spec, AudioTrack Raw, AlignedTarget? Aligned = null, int? RawWindowOffset = null)
 {
+    public int RawTimelineOffset => RawWindowOffset ?? Aligned?.OffsetFrames ?? 0;
+
     public override string ToString() => $"{(Spec.Active ? "●" : "○")} {Spec.Name}";
 }
 

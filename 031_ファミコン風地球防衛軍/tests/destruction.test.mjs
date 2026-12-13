@@ -103,10 +103,11 @@ test("shake level multipliers respect hard amplitude/duration limits, OFF and un
   }
 });
 
-test("render-only shake is removed from mouse aim conversion, does not change world positions, and HUD stays unshifted",()=>{
-  const r=lab(3,1);r.run("const px=game.player.x,py=game.player.y;view.renderOffset=3;const target={x:px+130,y:py-10};const screen=worldToScreen(target,game.camera,view.zoom);input.aimMode='mouse';input.aimX=screen.x+3;input.aimY=screen.y+3;shoot()");
+test("backdrop shake leaves mouse aim, world positions and HUD coordinates unchanged",()=>{
+  const r=lab(3,1);r.run("const px=game.player.x,py=game.player.y;game.shake=6;assetsReady=true;draw();const target={x:px+130,y:py-10};const screen=worldToScreen(target,game.camera,view.zoom);input.aimMode='mouse';input.aimX=screen.x;input.aimY=screen.y;shoot()");
   const dx=r.run("target.x-game.shots[0].x"),dy=r.run("target.y-game.shots[0].y"),length=Math.hypot(dx,dy);
   near(r.run("game.shots[0].vx/WEAPONS[0].speed"),dx/length);near(r.run("game.shots[0].vy/WEAPONS[0].speed"),dy/length);
   assert.equal(r.run("game.player.x"),r.run("px"));assert.equal(r.run("game.player.y"),r.run("py"));
-  r.run("assetsReady=true;draw()");const restore=r.drawCalls.findIndex(c=>c[0]==="restore"),hud=r.drawCalls.findLastIndex(c=>c[0]==="fillText"&&String(c[1])==='HP');assert.ok(hud>restore);
+  assert.equal(r.run("view.renderOffset"),0);
+  assert.deepEqual(r.drawCalls.findLast(c=>c[0]==="fillText"&&c[1]==='HP')?.slice(1),['HP',8,29]);
 });

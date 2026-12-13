@@ -1,0 +1,337 @@
+{
+  "version": "1.3.0-F3D-ACCEPTANCE",
+  "browser": "chrome",
+  "headless": true,
+  "transport": "WebSocket",
+  "checks": [
+    {
+      "id": "Browser.getVersion",
+      "result": "PASS",
+      "ms": 20
+    },
+    {
+      "id": "Target.getTargets",
+      "result": "PASS",
+      "ms": 7
+    },
+    {
+      "id": "Target.attachToTarget",
+      "result": "PASS",
+      "ms": 3
+    },
+    {
+      "id": "Minimal renderer JavaScript evaluation",
+      "result": "PASS",
+      "ms": 12
+    },
+    {
+      "id": "Minimal HTML load",
+      "result": "PASS",
+      "ms": 61
+    },
+    {
+      "id": "Minimal page JavaScript",
+      "result": "PASS",
+      "ms": 8
+    },
+    {
+      "id": "Minimal Canvas",
+      "result": "PASS",
+      "ms": 3
+    },
+    {
+      "id": "Page.enable",
+      "result": "PASS",
+      "ms": 3
+    },
+    {
+      "id": "Runtime.enable",
+      "result": "PASS",
+      "ms": 20
+    },
+    {
+      "id": "Log.enable",
+      "result": "PASS",
+      "ms": 1
+    },
+    {
+      "id": "Network.enable",
+      "result": "PASS",
+      "ms": 1
+    },
+    {
+      "id": "QUICK",
+      "result": "CONDITIONAL",
+      "rows": [
+        [
+          "JAVASCRIPT",
+          "PASS",
+          null
+        ],
+        [
+          "DOM",
+          "PASS",
+          null
+        ],
+        [
+          "BOOT",
+          "PASS",
+          null
+        ],
+        [
+          "CANVAS",
+          "PASS",
+          null
+        ],
+        [
+          "RAF",
+          "PASS",
+          null
+        ],
+        [
+          "INPUT",
+          "PASS",
+          null
+        ],
+        [
+          "FIXED",
+          "PASS",
+          null
+        ],
+        [
+          "MOVING",
+          "PASS",
+          null
+        ],
+        [
+          "CAMPAIGN_MOVING",
+          "NOT RUN",
+          null
+        ],
+        [
+          "CAMPAIGN_BOSS",
+          "NOT RUN",
+          null
+        ],
+        [
+          "BOSS",
+          "PASS",
+          null
+        ],
+        [
+          "BREAK",
+          "NOT RUN",
+          null
+        ],
+        [
+          "PHASE",
+          "NOT RUN",
+          null
+        ],
+        [
+          "DEFEAT",
+          "NOT RUN",
+          null
+        ],
+        [
+          "RETRY",
+          "PASS",
+          null
+        ],
+        [
+          "EXIT",
+          "PASS",
+          null
+        ],
+        [
+          "STORAGE",
+          "PASS",
+          null
+        ],
+        [
+          "FPS",
+          "NOT RUN",
+          null
+        ],
+        [
+          "MANUAL",
+          "NOT RUN",
+          null
+        ],
+        [
+          "ERRORS",
+          "PASS",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "FULL",
+      "result": "CONDITIONAL",
+      "rows": [
+        [
+          "JAVASCRIPT",
+          "PASS",
+          null
+        ],
+        [
+          "DOM",
+          "PASS",
+          null
+        ],
+        [
+          "BOOT",
+          "PASS",
+          null
+        ],
+        [
+          "CANVAS",
+          "PASS",
+          null
+        ],
+        [
+          "RAF",
+          "PASS",
+          null
+        ],
+        [
+          "INPUT",
+          "PASS",
+          null
+        ],
+        [
+          "FIXED",
+          "PASS",
+          null
+        ],
+        [
+          "MOVING",
+          "PASS",
+          null
+        ],
+        [
+          "CAMPAIGN_MOVING",
+          "PASS",
+          null
+        ],
+        [
+          "CAMPAIGN_BOSS",
+          "PASS",
+          null
+        ],
+        [
+          "BOSS",
+          "PASS",
+          null
+        ],
+        [
+          "BREAK",
+          "PASS",
+          null
+        ],
+        [
+          "PHASE",
+          "PASS",
+          null
+        ],
+        [
+          "DEFEAT",
+          "PASS",
+          null
+        ],
+        [
+          "RETRY",
+          "PASS",
+          null
+        ],
+        [
+          "EXIT",
+          "PASS",
+          null
+        ],
+        [
+          "STORAGE",
+          "PASS",
+          null
+        ],
+        [
+          "FPS",
+          "NOT RUN",
+          null
+        ],
+        [
+          "MANUAL",
+          "NOT RUN",
+          null
+        ],
+        [
+          "ERRORS",
+          "PASS",
+          null
+        ]
+      ]
+    },
+    {
+      "id": "GROUND 30sec",
+      "result": "CONDITIONAL",
+      "samples": 0,
+      "excluded": 1800
+    },
+    {
+      "id": "TRANSPORT 30sec",
+      "result": "CONDITIONAL",
+      "samples": 0,
+      "excluded": 1799
+    },
+    {
+      "id": "FINAL 30sec",
+      "result": "CONDITIONAL",
+      "samples": 0,
+      "excluded": 1800
+    },
+    {
+      "id": "LAB200 30sec",
+      "result": "CONDITIONAL",
+      "samples": 0,
+      "excluded": 1798
+    },
+    {
+      "id": "LAB200 60sec",
+      "result": "CONDITIONAL",
+      "samples": 0,
+      "excluded": 3599
+    },
+    {
+      "id": "WIRE FINAL CHECK · menu, isolation and play",
+      "result": "PASS",
+      "ms": 200736
+    },
+    {
+      "id": "trusted-1100x800-dpr1",
+      "result": "PASS",
+      "touch": false,
+      "dpr": 1
+    },
+    {
+      "id": "trusted-844x390-dpr2",
+      "result": "PASS",
+      "touch": true,
+      "dpr": 2
+    },
+    {
+      "id": "trusted-390x844-dpr3",
+      "result": "PASS",
+      "touch": true,
+      "dpr": 3
+    },
+    {
+      "id": "Real-time browser self-diagnostics",
+      "result": "PASS",
+      "ms": 225952
+    }
+  ],
+  "errors": [],
+  "step": "WIRE FINAL CHECK · menu, isolation and play",
+  "product": "Chrome/158.0.8127.108",
+  "status": "CONDITIONAL"
+}

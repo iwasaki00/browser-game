@@ -100,6 +100,6 @@ public sealed class SectionAudioCache(long budget = 96L * 1024 * 1024)
         var raw = demo is null ? Read(spec.Path!, start, frames, token)
             : demo with { Samples = demo.Samples.AsSpan((int)start * demo.Channels, frames * demo.Channels).ToArray() };
         var relativeOffset = checked((int)(start / period * (original.Rate / divisor) + physicalOffset - sectionStart));
-        return new(spec, raw, Alignment.Fit(original, raw, relativeOffset, token) with { OffsetFrames = physicalOffset });
+        return new(spec, raw, Alignment.Fit(original, raw, relativeOffset, token) with { OffsetFrames = physicalOffset }, relativeOffset);
     }
 }

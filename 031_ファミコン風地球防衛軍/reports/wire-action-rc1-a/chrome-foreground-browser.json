@@ -1,0 +1,34 @@
+{
+  "version": "1.3.0-RC1-A",
+  "browser": "chrome",
+  "headless": true,
+  "transport": "pipe",
+  "checks": [
+    {
+      "id": "Browser.getVersion",
+      "result": "PASS",
+      "ms": 1561
+    },
+    {
+      "id": "Target.getTargets",
+      "result": "PASS",
+      "ms": 49
+    },
+    {
+      "id": "Target.attachToTarget",
+      "result": "PASS",
+      "ms": 104
+    },
+    {
+      "id": "Minimal renderer JavaScript evaluation",
+      "result": "FAIL",
+      "ms": 12008,
+      "error": "The operation was aborted due to timeout"
+    }
+  ],
+  "errors": [],
+  "step": "Minimal renderer JavaScript evaluation",
+  "product": "Chrome/158.0.8127.108",
+  "status": "NOT RUN",
+  "error": "The operation was aborted due to timeout"
+}

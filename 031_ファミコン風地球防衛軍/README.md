@@ -1,5 +1,25 @@
 # ドット防衛戦線 — PIXEL DEFENSE FRONT
 
+## 1.3.0-RC2 — FINAL ACCEPTANCE
+
+RC1-Bの再射出・接続点・カメラ・攻撃予兆の調整を収録しました。実機試験は `npm run selftest` で開く **WIRE FINAL CHECK** から実行できます。[実機確認ガイド](docs/RC2_ACCEPTANCE_USER_GUIDE.md) · [RC2検証結果](reports/final-acceptance-rc2/README.md)
+
+## 1.3.0-RC1-A — EFFECT ENGINE & GAME FEEL
+
+ワイヤーの接続・解除・伸縮とボス破壊に、DESTRUCTION LEVELに連動した描画と効果音を追加しました。比較するには `npm run selftest` で自己診断を開き、WIRE FINAL CHECKで同じ場面と兵科を選んでLEVELを切り替えます。通常キャンペーンと `debug=2` の巨大ボス接続はF3D実機受入待ちです。[今回の検証とF3Dの起動方法](reports/wire-action-rc1-a/README.md)
+
+## 1.3.0-F3D-ACCEPTANCE — WIRE CAMPAIGN ACTIVATION
+
+自己診断に **WIRE FINAL CHECK** を追加しました。M04輸送足場、B-04、B-08の各形態へ直接入り、操作記録と自己申告をJSONで保存できます。通常キャンペーンと debug=2 でのボス接続は実機受入待ちです。[PC・iPhoneの起動手順](docs/WIRE_FINAL_CHECK_USER_GUIDE.md) · [第1段階の検証結果](reports/wire-campaign-f3d/README.md)
+
+## 1.3.0-F3C — BOSS ANCHOR INTEGRATION
+
+隔離ブラウザ診断の FULL で、通常キャンペーンと同じ戦闘処理を使った B-04・B-08 の外装への接続を試験できます。通常起動と `debug=2` のボス接続は無効です。F3BのiPhone実機受入とF3Cの追加検証を公開前の判断に使います。[ボス接続仕様](docs/WIRE_BOSS_ANCHOR_CAMPAIGN.md) · [検証結果](reports/boss-campaign-f3c/README.md)
+
+## 1.3.0-F3B — MOVING PLATFORM INTEGRATION
+
+M04 AREA03の輸送足場1・2に本編で接続できます。固定梁と通常着地を組み合わせて乗り継げます。[使い方と実機確認](docs/WIRE_MOVING_PLATFORM_CAMPAIGN.md) · [検証結果](reports/moving-platform-f3b/README.md)
+
 ## 1.3.0-F3A2-I1 — iOS INPUT HOTFIX
 
 8方向パッドのタッチ領域と、ポインターキャプチャに失敗したときの方向入力を修正しました。自己診断の「手動入力診断」でM05 AREA01の入力ログを確認できます。[iPhone実機の確認手順](docs/IOS_INPUT_HOTFIX.md)

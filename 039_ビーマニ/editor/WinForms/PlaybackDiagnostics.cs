@@ -36,6 +36,8 @@ internal sealed class PlaybackDiagnostics(string name, int rate, int channels, i
             return new { name, rate, channels, selectionStart, selectionEnd, clock = "Stopwatch elapsed milliseconds", events = events.ToArray() };
     }
 
+    internal bool Saw(string kind) { lock (gate) return events.Exists(item => item.Kind == kind); }
+
     internal void Save(IWin32Window owner)
     {
         using var picker = new SaveFileDialog { Filter = "診断 JSON (*.json)|*.json", FileName = "playback-diagnostics.json" };

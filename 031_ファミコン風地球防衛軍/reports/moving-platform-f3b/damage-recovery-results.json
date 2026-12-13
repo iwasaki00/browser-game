@@ -1,0 +1,246 @@
+{
+  "version": "1.3.0-F3B",
+  "source": "wire-tests.txt",
+  "nativeHits": [
+    {
+      "hit": {
+        "before": 100,
+        "after": 88,
+        "velocity": [
+          60,
+          -90
+        ],
+        "anchor": "transport-1"
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-1",
+        "before": [
+          49.949436756696194,
+          0
+        ],
+        "anchor": [
+          43.99999999998727,
+          0
+        ],
+        "after": [
+          49.949436756696194,
+          -40
+        ]
+      },
+      "positionError": 0,
+      "landed": true,
+      "move": -31.6666666666697
+    },
+    {
+      "hit": {
+        "before": 75,
+        "after": 63,
+        "velocity": [
+          60,
+          -90
+        ],
+        "anchor": "transport-1"
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-1",
+        "before": [
+          52.77360861361452,
+          0
+        ],
+        "anchor": [
+          43.99999999998727,
+          0
+        ],
+        "after": [
+          52.77360861361452,
+          -40
+        ]
+      },
+      "positionError": 0,
+      "landed": true,
+      "move": -51.30836860260479
+    },
+    {
+      "hit": {
+        "before": 200,
+        "after": 191,
+        "velocity": [
+          33,
+          -49.50000000000001
+        ],
+        "anchor": "transport-1"
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-1",
+        "before": [
+          22.531640957472778,
+          0
+        ],
+        "anchor": [
+          43.99999999998727,
+          0
+        ],
+        "after": [
+          19.15189481385186,
+          -40
+        ]
+      },
+      "positionError": 0,
+      "landed": true,
+      "move": -21.6666666666697
+    },
+    {
+      "hit": {
+        "before": 100,
+        "after": 88,
+        "velocity": [
+          60,
+          -90
+        ],
+        "anchor": "transport-2"
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-2",
+        "before": [
+          50.78890349343688,
+          19.196407470778396
+        ],
+        "anchor": [
+          36.00000000002183,
+          0
+        ],
+        "after": [
+          50.78890349343688,
+          -20.803592529221604
+        ]
+      },
+      "positionError": 0,
+      "landed": true,
+      "move": -31.6666666666697
+    },
+    {
+      "hit": {
+        "before": 75,
+        "after": 63,
+        "velocity": [
+          60,
+          -90
+        ],
+        "anchor": "transport-2"
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-2",
+        "before": [
+          53.39290625928146,
+          17.586234352862043
+        ],
+        "anchor": [
+          35.99999999999454,
+          0
+        ],
+        "after": [
+          53.39290625928146,
+          -22.413765647137957
+        ]
+      },
+      "positionError": 0,
+      "landed": true,
+      "move": -60
+    },
+    {
+      "hit": {
+        "before": 200,
+        "after": 191,
+        "velocity": [
+          33,
+          -49.50000000000001
+        ],
+        "anchor": "transport-2"
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-2",
+        "before": [
+          23.318104484724447,
+          0
+        ],
+        "anchor": [
+          36.00000000002183,
+          0
+        ],
+        "after": [
+          19.82038881201578,
+          -40
+        ]
+      },
+      "positionError": 0,
+      "landed": true,
+      "move": -21.6666666666697
+    }
+  ],
+  "pressure": [
+    {
+      "phase": 2.4,
+      "before": 6,
+      "overlap": 0,
+      "events": [
+        {
+          "tick": 7,
+          "hp": 88
+        }
+      ],
+      "joined": 1,
+      "release": {
+        "reason": "CRUSH_RISK",
+        "id": "transport-1",
+        "before": [
+          44.00000000001455,
+          -115
+        ],
+        "anchor": [
+          44.00000000001455,
+          0
+        ],
+        "after": [
+          44.00000000001455,
+          -115
+        ]
+      },
+      "fault": false
+    },
+    {
+      "phase": 2.48,
+      "before": 20,
+      "overlap": 0,
+      "events": [
+        {
+          "tick": 2,
+          "hp": 88
+        }
+      ],
+      "joined": 1,
+      "release": {
+        "reason": "CRUSH_RISK",
+        "id": "transport-1",
+        "before": [
+          -95.0543632975361,
+          38.3327319927273
+        ],
+        "anchor": [
+          43.99999999998727,
+          0
+        ],
+        "after": [
+          -95.0543632975361,
+          38.3327319927273
+        ]
+      },
+      "fault": false
+    }
+  ]
+}

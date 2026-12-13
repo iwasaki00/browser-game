@@ -1,0 +1,226 @@
+[
+  {
+    "scenario": "GROUND",
+    "status": "MEASURED",
+    "samples": 1799,
+    "excluded": 0,
+    "observedMs": 29982.100000000188,
+    "fps": 60.00246813932275,
+    "medianMs": 16.699999999999818,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.80000000000109,
+    "maxMs": 16.80000000000291,
+    "over33": 0,
+    "over50": 0,
+    "over100": 0,
+    "averageUpdateMs": 0.21228460264311955,
+    "averageDrawMs": 0.5433574208555916,
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [],
+    "initial": {
+      "enemies": 0,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 6,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 0,
+      "shots": 8,
+      "effects": 1,
+      "anchors": 6,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": true
+  },
+  {
+    "scenario": "TRANSPORT",
+    "status": "MEASURED",
+    "samples": 1798,
+    "excluded": 0,
+    "observedMs": 29982.100000000184,
+    "fps": 59.96911490522642,
+    "medianMs": 16.69999999999891,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.80000000000109,
+    "maxMs": 33.30000000000018,
+    "over33": 1,
+    "over50": 0,
+    "over100": 0,
+    "averageUpdateMs": 0.30700778729127964,
+    "averageDrawMs": 1.0456618454817006,
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [],
+    "initial": {
+      "enemies": 4,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 12,
+      "wire": "MOVING_PLATFORM",
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 30,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 12,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": true
+  },
+  {
+    "scenario": "FINAL",
+    "status": "MEASURED",
+    "samples": 1799,
+    "excluded": 0,
+    "observedMs": 29982.200000000186,
+    "fps": 60.002268012353625,
+    "medianMs": 16.69999999999891,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.80000000000109,
+    "maxMs": 16.80000000000291,
+    "over33": 0,
+    "over50": 0,
+    "over100": 0,
+    "averageUpdateMs": 0.45541967806914174,
+    "averageDrawMs": 1.2619232893520227,
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [],
+    "initial": {
+      "enemies": 1,
+      "shots": 0,
+      "effects": 2,
+      "anchors": 9,
+      "wire": "BOSS_PART",
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 1,
+      "shots": 0,
+      "effects": 0,
+      "anchors": 9,
+      "wire": "BOSS_PART",
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": true
+  },
+  {
+    "scenario": "LAB200",
+    "status": "MEASURED",
+    "samples": 1799,
+    "excluded": 0,
+    "observedMs": 29982.100000000195,
+    "fps": 60.00246813932274,
+    "medianMs": 16.69999999999891,
+    "p95Ms": 16.700000000000728,
+    "p99Ms": 16.80000000000109,
+    "maxMs": 16.80000000000291,
+    "over33": 0,
+    "over50": 0,
+    "over100": 0,
+    "averageUpdateMs": 0.680377987472795,
+    "averageDrawMs": 0.987604223966201,
+    "requestedMs": 30000,
+    "elapsedMs": 30000,
+    "warmupMs": 750,
+    "interruptions": [],
+    "initial": {
+      "enemies": 200,
+      "shots": 1,
+      "effects": 1,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "final": {
+      "enemies": 140,
+      "shots": 3,
+      "effects": 2,
+      "anchors": 0,
+      "wire": null,
+      "state": "play",
+      "resolution": [
+        320,
+        180
+      ],
+      "viewport": [
+        878,
+        622
+      ],
+      "visibility": "visible"
+    },
+    "completed": true
+  }
+]

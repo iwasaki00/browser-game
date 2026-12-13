@@ -1,6 +1,6 @@
 # RHYTHM AUDIO LAB v0.1.1
 
-Windows Forms v0.9.2.5は「かんたん編集」で開きます。「使い方を学ぶ」でコースを選ぶと、その編集画面に小型ガイドが付きます。曲頭を確認するときは「曲全体を選択」してから「原曲再生」を押してください。操作は [Windows編集ツール](editor/README.md)、演奏は [Webプレイツール](player/README.md) を参照してください。
+Windows Forms [v0.9.3.5](reports/v0.9.3.5/README.md)では、左端の5工程から操作に移動でき、譜面の右で選択音を試聴できます。縦型譜面の時刻目盛りから再生位置を指定できます。F8〜F10で再生を操作し、左の操作パネルを折りたたんで譜面を広げられます。操作は [Windows編集ツール](editor/README.md)、演奏は [Webプレイツール](player/README.md) を参照してください。
 
 ## Windowsでダブルクリック起動
 
@@ -36,6 +36,24 @@ Windows Forms v0.9.2.5は「かんたん編集」で開きます。「使い方�
 [v0.9.2.4の単一編集画面・チュートリアルガイドの検証](reports/v0.9.2.4/README.md)
 
 [v0.9.2.5の曲頭再生とWindows出力の検証](reports/v0.9.2.5/README.md)
+
+[v0.9.2.6の候補一覧とチュートリアルの検証](reports/v0.9.2.6/README.md)
+
+[Webプレイヤー v0.9.2.7の押下レーン発光と検証画像](reports/v0.9.2.7/README.md)
+
+[v0.9.2.8の縦型譜面、84秒・281候補と描画負荷の検証](reports/v0.9.2.8/README.md)
+
+[v0.9.2.9の密集候補選択と試聴の検証](reports/v0.9.2.9/README.md)
+
+[v0.9.3.0の縦型譜面レイアウトと単独試聴の検証](reports/v0.9.3.0/README.md)
+
+[v0.9.3.1の音源単独再生・診断WAV・秒数ズームの検証](reports/v0.9.3.1/README.md)
+
+[v0.9.3.2の登録解除・候補発光・ショートカットの検証](reports/v0.9.3.2/README.md)
+
+[v0.9.3.3の採用ノート再生・表示切り替えの検証](reports/v0.9.3.3/README.md)
+
+[v0.9.3.4の再生操作・譜面表示・画面復元の検証](reports/v0.9.3.4/README.md)
 
 以降はブラウザ波形検証版の説明です。
 

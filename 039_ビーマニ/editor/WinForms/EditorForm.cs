@@ -18,8 +18,13 @@ internal sealed partial class EditorForm : Form
 
     private sealed record AppliedSettings(bool UseFullMix, TrackLevels Levels);
 
-    public EditorForm()
+    private readonly bool useLocalViewPreferences;
+
+    public EditorForm(bool useLocalViewPreferences = true, string? workspaceSettingsPath = null)
     {
+        this.useLocalViewPreferences = useLocalViewPreferences;
+        this.workspaceSettingsPath = workspaceSettingsPath;
+        if (workspaceSettingsPath is null) LoadAdoptedFocus();
         BuildLayout();
         BindActions();
         BindStudyActions();
@@ -30,6 +35,7 @@ internal sealed partial class EditorForm : Form
         sectionManager.Click += async (_, _) => await ShowSectionsAsync();
         RefreshStemControls(null);
         BindSimpleMode();
+        BindWorkspace(); BindDesign();
         SynchronizeButtons();
     }
 
@@ -74,16 +80,7 @@ internal sealed partial class EditorForm : Form
             else await PlayAsync(PreviewMode.Manual);
         };
         previewMonitor.Click += async (_, _) => await PlayAsync(PreviewMode.Monitor);
-        pause.Click += (_, _) =>
-        {
-            try
-            {
-                output.TogglePause();
-                SetStatus(output.Paused ? "一時停止しました。" : output.Started ? "再生中。" : "再生できます。出力の開始を確認しています。");
-                SynchronizeButtons();
-            }
-            catch (Exception error) { StopPlayback(); SetStatus(error.Message, true); }
-        };
+        pause.Click += (_, _) => TogglePlaybackPause();
         stop.Click += (_, _) =>
         {
             var clipped = StopPlayback();
@@ -104,16 +101,27 @@ internal sealed partial class EditorForm : Form
                 {
                     pendingPlaybackLabel = null;
                     SetStatus($"{label} を再生中。{MissingWarning()}");
+                    if (timelinePreview is not null) assistPanel?.ShowChartPlaying($"再生中　{label}");
                     SynchronizeButtons();
                 }
                 if (tutorial is not null && output.Started)
+                {
                     RecordTutorial(output.Mode switch { PreviewMode.Original => "original", PreviewMode.Background => "background", PreviewMode.Auto => "auto", _ => null });
+                    if (CurrentLesson?.Id == "compare" && output.Mode == PreviewMode.Adopted && output.Diagnostics?.Saw("first-nonzero-pcm") == true)
+                        RecordTutorial("play-keys");
+                }
                 if (output.Mode == PreviewMode.Manual && frame is int current) manualReached = Math.Max(manualReached, current);
-                wave.SetPlayhead(frame);
+                var mapped = frame is int sample && timelinePreview is { } active && original is { } track
+                    ? active.ProjectFrame(sample, track.Rate) : frame;
+                var projectFrame = mapped is int position && original is { } displayed ? Math.Clamp(position, 0, displayed.Frames) : mapped;
+                if (wave.Visible) wave.SetPlayhead(projectFrame);
+                assistPanel?.SetVerticalPlayhead(projectFrame, output.Started && !output.Paused);
+                if (candidatePlayback is { } flash && output.Started && !output.Paused && mapped is int at)
+                    assistPanel?.SetCandidatePulses(flash.At(at));
             }
             catch (Exception error) { StopPlayback(); SetStatus(error.Message, true); }
         };
-        output.Ended += (error, clipped) =>
+        output.Ended += async (error, clipped) =>
         {
             if (IsDisposed) return;
             if (error is null && output.Mode == PreviewMode.Manual) manualReached = manualRange.End;
@@ -122,7 +130,24 @@ internal sealed partial class EditorForm : Form
             clock.Stop();
             pendingPlaybackLabel = null;
             wave.SetPlayhead(null);
+            assistPanel?.SetVerticalPlayhead(null);
+            assistPanel?.SetCandidatePulses([]);
+            candidatePlayback = null;
             SynchronizeButtons();
+            if (error is null && timelinePreview is { Loop: true } selected && assistOpen)
+            {
+                await StartTimelinePreviewAsync(selected);
+                return;
+            }
+            if (error is null && verticalLoop is { } loop && assistOpen)
+            {
+                await StartVerticalPreviewAsync(loop.Mode, loop.Range, true);
+                return;
+            }
+            verticalLoop = null;
+            timelinePreview = null;
+            verticalListening = false;
+            assistPanel?.ShowChartPlaying("停止中");
             SetStatus(error is null ? $"試聴終了。{ClipWarning(clipped)}" : $"再生エラー　{error.Message}", error is not null);
         };
         FormClosing += (_, args) => { if (busy) args.Cancel = true; };
@@ -136,13 +161,19 @@ internal sealed partial class EditorForm : Form
     {
         const int keyDown = 0x0100;
         const long previouslyDown = 1L << 30;
-        if (message.Msg == keyDown && output.Active && output.Mode == PreviewMode.Manual && !EditingInput())
+        if ((message.Msg == keyDown || message.Msg == 0x0104 && keyData == Keys.F10) && Enabled && ContainsFocus && !EditingInput())
         {
-            var index = Array.IndexOf(laneKeys, keyData);
-            if (index >= 0)
+            var repeat = (message.LParam.ToInt64() & previouslyDown) != 0;
+            if (assistOpen && !busy && assistPanel?.TryTransportShortcut(keyData, repeat) == true) return true;
+            if (assistOpen && !busy && assistPanel?.TryCandidateShortcut(keyData, repeat) == true) return true;
+            if (output.Active && output.Mode == PreviewMode.Manual)
             {
-                if ((message.LParam.ToInt64() & previouslyDown) == 0) Hit(index + 1);
-                return true;
+                var index = Array.IndexOf(laneKeys, keyData);
+                if (index >= 0)
+                {
+                    if (!repeat) Hit(index + 1);
+                    return true;
+                }
             }
         }
         return base.ProcessCmdKey(ref message, keyData);
@@ -152,7 +183,7 @@ internal sealed partial class EditorForm : Form
     {
         Control? focused = ActiveControl;
         while (focused is ContainerControl { ActiveControl: { } child }) focused = child;
-        return focused is TextBoxBase or NumericUpDown or ComboBox;
+        return focused is TextBoxBase or UpDownBase or ComboBox or DataGridView { IsCurrentCellInEditMode: true };
     }
 
     private void MarkSettingsDirty()
@@ -172,6 +203,7 @@ internal sealed partial class EditorForm : Form
     {
         if (busy) return;
         busy = true;
+        assistPanel?.StopTrial();
         StopPlayback();
         workArea.Enabled = false;
         SetStatus(working);
@@ -450,7 +482,7 @@ internal sealed partial class EditorForm : Form
         await WorkAsync("WAVと譜面データを書き出しています。", async () =>
         {
             var package = await ExportAsync(picker.SelectedPath, forPlayer);
-            if (forPlayer) workflow = workflow.Advance(WorkflowStep.Exported);
+            if (forPlayer) { workflow = workflow.Advance(WorkflowStep.Exported); exportedVersion = CurrentVersion; }
             lastExport = package;
             lastPcm16 = package.Verification;
             if (forPlayer && tutorial is not null) MarkTutorialExport(package.Path);
@@ -476,20 +508,32 @@ internal sealed partial class EditorForm : Form
         catch (Exception error) { StopPlayback(); SetStatus($"再生できません。出力デバイスを確認し、再生ボタンで再試行してください。{error.Message}", true); }
     }
 
-    private async Task StartPlaybackAsync(PreviewMode mode)
+    private async Task StartPlaybackAsync(PreviewMode mode, FrameRange? explicitRange = null, bool loop = false, bool verticalPreview = false,
+        TimelinePreview? selectedTrack = null, bool paused = false)
     {
         if (mix is null || busy || output.Preparing) return;
-        var track = mode switch
+        assistPanel?.StopTrial();
+        var track = selectedTrack?.Track ?? (mode switch
         {
             PreviewMode.Original => mix.Original,
             PreviewMode.Auto => mix.Auto,
             PreviewMode.Monitor => MonitorTrack(),
             _ => mix.Background,
-        };
-        var selection = mode == PreviewMode.Monitor ? wave.Selection : AuditionRange;
+        });
+        var selection = explicitRange ?? (mode == PreviewMode.Monitor ? wave.Selection : AuditionRange);
         StopPlayback();
+        verticalListening = verticalPreview;
+        timelinePreview = selectedTrack;
+        if (selectedTrack is { StemId: { } stemId } && original is { } project)
+            candidatePlayback = new(assist.Candidates, stemId, selectedTrack.StemOffset, project.Rate,
+                selectedTrack.ProjectFrame(selection.Start, project.Rate));
+        else if (selectedTrack is { Mode: PreviewMode.Adopted, ChartTransport: true })
+            candidatePlayback = CandidatePlayback.ForAdopted(mix, selection.Start);
+        if (loop) verticalLoop = (mode, selection);
         SetStatus("音声出力を準備しています。");
-        var preparation = output.StartAsync(mode, track, selection, Gain(previewGain), mode == PreviewMode.Manual ? mix.Clips : null);
+        if (selectedTrack is not null) assistPanel?.ShowChartPlaying($"準備中　{selectedTrack.Label}");
+        var gain = selectedTrack is not null && assistPanel is not null ? assistPanel.ResolveTimelineGain(selectedTrack) : Gain(previewGain);
+        var preparation = output.StartAsync(mode, track, selection, gain, mode == PreviewMode.Manual ? mix.Clips : null, paused: paused);
         SynchronizeButtons();
         if (!await preparation || IsDisposed) return;
         if (mode == PreviewMode.Manual)
@@ -501,12 +545,13 @@ internal sealed partial class EditorForm : Form
         }
         clock.Start();
         SynchronizeButtons();
-        pendingPlaybackLabel = mode switch
+        pendingPlaybackLabel = selectedTrack?.Label ?? (mode switch
         {
             PreviewMode.Original => "原曲", PreviewMode.Auto => "オート再構成", PreviewMode.Monitor => "トラック試聴",
             PreviewMode.Manual => "手動再演奏", _ => "背景音源",
-        };
-        SetStatus($"再生できます。開始位置 {track.MsFromFrames(selection.Start) / 1000:F3} 秒。");
+        });
+        if (paused && selectedTrack is not null) assistPanel?.ShowChartPlaying($"一時停止　{selectedTrack.Label}");
+        SetStatus($"{(paused ? "一時停止中" : "再生できます")}。開始位置 {track.MsFromFrames(selection.Start) / 1000:F3} 秒。");
         if (mode == PreviewMode.Manual) manualFeedback.Text = $"再生線がノートに近づいたら {KeyHelp} を押します。";
     }
 
@@ -542,6 +587,7 @@ internal sealed partial class EditorForm : Form
     {
         var eventTime = manualClock.Elapsed.TotalMilliseconds;
         if (!output.Active || output.Mode != PreviewMode.Manual || output.Paused) return;
+        assistPanel?.FlashVerticalLane(lane);
         try
         {
             var hit = output.Hit(lane, original!.FramesFromMs((double)manualOffset.Value), eventTime);
@@ -556,6 +602,12 @@ internal sealed partial class EditorForm : Form
 
     private long StopPlayback()
     {
+        verticalListening = false;
+        timelinePreview = null;
+        candidatePlayback = null;
+        assistPanel?.SetCandidatePulses([]);
+        assistPanel?.ShowChartPlaying("停止中");
+        verticalLoop = null;
         clock.Stop();
         pendingPlaybackLabel = null;
         if (output.Active && output.Mode == PreviewMode.Manual)
@@ -565,11 +617,33 @@ internal sealed partial class EditorForm : Form
         }
         var clipped = output.Stop();
         wave.SetPlayhead(null);
+        assistPanel?.SetVerticalPlayhead(null);
         SynchronizeButtons();
         return clipped;
     }
 
     private static string ClipWarning(long samples) => samples == 0 ? "" : $" 出力用に {samples:N0} サンプルを ±1 に制限しました。試聴音量を下げてください。";
+
+    private void TogglePlaybackPause()
+    {
+        if (!output.Active) return;
+        try
+        {
+            output.TogglePause();
+            if (output.Paused)
+            {
+                if (candidatePlayback is { } flash && output.Started && output.Frame is int frame &&
+                    timelinePreview is { } active && original is { } track)
+                    flash.ResumeFrom(active.ProjectFrame(frame, track.Rate));
+                assistPanel?.SetCandidatePulses([]);
+            }
+            var message = output.Paused ? "一時停止" : output.Started ? "再生中" : "出力の開始を確認しています";
+            if (timelinePreview is { } playing) assistPanel?.ShowChartPlaying($"{message}　{playing.Label}");
+            SetStatus(message);
+            SynchronizeButtons();
+        }
+        catch (Exception error) { StopPlayback(); SetStatus(error.Message, true); }
+    }
 
     private void SynchronizeButtons()
     {
@@ -593,11 +667,12 @@ internal sealed partial class EditorForm : Form
         UpdateAssistButtons();
         stemWorkflow.Enabled = !busy && sectionProject is null;
         sectionManager.Enabled = !busy;
-        UpdateSimpleMode();
+        UpdateSimpleMode(); assistPanel?.RefreshTransport();
     }
 
     private void SetStatus(string message, bool error = false)
     {
+        ShowHelp(null);
         status.Text = message;
         status.ForeColor = error ? Color.Firebrick : SystemColors.ControlText;
     }

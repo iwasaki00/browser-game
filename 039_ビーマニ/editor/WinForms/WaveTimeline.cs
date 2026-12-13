@@ -41,6 +41,7 @@ internal sealed class WaveTimeline : Control
     public int ViewStart => viewStart;
     internal (FrameRange Selection, int Start, int Length, int Stem) View => (Selection, viewStart, viewLength, firstStem);
     public int ScrollLimit => (original?.Frames ?? 0) - viewLength;
+    internal WavePeaks? PeaksFor(string? id) => bands.FirstOrDefault(band => band.Id == id)?.Peaks ?? bands.FirstOrDefault()?.Peaks;
     public event Action? RangeChanged;
     public event Action<int>? NotePicked;
     public event Action<int>? CandidatePicked;
@@ -329,6 +330,18 @@ internal sealed class WaveTimeline : Control
                 var y = LanesTop + (item.Lane - 1) * LaneHeight;
                 g.DrawLine(item.Judge == item.Onset ? pen : grid, X(item.Judge), y + 2, X(item.Judge), y + LaneHeight - 2);
             }
+        }
+        if (candidateFocus is not int id || candidates.FirstOrDefault(item => item.Id == id) is not { } chosen) return;
+        var band = Array.FindIndex(bands, item => item.Id == chosen.SourceId) - firstStem;
+        if (band < 1 || band >= VisibleBands) return;
+        var next = candidates.Where(item => item.SourceId == chosen.SourceId && item.Onset > chosen.Onset).Select(item => (int?)item.Onset).Min();
+        var y0 = AxisHeight + band * WaveHeight;
+        foreach (var (frame, label, pen) in new[] { ((int?)chosen.Onset, "発音", focus), ((int?)chosen.Cut.End, "切抜き終端", pending), (next, "次の発音", grid) })
+        {
+            if (frame is not int sample || sample < viewStart || sample > viewEnd) continue;
+            var x = X(sample);
+            g.DrawLine(pen, x, y0, x, y0 + WaveHeight - 1);
+            TextRenderer.DrawText(g, label, Font, new Point(x + 3, y0 + WaveHeight / 2), pen.Color);
         }
     }
 

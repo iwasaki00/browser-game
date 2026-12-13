@@ -58,6 +58,7 @@ internal sealed partial class EditorForm
 
     private void ResetPracticeWorkspace()
     {
+        HideAssistPanel();
         original = null; originalPath = null; originalDemo = false;
         stems = []; notes = []; mix = null;
         sectionProject = null; sectionCache = new();

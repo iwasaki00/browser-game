@@ -10,11 +10,13 @@ import { runPlayerScenario } from './player-browser.js';
 import { runQualityBenchmark } from './quality-browser.js';
 import { runFullSongScenario } from './full-browser.js';
 import { runTutorialScenario } from './tutorial-browser.js';
+import { runInputFeedbackScenario } from './input-feedback-browser.js';
 
 const playerOnly = process.argv[2] === '--player';
 const qualityOnly = process.argv[2] === '--quality';
 const fullOnly = process.argv[2] === '--full';
 const tutorialOnly = process.argv[2] === '--tutorial';
+const inputFeedbackOnly = process.argv[2] === '--input-feedback';
 const playerPackage = process.argv[3];
 if (playerOnly && !playerPackage) throw new Error('npm run test:player:browser -- <WinFormsで書き出した曲フォルダ>');
 
@@ -100,6 +102,11 @@ async function runBrowser(name, executable, url) {
     }`);
     const position = () => evaluate('parseFloat(document.querySelector("#position").textContent)');
     await send('Runtime.enable');
+    if (inputFeedbackOnly) {
+      await runInputFeedbackScenario({ send, evaluate, wait, click, value, url: new URL('player/', url).href, browser: name });
+      assert.deepEqual(exceptions, []);
+      return;
+    }
     if (tutorialOnly) {
       await runTutorialScenario({ send, evaluate, wait, click, url: new URL('player/', url).href, playerPackage, browser: name });
       assert.deepEqual(exceptions, []);

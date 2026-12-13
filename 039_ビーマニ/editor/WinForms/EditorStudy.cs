@@ -85,7 +85,7 @@ internal sealed partial class EditorForm
             }
             else await Task.Run(() => StudyJson.Save(picker.FileName, StudyJson.RelativePaths(picker.FileName, state)));
             SetStatus($"設定を保存しました。{picker.FileName}");
-            succeeded = true;
+            savedVersion = CurrentVersion; succeeded = true;
         });
         return succeeded;
     }
@@ -96,7 +96,7 @@ internal sealed partial class EditorForm
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         if (sectionProject is not null && MessageBox.Show(this, "現在の区間編集から開くプロジェクトに切り替わります。続けますか？", "プロジェクトを開く",
             MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK) return;
-        await WorkAsync("設定を読み込んでいます。", () => RestoreProjectAsync(picker.FileName));
+        await WorkAsync("設定を読み込んでいます。", async () => { await RestoreProjectAsync(picker.FileName); savedVersion = CurrentVersion; });
     }
 
     private async Task RestoreProjectAsync(string path)
@@ -148,6 +148,7 @@ internal sealed partial class EditorForm
         assist = data.ChartAssist ?? AssistState.Empty;
         workflow = data.Workflow ?? StemWorkflow.RecordConversions(StemWorkflowState.Empty.Advance(WorkflowStep.Original), raw, stems);
         RefreshAssist();
+        assistPanel?.ReloadSavedOptions();
         sourceKind.SelectedIndex = data.UseFullMix ? 1 : 0;
         SetNumber(originalGain, data.Levels.Original * 100);
         SetNumber(sourceGain, data.Levels.Target * 100);

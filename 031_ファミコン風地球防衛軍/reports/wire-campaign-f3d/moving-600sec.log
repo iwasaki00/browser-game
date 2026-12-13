@@ -1,0 +1,11 @@
+RANGER PASS 258 {
+  'MOVING → MOVING': 183,
+  'MOVING → STATIC': 10,
+  'STATIC → MOVING': 10
+} 0 { transfers: 203, stops: 1389, turns: 1386, crushes: 0 }
+SCOUT PASS 39 { 'MOVING → MOVING': 25, 'MOVING → STATIC': 4, 'STATIC → MOVING': 4 } 0 { transfers: 33, stops: 1389, turns: 1386, crushes: 0 }
+GUARDIAN PASS 216 {
+  'MOVING → MOVING': 138,
+  'MOVING → STATIC': 23,
+  'STATIC → MOVING': 23
+} 0 { transfers: 184, stops: 1389, turns: 1386, crushes: 0 }

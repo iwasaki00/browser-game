@@ -1,9 +1,10 @@
-import {VERSION} from './data.js?v=1.3.0-F3A2-I1';
-import {createDiagnosticReport,finishDiagnosticReport,frameMetrics,diagnosticWait as wait,waitForDiagnostic as until} from './browser-diagnostics-report.js';
+import {VERSION} from './data.js?v=1.3.0-RC2';
+import {installWireFinalCheck} from './wire-final-check.js?v=1.3.0-RC2';
+import {createDiagnosticReport,finishDiagnosticReport,frameMetrics,diagnosticWait as wait,waitForDiagnostic as until} from './browser-diagnostics-report.js?v=1.3.0-RC2';
 
 const byId=id=>document.getElementById(id), progress=byId('progress'),slot=byId('gameSlot'), box=byId('report');
 const controls=[...document.querySelectorAll('[data-mode]')];
-let running=null,report=null;
+let running=null,report=null,finalCheckActive=false;
 progress.textContent='JavaScript起動済み。実行する診断を選んでください。';
 
 function assert(ok,message){if(!ok)throw Error(message)}
@@ -21,7 +22,7 @@ function recordError(error,stage){
 }
 
 async function run(mode){
- if(running)return;
+ if(running||finalCheckActive)return;
  const controller=new AbortController(),{signal}=controller;running=controller;
  report=createDiagnosticReport(VERSION,mode,{
   browserUA:navigator.userAgent||'UNKNOWN',platformHint:navigator.userAgentData?.platform||navigator.platform||'UNKNOWN',
@@ -30,9 +31,11 @@ async function run(mode){
   canvas:'UNKNOWN',kind:'PC / 実機は利用者確認',memory:'NOT AVAILABLE'
  });
  controls.forEach(b=>b.disabled=true);byId('stop').disabled=false;
+ byId('finalOpen').disabled=true;
  let win,api,doc,canvas,shotHeld=false;
  const keys=new Set(),pausedReasons=new Set();
  const frame=document.createElement('iframe');frame.title='自己診断用ゲーム画面';
+ frame.dataset.bossCampaignQa='1';
  const mark=(id,start,actual)=>report.initializationStages.push({id,startedMs:start,endedMs:performance.now(),actual});
  const pause=()=>{if(document.hidden)pausedReasons.add('visibility')};
  document.addEventListener('visibilitychange',pause,{signal});
@@ -240,6 +243,73 @@ async function run(mode){
     return {evidence:'自動DOM入力と実ブラウザのヒットテスト。利用者の操作は未計測',metrics:await testPad()};
    });
    if(full){
+    await perform('CAMPAIGN_MOVING','M04 AREA03 / 本編モード・隔離セーブ','2基に実射出・追従、伸縮、射撃、解除、再接続と区画遷移',async()=>{
+     const cases=[];
+     for(const id of ['transport-1','transport-2']){
+      assert(api.openCampaignTransport(id),'本編M04を開始できない');
+      await until(()=>snapshot().time>=2.02,signal,'M04の入力待機',1500);
+      if(id==='transport-2')key('ArrowRight',true);
+      key('ArrowUp',true);
+      await until(()=>snapshot().wire?.moving?.id===id&&snapshot().wire.state==='ATTACHED',signal,id+' への接続',1500);
+      key('ArrowUp',false);key('ArrowRight',false);
+      const start=snapshot(),point=start.wire.moving.world;
+      assert(start.mission==='M04'&&start.area===3&&!start.lab,'本編AREA03以外');
+      const rect=canvas.getBoundingClientRect();
+      canvas.dispatchEvent(new win.PointerEvent('pointerdown',{pointerType:'mouse',button:0,clientX:rect.right-30,clientY:rect.top+rect.height/2,bubbles:true}));
+      shotHeld=true;key('ArrowDown',true);
+      await until(()=>snapshot().wire?.length>start.wire.length+3&&snapshot().wire?.stats.wireShots>0,signal,'繰り出しと射撃',1000);
+      key('ArrowDown',false);stopFire();
+      const paid=snapshot().wire.length;
+      key('ArrowUp',true);
+      await until(()=>snapshot().wire?.length<paid-2,signal,'巻き取り',1000);
+      key('ArrowUp',false);
+      await until(()=>{
+       const wire=snapshot().wire;
+       return wire?.moving?.id===id&&wire.state==='ATTACHED'&&Math.abs(wire.moving.world[0]-point[0])>2;
+      },signal,id+' の接続点追従',1000);
+      const after=snapshot();
+      key(' ',true);
+      await until(()=>snapshot().wire?.state!=='ATTACHED',signal,'解除',1000);
+      key(' ',false);
+      cases.push({id,start:point,end:after.wire.moving.world,shots:after.wire.stats.wireShots});
+     }
+     assert(api.openCampaignTransport('transport-1'),'M04再出撃失敗');
+     await until(()=>snapshot().time>=2.02,signal,'再出撃の入力待機',1500);
+     key('ArrowUp',true);
+     await until(()=>snapshot().wire?.moving?.id==='transport-1'&&snapshot().wire.state==='ATTACHED',signal,'再出撃後の接続',1500);
+     key('ArrowUp',false);
+     await wait(350,signal);
+     assert(api.openCampaignTransport('exit'),'境界の開始失敗');
+     key('ArrowRight',true);
+     await until(()=>snapshot().area===4&&!snapshot().wire?.moving,signal,'AREA04で移動足場登録解除',2000);
+     key('ArrowRight',false);
+     return {metrics:cases,evidence:'通常M04の進行とCanvas、試験初期位置のみ指定'};
+    });
+    await perform('CAMPAIGN_BOSS','M04・M08 AREA05 / 本編モード・隔離セーブ','接続・射撃・解除',async()=>{
+     const cases=[];
+     for(const id of ['M04','M08']){
+      assert(api.openCampaignBoss(id),'ボス戦開始 '+id);
+      await until(()=>snapshot().time>=.04,signal,'中立入力の更新',1500);
+      key('ArrowUp',true);
+      const attached=await until(()=>{const s=snapshot();return s.wire?.type==='BOSS_PART'&&s},signal,'ボス接続 '+id,1700);
+      key('ArrowUp',false);
+      assert(!attached.lab&&attached.mission===id&&attached.area===5&&attached.storage.adapter==='MEMORY','隔離ボス戦の状態不一致');
+      key('ArrowDown',true);
+      const paid=await until(()=>{const s=snapshot();return s.wire?.type==='BOSS_PART'&&s.wire.length>attached.wire.length+2&&s},signal,'ボス接続の繰り出し',1200);
+      key('ArrowDown',false);key('ArrowUp',true);
+      await until(()=>snapshot().wire?.length<paid.wire.length-1,signal,'ボス接続の巻き取り',1200);
+      key('ArrowUp',false);
+      const rect=canvas.getBoundingClientRect();
+      shotHeld=true;
+      canvas.dispatchEvent(new win.PointerEvent('pointerdown',{pointerType:'mouse',button:0,clientX:rect.right-30,clientY:rect.top+rect.height/2,bubbles:true}));
+      await until(()=>snapshot().wire?.stats.wireShots>0,signal,'接続中の射撃',1200);
+      stopFire();key(' ',true);
+      await until(()=>snapshot().wire?.moving?.lastRelease?.reason==='USER_RELEASE',signal,'ボスから解除',1200);
+      key(' ',false);
+      cases.push({mission:id,target:attached.wire.moving?.id,classId:attached.player.classId,frame:attached.frame});
+     }
+     return {metrics:cases,evidence:'本編のボス・地形・ダメージ処理を使用。開始位置のみ指定'};
+    });
     await perform('BREAK','COURSE28 / A-01','部位破壊と解除',async()=>{
      api.openCourse('28');key('ArrowUp',true);
      await until(()=>snapshot().wire?.type==='BOSS_PART',signal,'armor attachment',1600);key('ArrowUp',false);
@@ -279,6 +349,7 @@ async function run(mode){
   finishDiagnosticReport(report);publish();
   progress.textContent=(signal.aborted?'停止しました。':'診断終了。')+' '+report.overallStatus;
   controller.abort();running=null;controls.forEach(b=>b.disabled=false);byId('stop').disabled=true;
+  byId('finalOpen').disabled=false;
  }
 }
 for(const button of controls)button.addEventListener('click',()=>run(button.dataset.mode));
@@ -289,7 +360,13 @@ byId('copy').addEventListener('click',async()=>{
 });
 byId('download').addEventListener('click',()=>{
  const url=URL.createObjectURL(new Blob([box.value],{type:'application/json'})),link=document.createElement('a');
- link.href=url;link.download=`PIXEL_DEFENSE_FRONT_BROWSER_QA_${VERSION}_${new Date().toISOString().replace(/[:.]/g,'-')}.json`;
+ const prefix=(report?.diagnosticMode==='WIRE_FINAL_CHECK'?'PIXEL_DEFENSE_FRONT_FINAL_CHECK_':'PIXEL_DEFENSE_FRONT_BROWSER_QA_')+VERSION;
+ link.href=url;link.download=`${prefix}_${new Date().toISOString().replace(/[:.]/g,'-')}.json`;
  link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+installWireFinalCheck({
+ available:()=>!running&&!finalCheckActive,
+ setActive:active=>{finalCheckActive=active;controls.forEach(button=>button.disabled=active);byId('finalOpen').disabled=active},
+ showReport:(result,message)=>{report=result;publish();progress.textContent=message}
 });
 if(new URLSearchParams(location.search).get('autorun')==='quick')run('QUICK');

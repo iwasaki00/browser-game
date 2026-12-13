@@ -1,0 +1,290 @@
+[
+    {
+        "asset":  "sprites",
+        "frame":  0,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  0,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  0,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  0,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  1,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  1,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  1,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  1,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  2,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  2,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  2,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  2,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  4,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  4,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  4,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "sprites",
+        "frame":  4,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  0,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  0,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  0,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  0,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  1,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  1,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  1,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  1,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  2,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  2,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  2,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  2,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  4,
+        "facing":  -1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  4,
+        "facing":  -1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  4,
+        "facing":  1,
+        "part":  "WEST",
+        "alpha":  255,
+        "solid":  117,
+        "total":  117
+    },
+    {
+        "asset":  "far",
+        "frame":  4,
+        "facing":  1,
+        "part":  "EAST",
+        "alpha":  255,
+        "solid":  92,
+        "total":  117
+    }
+]

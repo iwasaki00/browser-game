@@ -13,6 +13,9 @@ const pads = [];
 let bindings = loadBindings({ getItem: key => localStorage.getItem(key) });
 const pointerStarts = new Map();
 const pressedKeys = new Map();
+const lanePressStarted = Array(LANES.length).fill(null);
+const laneFlashMs = 140;
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const mode = () => $('mode').value;
 const timing = installTiming(ensureContext, () => transport?.pause());
 let song, context, transport, game;
@@ -276,10 +279,18 @@ function clearInputs() {
   for (const [code, lane] of pressedKeys) inputState(lane, 'keyboard', code, 'cancel');
   pointerStarts.clear();
   pressedKeys.clear();
-  for (const pad of pads) pad.dataset.active = 'false';
+  pads.forEach((_, lane) => refreshLaneInput(lane));
 }
 
-function draw(frame) {
+function refreshLaneInput(lane) {
+  const active = pressedKeys.get(bindings[lane]) === lane
+    || [...pointerStarts.values()].some(pointer => pointer.index === lane && pointer.triggered);
+  if (active === (lanePressStarted[lane] !== null) && pads[lane].dataset.active !== undefined) return;
+  lanePressStarted[lane] = active ? performance.now() : null;
+  pads[lane].dataset.active = String(active);
+}
+
+function draw(frame, rafMs) {
   const ratio = Math.min(2, window.devicePixelRatio || 1);
   const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
   const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
@@ -289,6 +300,15 @@ function draw(frame) {
   for (let lane = 0; lane < 6; lane++) {
     paint.fillStyle = lane === 5 ? '#282421' : lane % 2 ? '#172130' : '#101923';
     paint.fillRect(lane * step, 0, Math.ceil(step), height);
+    const started = lanePressStarted[lane];
+    if (started !== null) {
+      const flash = reduceMotion.matches ? 0 : Math.max(0, 1 - Math.max(0, rafMs - started) / laneFlashMs);
+      const color = lane === 5 ? '255, 168, 91' : '90, 193, 255';
+      paint.fillStyle = `rgba(${color}, ${0.16 + flash * 0.19})`;
+      paint.fillRect(lane * step, 0, Math.ceil(step), height);
+      paint.fillStyle = `rgba(${color}, ${0.19 + flash * 0.12})`;
+      paint.fillRect(lane * step, line, Math.ceil(step), height - line);
+    }
     paint.fillStyle = '#364757';
     paint.fillRect(Math.floor(lane * step), 0, 1, height);
   }
@@ -332,7 +352,7 @@ function animate(rafMs) {
       $('feedback').textContent = `最高コンボ ${game.maxCombo} · MISS ${game.counts.MISS}`;
     }
   }
-  draw(frame);
+  draw(frame, rafMs);
   if (previousRaf != null && rafMs > previousRaf) {
     const rate = 1000 / (rafMs - previousRaf);
     fps = fps == null ? rate : fps * 0.9 + 0.1 * rate;
@@ -363,8 +383,8 @@ LANES.forEach((lane, index) => {
     pointerStarts.set(event.pointerId, { index, kind, type: event.pointerType, x: event.clientX, y: event.clientY, triggered: index < 5 });
     if (event.pointerType === 'touch') deviceTouches++;
     inputState(index, kind, event.pointerId, 'down', event);
-    pad.dataset.active = 'true';
     if (index < 5) hit(index, event.timeStamp, event.pointerType || 'pointer');
+    refreshLaneInput(index);
   });
   pad.addEventListener('contextmenu', event => event.preventDefault());
   $('pads').append(pad);
@@ -397,13 +417,14 @@ document.addEventListener('pointermove', event => {
   const dx = event.clientX - start.x, dy = event.clientY - start.y;
   deviceScratch = { direction: Math.abs(dy) > Math.abs(dx) ? 'vertical' : dx < 0 ? 'left' : 'right', performanceMs: performance.now() };
   hit(start.index, event.timeStamp, 'swipe');
+  refreshLaneInput(start.index);
 });
 for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) document.addEventListener(name, event => {
   const pointer = pointerStarts.get(event.pointerId);
   if (!pointer) return;
   inputState(pointer.index, pointer.kind, event.pointerId, name === 'pointerup' ? 'up' : 'cancel', event);
   pointerStarts.delete(event.pointerId);
-  pads[pointer.index].dataset.active = String([...pointerStarts.values()].some(other => other.index === pointer.index));
+  refreshLaneInput(pointer.index);
 }, true);
 
 document.addEventListener('keydown', event => {
@@ -418,12 +439,14 @@ document.addEventListener('keydown', event => {
   pressedKeys.set(event.code, lane);
   inputState(lane, 'keyboard', event.code, 'down', event);
   hit(lane, event.timeStamp, 'keyboard');
+  refreshLaneInput(lane);
 });
 document.addEventListener('keyup', event => {
   const lane = pressedKeys.get(event.code);
   if (lane == null) return;
   inputState(lane, 'keyboard', event.code, 'up', event);
   pressedKeys.delete(event.code);
+  refreshLaneInput(lane);
 });
 window.addEventListener('blur', clearInputs);
 document.querySelector('.playfield').addEventListener('contextmenu', event => event.preventDefault());

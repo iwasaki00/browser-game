@@ -28,6 +28,10 @@ internal sealed partial class EditorForm
     private readonly Label keySummary = Info("", 1150);
     private readonly Panel workArea = new() { Dock = DockStyle.Fill };
     private readonly SplitContainer candidateSplit = new() { Dock = DockStyle.Fill, Orientation = Orientation.Horizontal, Panel2Collapsed = true };
+    private TableLayoutPanel horizontalWorkspace = null!;
+    private Panel trackPane = null!;
+    private TableLayoutPanel workspaceShell = null!, workspaceTransport = null!;
+    private readonly Button resetWorkspace = ButtonFor("画面配置を初期化");
     private readonly Button selectSongStart = ButtonFor("曲全体を選択"), savePlaybackDiagnostics = ButtonFor("再生診断を保存");
     private readonly Panel tutorialStemField = new() { Dock = DockStyle.Fill, AutoSize = true, Padding = new(3) };
     private readonly TabControl inspectorTabs = new() { Dock = DockStyle.Fill };
@@ -41,29 +45,41 @@ internal sealed partial class EditorForm
         StartPosition = FormStartPosition.CenterScreen;
         AutoScaleMode = AutoScaleMode.Dpi;
 
-        var root = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, Padding = new(9) };
+        var root = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 3, ColumnCount = 1, Padding = new(5), BackColor = Color.FromArgb(241,245,251) };
         root.RowStyles.Add(new(SizeType.AutoSize));
         root.RowStyles.Add(new(SizeType.Percent, 100));
         root.RowStyles.Add(new(SizeType.AutoSize));
-        var title = Heading("RHYTHM AUDIO LAB  /  Windows 音源・譜面編集");
-        title.Margin = new(4, 6, 4, 10);
-        root.Controls.Add(StackHeader(title), 0, 0);
-        root.Controls.Add(workArea, 0, 1);
-        root.Controls.Add(status, 0, 2);
+        var title = Heading("RHYTHM AUDIO LAB");
+        title.Font = new Font(Font.FontFamily, 14, FontStyle.Bold);
+        title.ForeColor = Color.FromArgb(23,48,82);
+        title.Padding = new(3);
+        title.Margin = new(5, 2, 14, 6);
+        var header = StackHeader(title);
+        root.Controls.Add(header, 0, 0);
+        root.Controls.Add(BuildNavigation(), 0, 1);
+        status.AutoSize = false;
+        status.AutoEllipsis = true;
+        status.Dock = DockStyle.Fill;
+        status.Height = 26;
+        status.MaximumSize = Size.Empty;
+        pause.AutoSize = false;
+        pause.Width = 84;
+        root.Controls.Add(BuildStatus(), 0, 2);
         Controls.Add(root);
 
-        var shell = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1 };
+        var shell = workspaceShell = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 2, ColumnCount = 1 };
         shell.RowStyles.Add(new(SizeType.Percent, 100));
         shell.RowStyles.Add(new(SizeType.AutoSize));
         shell.Controls.Add(candidateSplit, 0, 0);
         workArea.Controls.Add(shell);
-        var layout = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 1, ColumnCount = 3 };
+        var layout = horizontalWorkspace = new TableLayoutPanel { Dock = DockStyle.Fill, RowCount = 1, ColumnCount = 3 };
         layout.ColumnStyles.Add(new(SizeType.Absolute, 225));
         layout.ColumnStyles.Add(new(SizeType.Percent, 100));
         layout.ColumnStyles.Add(new(SizeType.Absolute, 278));
         layout.RowStyles.Add(new(SizeType.Percent, 100));
         candidateSplit.Panel1.Controls.Add(layout);
-        layout.Controls.Add(ScrollPane(BuildTracks()), 0, 0);
+        trackPane = ScrollPane(BuildTracks());
+        layout.Controls.Add(trackPane, 0, 0);
         layout.Controls.Add(BuildTimeline(), 1, 0);
         var right = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, RowCount = 2 };
         right.RowStyles.Add(new(SizeType.AutoSize));
@@ -71,13 +87,13 @@ internal sealed partial class EditorForm
         right.Controls.Add(stepGuide, 0, 0);
         right.Controls.Add(BuildInspector(), 0, 1);
         layout.Controls.Add(right, 2, 0);
-        var transport = Stack();
+        var transport = workspaceTransport = Stack();
         transport.Dock = DockStyle.Fill;
-        AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, openCompare, Detailed(export)));
-        AddRow(transport, Buttons([.. pads, Detailed(webReplay), Detailed(qualityLab)]));
-        AddRow(transport, Buttons(Detailed(sectionManager), Detailed(stemWorkflow), openAssist, Detailed(undoAssist), Detailed(redoAssist), exportPlayer, openPlayerLink, tutorialTake));
-        AddRow(transport, Buttons(stepBack, stepNext));
-        AddRow(transport, keySummary);
+        AddRow(transport, Buttons(previewOriginal, previewBed, previewAuto, previewManual, pause, stop, openCompare, Detailed(export),
+            openAssist, exportPlayer, openPlayerLink, tutorialTake, stepBack, stepNext));
+        AddRow(transport, Buttons([.. pads, Detailed(webReplay), Detailed(qualityLab), Detailed(sectionManager), Detailed(stemWorkflow), Detailed(undoAssist), Detailed(redoAssist)]));
+        keySummary.Visible = false;
+        tutorialTake.Visible = false;
         AddRow(transport, manualFeedback);
         shell.Controls.Add(transport, 0, 1);
     }
@@ -103,8 +119,16 @@ internal sealed partial class EditorForm
         stemField.Dock = DockStyle.Top;
         tutorialStemField.Controls.Add(stemField);
         AddRow(pane, tutorialStemField);
+        var stemPlayback = ButtonFor("選択音源を再生");
+        stemPlayback.Click += async (_, _) =>
+        {
+            if (FocusedStem is null) { SetStatus("先に登録音源を選んでください。"); return; }
+            if (!assistOpen || assistPanel?.VerticalMode != true) ShowAssistPanel(stemId: FocusedStem.Spec.Id, vertical: true);
+            if (assistPanel is not null && assistOpen) await assistPanel.PlayChartAsync(1);
+        };
+        AddRow(pane, Buttons(stemPlayback, removeStem));
         AddRow(pane, sourceInfo);
-        AddRow(pane, Detailed(Buttons(editStem, activateStem, compareStems, removeStem)));
+        AddRow(pane, Detailed(Buttons(editStem, activateStem, compareStems)));
         AddRow(pane, Detailed(Field("対象音 全体 (%)", sourceGain)));
         AddRow(pane, Detailed(Buttons(sourceMute, sourceSolo)));
         AddRow(pane, Detailed(Info("ミュート・ソロは範囲試聴用。音量を再構成にも使うには処理設定を反映します。", 190)));

@@ -1,0 +1,324 @@
+{
+  "version": "1.3.0-F3A2-I1",
+  "conditions": "Native M04 geometry in LAB, no invincibility. Initial enemy projectile and side-cast start position are fixtures.",
+  "cases": [
+    {
+      "id": "transport-1",
+      "classId": "RANGER",
+      "attached": true,
+      "framesAttached": 15,
+      "hit": {
+        "tick": 6,
+        "hp": [
+          100,
+          88
+        ],
+        "beforeAnchor": "transport-1",
+        "afterAnchor": "transport-1",
+        "oldSpeed": [
+          0,
+          0
+        ],
+        "knockback": [
+          60,
+          -90
+        ],
+        "platformSpeed": 44.00000000001455
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-1",
+        "before": [
+          49.949436756696194,
+          0
+        ],
+        "anchor": [
+          44.00000000001455,
+          0
+        ],
+        "after": [
+          49.949436756696194,
+          -40
+        ]
+      },
+      "landed": true,
+      "yBeforeRelease": 140,
+      "y": 140,
+      "moveAfter": -31.666666666678793,
+      "shotCount": 2,
+      "rescues": 0,
+      "overlaps": 0,
+      "maxError": 0,
+      "fault": false,
+      "numeric": 0,
+      "dead": false,
+      "tick": 45,
+      "saveUnchanged": true
+    },
+    {
+      "id": "transport-1",
+      "classId": "SCOUT",
+      "attached": true,
+      "framesAttached": 15,
+      "hit": {
+        "tick": 6,
+        "hp": [
+          75,
+          63
+        ],
+        "beforeAnchor": "transport-1",
+        "afterAnchor": "transport-1",
+        "oldSpeed": [
+          0,
+          0
+        ],
+        "knockback": [
+          60,
+          -90
+        ],
+        "platformSpeed": 44.00000000001455
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-1",
+        "before": [
+          52.77360861361452,
+          0
+        ],
+        "anchor": [
+          44.00000000001455,
+          0
+        ],
+        "after": [
+          52.77360861361452,
+          -40
+        ]
+      },
+      "landed": true,
+      "yBeforeRelease": 140,
+      "y": 140,
+      "moveAfter": -51.30836860260479,
+      "shotCount": 2,
+      "rescues": 0,
+      "overlaps": 0,
+      "maxError": 0,
+      "fault": false,
+      "numeric": 0,
+      "dead": false,
+      "tick": 45,
+      "saveUnchanged": true
+    },
+    {
+      "id": "transport-1",
+      "classId": "GUARDIAN",
+      "attached": true,
+      "framesAttached": 15,
+      "hit": {
+        "tick": 6,
+        "hp": [
+          200,
+          191
+        ],
+        "beforeAnchor": "transport-1",
+        "afterAnchor": "transport-1",
+        "oldSpeed": [
+          0,
+          0
+        ],
+        "knockback": [
+          33,
+          -49.50000000000001
+        ],
+        "platformSpeed": 44.00000000001455
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-1",
+        "before": [
+          23.12372801188207,
+          0
+        ],
+        "anchor": [
+          44.00000000001455,
+          0
+        ],
+        "after": [
+          19.65516881009976,
+          -40
+        ]
+      },
+      "landed": true,
+      "yBeforeRelease": 140,
+      "y": 140,
+      "moveAfter": -21.666666666678793,
+      "shotCount": 2,
+      "rescues": 0,
+      "overlaps": 0,
+      "maxError": 0,
+      "fault": false,
+      "numeric": 0,
+      "dead": false,
+      "tick": 45,
+      "saveUnchanged": true
+    },
+    {
+      "id": "transport-2",
+      "classId": "RANGER",
+      "attached": true,
+      "framesAttached": 15,
+      "hit": {
+        "tick": 7,
+        "hp": [
+          100,
+          88
+        ],
+        "beforeAnchor": "transport-2",
+        "afterAnchor": "transport-2",
+        "oldSpeed": [
+          34.244259282046485,
+          -79.0905879345963
+        ],
+        "knockback": [
+          60,
+          -90
+        ],
+        "platformSpeed": 35.99999999999454
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-2",
+        "before": [
+          50.78890349343688,
+          19.196407470778396
+        ],
+        "anchor": [
+          35.99999999999454,
+          0
+        ],
+        "after": [
+          50.78890349343688,
+          -20.803592529221604
+        ]
+      },
+      "landed": true,
+      "yBeforeRelease": 104.13315781974302,
+      "y": 116,
+      "moveAfter": -31.666666666678793,
+      "shotCount": 2,
+      "rescues": 0,
+      "overlaps": 0,
+      "maxError": 0,
+      "fault": false,
+      "numeric": 0,
+      "dead": false,
+      "tick": 51,
+      "saveUnchanged": true
+    },
+    {
+      "id": "transport-2",
+      "classId": "SCOUT",
+      "attached": true,
+      "framesAttached": 15,
+      "hit": {
+        "tick": 6,
+        "hp": [
+          75,
+          63
+        ],
+        "beforeAnchor": "transport-2",
+        "afterAnchor": "transport-2",
+        "oldSpeed": [
+          -42.96944102346875,
+          0
+        ],
+        "knockback": [
+          60,
+          -90
+        ],
+        "platformSpeed": 35.99999999999454
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-2",
+        "before": [
+          53.39290625928146,
+          17.586234352862043
+        ],
+        "anchor": [
+          35.99999999999454,
+          0
+        ],
+        "after": [
+          53.39290625928146,
+          -22.413765647137957
+        ]
+      },
+      "landed": true,
+      "yBeforeRelease": 110.3638385739257,
+      "y": 116,
+      "moveAfter": -60,
+      "shotCount": 2,
+      "rescues": 0,
+      "overlaps": 0,
+      "maxError": 0,
+      "fault": false,
+      "numeric": 0,
+      "dead": false,
+      "tick": 47,
+      "saveUnchanged": true
+    },
+    {
+      "id": "transport-2",
+      "classId": "GUARDIAN",
+      "attached": true,
+      "framesAttached": 15,
+      "hit": {
+        "tick": 6,
+        "hp": [
+          200,
+          191
+        ],
+        "beforeAnchor": "transport-2",
+        "afterAnchor": "transport-2",
+        "oldSpeed": [
+          -14.702149501640639,
+          0
+        ],
+        "knockback": [
+          33,
+          -49.50000000000001
+        ],
+        "platformSpeed": 35.99999999999454
+      },
+      "release": {
+        "reason": "USER_RELEASE",
+        "id": "transport-2",
+        "before": [
+          23.527267763472217,
+          0
+        ],
+        "anchor": [
+          35.99999999999454,
+          0
+        ],
+        "after": [
+          19.998177598951383,
+          -40
+        ]
+      },
+      "landed": true,
+      "yBeforeRelease": 116,
+      "y": 116,
+      "moveAfter": -21.666666666678793,
+      "shotCount": 2,
+      "rescues": 0,
+      "overlaps": 0,
+      "maxError": 0,
+      "fault": false,
+      "numeric": 0,
+      "dead": false,
+      "tick": 78,
+      "saveUnchanged": true
+    }
+  ]
+}

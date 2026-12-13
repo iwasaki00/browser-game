@@ -2,10 +2,13 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {runtime} from '../tests/helpers/runtime.mjs';
 import {VERSION,SAVE_KEY} from '../js/data.js';
 
-const f3a2=process.argv.includes('--f3a2');
+const f3b=process.argv.includes('--f3b');
+const f3a2=f3b||process.argv.includes('--f3a2');
 const f3a=f3a2||process.argv.includes('--f3a');
 const chainOnly=process.argv.includes('--chain');
-const output=new URL(f3a2?'../reports/dynamic-integration-f3a2/':f3a||chainOnly?'../reports/dynamic-integration-f3a/':'../reports/boss-anchor-f2/',import.meta.url);
+const f3c=process.argv.includes('--f3c');
+const f3d=process.argv.includes('--f3d');
+const output=new URL(process.argv.includes('--rc1-a')?`../reports/wire-action-rc1-a/${f3a?'course36':'course31'}/`:f3c||f3d?`../reports/${f3d?'wire-campaign-f3d':'boss-campaign-f3c'}/${f3a?'course36':'course31'}/`:f3b?'../reports/moving-platform-f3b/':f3a2?'../reports/dynamic-integration-f3a2/':f3a||chainOnly?'../reports/dynamic-integration-f3a/':'../reports/boss-anchor-f2/',import.meta.url);
 const airRoute=process.argv.includes('--air')||f3a;
 const swingOverride=process.argv.find(arg=>arg.startsWith('--swing='))?.slice(8);
 mkdirSync(output,{recursive:true});

@@ -2,23 +2,35 @@ import {mkdirSync,writeFileSync} from 'node:fs';
 import {resolve,sep} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {runtime} from '../tests/helpers/runtime.mjs';
-import {VERSION,SAVE_KEY} from '../js/data.js';
+import {VERSION,SAVE_KEY,DEFAULT_SAVE} from '../js/data.js';
 import {routeFor} from '../tests/helpers/campaign-routes.mjs';
+import {deploy} from './campaign-integration.mjs';
 
 const directory=process.argv.find(arg=>arg.startsWith('--output='))?.slice(9);
-const output=directory?pathToFileURL(resolve(directory)+sep):new URL('../reports/dynamic-integration-f3a2/',import.meta.url);
+const bossCampaign=process.argv.includes('--f3c-campaign');
+const campaign=bossCampaign||process.argv.includes('--f3b-campaign');
+const invincible=!campaign||!process.argv.includes('--unassisted');
+const output=directory?pathToFileURL(resolve(directory)+sep):new URL(bossCampaign?'../reports/boss-campaign-f3c/':campaign?'../reports/moving-platform-f3b/':'../reports/dynamic-integration-f3a2/',import.meta.url);
 mkdirSync(output,{recursive:true});
 const classes=['RANGER','SCOUT','GUARDIAN'];
 const cases=classes.map(classId=>{
- const r=runtime(null,{debug:true,recordDraw:false,randomSeed:10417});
- r.click('test-lab');r.change('wireClass',classId);r.change('wireProfile','CLASS SPECIFIC');
- r.change('movingCourse','M04-TRANSPORT');r.click('moving-start');
+ const seed=campaign?{...DEFAULT_SAVE,clearedMissions:['M01','M02','M03']}:null;
+ const r=runtime(seed,{debug:!campaign,search:bossCampaign?'?debug=1&selftest=1':undefined,bossCampaignQaFrame:bossCampaign,recordDraw:false,randomSeed:10417});
+ if(bossCampaign)r.run(`save=sanitizeSave(${JSON.stringify(seed)})`);
+ if(campaign){
+  deploy(r,'M04',classId);
+  r.run(`Object.assign(game.player,{x:3008,y:140,onGround:true,invuln:${invincible?3600:0}});
+   game.time=2;advanceSkyPlatforms({...game,player:{dead:true}},1/60);announceArea(2)`);
+ }else{
+  r.click('test-lab');r.change('wireClass',classId);r.change('wireProfile','CLASS SPECIFIC');
+  r.change('movingCourse','M04-TRANSPORT');r.click('moving-start');
+ }
  const base=r.storage.get(SAVE_KEY),writes=r.writes.length;
  r.run(`var transferResult=(()=>{
   const g=game,p=g.player,w=activeWire(),dt=1/60;
   const rows=[],areas=new Set(),releases={};let frames=0,overlaps=0,transientConnections=0,lastRelease,releaseFrame=null,
     touchedGround=false,weaponSwitches=0,tracked=0,lastLength=null,paid=0,reeled=0;
-  g.lab.run=new MissionLabRun(g,findCheckpoint('M04',2,'DEFAULT',false),'C');
+  if(g.lab)g.lab.run=new MissionLabRun(g,findCheckpoint('M04',2,'DEFAULT',false),'C');
   const tick=(dir=0,up=false,down=false,jump=false,fire=true)=>{
    Object.assign(input,{left:dir<0,right:dir>0,up,down,jump,fire,hover:fire});
    const count=w.stats.attached,oldSlot=p.weaponSlot;
@@ -26,7 +38,7 @@ const cases=classes.map(classId=>{
    if(oldSlot!==p.weaponSlot)weaponSwitches++;
    areas.add(g.area+1);
    if(g.platforms.some(t=>t.active!==false&&t.solid!==false&&p.x+7>t.x+.01&&p.x-7<t.x+t.w-.01&&p.y+32>t.y+.01&&p.y<t.y+t.h-.01))overlaps++;
-   if(w.movingLab.lastRelease!==lastRelease){
+   if(w.movingLab?.lastRelease&&w.movingLab.lastRelease!==lastRelease){
     lastRelease=w.movingLab.lastRelease;releaseFrame=frames;touchedGround=false;
     const reason=lastRelease.reason;releases[reason]=(releases[reason]??0)+1;
    }
@@ -82,19 +94,56 @@ const cases=classes.map(classId=>{
   if(w.anchor)release();
   for(let i=0;i<3500&&!g.bossStarted&&!p.dead;i++)
    tick(1,false,false,blockedAhead(1,true));
+  let bossAnchor=null;
+  if(${bossCampaign}&&g.bossStarted&&!p.dead){
+   tick(0,false,false,false,false);
+   for(let i=0;i<600&&!p.dead;i++){
+    const bossWire=activeWire(),part=bossWire?.movingLab?.boss?.parts[0];
+    if(!part)break;
+    if(bossWire.anchor?.type==='BOSS_PART'){
+     bossAnchor={target:bossWire.target.partId,x:p.x,y:p.y,hp:p.hp};
+     tick(0,false,false,true);
+     break;
+    }
+    const offset=part.x-p.x,aligned=Math.abs(offset)<2;
+    const direction=Math.sign(offset);
+    tick(aligned?0:direction,aligned&&['READY','RELEASED','FIRING'].includes(bossWire.state),false,blockedAhead(direction,true),false);
+   }
+  }
   for(let i=0;i<18000&&state==='play'&&!g.player.dead&&!g.bossDefeat;i++){
    ${routeFor('M04')}
    update(dt);frames++;
   }
   for(let i=0;i<210&&state==='play'&&g.bossDefeat&&g.bossDefeat.elapsed<2.8;i++){update(dt);frames++}
   return {classId:p.classId,profile:w.profile,mode:w.mode,frames,gameTime:g.time,first,fixed,second,reverse,
-   sameState:game===g&&activeWire()===w,areas:[...areas],position:[p.x,p.y],rows,tracked,paid,reeled,weaponSwitches,
+   sameState:game===g,areas:[...areas],position:[p.x,p.y],rows,tracked,paid,reeled,weaponSwitches,
    fires:w.stats.wireShots,failures:w.stats.failed,climbs:w.stats.climbs,falls:w.stats.falls,rescues:g.sky.rescues,transientConnections,
    reachedArea04:areas.has(4),bossStarted:g.bossStarted,defeated:!!g.bossDefeat,
-   collapseElapsed:g.bossDefeat?.elapsed,collapseBursts:g.bossDefeat?.bursts,
-   hp:p.hp,releases,overlaps,fault:!!frameFault,numeric:w.stats.numericFaults};
+   collapseElapsed:g.bossDefeat?.elapsed,collapseBursts:g.bossDefeat?.bursts,bossAnchor,
+   hp:p.hp,hits:w.stats.hits,dead:p.dead,releases,overlaps,fault:!!frameFault,numeric:w.stats.numericFaults};
  })()`);
  r.flush();r.flush();
+ if(campaign){
+  const result=r.json(`({state,cleared:save.clearedMissions.includes('M04'),unlocked:save.unlockedMissions.includes('M05'),
+   achievements:Object.keys(save.achievements??{}).length})`);
+  let next=null;
+  if(result.state==='result'){
+   r.click('mission-select');r.click('select-mission','M05');r.click('deploy');
+   next=r.json(`(()=>{
+   const initial=game.player.x;input.right=input.fire=true;for(let i=0;i<12;i++)update(1/60);
+   return {mission:game.missionId,state,dx:game.player.x-initial,shots:game.shots.length,fault:!!frameFault};
+   })()`);
+  }
+  if(result.state==='gameover'){
+   r.click('retry');
+   next=r.json(`(()=>{
+    const initial=game.player.x;input.right=input.fire=true;for(let i=0;i<12;i++)update(1/60);
+    return {mission:game.missionId,state,dx:game.player.x-initial,shots:game.shots.length,
+     area:game.area+1,freshHp:game.player.hp===game.player.maxHp,pending:!!activeWire()?.pending,fault:!!frameFault};
+   })()`);
+  }
+  return {...r.json('transferResult'),result,next,normalSaveWrites:r.writes.length-writes,normalSaveUnchanged:base===r.storage.get(SAVE_KEY)};
+ }
  const labResult=r.run('game.lab.run.outcome'),resultState=r.run('state');
  r.click('lab-reset');
  const retry=r.json(`(()=>{
@@ -108,8 +157,17 @@ const cases=classes.map(classId=>{
  return {...r.json('transferResult'),labResult,resultState,retry,
   normalSaveWrites:r.writes.length-writes,normalSaveUnchanged:base===r.storage.get(SAVE_KEY)};
 });
-writeFileSync(new URL('m04-platform-transfer-results.json',output),JSON.stringify({version:VERSION,cases},null,2)+'\n');
+writeFileSync(new URL(invincible?'m04-platform-transfer-results.json':'m04-live-encounters.json',output),JSON.stringify({version:VERSION,invincible,cases},null,2)+'\n');
 for(const row of cases)console.log(row.classId,row.rows.map(s=>s.id),row.reachedArea04,row.overlaps,row.position);
+if(campaign){
+ if(cases.some(row=>row.overlaps||row.fault||!invincible&&row.dead&&(row.result.state!=='gameover'||row.next?.mission!=='M04'||
+  row.next.area!==1||!row.next.freshHp||row.next.pending||row.next.dx<=0||!row.next.shots||row.next.fault)||
+  bossCampaign&&(!row.normalSaveUnchanged||row.normalSaveWrites)||
+  invincible&&(!row.first||!row.second||!row.fixed||!row.reachedArea04||!row.defeated||bossCampaign&&!row.bossAnchor||
+   !row.result.cleared||!row.result.unlocked||row.result.state!=='result'||row.next?.mission!=='M05'||row.next.dx<=0||!row.next.shots||row.next.fault)))
+  process.exitCode=1;
+ process.exit();
+}
 if(cases.some(row=>!row.first||!row.fixed||!row.second||!row.reverse||!row.sameState||
  !row.reachedArea04||!row.bossStarted||row.labResult!=='BOSS_DEFEATED'||row.retry.id!=='transport-1'||
  row.collapseElapsed<2.8||!row.retry.shots||row.retry.dx<=5||row.retry.fault||row.overlaps||row.numeric||

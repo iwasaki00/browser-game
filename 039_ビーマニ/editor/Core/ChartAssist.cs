@@ -203,8 +203,8 @@ public static class ChartAssist
     public static (AssistState State, ChartNote[] Notes, int NextId) Adopt(AssistState state, IReadOnlyList<ChartNote> notes, IReadOnlySet<int> ids,
         int nextId, IReadOnlyDictionary<string, AlignedTarget> sources, AudioTrack original)
     {
-        var taken = state.Candidates.Where(item => ids.Contains(item.Id) && item.Status == CandidateStatus.Pending).ToArray();
-        if (taken.Length == 0) throw new InvalidOperationException("採用する未採用の候補を選んでください。");
+        var taken = state.Candidates.Where(item => ids.Contains(item.Id) && item.Status != CandidateStatus.Adopted).ToArray();
+        if (taken.Length == 0) throw new InvalidOperationException("採用する保留または除外の候補を選んでください。");
         if (taken.Any(item => item.Lane == 0)) throw new InvalidOperationException("手動配置の候補にはレーンを指定してください。");
         var existing = notes.Select(note => (note.SourceId, note.Lane, note.Start, note.Cut)).ToHashSet();
         var chart = new List<ChartNote>(notes);
