@@ -3,6 +3,17 @@
 
   const games = [
     {
+      number: "040",
+      title: "図形敷き詰めパズル",
+      genre: "Logic / Shape Bank Lab",
+      description: "見本と同じ形になるようにマスをなぞって、盤面をすき間なく埋めよう。531種類の図形から問題を作り、解き方を一手ずつ確認できます。",
+      href: "./040_図形敷き詰めパズル/dist/index.html",
+      icon: "./040_図形敷き詰めパズル/menu-icon.svg",
+      alt: "ミント色と黄色、青のピースを組み合わせたパズル",
+      cta: "パズルを遊ぶ",
+      ariaLabel: "図形敷き詰めパズルを遊ぶ"
+    },
+    {
       number: "039",
       title: "RHYTHM AUDIO LAB",
       genre: "Rhythm / 5 Keys + Scratch",
