@@ -3,7 +3,7 @@ namespace RhythmAudioLab;
 public enum CandidateStatus { Pending, Adopted, Excluded }
 public enum LanePolicy { Fixed, Cycle, PerSource, Manual }
 
-public sealed record BeatGrid(int Origin = 0, int Division = 4, bool Snap = false, bool Visible = true)
+public sealed record BeatGrid(int Origin = 0, int Division = 4, bool Snap = false, bool Visible = true, Meter Meter = Meter.Four)
 {
     public double Step(int rate, decimal bpm) => rate * 60d / (double)bpm * 4 / Division;
     public int Place(int frame, int rate, int length, decimal bpm)
@@ -260,7 +260,7 @@ public static class ChartAssist
 
     public static void ValidateGrid(BeatGrid grid, int frames)
     {
-        if (grid.Division is not (4 or 8 or 16) || grid.Origin < -frames || grid.Origin > frames)
+        if (!Enum.IsDefined(grid.Meter) || grid.Division is not (4 or 8 or 16) || grid.Origin < -frames || grid.Origin > frames)
             throw new InvalidDataException("拍グリッドが範囲外です。");
     }
 

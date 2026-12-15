@@ -1,0 +1,1757 @@
+{
+  "setup": {
+    "protocol": 1,
+    "version": "0.3.0",
+    "keys": {
+      "1": "0,1,1024",
+      "9": "0,1,1024,2048,2049",
+      "31": "0,1,1025,1026,1027,2049",
+      "48": "0,1,2,3,1025,1026",
+      "68": "0,1,1024,1025,2048,3072,3073",
+      "198": "0,1,1024,1025,2048,2049,2050,3073",
+      "377": "0,1,2,1024,1025,1026,1027,2048",
+      "378": "0,1,2,1024,1025,1026,2048,2050"
+    },
+    "counts": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      15,
+      20,
+      30,
+      40
+    ],
+    "base": {
+      "shape": [
+        1,
+        2,
+        1024,
+        1025,
+        1026,
+        1027
+      ],
+      "r": true,
+      "f": true,
+      "mode": "COMPACT",
+      "count": 8,
+      "width": 40,
+      "height": 40,
+      "ratio": 1,
+      "seed": 21,
+      "attempts": 10,
+      "budget": 3000,
+      "unique": true,
+      "limit": {
+        "ms": 500,
+        "nodes": 100000
+      }
+    },
+    "tuned": {
+      "perimeter": 0,
+      "forced": 0,
+      "conflict": 0,
+      "density": 2,
+      "contact": 0.5,
+      "aspect": 2,
+      "noise": 8,
+      "tips": 0,
+      "holes": 0,
+      "diversity": 1
+    },
+    "train": 10000,
+    "validation": 30000,
+    "adaptiveTrain": 50000,
+    "adaptiveTest": 90000,
+    "b": 3000,
+    "e": 160000
+  },
+  "max": 8,
+  "start": 120000,
+  "D": [
+    {
+      "goal": "BEGINNER",
+      "adaptive": false,
+      "hits": 8,
+      "miss": 0,
+      "perHit": 1.25,
+      "ms": 17.8262,
+      "p95": 29.853999999999985,
+      "max": 29.853999999999985,
+      "rows": [
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120000,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 29.200800000000015
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120020,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 20.14530000000002
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120040,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 20.168200000000013
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120060,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 15.57389999999998
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120080,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 5.215399999999988
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120100,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 11.105000000000018
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120120,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 11.346600000000024
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": false,
+          "seed": 120140,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 3,
+          "ms": 29.853999999999985
+        }
+      ],
+      "training": {}
+    },
+    {
+      "goal": "BEGINNER",
+      "adaptive": true,
+      "hits": 8,
+      "miss": 0,
+      "perHit": 1.25,
+      "ms": 8.7315,
+      "p95": 18.690699999999993,
+      "max": 18.690699999999993,
+      "rows": [
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120000,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 4.330699999999979
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120020,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 6.899099999999976
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120040,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 2,
+          "ms": 18.690699999999993
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120060,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 5.474100000000021
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120080,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 2,
+          "ms": 13.692299999999989
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120100,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 3.2071000000000254
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120120,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 6.0645000000000095
+        },
+        {
+          "goal": "BEGINNER",
+          "adaptive": true,
+          "seed": 120140,
+          "status": "TARGET_MATCH",
+          "actual": "BEGINNER",
+          "n": 1,
+          "ms": 11.493400000000008
+        }
+      ],
+      "training": {
+        "[127,4,true,true,\"BEGINNER\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[127,4,true,true,\"BEGINNER\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 0,
+          "distinct": 0,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.559000000000026
+        },
+        "[231,2,true,true,\"BEGINNER\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[231,2,true,true,\"BEGINNER\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 1,
+          "matched": 1,
+          "ms": 4.704899999999952
+        },
+        "[204,2,true,true,\"BEGINNER\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[204,2,true,true,\"BEGINNER\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 2,
+          "unique": 2,
+          "distinct": 2,
+          "accepted": 2,
+          "matched": 2,
+          "ms": 8.064899999999966
+        },
+        "[180,4,true,true,\"BEGINNER\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[180,4,true,true,\"BEGINNER\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 1,
+          "matched": 1,
+          "ms": 8.657299999999964
+        }
+      }
+    },
+    {
+      "goal": "EASY",
+      "adaptive": false,
+      "hits": 8,
+      "miss": 0,
+      "perHit": 1.625,
+      "ms": 42.6641,
+      "p95": 87.30629999999996,
+      "max": 87.30629999999996,
+      "rows": [
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120000,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 21.213899999999967
+        },
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120020,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 24.62390000000005
+        },
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120040,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 4,
+          "ms": 87.30629999999996
+        },
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120060,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 41.301399999999944
+        },
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120080,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 13.669999999999959
+        },
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120100,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 56.482200000000034
+        },
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120120,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 33.71609999999998
+        },
+        {
+          "goal": "EASY",
+          "adaptive": false,
+          "seed": 120140,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 3,
+          "ms": 62.99920000000009
+        }
+      ],
+      "training": {}
+    },
+    {
+      "goal": "EASY",
+      "adaptive": true,
+      "hits": 8,
+      "miss": 0,
+      "perHit": 1.25,
+      "ms": 22.4608,
+      "p95": 39.444900000000075,
+      "max": 39.444900000000075,
+      "rows": [
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120000,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 8.994499999999903
+        },
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120020,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 14.780099999999948
+        },
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120040,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 2,
+          "ms": 35.56090000000006
+        },
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120060,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 12.119500000000016
+        },
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120080,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 2,
+          "ms": 39.444900000000075
+        },
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120100,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 16.413999999999874
+        },
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120120,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 31.37169999999992
+        },
+        {
+          "goal": "EASY",
+          "adaptive": true,
+          "seed": 120140,
+          "status": "TARGET_MATCH",
+          "actual": "EASY",
+          "n": 1,
+          "ms": 21.0009
+        }
+      ],
+      "training": {
+        "[127,8,true,true,\"EASY\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[127,8,true,true,\"EASY\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 0,
+          "distinct": 0,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 17.657799999999952
+        },
+        "[389,6,true,true,\"EASY\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[389,6,true,true,\"EASY\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 1,
+          "matched": 1,
+          "ms": 5.0084000000000515
+        },
+        "[323,6,true,true,\"EASY\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[323,6,true,true,\"EASY\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 2,
+          "unique": 2,
+          "distinct": 2,
+          "accepted": 2,
+          "matched": 2,
+          "ms": 14.237900000000081
+        },
+        "[233,8,true,true,\"EASY\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[233,8,true,true,\"EASY\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 1,
+          "matched": 1,
+          "ms": 6.015300000000025
+        }
+      }
+    },
+    {
+      "goal": "NORMAL",
+      "adaptive": false,
+      "hits": 6,
+      "miss": 0.25,
+      "perHit": 8.666666666666666,
+      "ms": 66.0151,
+      "p95": 132.97810000000004,
+      "max": 132.97810000000004,
+      "rows": [
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120000,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 7,
+          "ms": 66.6672000000001
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120020,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "EASY",
+          "n": 10,
+          "ms": 132.97810000000004
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120040,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 1,
+          "ms": 16.210199999999986
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120060,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 2,
+          "ms": 36.282399999999825
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120080,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 5,
+          "ms": 49.76700000000005
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120100,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 7,
+          "ms": 60.44530000000009
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120120,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "EASY",
+          "n": 10,
+          "ms": 80.48579999999993
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": false,
+          "seed": 120140,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 85.28500000000008
+        }
+      ],
+      "training": {}
+    },
+    {
+      "goal": "NORMAL",
+      "adaptive": true,
+      "hits": 8,
+      "miss": 0,
+      "perHit": 2,
+      "ms": 23.2756,
+      "p95": 40.581699999999955,
+      "max": 40.581699999999955,
+      "rows": [
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120000,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 1,
+          "ms": 16.49290000000019
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120020,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 2,
+          "ms": 26.460799999999836
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120040,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 1,
+          "ms": 16.052999999999884
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120060,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 6,
+          "ms": 40.581699999999955
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120080,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 1,
+          "ms": 27.264599999999973
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120100,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 1,
+          "ms": 6.3590999999998985
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120120,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 2,
+          "ms": 25.879700000000184
+        },
+        {
+          "goal": "NORMAL",
+          "adaptive": true,
+          "seed": 120140,
+          "status": "TARGET_MATCH",
+          "actual": "NORMAL",
+          "n": 2,
+          "ms": 27.11279999999988
+        }
+      ],
+      "training": {
+        "[127,8,true,true,\"NORMAL\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[127,8,true,true,\"NORMAL\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 0,
+          "distinct": 0,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.754100000000108
+        },
+        "[266,6,true,true,\"NORMAL\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[266,6,true,true,\"NORMAL\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 1,
+          "matched": 1,
+          "ms": 7.686300000000074
+        },
+        "[61,6,true,true,\"NORMAL\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[61,6,true,true,\"NORMAL\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 2,
+          "unique": 2,
+          "distinct": 2,
+          "accepted": 2,
+          "matched": 2,
+          "ms": 12.771000000000186
+        },
+        "[136,8,true,true,\"NORMAL\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[136,8,true,true,\"NORMAL\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 1,
+          "matched": 1,
+          "ms": 8.444300000000112
+        }
+      }
+    },
+    {
+      "goal": "HARD",
+      "adaptive": false,
+      "hits": 0,
+      "miss": 1,
+      "perHit": null,
+      "ms": 89.4918,
+      "p95": 129.5567000000001,
+      "max": 129.5567000000001,
+      "rows": [
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120000,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 83.17560000000003
+        },
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120020,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "EASY",
+          "n": 10,
+          "ms": 76.99129999999991
+        },
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120040,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 85.42499999999973
+        },
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120060,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 129.5567000000001
+        },
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120080,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 88.04759999999987
+        },
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120100,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 82.4041000000002
+        },
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120120,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "EASY",
+          "n": 10,
+          "ms": 81.6907000000001
+        },
+        {
+          "goal": "HARD",
+          "adaptive": false,
+          "seed": 120140,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 88.64310000000023
+        }
+      ],
+      "training": {}
+    },
+    {
+      "goal": "HARD",
+      "adaptive": true,
+      "hits": 0,
+      "miss": 1,
+      "perHit": null,
+      "ms": 108.0235,
+      "p95": 136.48019999999997,
+      "max": 136.48019999999997,
+      "rows": [
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120000,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 108.7143000000001
+        },
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120020,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 98.82950000000028
+        },
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120040,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 75.59000000000015
+        },
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120060,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 101.4083999999998
+        },
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120080,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 106.05180000000018
+        },
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120100,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 117.16770000000042
+        },
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120120,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 136.48019999999997
+        },
+        {
+          "goal": "HARD",
+          "adaptive": true,
+          "seed": 120140,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 119.94639999999981
+        }
+      ],
+      "training": {
+        "[127,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[127,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 0,
+          "distinct": 0,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.093800000000101
+        },
+        "[231,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[231,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 6.518000000000029
+        },
+        "[59,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[59,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 25.740700000000288
+        },
+        "[198,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[198,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 42.9068000000002
+        },
+        "[58,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.208399999999983
+        },
+        "[378,6,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[378,6,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 2.5325000000002547
+        },
+        "[9,6,true,true,\"HARD\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[9,6,true,true,\"HARD\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 3.1098000000001775
+        },
+        "[96,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[96,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.320299999999861
+        },
+        "[9,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[9,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 2.771299999999883
+        },
+        "[180,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[180,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 11.791399999999612
+        },
+        "[204,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[204,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.174399999999878
+        },
+        "[147,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[147,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 23.184000000000196
+        },
+        "[61,6,true,true,\"HARD\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[61,6,true,true,\"HARD\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.967099999999846
+        },
+        "[164,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[164,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 10.395700000000033
+        },
+        "[56,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[56,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 11.253300000000309
+        },
+        "[204,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[204,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 40.460000000000036
+        },
+        "[377,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[377,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.8145999999997
+        },
+        "[164,8,true,true,\"HARD\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[164,8,true,true,\"HARD\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 10.72400000000016
+        },
+        "[181,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[181,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 19.557999999999993
+        },
+        "[180,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[180,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.761599999999817
+        },
+        "[378,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[378,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.664599999999609
+        },
+        "[58,8,true,true,\"HARD\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,8,true,true,\"HARD\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 12.244000000000142
+        },
+        "[180,6,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[180,6,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 4.912600000000111
+        },
+        "[523,7,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[523,7,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.660199999999804
+        },
+        "[68,6,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[68,6,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 13.59730000000036
+        },
+        "[58,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 6.882599999999911
+        },
+        "[231,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[231,8,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 11.411800000000312
+        },
+        "[96,6,true,true,\"HARD\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[96,6,true,true,\"HARD\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.201300000000174
+        },
+        "[58,8,true,true,\"HARD\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,8,true,true,\"HARD\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 14.61700000000019
+        },
+        "[477,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[477,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 13.568900000000212
+        },
+        "[164,6,true,true,\"HARD\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[164,6,true,true,\"HARD\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.14280000000008
+        },
+        "[61,7,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[61,7,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 5.832300000000032
+        },
+        "[61,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[61,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 14.53670000000011
+        },
+        "[477,6,true,true,\"HARD\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[477,6,true,true,\"HARD\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.39370000000008
+        },
+        "[88,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[88,7,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 22.407400000000052
+        },
+        "[477,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[477,6,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.221599999999853
+        },
+        "[171,7,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[171,7,true,true,\"HARD\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 5.5067000000003645
+        },
+        "[68,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[68,8,true,true,\"HARD\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 18.716599999999744
+        },
+        "[58,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,7,true,true,\"HARD\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 13.663099999999758
+        },
+        "[481,8,true,true,\"HARD\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[481,8,true,true,\"HARD\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 19.141799999999876
+        }
+      }
+    },
+    {
+      "goal": "EXPERT",
+      "adaptive": false,
+      "hits": 0,
+      "miss": 1,
+      "perHit": null,
+      "ms": 98.2024,
+      "p95": 156.5605999999998,
+      "max": 156.5605999999998,
+      "rows": [
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120000,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 72.21060000000034
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120020,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "EASY",
+          "n": 10,
+          "ms": 91.16650000000027
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120040,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 84.14149999999972
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120060,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 156.5605999999998
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120080,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 101.84349999999995
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120100,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 101.8149999999996
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120120,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "EASY",
+          "n": 10,
+          "ms": 94.57099999999991
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": false,
+          "seed": 120140,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 83.3103000000001
+        }
+      ],
+      "training": {}
+    },
+    {
+      "goal": "EXPERT",
+      "adaptive": true,
+      "hits": 0,
+      "miss": 1,
+      "perHit": null,
+      "ms": 123.7092,
+      "p95": 159.15400000000045,
+      "max": 159.15400000000045,
+      "rows": [
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120000,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 96.46150000000034
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120020,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 152.0600000000004
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120040,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 74.48759999999947
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120060,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 109.58879999999954
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120080,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 114.96309999999994
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120100,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 147.72910000000047
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120120,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 159.15400000000045
+        },
+        {
+          "goal": "EXPERT",
+          "adaptive": true,
+          "seed": 120140,
+          "status": "NEAREST_CANDIDATE",
+          "actual": "NORMAL",
+          "n": 10,
+          "ms": 135.22950000000037
+        }
+      ],
+      "training": {
+        "[127,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[127,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 0,
+          "distinct": 0,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 6.830299999999625
+        },
+        "[231,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[231,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 5.556400000000394
+        },
+        "[59,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[59,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 25.035800000000563
+        },
+        "[198,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[198,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 40.45020000000022
+        },
+        "[58,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.7520999999997
+        },
+        "[378,6,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[378,6,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 2.406400000000758
+        },
+        "[9,6,true,true,\"EXPERT\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[9,6,true,true,\"EXPERT\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 2.380500000000211
+        },
+        "[96,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[96,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.104500000000371
+        },
+        "[9,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[9,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 2.700400000000627
+        },
+        "[180,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[180,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.847999999999956
+        },
+        "[204,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[204,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 5.034200000000055
+        },
+        "[147,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[147,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 17.842099999999846
+        },
+        "[61,6,true,true,\"EXPERT\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[61,6,true,true,\"EXPERT\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.082699999999932
+        },
+        "[164,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[164,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 10.126899999999296
+        },
+        "[56,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[56,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 11.626800000000003
+        },
+        "[204,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[204,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 41.89969999999994
+        },
+        "[377,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[377,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.67489999999998
+        },
+        "[164,8,true,true,\"EXPERT\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[164,8,true,true,\"EXPERT\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 11.168099999999868
+        },
+        "[181,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[181,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 11.192300000000614
+        },
+        "[180,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[180,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.332800000000134
+        },
+        "[378,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[378,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 4.282900000000154
+        },
+        "[58,8,true,true,\"EXPERT\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,8,true,true,\"EXPERT\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 8.934499999999389
+        },
+        "[180,6,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[180,6,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 3.8455999999996493
+        },
+        "[523,7,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[523,7,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 6.330399999999827
+        },
+        "[68,6,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[68,6,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 11.847000000000662
+        },
+        "[58,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 4.822900000000118
+        },
+        "[231,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[231,8,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 10.330600000000231
+        },
+        "[96,6,true,true,\"EXPERT\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[96,6,true,true,\"EXPERT\",\"IRREGULAR\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 4.660799999999654
+        },
+        "[58,8,true,true,\"EXPERT\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,8,true,true,\"EXPERT\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 19.80540000000019
+        },
+        "[477,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[477,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 17.20130000000063
+        },
+        "[164,6,true,true,\"EXPERT\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[164,6,true,true,\"EXPERT\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 14.694700000000012
+        },
+        "[61,7,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[61,7,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.278999999999542
+        },
+        "[61,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[61,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 18.877800000000207
+        },
+        "[477,6,true,true,\"EXPERT\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[477,6,true,true,\"EXPERT\",\"HYBRID\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 12.135699999999815
+        },
+        "[88,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[88,7,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 26.86320000000069
+        },
+        "[477,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[477,6,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 7.08219999999983
+        },
+        "[171,7,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[171,7,true,true,\"EXPERT\",\"RANDOM\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 6.038300000000163
+        },
+        "[68,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[68,8,true,true,\"EXPERT\",\"COMPACT\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 12.268600000000333
+        },
+        "[58,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[58,7,true,true,\"EXPERT\",\"RECTANGLE\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 9.1287999999995
+        },
+        "[481,8,true,true,\"EXPERT\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]": {
+          "key": "[481,8,true,true,\"EXPERT\",\"MUTATION\",{\"perimeter\":0,\"forced\":0,\"conflict\":0,\"density\":2,\"contact\":0.5,\"aspect\":2,\"noise\":8,\"tips\":0,\"holes\":0,\"diversity\":1},1,0,0,8,40,40,1,true,null,null]",
+          "n": 1,
+          "unique": 1,
+          "distinct": 1,
+          "accepted": 0,
+          "matched": 0,
+          "ms": 13.368800000000192
+        }
+      }
+    }
+  ]
+}

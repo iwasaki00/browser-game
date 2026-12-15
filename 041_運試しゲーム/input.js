@@ -1,0 +1,40 @@
+'use strict';
+function bindFlick(board, target, onGrab, onRelease, onCancel) {
+  let active = null, points = [], scale;
+  function cancel(e) {
+    if (active === null || (e.pointerId != null && e.pointerId !== active)) return;
+    active = null;
+    onCancel();
+  }
+  function track(e) {
+    if (e.pointerId !== active) return;
+    points.push({ x: e.clientX, y: e.clientY, t: e.timeStamp });
+    while (points.length > 2 && points[1].t <= e.timeStamp - 75) points.shift();
+  }
+  board.addEventListener('contextmenu', e => e.preventDefault());
+  target.addEventListener('pointerdown', e => {
+    if (!e.isPrimary || e.button !== 0 || active !== null || !onGrab()) return;
+    e.preventDefault();
+    active = e.pointerId;
+    points = [];
+    scale = 340 / board.getBoundingClientRect().width;
+    track(e);
+    target.setPointerCapture(active);
+  });
+  target.addEventListener('pointermove', track);
+  target.addEventListener('pointerup', e => {
+    if (active !== e.pointerId) return;
+    track(e);
+    active = null;
+    const end = points.at(-1);
+    // Ignore the initial drag, including a long stationary hold before a flick.
+    const from = points.find(p => end.t - p.t <= 75);
+    const dt = Math.max(16, end.t - from.t);
+    const factor = 1000 * scale / dt;
+    onRelease((end.x - from.x) * factor, (end.y - from.y) * factor);
+  });
+  target.addEventListener('pointercancel', cancel);
+  target.addEventListener('lostpointercapture', cancel);
+  window.addEventListener('blur', cancel);
+  document.addEventListener('visibilitychange', cancel);
+}

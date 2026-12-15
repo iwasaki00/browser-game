@@ -90,6 +90,7 @@ const check = (id: string, label: string) =>
   "</label>";
 const sizes = [3, 4, 5, 6, 7, 8],
   lib = enumerate();
+const targets = levels.slice(0, 5);
 const pages = [
   "play",
   "gen",
@@ -99,6 +100,8 @@ const pages = [
   "logic",
   "quality",
   "ranking",
+  "difficulty",
+  "evolution",
 ];
 const nav = document.querySelector("nav")!;
 nav.innerHTML = [
@@ -110,6 +113,8 @@ nav.innerHTML = [
   "LOGIC LAB",
   "QUALITY LAB",
   "SHAPE RANKING",
+  "DIFFICULTY LAB",
+  "EVOLUTION LAB",
 ]
   .map((t, i) => btn("tab" + i, t))
   .join("");
@@ -120,6 +125,11 @@ function tab(n: number) {
     $("tab" + i).classList.toggle("active", i === n);
   });
   pause();
+  if (n !== 0) {
+    debugPlay = true;
+    if (recording && !recording.end) recording.debug = true;
+  }
+  leave(n !== 0 || document.hidden);
   if (n === 7) void ranking();
   if (n === 0) play();
   if (n === 2) solver();
@@ -193,6 +203,10 @@ function worker(done: (v: any, w: Worker) => void) {
   workers.push(w);
   w.onmessage = ({ data }) => {
     if (!workers.includes(w)) return;
+    if (data.progress) {
+      say(data.progress);
+      return;
+    }
     if (data.error) stop("ERROR " + data.error);
     else done(data.value, w);
   };
@@ -226,7 +240,11 @@ let parts: Cells[] = [],
   future: Cells[][] = [],
   selected: Cells = [],
   reveal = false;
-function transfer() {
+function transfer(debug = true) {
+  leave(true);
+  recording = undefined;
+  debugPlay = debug;
+  seenAnswer = false;
   current = problem;
   parts = [];
   past = [];
@@ -270,7 +288,7 @@ function play() {
       btn("answer", "正解表示") +
       "</div>" +
       btn("next", "次の問題を生成 →", true) +
-      "</aside></div>",
+      '<div id="record"></div></aside></div>',
   );
   const surface = $("surface"),
     tiles = surface.querySelectorAll<HTMLElement>("[data-p]");
@@ -297,11 +315,16 @@ function play() {
     input("undo").disabled = !past.length || reveal;
     input("redo").disabled = !future.length || reveal;
   }
-  function commit(next: Cells[]) {
+  function commit(next: Cells[], reset = false) {
+    const old = parts.length;
     past.push(parts);
     parts = next;
     future = [];
     selected = [];
+    eventLog(
+      next.length > old ? "confirmed" : reset ? "reset" : "deleted",
+      next.length > old ? next.at(-1) : undefined,
+    );
     draw();
   }
   let pointer = -1,
@@ -332,6 +355,7 @@ function play() {
       if (forms.includes(String(norm(selected)))) commit([...parts, selected]);
       else {
         selected = [];
+        eventLog("invalid");
         draw("見本と異なる形です。選び直してください");
       }
     } else draw();
@@ -355,24 +379,28 @@ function play() {
   on("undo", () => {
     future.push(parts);
     parts = past.pop()!;
+    eventLog("undo");
     selected = [];
     draw();
   });
   on("redo", () => {
     past.push(parts);
     parts = future.pop()!;
+    eventLog("redo");
     selected = [];
     draw();
   });
   on("clear", () => {
     reveal = false;
-    commit([]);
+    commit([], true);
   });
   on("answer", () => {
     selected = [];
     reveal = !reveal;
+    if (reveal) eventLog("answer");
     draw();
   });
+  recordControls();
   on("next", () => generate({ ...c, seed: (c.seed + 1) >>> 0 }, true));
   draw();
 }
@@ -382,7 +410,7 @@ put(
   '<h2>問題生成</h2><div class="fields">' +
     select("size", "図形サイズ", sizes, 6) +
     '<div id="pick"></div><div id="sample"></div>' +
-    number("count", "図形数", 8, 2, 20) +
+    number("count", "図形数", 8, 2, 40) +
     select("mode", "生成方式", allModes, "COMPACT") +
     number("seed", "シード", defaults.seed, 0) +
     number("width", "最大幅", 40, 1, 160) +
@@ -393,14 +421,23 @@ put(
     check("r", "回転") +
     check("f", "反転") +
     check("unique", "一意解のみ") +
-    '</div><p>探索上限は SOLVER と共通です。</p>' +
-    '<details><summary>HYBRID ・ MUTATION 設定</summary><p>初期図形8個の HYBRID は標準設定で一意解が 0 / 1,000 件でした。下の試験設定では別途 29 / 100 件でした。複数解の観察には「一意解のみ」を解除してください。</p>' +
-    btn("tune", "試験設定を適用") + btn("standard", "標準の重みに戻す") +
+    "</div><p>探索上限は SOLVER と共通です。</p>" +
+    "<details><summary>HYBRID ・ MUTATION 設定</summary><p>初期図形8個の HYBRID は標準設定で一意解が 0 / 1,000 件でした。下の試験設定では別途 29 / 100 件でした。複数解の観察には「一意解のみ」を解除してください。</p>" +
+    btn("tune", "試験設定を適用") +
+    btn("standard", "標準の重みに戻す") +
     '<div class="fields">' +
+    select(
+      "preset",
+      "自動調整の実測候補",
+      ["手動", "BEGINNER", "NORMAL", "HARD", "VISUAL"],
+      "手動",
+    ) +
     select("parentMode", "親の生成方式", modes, "RANDOM") +
     select("mutation", "変異", mutations, "AUTO") +
     Object.entries(hybrid)
-      .map(([k, v]) => number("hy" + k, k, v, 0, 100, 0.1))
+      .map(([k, v]) =>
+        number("hy" + k, k, v, 0, 100, 0.1).replace('step="0.1"', 'step="any"'),
+      )
       .join("") +
     '</div></details><div class="row">' +
     btn("make", "生成・検証", true) +
@@ -409,10 +446,30 @@ put(
     "</div>",
 );
 function setWeights(values: typeof hybrid) {
-  for (const [k, v] of Object.entries(values)) input("hy" + k).value = String(v);
+  for (const [k, v] of Object.entries(values))
+    input("hy" + k).value = String(v);
 }
-on("tune", () => setWeights({ ...hybrid, noise: 8, density: 2, tips: 0, holes: 0 }));
-on("standard", () => setWeights(hybrid));
+on("tune", () =>
+  setWeights({ ...hybrid, noise: 8, density: 2, tips: 0, holes: 0 }),
+);
+on("standard", () => {
+  input("preset").value = "手動";
+  setWeights(hybrid);
+});
+input("preset").onchange = async () => {
+  const goal = input("preset").value;
+  if (goal === "手動") return;
+  try {
+    const study = await (
+      await fetch(new URL("../results/v3/study.json", import.meta.url))
+    ).json();
+    const w = study.H.find((a: { goal: string }) => a.goal === goal)
+      .validation[1].weights;
+    if (goal === input("preset").value) setWeights(w);
+  } catch {
+    say("調整データの読込に失敗しました");
+  }
+};
 const shape = () => lib[num("size")][num("type") - 1];
 function choose(i = 0) {
   put(
@@ -454,7 +511,7 @@ function settings(): Config {
 }
 function generate(c: Config, toPlay = false) {
   if (!start("生成・検証中…")) return;
-  worker(({ problem: p, reason, tries, analysis }) => {
+  worker(({ problem: p, reason, tries, analysis, axes }) => {
     stop(
       p
         ? ""
@@ -463,6 +520,11 @@ function generate(c: Config, toPlay = false) {
     if (!p) return;
     problem = p;
     remember(p, analysis);
+    comparison(axes);
+    grades.set(p.id, axes.grade);
+    if (p.unique) bankHashes.add(p.hash);
+    if (bankHashes.size > 5000)
+      bankHashes.delete(bankHashes.values().next().value!);
     const m = p.quality;
     put(
       "preview",
@@ -500,12 +562,12 @@ function generate(c: Config, toPlay = false) {
         btn("json", "JSON ↓") +
         "</div></div>",
     );
-    on("send", transfer);
+    on("send", () => transfer());
     on("inspect", () => tab(2));
     on("json", () => download("problem.json", p));
     last = undefined;
     solver();
-    if (toPlay) transfer();
+    if (toPlay) transfer(false);
   }).postMessage({ c });
 }
 function make() {
@@ -616,8 +678,8 @@ put(
     select("bank", "使用図形", ["選択中", "範囲内を巡回"], "選択中") +
     number("lo", "最小サイズ", 3, 3, 8) +
     number("hi", "最大サイズ", 8, 3, 8) +
-    number("few", "最小個数", 8, 2, 20) +
-    number("many", "最大個数", 8, 2, 20) +
+    number("few", "最小個数", 8, 2, 40) +
+    number("many", "最大個数", 8, 2, 40) +
     number("amount", "件数 / 方式", 100, 1, 10000) +
     number("from", "開始シード", 1, 0) +
     number("to", "終了シード", 1000, 0) +
@@ -650,6 +712,7 @@ function report(total: number) {
     " 件/秒　残り約 " +
     (speed ? Math.ceil((total - rows.length) / speed) : "—") +
     "秒";
+  const globalStats = summary(rows);
   const groups = allModes
     .map((m) => rows.filter((a) => a.mode === m))
     .filter((a) => a.length);
@@ -663,7 +726,13 @@ function report(total: number) {
       rows.length +
       " / " +
       total +
-      '</h2><progress value="' +
+      "</h2><p>方式横断の非重複一意 " +
+      globalStats.distinctUnique +
+      "　採用 " +
+      globalStats.accepted +
+      "　重複 " +
+      globalStats.duplicates +
+      '</p><progress value="' +
       rows.length +
       '" max="' +
       total +
@@ -684,6 +753,7 @@ function report(total: number) {
   on("export", () =>
     download("batch.json", {
       plan,
+      global: summary(rows),
       summary: groups.map((g) => ({ mode: g[0].mode, ...summary(g) })),
       rows,
     }),
@@ -754,7 +824,7 @@ function runBatch(resume?: Awaited<ReturnType<typeof restore>>) {
           : [input("methods").value as Mode];
   const total = amount * methods.length;
   const config = {
-    version: "0.2.0",
+    version: "0.3.0",
     c,
     methods,
     range,
@@ -964,6 +1034,7 @@ function pause() {
 function remember(p: Problem, l: Logic) {
   pause();
   historyLab.push({ p, l });
+  if (historyLab.length > 40) historyLab.shift();
   logic = l;
   step = 0;
   renderLogic();
@@ -972,12 +1043,18 @@ function remember(p: Problem, l: Logic) {
 put(
   "logic",
   '<div class="panel"><h2>推理の再生</h2><div class="row">' +
-    select("level", "推理レベル", [1, 2, 3, 4], 4) +
+    select("level", "推理レベル", [1, 2, 3, 4, 5, 6, 7, 8], 4) +
+    number("assume", "仮定深度", 3, 1, 3) +
+    number("logicTime", "推理上限 ms", 500, 1, 5000) +
+    number("logicNodes", "展開上限", 100000, 1, 500000) +
     number("bound", "仮定内の上限手数", 12, 1, 32) +
+    "<details><summary>使用技法（上限以下）</summary>" +
+    [2, 3, 4, 5, 6, 7, 8].map((i) => check("rule" + i, "L" + i)).join("") +
+    "</details>" +
     btn("infer", "推理開始", true) +
     cancel +
     btn("trace", "JSON ↓") +
-    '</div><div id="tech"></div><div class="row">' +
+    '</div><div id="compare"></div><div id="tech"></div><div class="row">' +
     btn("first", "最初") +
     btn("back", "← 戻る") +
     btn("forward", "次へ →") +
@@ -988,18 +1065,34 @@ put(
     '</div><div id="frame"></div><div id="sequence" class="scroll"></div></div>',
 );
 on("infer", () => {
-  if (!problem || !input("bound").reportValidity() || !start("論理推理中…"))
+  if (
+    !problem ||
+    !["bound", "assume", "logicTime", "logicNodes"].every((k) =>
+      input(k).reportValidity(),
+    ) ||
+    !start("論理推理中…")
+  )
     return;
   pause();
-  worker((l) => {
+  worker(({ l, axes }) => {
     stop("");
+    comparison(axes);
     logic = l;
     step = 0;
     renderLogic();
   }).postMessage({
     kind: "logic",
+    quality: problem.quality,
+    result: problem.result,
     p: expose(problem),
-    opts: { level: num("level"), steps: num("bound") },
+    opts: {
+      skip: [2, 3, 4, 5, 6, 7, 8].filter((i) => !input("rule" + i).checked),
+      level: num("level"),
+      steps: num("bound"),
+      depth: num("assume"),
+      ms: num("logicTime"),
+      nodes: num("logicNodes"),
+    },
   });
 });
 on("trace", () => {
@@ -1042,11 +1135,10 @@ function renderLogic() {
       grid(p.shape, [], true) +
       "<strong>" +
       l.status +
-      "</strong> 暫定 " +
-      difficulty(l) +
+      "</strong> 推理ログ " +
       " ・ " +
       l.ms.toFixed(2) +
-      " ms</div><p>L1〜4 使用回数 " +
+      " ms</div><p>L1〜8 使用回数 " +
       l.uses.join(" / ") +
       "　初期候補 " +
       l.initial +
@@ -1061,7 +1153,8 @@ function renderLogic() {
   const ids = [...state.active, ...(s?.removed ?? [])];
   put(
     "frame",
-    "<h3>STEP " +
+    relationList(state, l) +
+      "<h3>STEP " +
       step +
       " / " +
       l.steps.length +
@@ -1093,7 +1186,9 @@ function renderLogic() {
                 "</li>",
             )
             .join("") +
-          "</ol>"
+          "</ol><details><summary>仮定の全手順</summary><pre>" +
+          JSON.stringify(s.proof, null, 2) +
+          "</pre></details>"
         : "") +
       '<div class="pair"><div>' +
       board(p.cells) +
@@ -1200,7 +1295,7 @@ put(
       .join("") +
     "</div></details>" +
     btn("revalue", "再評価", true) +
-    '</form><div id="scores"></div></div>',
+    '</form><div id="axes"></div><div id="scores"></div></div>',
 );
 on("revalue", qualityLab);
 function qualityLab() {
@@ -1229,7 +1324,16 @@ function qualityLab() {
   const sums = keys.reduce((t, k) => t + cfg.weights[k], 0) || 1;
   put(
     "scores",
-    "<h2>" +
+    "<p>履歴内の品質点分布（20点刻み） " +
+      [0, 20, 40, 60, 80]
+        .map(
+          (n) =>
+            list.filter(
+              (b) => b.q.score >= n && b.q.score < (n === 80 ? 101 : n + 20),
+            ).length,
+        )
+        .join(" / ") +
+      "</p><h2>" +
       q.score +
       " / 100　" +
       q.grade +
@@ -1243,7 +1347,7 @@ function qualityLab() {
       l.status +
       "</p><p>" +
       p.config.count +
-      " 個　L1〜4 回数 " +
+      " 個　L1〜8 回数 " +
       l.uses.join(" / ") +
       "　最大レベル " +
       l.max +
@@ -1321,6 +1425,10 @@ function qualityLab() {
     .forEach(
       (b) =>
         (b.onclick = () => {
+          leave(true);
+          recording = undefined;
+          debugPlay = true;
+          seenAnswer = false;
           current = historyLab[Number(b.dataset.index)].p;
           parts = [];
           past = [];
@@ -1367,7 +1475,10 @@ async function ranking() {
       if (!Array.isArray(report.data)) throw Error("形式エラー");
       data = report.data;
     } catch {
-      return put("rank", "結果を読み込めません。npm run screen の後に再ビルドし、HTTP(S) で開いてください。");
+      return put(
+        "rank",
+        "結果を読み込めません。npm run screen の後に再ビルドし、HTTP(S) で開いてください。",
+      );
     }
   }
   showRanks();
@@ -1381,10 +1492,20 @@ put(
     select(
       "sortBy",
       "並べ替え",
-      ["総合", "一意解率", "非重複一意率", "論理解答率", "品質点"],
+      [
+        "総合",
+        "一意解率",
+        "非重複一意率",
+        "論理解答率",
+        "品質点",
+        ...targets,
+        "充填率",
+        "生成速度",
+        "非重複生成率",
+      ],
       "総合",
     ) +
-    '</div><p>BEST は図形ごとに総合点が最も高い方式。率の分母は全試行。各行を開くと詳細を表示します。</p><div id="rank"></div></div>',
+    '</div><p>v0.2 実測・暫定。BEST は選択指標の最良方式。率の分母は全試行。各行を開くと詳細を表示します。</p><div id="rank"></div></div>',
 );
 for (const id of ["stage", "rankSize", "rankMode", "sortBy"])
   input(id).onchange = () => {
@@ -1394,6 +1515,23 @@ for (const id of ["stage", "rankSize", "rankMode", "sortBy"])
 function showRanks() {
   const size = num("rankSize"),
     mode = input("rankMode").value;
+  const field = [
+    "rank",
+    "unique",
+    "distinct",
+    "solved",
+    "quality",
+    ...targets,
+    "density",
+    "gen",
+    "novel",
+  ][($("sortBy") as HTMLSelectElement).selectedIndex];
+  const value = (a: Ranking) =>
+    field === "gen"
+      ? -a.gen
+      : field === "novel"
+        ? (a.success - a.duplicates) / a.n
+        : Number(a[field]);
   const groups = new Map<number, Ranking>();
   for (const a of data) {
     if (
@@ -1402,15 +1540,10 @@ function showRanks() {
       (mode !== "BEST" && mode !== a.mode)
     )
       continue;
-    if (!groups.has(a.id) || groups.get(a.id)!.rank < a.rank)
+    if (!groups.has(a.id) || value(groups.get(a.id)!) < value(a))
       groups.set(a.id, a);
   }
-  const field = ["rank", "unique", "distinct", "solved", "quality"][
-    ($("sortBy") as HTMLSelectElement).selectedIndex
-  ];
-  const list = [...groups.values()].sort(
-    (a, b) => Number(b[field]) - Number(a[field]),
-  );
+  const list = [...groups.values()].sort((a, b) => value(b) - value(a));
   const visible = list.slice(page * 20, page * 20 + 20);
   put(
     "rank",
@@ -1435,7 +1568,7 @@ function showRanks() {
           return (
             '<details><summary><div class="row"><strong>' +
             (1 + i + 20 * page) +
-            "位　#" +
+            (targets.includes(field) && !value(a) ? " 実績なし #" : "位　#") +
             a.id +
             "</strong>" +
             grid(corpus[a.id - 1], [], true) +
@@ -1444,6 +1577,12 @@ function showRanks() {
             a.rank +
             "　" +
             (a[grade] ? grade : "UNRATED") +
+            "　" +
+            field +
+            " " +
+            (targets.includes(field)
+              ? value(a) + " / " + a.n
+              : Math.abs(value(a)).toFixed(3)) +
             "</div>一意 " +
             pct(a.unique) +
             "　非重複一意 " +
@@ -1468,6 +1607,7 @@ function showRanks() {
             JSON.stringify(a, null, 2) +
             "</pre>" +
             btn("pick" + i, "GENERATOR に送る") +
+            btn("goalPick" + i, "難易度指定へ") +
             "</details>"
           );
         })
@@ -1495,12 +1635,428 @@ function showRanks() {
       );
   });
   visible.forEach((a, i) =>
+    on("goalPick" + i, () => {
+      input("shapeID").value = String(a.id);
+      input("minSize").value = input("maxSize").value = String(a.size);
+      if (targets.includes(field)) input("goal").value = field;
+      if (field === "EXPERT") input("maxRule").value = "8";
+      tab(8);
+    }),
+  );
+  visible.forEach((a, i) =>
     on("pick" + i, () => {
       input("size").value = String(a.size);
       choose(lib[a.size].indexOf(corpus[a.id - 1]));
       input("mode").value = a.mode;
       tab(1);
     }),
+  );
+}
+
+import {
+  session,
+  tick,
+  read,
+  save,
+  activeKey,
+  historyKey,
+  normal,
+  csv,
+  type Session,
+  type Snapshot,
+} from "./metrics.ts";
+let recording: Session | undefined,
+  debugPlay = false,
+  seenAnswer = false;
+const grades = new Map<string, string>();
+function persist() {
+  if (!recording || !current) return;
+  if (!save(activeKey, { s: recording, p: current, parts }))
+    say("記録を保存できません。ブラウザの空き容量を確認してください。");
+}
+function leave(away: boolean) {
+  if (recording) {
+    tick(recording, away);
+    persist();
+  }
+}
+document.addEventListener("visibilitychange", () =>
+  leave(document.hidden || $("play").hidden),
+);
+window.addEventListener("pagehide", () => leave(true));
+window.addEventListener("pageshow", () => leave($("play").hidden));
+function eventLog(
+  kind:
+    "confirmed" | "invalid" | "deleted" | "undo" | "redo" | "reset" | "answer",
+  row?: Cells,
+) {
+  const s = recording;
+  if (kind === "answer") seenAnswer = true;
+  if (!s || s.end || !current) return;
+  tick(s, false);
+  if (kind === "answer") s.answer = true;
+  else s[kind]++;
+  if (
+    row &&
+    s.first < 0 &&
+    current.result.answers.some((a) =>
+      a.some((b) => String([...row].sort((i, j) => i - j)) === String(b)),
+    )
+  )
+    s.first = s.active;
+  if (parts.length === current.config.count) {
+    s.clear = true;
+    s.end = s.last;
+  }
+  persist();
+  recordControls();
+}
+function recordControls() {
+  const old = read<Snapshot | null>(activeKey, null),
+    s = recording;
+  const history = read<Session[]>(historyKey, []);
+  put(
+    "record",
+    "<details " +
+      (s?.end ? "open" : "") +
+      "><summary>プレイ記録 ・ " +
+      (s ? (s.end ? "評価待ち" : "記録中") : "オフ") +
+      "</summary><p>任意・端末内のみ。記録開始で盤面をリセットします。個人情報は入力しないでください。</p>" +
+      (s
+        ? "<p>" +
+          (normal(s) ? "通常" : "DEBUG / 正解参照") +
+          "　確定 " +
+          s.confirmed +
+          "　誤配置 " +
+          s.invalid +
+          '</p><div class="fields">' +
+          ["難易度", "面白さ", "達成感"]
+            .map((v, i) =>
+              select("rate" + i, v, ["未回答", 1, 2, 3, 4, 5], "未回答"),
+            )
+            .join("") +
+          '</div><textarea id="note" maxlength="500" placeholder="コメント（任意）"></textarea>' +
+          btn("finish", "終了して保存") +
+          btn("discard", "破棄")
+        : old
+          ? btn("continue", "記録を再開") + btn("discard", "中断記録を破棄")
+          : btn("recordStart", "記録を開始")) +
+      "<p>履歴 " +
+      history.length +
+      " 件（最新500件）</p>" +
+      btn("playCSV", "CSV ↓") +
+      btn("playJSON", "JSON ↓") +
+      "</details>",
+  );
+  on("playCSV", () => download("play.csv", csv(history)));
+  on("playJSON", () => download("play.json", history));
+  if (s || old)
+    on("discard", () => {
+      save(activeKey, null);
+      recording = undefined;
+      recordControls();
+    });
+  if (s) {
+    on("finish", () => {
+      tick(s, false);
+      s.end ||= s.last;
+      s.difficulty = num("rate0") || 0;
+      s.fun = num("rate1") || 0;
+      s.reward = num("rate2") || 0;
+      s.comment = input("note").value;
+      if (!save(historyKey, [...history, s].slice(-500)))
+        return say("保存に失敗しました");
+      save(activeKey, null);
+      recording = undefined;
+      recordControls();
+    });
+  } else if (old)
+    on("continue", () => {
+      current = old.p;
+      recording = old.s;
+      recording.away = true;
+      tick(recording, false);
+      debugPlay = recording.debug;
+      seenAnswer = recording.answer;
+      parts = old.parts;
+      past = [];
+      future = [];
+      selected = [];
+      reveal = false;
+      play();
+    });
+  else
+    on("recordStart", () => {
+      if (!current) return;
+      recording = session(
+        current,
+        grades.get(current.id) ?? "UNRATED",
+        debugPlay || seenAnswer,
+      );
+      parts = [];
+      past = [];
+      future = [];
+      selected = [];
+      reveal = false;
+      persist();
+      play();
+    });
+}
+
+import type { target, evolution, Training } from "./adaptive.ts";
+import type { profile, Candidate } from "./difficulty.ts";
+import { relations } from "./advanced.ts";
+
+let training: Training = {};
+const bankHashes = new Set<string>();
+function sendCandidate(a: Candidate) {
+  if (workers.length) return;
+  problem = a.p;
+  last = undefined;
+  remember(a.p, a.info.logic);
+  comparison(a.info);
+  grades.set(a.p.id, a.grade);
+  transfer();
+}
+function runConfig() {
+  return {
+    ...settings(),
+    seed: num("labSeed"),
+    budget: num("labTime"),
+    attempts: num("labAttempts"),
+  };
+}
+put(
+  "difficulty",
+  '<form id="goalForm" class="panel"><h2>A7 ・ 難易度指定生成</h2><p>回転・反転、最大幅と高さ、HYBRID重みは GENERATOR と共通。上限40個は研究用です。</p><div class="fields">' +
+    select("goal", "目標", targets, "NORMAL") +
+    select("strategy", "方式選択", ["適応型", "ランダム"], "適応型") +
+    number("shapeID", "図形ID（0は自動）", 0, 0, 531) +
+    number("minSize", "最小サイズ", 3, 3, 8) +
+    number("maxSize", "最大サイズ", 8, 3, 8) +
+    number("minPieces", "最小個数", 6, 2, 40) +
+    number("maxPieces", "最大個数", 8, 2, 40) +
+    number("fill", "最低充填率 %", 0, 0, 100) +
+    number("forceCap", "初期強制上限 %", 100, 0, 100) +
+    number("floorScore", "最低点", 0, 0, 100) +
+    number("maxRule", "推理上限 L", 4, 1, 8) +
+    number("labSeed", "シード", 901) +
+    number("labAttempts", "最大試行", 30, 1, 500) +
+    number("labTime", "上限 ms", 5000, 1, 60000) +
+    check("requireLogic", "論理完了を必須") +
+    '</div><div class="row">' +
+    btn("seekGoal", "生成開始", true) +
+    cancel +
+    btn("forget", "学習をリセット") +
+    '</div></form><div id="goalResult"></div>',
+);
+input("goal").onchange = () => {
+  if (input("goal").value === "EXPERT") input("maxRule").value = "8";
+};
+on("forget", () => {
+  training = {};
+  say("適応型の履歴を初期化しました");
+});
+on("seekGoal", async () => {
+  if (
+    !($("goalForm") as HTMLFormElement).reportValidity() ||
+    !($("config") as HTMLFormElement).reportValidity() ||
+    !checkLimits()
+  )
+    return;
+  if (!data.length) await ranking();
+  if (input("goal").value === "EXPERT" && num("maxRule") < 8)
+    return say("EXPERT の検証には推理上限 L8 を設定してください");
+  if (!start("目標を探索中…")) return;
+  put("goalResult", "");
+  const req = {
+    target: input("goal").value,
+    adaptive: input("strategy").value === "適応型",
+    epsilon: 0.2,
+    config: runConfig(),
+    id: num("shapeID"),
+    low: num("minSize"),
+    high: num("maxSize"),
+    few: num("minPieces"),
+    many: num("maxPieces"),
+    fill: num("fill") / 100,
+    forced: num("forceCap") / 100,
+    minimum: num("floorScore"),
+    max: num("maxRule"),
+    logical: input("requireLogic").checked,
+  };
+  worker((r: ReturnType<typeof target>) => {
+    stop(r.error);
+    if (req.adaptive)
+      training = Object.fromEntries(Object.entries(r.stats).slice(-2000));
+    const a = r.best;
+    if (r.status === "TARGET_MATCH" && a) bankHashes.add(a.p.hash);
+    put(
+      "goalResult",
+      '<div class="panel"><h2>' +
+        r.status +
+        "</h2><p>目標 " +
+        r.requested +
+        "　実際 " +
+        (r.actual ?? "—") +
+        "　難易度一致 " +
+        r.matches +
+        " / " +
+        r.attempts +
+        " (" +
+        ((r.matches * 100) / (r.attempts || 1)).toFixed(1) +
+        "%)　" +
+        r.ms.toFixed(1) +
+        " ms</p><p>" +
+        r.conditions.join("・") +
+        "</p>" +
+        (a
+          ? grid(a.p.shape, [], true) +
+            board(a.p.cells) +
+            "<p>" +
+            a.p.config.mode +
+            "　品質 " +
+            a.score +
+            "　" +
+            a.info.reason +
+            "</p>" +
+            btn(
+              "goalPlay",
+              r.status === "TARGET_MATCH" ? "PLAY へ" : "近似候補を試す",
+            )
+          : "") +
+        btn("goalOut", "JSON ↓") +
+        "<pre>" +
+        JSON.stringify(r.log.slice(-30), null, 2) +
+        "</pre></div>",
+    );
+    if (a) on("goalPlay", () => sendCandidate(a));
+    on("goalOut", () => download("target.json", { req, ...r }));
+  }).postMessage({
+    kind: "target",
+    req,
+    prior: data,
+    training,
+    seen: [...bankHashes],
+  });
+});
+put(
+  "evolution",
+  '<form class="panel" id="evoForm"><h2>進化型 MUTATION</h2><p>自動親の図形と個数、変異方式、シード、時間上限は GENERATOR の設定を使用します。</p><div class="fields">' +
+    select("evoTarget", "目標", targets, "NORMAL") +
+    select("parentChoice", "親選択", ["自動", "最新の一意解を含む"], "自動") +
+    number("parents", "親の数", 3, 1, 8) +
+    number("generations", "世代数", 4, 1, 30) +
+    number("children", "各世代の試行数", 6, 1, 50) +
+    '</div><div class="row">' +
+    btn("evolve", "進化開始", true) +
+    cancel +
+    '</div></form><div id="evoResult"></div>',
+);
+on("evolve", () => {
+  if (
+    !($("evoForm") as HTMLFormElement).reportValidity() ||
+    !($("config") as HTMLFormElement).reportValidity() ||
+    !checkLimits()
+  )
+    return;
+  const manual = input("parentChoice").value !== "自動";
+  if (manual && !problem?.unique) return say("先に一意解を生成してください");
+  if (!start("親を選択中…")) return;
+  put("evoResult", "");
+  const config = manual
+    ? {
+        ...problem!.config,
+        mutation: settings().mutation,
+        budget: num("budget"),
+        seed: num("seed"),
+      }
+    : settings();
+  const opts = {
+    config,
+    parents: num("parents"),
+    generations: num("generations"),
+    children: num("children"),
+    target: input("evoTarget").value,
+    evolve: true,
+  };
+  worker((r: ReturnType<typeof evolution>) => {
+    stop("");
+    put(
+      "evoResult",
+      '<div class="panel"><h2>' +
+        r.status +
+        " ・ " +
+        r.best.grade +
+        "　" +
+        r.best.score +
+        '点</h2><div class="pair"><div>親' +
+        board(r.ancestor.cells) +
+        "</div><div>最高評価" +
+        board(r.best.p.cells) +
+        '</div></div><div class="scroll"><table><tr><th>世代</th><th>最高</th><th>平均</th><th>一意 / 成功</th><th>累計種類</th><th>重複</th></tr>' +
+        r.history
+          .map(
+            (h) =>
+              "<tr><th>" +
+              h.g +
+              "</th><td>" +
+              h.highest +
+              "</td><td>" +
+              h.mean.toFixed(2) +
+              "</td><td>" +
+              h.unique +
+              " / " +
+              h.success +
+              "</td><td>" +
+              h.diversity +
+              "</td><td>" +
+              h.duplicates +
+              "</td></tr>",
+          )
+          .join("") +
+        '</table></div><div class="row">' +
+        btn("evoPlay", "PLAY へ") +
+        btn("best", "最良問題 ↓") +
+        btn("lineage", "世代履歴 ↓") +
+        "</div></div>",
+    );
+    on("evoPlay", () => sendCandidate(r.best));
+    on("best", () => download("best.json", r.best));
+    on("lineage", () => download("evolution.json", { opts, ...r }));
+  }).postMessage({ kind: "evolve", opts, initial: manual ? [problem] : [] });
+});
+function comparison(a: ReturnType<typeof profile>) {
+  const { logic: _, ...detail } = a;
+  const html =
+    "<p>標準順・技法制限別　v1 " +
+    (a.tests.some((t) => t.level === 4) ? a.v1 : "未計測") +
+    " → v2 " +
+    a.grade +
+    "　操作量 " +
+    a.operations.taps +
+    " タップ相当　" +
+    a.reason +
+    "</p><details><summary>段階別・逆順・盤面指標</summary><pre>" +
+    JSON.stringify(detail, null, 2) +
+    "</pre></details>";
+  put("compare", html);
+  put("axes", html);
+}
+function relationList(state: Parameters<typeof relations>[0], l: Logic) {
+  const r = relations(state, l.rows);
+  const fmt = (q: number) => "(" + (x(q) + 1) + "," + (y(q) + 1) + ")";
+  return (
+    "<details><summary>L5 同一領域 " +
+    r.same.length +
+    " 組・境界 " +
+    r.apart.length +
+    " 辺</summary><pre>" +
+    [
+      ...r.same.map(([a, b]) => fmt(a) + " = " + fmt(b)),
+      ...r.apart.map(([a, b]) => fmt(a) + " | " + fmt(b)),
+    ].join("\n") +
+    "</pre></details>"
   );
 }
 

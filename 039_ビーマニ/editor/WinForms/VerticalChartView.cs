@@ -375,8 +375,9 @@ internal sealed class VerticalChartView : Control
 
     private void DrawAxis(Graphics graphics, Pen divider)
     {
-        var beat = 60d * rate / (double)bpm;
-        var stride = beat * BodyHeight / span < 14 ? 4 : 1;
+        var beat = 60d * rate / (double)bpm * grid.Meter.Pulse();
+        int pulses = grid.Meter.Pulses();
+        var stride = beat * BodyHeight / span < 14 ? pulses : 1;
         var step = beat * stride;
         var origin = grid.Visible ? grid.Origin : 0;
         if (!grid.Visible) step = rate;
@@ -385,9 +386,9 @@ internal sealed class VerticalChartView : Control
         {
             var frame = (int)Math.Round(origin + index * step);
             var y = Y(frame);
-            var bar = grid.Visible && index * stride >= 0 && index * stride % 4 == 0;
+            var bar = grid.Visible && index * stride >= 0 && index * stride % pulses == 0;
             graphics.DrawLine(divider, bar ? 0 : Gutter, y, Width, y);
-            var label = bar ? $"{frame / (double)rate:F1}s  {index * stride / 4 + 1}小節" : $"{frame / (double)rate:F1}s";
+            var label = bar ? $"{frame / (double)rate:F1}s  {index * stride / pulses + 1}小節" : $"{frame / (double)rate:F1}s";
             TextRenderer.DrawText(graphics, label, Font, new Point(3, y), Excluded);
         }
         if (peaks is null) return;

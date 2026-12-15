@@ -552,7 +552,7 @@ internal sealed partial class EditorForm
         private void SetVerticalWindow(int start)
         {
             if (raw is null || raw.Frames == 0) return;
-            var seconds = byBars.Checked ? 60d / (double)editor.bpm.Value * (2 << measures.SelectedIndex) : (double)secondsView.Value;
+            var seconds = byBars.Checked ? 60d / (double)editor.bpm.Value * editor.assist.Grid.Meter.Quarters() * (1 << measures.SelectedIndex) / 2 : (double)secondsView.Value;
             verticalSpan = Math.Clamp((int)Math.Round(raw.Rate * seconds), 1, raw.Frames);
             verticalStart = Math.Clamp(start, 0, raw.Frames - verticalSpan);
             vertical.SetWindow(verticalStart, verticalSpan);

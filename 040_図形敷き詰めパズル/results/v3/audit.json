@@ -1,0 +1,45 @@
+{
+  "totals": {
+    "1": {
+      "n": 42480,
+      "within": 3096,
+      "crossMode": 392,
+      "crossStage": 0,
+      "repeat": 3156,
+      "accepted": 27915,
+      "changedGroups": 0,
+      "UNIQUE_SOLVED_LOGICALLY": 37028,
+      "MULTIPLE_STALLED": 5407,
+      "L4_MULTIPLE_STALLED": 195,
+      "MULTIPLE_TIMEOUT": 45,
+      "L4_MULTIPLE_TIMEOUT": 45
+    },
+    "2": {
+      "n": 3400,
+      "within": 436,
+      "crossMode": 146,
+      "crossStage": 453,
+      "repeat": 604,
+      "accepted": 1551,
+      "changedGroups": 0,
+      "UNIQUE_SOLVED_LOGICALLY": 2848,
+      "MULTIPLE_STALLED": 552,
+      "L4_MULTIPLE_STALLED": 19
+    },
+    "3": {
+      "n": 6000,
+      "within": 2152,
+      "crossMode": 819,
+      "crossStage": 419,
+      "repeat": 2281,
+      "accepted": 2638,
+      "changedGroups": 0,
+      "MULTIPLE_STALLED": 2392,
+      "UNIQUE_SOLVED_LOGICALLY": 3593,
+      "親と同一_NONE": 15
+    }
+  },
+  "distinct": 45824,
+  "accepted": 32104,
+  "rssMB": 263.65625
+}

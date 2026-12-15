@@ -1,7 +1,10 @@
+import { common, conflict, coloring, relations } from "./advanced.ts";
 import { variants, valid, flood, x, y, type Cells } from "./geometry.ts";
 import type { Public } from "./solver.ts";
 export type State = { left: Cells; active: number[]; fixed: number[] };
-type Rule = {
+export type Rule = {
+  pair?: number[];
+  assumption?: number;
   level: number;
   id: number;
   cell: number;
@@ -36,7 +39,11 @@ export const logicDefaults = {
 const at = (p: number) => "(" + (x(p) + 1) + ", " + (y(p) + 1) + ")";
 export function logical(
   { cells, shape, r, f }: Public,
-  opts: Partial<typeof logicDefaults> = {},
+  opts: Partial<typeof logicDefaults> & {
+    reverse?: boolean;
+    skip?: number[];
+    maxLog?: number;
+  } = {},
   cancel = () => false,
 ) {
   const cfg = { ...logicDefaults, ...opts },
@@ -51,7 +58,8 @@ export function logical(
     depth = 0,
     chain = 0,
     longest = 0;
-  const uses = [0, 0, 0, 0];
+  const uses = Array(8).fill(0) as number[];
+  const enabled = (n: number) => !cfg.skip?.includes(n);
   let status: Status = "STALLED",
     issue = "";
   function check() {
@@ -68,7 +76,11 @@ export function logical(
       active: s.active.filter((j) => !rows[j].some((p) => b.includes(p))),
     };
   }
-  function infer(s: State, level: number): Rule | undefined {
+  function infer(
+    s: State,
+    level: number,
+    remaining = Math.min(3, cfg.depth),
+  ): Rule | undefined {
     check();
     const active = new Set(s.active);
     let forcedRule: Rule | undefined;
@@ -92,6 +104,10 @@ export function logical(
         };
     }
     if (forcedRule || level < 2) return forcedRule;
+    if (level >= 5 && enabled(5)) {
+      const r = common(s, rows);
+      if (r) return r;
+    }
     const trials = new Map<number, State>();
     for (const id of s.active) {
       check();
@@ -99,7 +115,7 @@ export function logical(
       trials.set(id, next);
       const covered = new Set(next.active.flatMap((j) => rows[j]));
       const cell = next.left.find((p) => !covered.has(p));
-      if (cell !== undefined)
+      if (cell !== undefined && enabled(2))
         return {
           level: 2,
           id,
@@ -117,7 +133,7 @@ export function logical(
           old = [...left];
         flood(left, cell);
         const region = old.filter((p) => !left.has(p));
-        if (region.length % shape.length)
+        if (region.length % shape.length && enabled(3))
           return {
             level: 3,
             id,
@@ -133,25 +149,70 @@ export function logical(
           };
       }
     }
-    if (level < 4 || cfg.depth < 1) return;
-    for (const [id, next] of trials) {
-      let temp = next;
-      depth = 1;
-      const proof: Rule[] = [];
-      for (let i = 0; i < Math.min(32, cfg.steps) && temp.left.length; i++) {
-        const rule = infer(temp, 3);
-        if (!rule) break;
-        proof.push(rule);
-        if (!rule.level)
-          return {
-            level: 4,
-            id,
-            cell: rule.cell,
-            conflict: rule.conflict,
-            proof,
-            reason: "仮置き後 " + proof.length + " 手目で矛盾。" + rule.reason,
-          };
-        temp = apply(temp, rule.id, rule.level === 1);
+    if (level >= 6) {
+      for (const [id, next] of trials) {
+        if (enabled(6)) {
+          const pair = conflict(next, rows, check);
+          if (pair)
+            return {
+              level: 6,
+              id,
+              cell: pair[0],
+              conflict: pair,
+              reason: "残る2マスに両立する候補の組がありません",
+            };
+        }
+        if (level >= 7 && enabled(7)) {
+          const a = coloring(next, rows, shape.length, check);
+          if (a)
+            return {
+              level: 7,
+              id,
+              cell: a.region[0],
+              conflict: a.region,
+              reason:
+                "市松の黒 " +
+                a.target +
+                " マスを候補の黒数 [" +
+                a.weights +
+                "] で作れません",
+            };
+        }
+      }
+    }
+    if (level < 4 || remaining < 1) return;
+    // Exhaust single assumptions first; recurse only on the experimental L8 pass.
+    for (const technique of [4, 8]) {
+      if (!enabled(technique) || technique > level) continue;
+      for (const [id, next] of trials) {
+        let temp = next;
+        const atDepth = Math.min(3, cfg.depth) - remaining + 1;
+        depth = Math.max(depth, atDepth);
+        const proof: Rule[] = [];
+        for (let i = 0; i < Math.min(32, cfg.steps) && temp.left.length; i++) {
+          const rule = infer(
+            temp,
+            technique === 4 ? 3 : remaining > 1 ? 8 : 7,
+            remaining - 1,
+          );
+          if (!rule) break;
+          proof.push(rule);
+          if (!rule.level)
+            return {
+              level: technique,
+              id,
+              cell: rule.cell,
+              conflict: rule.conflict,
+              proof,
+              assumption: Math.max(
+                atDepth,
+                ...proof.map((r) => r.assumption ?? 0),
+              ),
+              reason:
+                "仮置き後 " + proof.length + " 手目で矛盾。" + rule.reason,
+            };
+          temp = apply(temp, rule.id, rule.level === 1);
+        }
       }
     }
   }
@@ -172,12 +233,18 @@ export function logical(
           rows.push(row);
         }
       }
+    if (cfg.reverse) {
+      state.left = [...cells].reverse();
+      state.active.reverse();
+    }
     forced = new Set([...by.values()].filter((a) => a.length === 1).flat())
       .size;
     while (state.left.length) {
       const rule = infer(state, cfg.level);
       check();
       if (!rule) break;
+      if (steps.length >= Math.min(2000, cfg.maxLog ?? 2000))
+        throw "NODE_LIMIT";
       const before = state,
         place = rule.level === 1;
       if (rule.level) {
@@ -190,7 +257,7 @@ export function logical(
         before,
         after: state,
         step: steps.length + 1,
-        depth: rule.level === 4 ? 1 : 0,
+        depth: rule.assumption ?? 0,
         placed: place ? rows[rule.id] : [],
         removed: before.active.filter(
           (i) => !state.active.includes(i) && (!place || i !== rule.id),
@@ -202,7 +269,10 @@ export function logical(
       }
     }
     if (!state.left.length)
-      status = uses[3] ? "SOLVED_WITH_BOUNDED_ASSUMPTIONS" : "SOLVED_LOGICALLY";
+      status =
+        uses[3] || uses[7]
+          ? "SOLVED_WITH_BOUNDED_ASSUMPTIONS"
+          : "SOLVED_LOGICALLY";
   } catch (e) {
     issue = String(e);
     status =
@@ -212,6 +282,7 @@ export function logical(
   return {
     status,
     issue,
+    relations: cfg.level >= 5 ? relations(state, rows) : undefined,
     steps,
     rows,
     state,

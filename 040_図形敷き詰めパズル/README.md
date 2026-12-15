@@ -1,4 +1,18 @@
-# SHAPE BANK LAB v0.2.0
+# SHAPE BANK LAB v0.3.0
+
+## v0.3.0
+
+通常はリポジトリのメニューから 040 を選ぶ。開発時はこのフォルダで npm.cmd ci、npm.cmd run dev。配布用 dist は npm.cmd run build で更新する。
+
+- DIFFICULTY LAB は図形ID 0で自動選択。EXPERTは上限L8。条件に合わない近似問題は目標と実際の分類を分けて表示する。
+- EVOLUTION LAB は GENERATOR の親候補条件・変異を使い、系統ごとに子を選ぶ。最新の一意解も指定可能。
+- LOGIC LAB はL1〜8と仮定深度を設定できる。手動推理と標準順の段階比較は別に実行。QUALITY LAB は操作量と推理根拠を表示する。
+- SHAPE RANKING の並べ替えで難易度別の旧実績、充填率、速度、非重複生成率を確認し、難易度指定へ転送できる。GENERATOR の詳細設定には自動探索した重みも用意した。
+- PLAY の記録は任意。端末内で保存・再開・評価・出力が可能。自動判定へのフィードバックは行わない。
+
+検証は npm.cmd test、npm.cmd run build、npm.cmd run browser の順。研究用CLI は npm.cmd run audit:legacy、npm.cmd run study、node extended.mjs、node review.mjs。旧実績 results/screen.json を保持する。results/v3 に各条件の途中結果がある場合は再利用する。全件を再測定する場合はあらかじめ results/v3 を別名で保管し、各コマンドを順番に実行する。review.mjs は実験Bの追加検証を再実行する。新しい結果の画面反映には再ビルドが必要。
+
+[検証結果](docs/TEST_REPORT_v0.3.0.md) ・ [実験比較](docs/HARD_PUZZLE_RESEARCH.md) ・ [難易度v2](docs/DIFFICULTY_ENGINE_V2.md) ・ [推理](docs/ADVANCED_LOGIC_DESIGN.md) ・ [A7](docs/ADAPTIVE_GENERATOR_DESIGN.md) ・ [進化](docs/EVOLUTION_ENGINE_DESIGN.md) ・ [記録](docs/PLAY_METRICS_DESIGN.md)
 
 ## v0.2.0 の使い方
 

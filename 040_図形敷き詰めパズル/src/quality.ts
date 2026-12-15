@@ -60,9 +60,10 @@ export function evaluate(
   cfg = policy,
   duplicate = false,
   similarity = 0,
+  gradeOverride?: string,
 ) {
   const m = p.quality,
-    grade = difficulty(l, cfg.thresholds),
+    grade = gradeOverride ?? difficulty(l, cfg.thresholds),
     easy = levels.indexOf(cfg.target) < 2;
   const raw = {
     density: m.density,
@@ -86,7 +87,7 @@ export function evaluate(
     holes: 1 / (1 + Math.abs(m.holes - (easy ? 0 : 1))),
     complexity: clamp(1 - Math.abs(raw.complexity - (easy ? 6 : 9)) / 10),
     start: easy ? clamp(l.forcedRate) : l.forced ? 1 - clamp(l.forcedRate) : 0,
-    variety: easy ? Number(l.max === 1) : raw.variety / 4,
+    variety: easy ? Number(l.max === 1) : Math.min(1, raw.variety / 4),
     chain: l.chain / p.config.count,
     logical: l.completion,
     target: Number(cfg.target === grade),

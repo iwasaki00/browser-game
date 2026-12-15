@@ -455,7 +455,7 @@ internal sealed partial class EditorForm
             showGrid.Checked = grid.Visible;
         }
 
-        private BeatGrid GridFromFields() => new(Frame(origin), 4 << division.SelectedIndex, snap.Checked, showGrid.Checked);
+        private BeatGrid GridFromFields() => new(Frame(origin), 4 << division.SelectedIndex, snap.Checked, showGrid.Checked, editor.assist.Grid.Meter);
 
         private void RestoreSourceOptions()
         {

@@ -20,6 +20,9 @@ import { canonical, analyse, evaluate } from "./quality.ts";
 export const allModes = [...modes, "HYBRID", "MUTATION"] as const;
 export type Mode = (typeof allModes)[number];
 export const hybrid = {
+  perimeter: 0,
+  forced: 0,
+  conflict: 0,
   density: 9,
   contact: 0.5,
   aspect: 2,
@@ -162,6 +165,25 @@ function grow(
     if (c.mode === "HYBRID" || c.mode === "MUTATION") {
       for (const a of top) {
         const m = metrics(norm(board.concat(a.row)));
+        if (hcfg.perimeter)
+          a.score -=
+            (hcfg.perimeter * m.perimeter) / (board.length + a.row.length);
+        if (hcfg.forced || hcfg.conflict) {
+          const points = board.concat(a.row),
+            counts = new Map(points.map((p) => [p, 0]));
+          for (const form of forms)
+            for (const p of points) {
+              const row = form.map((q) => q + p - form[0]);
+              if (row.every((q) => counts.has(q)))
+                for (const q of row) counts.set(q, counts.get(q)! + 1);
+            }
+          const values = [...counts.values()];
+          a.score +=
+            ((hcfg.conflict || 0) *
+              values.reduce((n, k) => n + (k * (k - 1)) / 2, 0) -
+              (hcfg.forced || 0) * values.filter((k) => k === 1).length) /
+            values.length;
+        }
         a.score -=
           hcfg.tips * m.tips +
           hcfg.holes * Math.abs(m.holes - 1) +
@@ -183,7 +205,7 @@ function grow(
     offset = Math.min(...all.map(x)) + S * Math.min(...all.map(y));
   return parts.map((b) => sort(b.map((p) => p - offset)));
 }
-export function generate(c: Config) {
+export function generate(c: Config, source?: Problem) {
   const start = performance.now(),
     deadline = start + c.budget,
     rng = random(c.seed);
@@ -193,7 +215,7 @@ export function generate(c: Config) {
     c.shape.length > 8 ||
     !Number.isInteger(c.count) ||
     c.count < 2 ||
-    c.count > 20
+    c.count > 40
   )
     throw Error("設定エラー");
   let parentMs = 0,
@@ -202,14 +224,26 @@ export function generate(c: Config) {
     parent: Cells[] | undefined,
     mutation = "";
   if (c.mode === "MUTATION") {
-    const result = generate({
-      ...c,
-      mode: c.parentMode ?? "RANDOM",
-      unique: false,
-      attempts: 1,
-    });
+    const result = source
+      ? { problem: source }
+      : generate({
+          ...c,
+          mode: c.parentMode ?? "RANDOM",
+          unique: false,
+          attempts: 1,
+        });
     const p = result.problem;
     if (p) {
+      if (
+        source &&
+        (!verify(p, p.parts) ||
+          !p.unique ||
+          p.parts.length !== c.count ||
+          String(p.shape) !== String(c.shape) ||
+          p.r !== c.r ||
+          p.f !== c.f)
+      )
+        throw Error("親の条件が不正");
       parent = p.parts;
       parentHash = p.hash;
       parentScore = evaluate(p, analyse(p)).score;
@@ -297,7 +331,7 @@ export function generate(c: Config) {
       ...p,
       id: "SB-" + c.mode + "-" + c.seed + "-" + tries + "-" + cells.join("."),
       format: 1,
-      version: "0.2.0",
+      version: "0.3.0",
       parentMs,
       parentScore,
       parentHash,
@@ -323,4 +357,22 @@ export function generate(c: Config) {
     searchMs,
   };
 }
-export type Problem = NonNullable<ReturnType<typeof generate>["problem"]>;
+export type Problem = Public & {
+  id: string;
+  format: number;
+  version: string;
+  parentMs: number;
+  parentScore: number;
+  parentHash: string;
+  mutation: string;
+  config: Config;
+  total: number;
+  parts: Cells[];
+  quality: ReturnType<typeof metrics>;
+  hash: string;
+  result: ReturnType<typeof solve>;
+  unique: boolean | null;
+  tries: number;
+  generateMs: number;
+  elapsed: number;
+};

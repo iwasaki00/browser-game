@@ -12,7 +12,10 @@ try {
         hasTouch: width === 390,
       });
       const errors = [];
-      page.on("pageerror", (e) => errors.push(e.message));
+      page.on("pageerror", (e) => {
+        console.log(e.message);
+        errors.push(e.message);
+      });
       page.setDefaultTimeout(15000);
       const click = (id) => page.locator("#" + id).click();
       const fill = (id, n) => page.fill("#" + id, String(n));
@@ -31,6 +34,12 @@ try {
       await page.goto(server.resolvedUrls.local[0]);
       await wait("progress", "0 / 8");
       await fit();
+      await page.locator("#record summary").click();
+      await click("recordStart");
+      await page.reload();
+      await wait("progress", "0 / 8");
+      await page.locator("#record summary").click();
+      await click("continue");
       const p = generate(defaults).problem;
       console.log(width, p.quality);
       for (const row of p.parts)
@@ -40,6 +49,18 @@ try {
           else await tile.click();
         }
       await wait("hint", "完成");
+      await page.selectOption("#rate0", "3");
+      await click("finish");
+      const saved = await page.evaluate(() =>
+        JSON.parse(localStorage.getItem("sb03-history")),
+      );
+      assert(
+        saved[0].clear &&
+          !saved[0].debug &&
+          saved[0].confirmed === 8 &&
+          saved[0].difficulty === 3,
+      );
+
       await click("undo");
       await wait("progress", "7 / 8");
       await click("redo");
@@ -57,6 +78,7 @@ try {
       await click("first");
       await click("auto");
       await click("pause");
+      await page.selectOption("#level", "8");
       await click("infer");
       await page.waitForFunction(
         () => !document.querySelector("#notice").textContent,
@@ -145,6 +167,40 @@ try {
       await page.selectOption("#mode", "MUTATION");
       await click("make");
       await wait("preview", "MUTATION");
+      await click("tab8");
+      await page.selectOption("#goal", "EASY");
+      await click("seekGoal");
+      await wait("goalResult", "TARGET_MATCH");
+      await fit();
+      await click("goalPlay");
+      await page.locator("#record summary").click();
+      await click("recordStart");
+      await click("answer");
+      await page.locator("#record summary").click();
+      await click("finish");
+      const debug = await page.evaluate(() =>
+        JSON.parse(localStorage.getItem("sb03-history")).at(-1),
+      );
+      assert(debug.debug && debug.answer);
+      await click("tab9");
+      await click("evolve");
+      await wait("evoResult", "最高評価");
+      await fit();
+      await click("tab1");
+      await page.selectOption("#mode", "RANDOM");
+      await fill("count", 40);
+      await fill("width", 160);
+      await fill("height", 160);
+      await fill("seed", 777);
+      const measured = Date.now();
+      await click("make");
+      await wait("preview", "SEED 777");
+      console.log(
+        "40 pieces",
+        Date.now() - measured,
+        "ms",
+        await page.evaluate(() => performance.memory?.usedJSHeapSize),
+      );
       assert.deepEqual(errors, []);
       await page.close();
       console.log(width, "OK");

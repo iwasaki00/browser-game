@@ -1,14 +1,14 @@
 namespace RhythmAudioLab;
 
 public enum ArrangementScope { Pending, Adopted, Both, Selection }
-public enum ArrangementStyle { Rhythm, Easy, Balance }
+public enum ArrangementStyle { Rhythm, Easy, Balance, Pattern }
 public sealed record ArrangementOptions(decimal Bpm, int Origin, int Beats = 4,
     ArrangementScope Scope = ArrangementScope.Pending, ArrangementStyle Style = ArrangementStyle.Balance,
-    bool Scratch = false, bool IncludeManual = false, int Variant = 0);
+    bool Scratch = false, bool IncludeManual = false, int Variant = 0, Meter Meter = Meter.Four);
 
 public sealed record LaneChange(int? CandidateId, int? NoteId, int Frame, int Before, int After, bool Eligible, string Reason);
 
-public sealed record ArrangementPlan(ArrangementOptions Options, LaneChange[] Rows, int Conflicts, string Density)
+public sealed record ArrangementPlan(ArrangementOptions Options, LaneChange[] Rows, int Conflicts, string Density, PatternReport Pattern)
 {
     public int Moved => Rows.Count(x => x.Before != x.After);
     public (AssistState State, ChartNote[] Notes) Apply(AssistState state, ChartNote[] notes)
@@ -19,7 +19,7 @@ public sealed record ArrangementPlan(ArrangementOptions Options, LaneChange[] Ro
         var chart = changes.Where(x => x.NoteId.HasValue).ToDictionary(x => x.NoteId!.Value);
         var next = state with
         {
-            Grid = state.Grid with { Origin = Options.Origin },
+            Grid = state.Grid with { Origin = Options.Origin, Meter = Options.Meter },
             Candidates = state.Candidates.Select(c => candidates.TryGetValue(c.Id, out var row) ? c with { Lane = row.After } : c).ToArray()
         };
         return (ChartAssist.Record(next, "拍ごとのレーン配置", candidates.Keys),
@@ -31,9 +31,9 @@ public static class BeatArrangement
 {
     // Candidate and chart IDs have separate namespaces. A linked note is counted just once.
     public static ArrangementPlan Preview(AssistState state, ChartNote[] notes, int rate, ArrangementOptions options,
-        IReadOnlySet<int>? selected = null, int? selectedNote = null)
+        IReadOnlySet<int>? selected = null, int? selectedNote = null, IReadOnlyDictionary<int,Attack>? sounds = null)
     {
-        if (rate <= 0 || options.Bpm is < 1 or > 999 || options.Beats is not (1 or 4 or 8 or 16))
+        if (rate <= 0 || options.Bpm is < 1 or > 999 || options.Beats is not (1 or 4 or 8 or 16 or 32) || !Enum.IsDefined(options.Meter))
             throw new ArgumentException("BPM・拍の単位を確認してください。");
         var linked = state.Candidates.Where(c => c.ChartNoteId.HasValue).ToDictionary(c => c.ChartNoteId!.Value);
         var events = new List<LaneChange>();
@@ -59,7 +59,9 @@ public static class BeatArrangement
         }
 
         var rows = events.OrderBy(x => x.Frame).ThenBy(x => x.Eligible).ThenBy(x => x.CandidateId).ToArray();
-        var step = rate * 60d / (double)options.Bpm;
+        var patterns = new RhythmPatterns(rows,state,notes,rate,options,sounds);
+        var step = rate * 60d / (double)options.Bpm * options.Meter.Pulse();
+        var group = options.Beats==1 ? 1 : options.Beats/4 * options.Meter.Pulses();
         var used = new int[7];
         var local = new int[7];
         var last = Enumerable.Repeat(-1L * rate, 7).ToArray();
@@ -71,7 +73,7 @@ public static class BeatArrangement
             var row = rows[i];
             if (i == 0 || row.Frame != rows[i - 1].Frame) taken.Clear();
             var beat = (row.Frame - (double)options.Origin) / step;
-            var section = (long)Math.Floor((beat + .08) / options.Beats);
+            var section = (long)Math.Floor((beat + .08) / group);
             if (section != block) { block = section; Array.Clear(local); }
             var lane = row.Before;
             if (row.Eligible)
@@ -79,7 +81,7 @@ public static class BeatArrangement
                 var nearest = Math.Round(beat);
                 int phase = (int)((section % 5 + 5 + options.Variant) % 5);
                 int preferred = Math.Abs(beat - nearest) <= .12
-                    ? ((long)nearest % 2 == 0 ? 1 : 3)
+                    ? ((long)nearest % options.Meter.Pulses() % 2 == 0 ? 1 : 3)
                     : new[] { 2, 4, 5 }[(phase + local[2] + local[4] + local[5]) % 3];
                 preferred = 1 + (preferred - 1 + options.Variant % 5) % 5;
                 double Score(int key)
@@ -92,6 +94,7 @@ public static class BeatArrangement
                     var tie = (key + phase) % 5 * .05;
                     return repeated + tie + (options.Style switch
                     {
+                        ArrangementStyle.Pattern => patterns.Cost(i,key,rows,preferred) + distance * .35 + Math.Min(2,spread * .05),
                         ArrangementStyle.Rhythm => rhythm * 18 + local[key] * .2,
                         ArrangementStyle.Easy => distance * 1.7 + spread + (key == previous ? 2 : 0),
                         _ => rhythm * 3 + spread + distance * .45
@@ -110,6 +113,6 @@ public static class BeatArrangement
             last[lane] = row.Frame;
             previous = lane;
         }
-        return new(options, rows, conflicts, ChartAssist.Density(rows.Select(x => (x.Frame, x.After)), rate));
+        return new(options, rows, conflicts, ChartAssist.Density(rows.Select(x => (x.Frame, x.After)), rate), patterns.Report(rows));
     }
 }

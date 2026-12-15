@@ -1,4 +1,8 @@
-# 仕様 v0.2.0
+# 仕様 v0.3.0
+
+3〜8マスの1形状。図形数は通常2〜20、研究用に最大40。既存の公開形式を維持。生成・評価の追加項目は DIFFICULTY_ENGINE_V2、ADVANCED_LOGIC_DESIGN、ADAPTIVE_GENERATOR_DESIGN、EVOLUTION_ENGINE_DESIGN に記載する。任意の端末内記録は PLAY_METRICS_DESIGN に記載。以下は旧版の基本仕様。
+
+## v0.2.0
 
 既存の format 1 を拡張。生成方式に HYBRID と MUTATION を追加。親のキー、親評価点、親準備時間、変異種別を記録。公開問題に対する論理推理は別の Logic データ。LOGIC LAB の JSON は公開情報と推理過程、代表例は問題全体と推理過程を保持する。一意性・論理完了・品質採用を区別する。詳しくは LOGICAL_SOLVER_DESIGN、DIFFICULTY_ANALYSIS、QUALITY_ENGINE_DESIGN を参照。
 
