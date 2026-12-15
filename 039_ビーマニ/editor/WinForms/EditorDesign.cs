@@ -10,9 +10,20 @@ internal sealed partial class EditorForm
     private readonly System.Windows.Forms.Timer hoverClock = new() { Interval = 160 };
     private Control? hover;
     private int currentStage = -1;
-    private record Revision(object? Track, object Notes, object Candidates, object Sources, string Title, decimal Tempo);
+    private record Revision(object? Track, object Notes, object Candidates, StemSpec[] Sources, string Title, decimal Tempo, BeatGrid Grid, object Runs, object? Sections, int Ratings, AppliedSettings Levels, decimal Offset, decimal Volume, bool Mute, bool Solo, bool MuteStem, bool SoloStem);
     private Revision? savedVersion, exportedVersion;
-    private Revision CurrentVersion => new(original, notes, assist.Candidates, stems, song.Text, bpm.Value);
+    private Revision CurrentVersion => new(original, notes, assist.Candidates, StemVersion(), song.Text, bpm.Value,
+        assist.Grid, assist.Runs, sectionProject, evaluations.Count, ReadSettings(), manualOffset.Value, previewGain.Value,
+        originalMute.Checked,originalSolo.Checked,sourceMute.Checked,sourceSolo.Checked);
+    private StemSpec[] currentSources = [];
+    private StemSpec[] StemVersion()
+    {
+        // Rebuilding the mix creates new PCM buffers even when only a lane changed.
+        if (currentSources.Length != stems.Length || !currentSources.SequenceEqual(stems.Select(x => x.Spec)))
+            currentSources = stems.Select(x => x.Spec).ToArray();
+        return currentSources;
+    }
+
     private static readonly string[] Steps = ["曲を開く", "分離音源を追加", "候補を解析", "採用・除外を編集", "Webへ書き出し"];
     private static readonly string[] Directions = [
         "まず「原曲WAVを開く」を押します。デモでも練習できます。",
@@ -115,9 +126,10 @@ internal sealed partial class EditorForm
         if (desk.Controls.Count == 0) return;
         FitRail();
         var version = CurrentVersion;
-        if (savedVersion?.Sources != stems || !ReferenceEquals(savedVersion?.Track, original)) savedVersion = null;
-        if (exportedVersion?.Sources != stems || !ReferenceEquals(exportedVersion?.Track, original)) exportedVersion = null;
-        savedLabel.Text = original is null ? "曲未選択" : settingsDirty || savedVersion != version ? "未保存" : "保存済み";
+        if (savedVersion?.Sources != version.Sources || !ReferenceEquals(savedVersion?.Track, original)) savedVersion = null;
+        if (exportedVersion?.Sources != version.Sources || !ReferenceEquals(exportedVersion?.Track, original)) exportedVersion = null;
+        savedLabel.Text = original is null ? "曲未選択" : savedVersion != version ? "未保存" : "保存済み";
+        projectName.Text = (projectFile is null ? original is null ? "新規プロジェクト" : song.Text : Path.GetFileNameWithoutExtension(projectFile)) + (Unsaved ? " *" : "");
         keyBar.Text = keySummary.Text;
         var ready = new[] { original is not null, stems.Any(s => s.Aligned is not null), assist.Candidates.Length > 0, notes.Length > 0, exportedVersion == version && !settingsDirty };
         var next = Math.Clamp(Array.IndexOf(ready, false), 0, 4);

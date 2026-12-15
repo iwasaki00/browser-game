@@ -28,6 +28,7 @@ internal sealed partial class EditorForm : Form
         BuildLayout();
         BindActions();
         BindStudyActions();
+        BindProjects();
         BindStemActions();
         BindAssistActions();
         BindWorkflowActions();
@@ -161,6 +162,7 @@ internal sealed partial class EditorForm : Form
     {
         const int keyDown = 0x0100;
         const long previouslyDown = 1L << 30;
+        if (message.Msg == keyDown && Enabled && ContainsFocus && TryEditingCommand(keyData, (message.LParam.ToInt64() & previouslyDown) != 0)) return true;
         if ((message.Msg == keyDown || message.Msg == 0x0104 && keyData == Keys.F10) && Enabled && ContainsFocus && !EditingInput())
         {
             var repeat = (message.LParam.ToInt64() & previouslyDown) != 0;
@@ -228,7 +230,7 @@ internal sealed partial class EditorForm : Form
             return;
         }
         using var picker = new OpenFileDialog { Title = isSource ? "分離済み音源を選択" : "原曲を選択", Filter = "WAV ファイル (*.wav)|*.wav", CheckFileExists = true, Multiselect = isSource };
-        if (picker.ShowDialog(this) == DialogResult.OK)
+        if (picker.ShowDialog(this) == DialogResult.OK && (isSource || await ConfirmSwitchAsync("曲を切り替えます")))
             await WorkAsync("WAVを読み込んでいます。", () => isSource ? RegisterWavsAsync(picker.FileNames) : LoadWavAsync(picker.FileName, false));
     }
 
@@ -242,6 +244,7 @@ internal sealed partial class EditorForm : Form
         var track = await Task.Run(() => WaveFiles.Read(path));
         var available = retainExistingStems ? EnsureActive(stems.Where(stem => !stem.Spec.Demo).ToArray()) : [];
         await InstallProjectAsync(track, available, [], ReadSettings(), true);
+        projectFile = null;
         originalPath = path;
         originalDemo = false;
         evaluations.Clear();
@@ -256,6 +259,7 @@ internal sealed partial class EditorForm : Form
         await InstallProjectAsync(demo.Original, [new(new("demo", "対象音", "デモ分離音", "人工音源", null, Demo: true), demo.Target)],
             demo.Notes.Select(note => note with { SourceId = "demo" }).ToArray(), new(false, new()), true);
         originalPath = null;
+        projectFile = null;
         originalDemo = true;
         evaluations.Clear();
         song.Text = "RHYTHM AUDIO LAB デモ";
@@ -455,12 +459,20 @@ internal sealed partial class EditorForm : Form
         var next = replace ? notes.Select(item => item.Id == id ? note : item).ToArray() : [.. notes, note];
         await InstallProjectAsync(original, stems, next, applied, false, id);
         if (!replace) nextNoteId++;
+        else if (assist.Candidates.Any(c=>c.ChartNoteId==id))
+        {
+            assist=assist with { Candidates=assist.Candidates.Select(c=>c.ChartNoteId==id ? c with { Lane = note.Lane, Judge = Math.Abs((long)c.Cut.Start - note.Start) <= original.Rate ? note.Start : c.Judge, Edited = true } : c).ToArray() };
+            RefreshAssist();
+        }
     }
 
     private Task DeleteNoteAsync() => WorkAsync("ノートを削除しています。", async () =>
     {
-        var next = notes.Where(note => note.Id != selectedNote!.Id).ToArray();
-        await InstallProjectAsync(original!, stems, next, applied, false);
+        var id = selectedNote!.Id;
+        var next = notes.Where(note => note.Id != id).ToArray();
+        var candidates = assist.Candidates.Select(c => c.ChartNoteId == id
+            ? c with { Status = CandidateStatus.Pending, ChartNoteId = null } : c).ToArray();
+        await ApplyAssistAsync(assist with { Candidates = candidates }, chart: next);
         SetStatus("選択したノートを削除しました。");
     });
 

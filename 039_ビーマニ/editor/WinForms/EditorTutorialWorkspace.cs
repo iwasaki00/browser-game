@@ -10,6 +10,7 @@ internal sealed partial class EditorForm
 
     private Action SuspendWorkspace()
     {
+        var document = (projectFile, savedVersion, exportedVersion);
         var audio = (original, stems, mix, notes, applied, originalPath, originalDemo, sectionProject, sectionCache, sectionCompute, sectionReadMs);
         var editing = (assist, workflow, beforeEdit, lastExport, lastComparison, lastPcm16, measurementRange, manualRange, manualReached, nextNoteId,
             settingsDirty, simpleStep, title: song.Text, focus: FocusedStem?.Spec.Id, note: selectedNote?.Id, source: (noteSource.SelectedItem as StemChoice)?.Id,
@@ -23,6 +24,7 @@ internal sealed partial class EditorForm
         var labels = (metrics.Text, alignmentResult.Text, manualFeedback.Text);
         return () =>
         {
+            (projectFile, savedVersion, exportedVersion) = document;
             (original, stems, mix, notes, applied, originalPath, originalDemo, sectionProject, sectionCache, sectionCompute, sectionReadMs) = audio;
             (assist, workflow, beforeEdit, lastExport, lastComparison, lastPcm16, measurementRange, manualRange, manualReached, nextNoteId) =
                 (editing.assist, editing.workflow, editing.beforeEdit, editing.lastExport, editing.lastComparison, editing.lastPcm16,
@@ -59,6 +61,7 @@ internal sealed partial class EditorForm
     private void ResetPracticeWorkspace()
     {
         HideAssistPanel();
+        projectFile = null; savedVersion = exportedVersion = null;
         original = null; originalPath = null; originalDemo = false;
         stems = []; notes = []; mix = null;
         sectionProject = null; sectionCache = new();

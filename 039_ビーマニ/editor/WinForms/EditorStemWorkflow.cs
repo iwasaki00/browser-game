@@ -229,6 +229,7 @@ internal sealed partial class EditorForm
 
         private async Task LoadOriginal(string path)
         {
+            if (!await editor.ConfirmSwitchAsync("原曲を切り替えます")) throw new OperationCanceledException();
             await editor.LoadWavAsync(path, false, retainExistingStems: false);
             staged = [];
             PersistDetails();

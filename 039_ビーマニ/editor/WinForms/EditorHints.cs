@@ -21,6 +21,13 @@ internal sealed partial class EditorForm
             case "stop": g.FillRectangle(ink, 5, 5, 14, 14); break;
             case "mark": g.DrawEllipse(pen, 5, 2, 14, 14); Line(new(7, 14), new(12, 22), new(17, 14)); g.FillEllipse(ink, 9, 6, 6, 6); break;
             case "audio": for (int i = 0; i < 5; i++) { int h = new[] { 3, 7, 10, 5, 2 }[i]; g.DrawLine(pen, 4 + i * 4, 12 - h, 4 + i * 4, 12 + h); } break;
+            case "saveAs":
+            case "save":
+                g.DrawRectangle(pen,3,3,17,17);
+                g.DrawRectangle(pen,7,3,8,6);
+                g.DrawRectangle(pen,7,13,8,7);
+                if(name=="saveAs"){g.DrawLine(pen,16,17,23,17);g.DrawLine(pen,19,14,19,22);}
+                break;
             case "open": Line(new(2, 18), new(2, 5), new(9, 5), new(11, 8), new(20, 8), new(20, 18), new(2, 18)); g.FillRectangle(ink, 3, 10, 17, 8); break;
             case "trash": Line(new(5, 7), new(7, 21), new(17, 21), new(19, 7)); g.DrawLine(pen, 3, 5, 21, 5); g.DrawLine(pen, 10, 2, 14, 2); g.DrawLine(pen, 12, 10, 12, 17); break;
             case "check": Line(new(3, 12), new(9, 18), new(21, 5)); break;
@@ -44,6 +51,7 @@ internal sealed partial class EditorForm
 
     private static (string Icon, string Help) Describe(string text) => text switch
     {
+        "譜面の配置を提案" => ("edit","拍や小節に合わせてKEY配置を提案します。採用するまで譜面は変わりません。"),
         "原曲WAVを開く" => ("open", "ゲームにしたい元の曲を読み込みます。最初に行う操作です。"),
         "分離済みWAVを追加" => ("audio", "UVRなどで分離したドラムやボーカルのWAVを登録します。"),
         "指定位置から" => ("mark", "時刻目盛りのオレンジの線から再生します。F10"),
@@ -53,6 +61,10 @@ internal sealed partial class EditorForm
         "再生位置へ" => ("mark", "再生中または直前に再生した場所へ譜面を移動します。"),
         "秒へ移動" => ("mark", "左の欄に入力した秒数へ移動します。再生中は音も移動します。"),
         "拍グリッドを適用" => ("edit", "音の切り抜き位置を保ったまま、判定位置を拍に合わせます。"),
+        "開く" => ("open","編集プロジェクトのJSONを開きます。Ctrl＋O"),
+        "履歴" => ("open","最近使ったプロジェクトから開きます。"),
+        "保存" => ("save","プロジェクトを保存します。初回は保存先を選びます。Ctrl＋S"),
+        "名前を付けて保存" => ("saveAs","編集内容を別のJSONに保存します。Ctrl＋Shift＋S"),
         "設定を開く" => ("open", "保存したプロジェクトを開きます。"),
         "範囲から追加" => ("edit", "選んだ波形の区間からノートを作ります。"),
         "ノートを更新" => ("edit", "選択したノートにレーンや切り抜きの設定を反映します。"),
@@ -64,8 +76,8 @@ internal sealed partial class EditorForm
         "使い方を学ぶ" => ("book", "練習曲で操作を学べます。途中から再開できます。"),
         "キー設定" => ("keys", "各レーンに割り当てるキーを変更します。"),
         "画面配置を初期化" => ("undo", "画面の配置と表示設定を標準に戻します。曲や譜面は残ります。"),
-        "元に戻す" => ("undo", "直前の譜面編集を取り消します。"),
-        "やり直す" => ("redo", "取り消した譜面編集をやり直します。"),
+        "元に戻す Ctrl＋Z" => ("undo", "直前の譜面編集を取り消します。Ctrl＋Z"),
+        "やり直す Ctrl＋Y" => ("redo", "取り消した譜面編集をやり直します。Ctrl＋Y / Ctrl＋Shift＋Z"),
         "試聴" => ("note", "選んだ音やその前後を、左のリストで指定した音源で確認します。"),
         "採用ノートのみ再生" => ("play", "背景を消し、採用した音だけを曲のタイミングで聴きます。"),
         "選択音源を再生" => ("play", "登録音源で選んだパートだけを聴きます。"),
@@ -149,8 +161,8 @@ internal sealed partial class EditorForm
         if (stages.Contains(c)) return "チュートリアルではガイドの「次へ」で進みます。";
         if (c == stepNext) return Directions[Math.Clamp(simpleStep, 0, 4)];
         if (c == stepBack) return "最初の工程です。";
-        if (c == redoAssist || c.Text == "やり直す") return "やり直せる編集がありません。";
-        if (c.Text == "元に戻す") return "取り消せる編集がありません。";
+        if (c == redoAssist || c.Text.StartsWith("やり直す")) return "やり直せる編集がありません。";
+        if (c.Text.StartsWith("元に戻す")) return "取り消せる編集がありません。";
         if (c == loadStem || original is null) return "最初に原曲を開いてください。";
         if (c == removeStem || c == openAssist) return "分離済みWAVを登録して選んでください。";
         if (c.Text.Contains("F5") || c.Text.Contains("F6") || c.Text.Contains("F7")) return "変更できる候補を選んでください。すでに同じ状態の音は変更できません。";

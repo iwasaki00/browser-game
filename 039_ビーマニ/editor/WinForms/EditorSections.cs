@@ -227,15 +227,14 @@ internal sealed partial class EditorForm
 
         private async Task New()
         {
-            if (editor.original is not null && MessageBox.Show(this, "新しいプロジェクトに切り替えます。保存済みのファイルは保持されます。続けますか？", Text,
-                MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK) return;
+            if (!await editor.ConfirmSwitchAsync("新しい曲に切り替えます")) return;
             using var raw = new OpenFileDialog { Title = "長時間でも読み込める原曲WAVを選ぶ", Filter = "WAV (*.wav)|*.wav" };
             if (raw.ShowDialog(this) != DialogResult.OK) return;
             using var tracks = new OpenFileDialog { Title = "共通の分離WAVを選ぶ（原曲のみの場合はキャンセル）", Filter = "WAV (*.wav)|*.wav", Multiselect = true };
             var paths = tracks.ShowDialog(this) == DialogResult.OK ? tracks.FileNames : [];
             var project = await Task.Run(() => SectionProject.Create(raw.FileName, paths));
             using var range = new SectionRangeDialog(project, null);
-            if (range.ShowDialog(this) == DialogResult.OK) await Open(project.Add(range.SectionName, range.First, range.Last));
+            if (range.ShowDialog(this) == DialogResult.OK) { await Open(project.Add(range.SectionName, range.First, range.Last)); editor.projectFile=null; }
         }
 
         private Task Convert()
@@ -243,6 +242,7 @@ internal sealed partial class EditorForm
             if (Project is not null || editor.original is null || editor.settingsDirty)
                 throw new InvalidOperationException("通常の編集を開き、処理設定を反映してから区間に変換してください。");
             editor.sectionProject = SectionProject.FromLegacy(editor.CaptureProject());
+            editor.projectFile=null;
             editor.ShowActiveSection();
             RefreshList();
             return Task.CompletedTask;

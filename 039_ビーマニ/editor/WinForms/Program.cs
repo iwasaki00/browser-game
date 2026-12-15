@@ -10,6 +10,19 @@ internal static class Program
             return TestQuality(args[1], args[2], args[3..]);
         if (args is ["--web-replay-test", var replayDirectory, var package, var log])
             return TestWebReplay(replayDirectory, package, log);
+        if (args is [var taskName and ("--arrange-test" or "--arrange-restore-test"),var folder])
+        {
+            Directory.CreateDirectory(folder);
+            using var qa = new EditorForm(true,Path.Combine(folder,"ui-settings.json"));
+            int result=0;
+            qa.Shown += async (_,_)=>{
+                try { await qa.ArrangementTestAsync(folder,taskName=="--arrange-restore-test"); }
+                catch(Exception e) { File.WriteAllText(Path.Combine(folder,"arrange-error.txt"),e.ToString());result=1; }
+                qa.Close();
+            };
+            Application.Run(qa);
+            return result;
+        }
         if (args is [var workspaceTest and ("--workspace-test" or "--workspace-restore-test"), var workspaceDirectory])
         {
             Directory.CreateDirectory(workspaceDirectory);

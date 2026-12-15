@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>Shape Bank Lab</title>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <div class="brand">
+          <i></i>SHAPE BANK <b>LAB</b><small>v0.2.0</small>
+        </div>
+        <nav></nav>
+      </div>
+    </header>
+    <main class="wrap">
+      <div id="notice" role="status"></div>
+      <section id="play"></section>
+      <section hidden id="gen">
+        <form id="config" class="panel"></form>
+        <div id="preview"></div>
+      </section>
+      <section hidden id="solver"></section>
+      <section hidden id="batch">
+        <form id="bench" class="panel"></form>
+        <div id="report"></div>
+      </section>
+      <section hidden id="library"></section>
+      <section hidden id="logic"></section>
+      <section hidden id="quality"></section>
+      <section hidden id="ranking"></section>
+    </main>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>

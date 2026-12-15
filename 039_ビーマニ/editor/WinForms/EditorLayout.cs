@@ -107,7 +107,7 @@ internal sealed partial class EditorForm
         loadDemo.Click += async (_, _) =>
         {
             if (CurrentLesson?.Id == "demo") await LoadTutorialDemoAsync();
-            else await UseDemoAsync();
+            else if (await ConfirmSwitchAsync("デモに切り替えます")) await UseDemoAsync();
         };
         AddRow(pane, Heading("トラック"));
         AddRow(pane, Buttons(loadDemo, loadOriginal));
@@ -134,7 +134,6 @@ internal sealed partial class EditorForm
         AddRow(pane, Detailed(Info("ミュート・ソロは範囲試聴用。音量を再構成にも使うには処理設定を反映します。", 190)));
         AddRow(pane, Field("曲名", song));
         AddRow(pane, Field("BPM（書き出し用）", bpm));
-        AddRow(pane, Detailed(Buttons(saveProject, openProject)));
         AddRow(pane, Detailed(history));
         simpleControls[0] = loadDemo.Parent!;
         simpleControls[1] = loadStem;

@@ -1,6 +1,6 @@
 # RHYTHM AUDIO LAB v0.1.1
 
-Windows Forms [v0.9.3.5](reports/v0.9.3.5/README.md)では、左端の5工程から操作に移動でき、譜面の右で選択音を試聴できます。縦型譜面の時刻目盛りから再生位置を指定できます。F8〜F10で再生を操作し、左の操作パネルを折りたたんで譜面を広げられます。操作は [Windows編集ツール](editor/README.md)、演奏は [Webプレイツール](player/README.md) を参照してください。
+Windows Forms [v0.9.3.6](reports/v0.9.3.6/README.md)では、拍を基準にレーン配置を比較して採用できます。Ctrl＋Zで取り消し、Ctrl＋Sで編集途中の保存、Ctrl＋Oで再開できます。左端の5工程から操作に移動でき、譜面の右で選択音を試聴できます。縦型譜面の時刻目盛りから再生位置を指定できます。F8〜F10で再生を操作し、左の操作パネルを折りたたんで譜面を広げられます。操作は [Windows編集ツール](editor/README.md)、演奏は [Webプレイツール](player/README.md) を参照してください。
 
 ## Windowsでダブルクリック起動
 

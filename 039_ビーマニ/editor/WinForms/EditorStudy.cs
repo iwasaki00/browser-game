@@ -5,7 +5,7 @@ namespace RhythmAudioLab.Editor;
 
 internal sealed partial class EditorForm
 {
-    private readonly Button openCompare = ButtonFor("A/B/C/D 比較"), saveProject = ButtonFor("設定を保存"), openProject = ButtonFor("設定を開く");
+    private readonly Button openCompare = ButtonFor("A/B/C/D 比較"), saveProject = ButtonFor("保存"), openProject = ButtonFor("開く");
     private readonly Button estimateAlignment = ButtonFor("位置ずれを推定"), showTiming = ButtonFor("入力ログ・分布"), showWavReport = ButtonFor("直近のWAV検証");
     private readonly Label alignmentResult = Info("選択範囲から補正の候補を求めます。");
     private readonly NumericUpDown cutStart = Number(0, 180000, 0, 3), noteRemoval = Number(0, 100, 100), manualOffset = Number(-300, 300, 0, 3);
@@ -45,8 +45,8 @@ internal sealed partial class EditorForm
     private void UpdateStudyButtons(bool ready, bool reconstruct)
     {
         openCompare.Enabled = reconstruct;
-        saveProject.Enabled = ready && !settingsDirty;
-        openProject.Enabled = !busy;
+        saveAsProject.Enabled = saveProject.Enabled = ready && tutorial is null;
+        openProject.Enabled = recentProjects.Enabled = !busy && tutorial is null;
         estimateAlignment.Enabled = ready && FocusedStem is not null;
         showWavReport.Enabled = ready && lastPcm16 is not null;
         showTiming.Enabled = ready && manualInputs.Count != 0;
@@ -63,41 +63,6 @@ internal sealed partial class EditorForm
         Gain(previewGain), "", originalMute.Checked, originalSolo.Checked, sourceMute.Checked, sourceSolo.Checked,
         stems.Select(stem => stem.Spec).ToArray(), FocusedStem?.Spec.Id, includeResults ? evaluations.ToArray() : null,
         includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null, assist, workflow);
-
-    private async Task<bool> ChooseSaveProjectAsync(bool includePending = false)
-    {
-        if (original is null) return false;
-        using var picker = new SaveFileDialog { Filter = "編集設定 JSON (*.json)|*.json", FileName = sectionProject is null ? "rhythm-project.json" : "section-project.json" };
-        var succeeded = false;
-        if (picker.ShowDialog(this) == DialogResult.OK) await WorkAsync("設定を保存しています。", async () =>
-        {
-            var state = CaptureProject();
-            if (includePending && settingsDirty)
-            {
-                var pending = ReadSettings();
-                state = state with { UseFullMix = pending.UseFullMix, Levels = pending.Levels };
-            }
-            if (sectionProject is { } active)
-            {
-                var saved = active.Capture(state);
-                await Task.Run(() => saved.Save(picker.FileName));
-                if (!includePending || !settingsDirty) sectionProject = saved;
-            }
-            else await Task.Run(() => StudyJson.Save(picker.FileName, StudyJson.RelativePaths(picker.FileName, state)));
-            SetStatus($"設定を保存しました。{picker.FileName}");
-            savedVersion = CurrentVersion; succeeded = true;
-        });
-        return succeeded;
-    }
-
-    private async Task ChooseOpenProjectAsync()
-    {
-        using var picker = new OpenFileDialog { Filter = "編集設定 JSON (*.json)|*.json" };
-        if (picker.ShowDialog(this) != DialogResult.OK) return;
-        if (sectionProject is not null && MessageBox.Show(this, "現在の区間編集から開くプロジェクトに切り替わります。続けますか？", "プロジェクトを開く",
-            MessageBoxButtons.OKCancel, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) != DialogResult.OK) return;
-        await WorkAsync("設定を読み込んでいます。", async () => { await RestoreProjectAsync(picker.FileName); savedVersion = CurrentVersion; });
-    }
 
     private async Task RestoreProjectAsync(string path)
     {
@@ -175,6 +140,8 @@ internal sealed partial class EditorForm
     {
         var path = StudyJson.ResolvePath(project, reference);
         if (path is not null && File.Exists(path)) return path;
+        mediaReassigned=true;
+        if(testMediaPicker is not null) return testMediaPicker(path ?? "");
         using var picker = new OpenFileDialog { Title = $"見つからない「{label}」のWAVを再指定", Filter = "WAV ファイル (*.wav)|*.wav", CheckFileExists = true };
         if (picker.ShowDialog(this) == DialogResult.OK) return picker.FileName;
         throw new OperationCanceledException($"{label} の再指定をキャンセルしました。");

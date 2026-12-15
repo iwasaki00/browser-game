@@ -287,7 +287,8 @@ internal sealed partial class EditorForm
             AddRow(transport, Buttons(Info("音量 %"), chartVolume, chartPlaying));
             AddWorkspaceGroup("再生操作", transport);
             editStack = Stack();
-            AddRow(editStack, Buttons(tool));
+            arrange.Click += async (_,_) => await ArrangeAsync();
+            AddRow(editStack, Buttons(tool, arrange));
             editStack.RowCount = 3;
             editStack.RowStyles.Add(new(SizeType.AutoSize));
             editStack.RowStyles.Add(new(SizeType.AutoSize));

@@ -3,8 +3,8 @@ namespace RhythmAudioLab.Editor;
 internal sealed partial class EditorForm
 {
     private readonly Button openAssist = ButtonFor("ノート候補生成");
-    private readonly Button undoAssist = ButtonFor("元に戻す");
-    private readonly Button redoAssist = ButtonFor("やり直す");
+    private readonly Button undoAssist = ButtonFor("元に戻す Ctrl＋Z");
+    private readonly Button redoAssist = ButtonFor("やり直す Ctrl＋Y");
     private AssistState assist = AssistState.Empty;
     private readonly List<AssistEdit> assistUndo = [], assistRedo = [];
     private decimal observedBpm = 120;
@@ -13,7 +13,7 @@ internal sealed partial class EditorForm
     private int assistPanelHeight;
     private bool fittingAssistSplit;
     private bool assistOpen => assistPanel is not null && !candidateSplit.Panel2Collapsed;
-    private sealed record AssistEdit(AssistState State, ChartNote[] Notes, decimal Bpm);
+    private sealed record AssistEdit(AssistState State, ChartNote[] Notes, decimal Bpm, int[]? Selected = null, int? Focus = null, int? Standalone = null);
 
     private void BindAssistActions()
     {
@@ -22,7 +22,7 @@ internal sealed partial class EditorForm
         redoAssist.Click += async (_, _) => await WorkAsync("譜面編集をやり直しています。", () => TravelAssistAsync(false));
         bpm.ValueChanged += (_, _) =>
         {
-            if (!busy && !settingAssistTempo && original is not null) RememberAssist(new(assist, notes, observedBpm));
+            if (!busy && !settingAssistTempo && original is not null) RememberAssist(AssistSnapshot() with { Bpm=observedBpm });
             observedBpm = bpm.Value;
             RefreshAssist();
         };
@@ -133,7 +133,7 @@ internal sealed partial class EditorForm
         redoAssist.Enabled = !busy && assistRedo.Count > 0;
     }
 
-    private AssistEdit AssistSnapshot() => new(assist, notes, bpm.Value);
+    private AssistEdit AssistSnapshot() => assistOpen ? assistPanel!.Snapshot() : new(assist, notes, bpm.Value);
 
     private static void PushEdit(List<AssistEdit> stack, AssistEdit snapshot)
     {
@@ -178,6 +178,7 @@ internal sealed partial class EditorForm
         assist = ChartAssist.Record(target.State with { History = previous.State.History }, backwards ? "元に戻す" : "やり直す", []);
         SetAssistTempo(target.Bpm);
         RefreshAssist();
+        assistPanel?.RestoreSelection(target);
         SetStatus(backwards ? "直前の譜面編集を元に戻しました。" : "譜面編集をやり直しました。");
     }
 
@@ -280,8 +281,8 @@ internal sealed partial class EditorForm
             exclude = ActionButton("選択を除外 (F6)", () => SetStateAsync(CandidateStatus.Excluded));
             resetState = ActionButton("保留に戻す (F7)", () => SetStateAsync(CandidateStatus.Pending));
             compareDraft = ActionButton("配置案 A/B/C 比較", CompareDraftAsync);
-            undo = ActionButton("元に戻す", () => TravelAsync(true));
-            redo = ActionButton("やり直す", () => TravelAsync(false));
+            undo = ActionButton("元に戻す Ctrl＋Z", () => TravelAsync(true));
+            redo = ActionButton("やり直す Ctrl＋Y", () => TravelAsync(false));
             actions = Buttons(audition, ActionButton("試聴停止", () => { StopTrial(); return Task.CompletedTask; }), adopt, exclude, resetState,
                 ActionButton("表示分を全選択", () => { SelectVisible(); return Task.CompletedTask; }),
                 ActionButton("選択解除", () => { ClearDenseChoices(); selection.Clear(); ShowSelection(); return Task.CompletedTask; }), undo, redo, compareDraft);
@@ -599,11 +600,21 @@ internal sealed partial class EditorForm
             feedback.Text = $"{count}件を採用しました。メイン画面のA/B/C/D比較で試聴できます。";
         });
 
+        internal AssistEdit Snapshot() => new(editor.assist,editor.notes,editor.bpm.Value,selection.ToArray(),focusedId,standaloneNote);
+        internal void RestoreSelection(AssistEdit target)
+        {
+            selection.Clear();
+            selection.UnionWith(target.Selected ?? []);
+            anchor=focusedId=target.Focus;
+            standaloneNote=target.Standalone;
+            if (!occupied && editor.assistOpen) { ReadGrid(); Reload(focusedId); }
+        }
+        internal Task TravelShortcutAsync(bool backwards) => TravelAsync(backwards);
         private Task TravelAsync(bool backwards) => GuardAsync(async () =>
         {
             await editor.TravelAssistAsync(backwards);
             ReadGrid();
-            Reload(Selected?.Id);
+            Reload(focusedId);
         });
 
         private Task CompareDraftAsync() => GuardAsync(async () =>

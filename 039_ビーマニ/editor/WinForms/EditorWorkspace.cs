@@ -40,6 +40,11 @@ internal sealed partial class EditorForm
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
         base.OnFormClosing(e);
+        if (!e.Cancel && Interactive && tutorial is null && !closeConfirmed && Unsaved)
+        {
+            e.Cancel=true;
+            if(!confirming) { confirming=true; BeginInvoke(async ()=>await ConfirmCloseAsync()); }
+        }
         if (useLocalViewPreferences && !e.Cancel) SaveWorkspace();
     }
 
