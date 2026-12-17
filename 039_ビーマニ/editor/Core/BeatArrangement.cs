@@ -1,15 +1,17 @@
 namespace RhythmAudioLab;
 
 public enum ArrangementScope { Pending, Adopted, Both, Selection }
-public enum ArrangementStyle { Rhythm, Easy, Balance, Pattern }
+public enum ArrangementStyle { Rhythm, Easy, Balance, Pattern, Spread, Hybrid }
 public sealed record ArrangementOptions(decimal Bpm, int Origin, int Beats = 4,
     ArrangementScope Scope = ArrangementScope.Pending, ArrangementStyle Style = ArrangementStyle.Balance,
-    bool Scratch = false, bool IncludeManual = false, int Variant = 0, Meter Meter = Meter.Four);
+    bool Scratch = false, bool IncludeManual = false, int Variant = 0, Meter Meter = Meter.Four, bool OriginConfirmed = false);
 
 public sealed record LaneChange(int? CandidateId, int? NoteId, int Frame, int Before, int After, bool Eligible, string Reason);
 
 public sealed record ArrangementPlan(ArrangementOptions Options, LaneChange[] Rows, int Conflicts, string Density, PatternReport Pattern)
 {
+    public LaneQuality Adopted => LaneQuality.Measure(Rows, true);
+    public LaneQuality All => LaneQuality.Measure(Rows, false);
     public int Moved => Rows.Count(x => x.Before != x.After);
     public (AssistState State, ChartNote[] Notes) Apply(AssistState state, ChartNote[] notes)
     {
@@ -19,7 +21,7 @@ public sealed record ArrangementPlan(ArrangementOptions Options, LaneChange[] Ro
         var chart = changes.Where(x => x.NoteId.HasValue).ToDictionary(x => x.NoteId!.Value);
         var next = state with
         {
-            Grid = state.Grid with { Origin = Options.Origin, Meter = Options.Meter },
+            Grid = state.Grid with { Origin = Options.Origin, Meter = Options.Meter, OriginConfirmed = Options.OriginConfirmed },
             Candidates = state.Candidates.Select(c => candidates.TryGetValue(c.Id, out var row) ? c with { Lane = row.After } : c).ToArray()
         };
         return (ChartAssist.Record(next, "拍ごとのレーン配置", candidates.Keys),
@@ -94,7 +96,7 @@ public static class BeatArrangement
                     var tie = (key + phase) % 5 * .05;
                     return repeated + tie + (options.Style switch
                     {
-                        ArrangementStyle.Pattern => patterns.Cost(i,key,rows,preferred) + distance * .35 + Math.Min(2,spread * .05),
+                        ArrangementStyle.Pattern or ArrangementStyle.Spread or ArrangementStyle.Hybrid => patterns.Cost(i,key,rows,preferred) + distance * .35 + Math.Min(2,spread * .05),
                         ArrangementStyle.Rhythm => rhythm * 18 + local[key] * .2,
                         ArrangementStyle.Easy => distance * 1.7 + spread + (key == previous ? 2 : 0),
                         _ => rhythm * 3 + spread + distance * .45
@@ -113,6 +115,8 @@ public static class BeatArrangement
             last[lane] = row.Frame;
             previous = lane;
         }
+        if (conflicts == 0 && options.Style is ArrangementStyle.Spread or ArrangementStyle.Hybrid)
+            patterns.Distribute(rows, rate, options.Style);
         return new(options, rows, conflicts, ChartAssist.Density(rows.Select(x => (x.Frame, x.After)), rate), patterns.Report(rows));
     }
 }

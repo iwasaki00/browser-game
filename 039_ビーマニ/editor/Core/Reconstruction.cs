@@ -143,7 +143,7 @@ public static class Reconstructor
                 {
                     var frame = note.Cut.Start + i;
                     if (sumWeights[frame] == 0 || frame < target.Coverage.Start || frame >= target.Coverage.End) continue;
-                    var gain = levels.Original * levels.Target * levels.Removal * coverage[frame] * (Fade(note, i) * source.Gain / sumWeights[frame]);
+                    var gain = Share(levels, coverage[frame], sumWeights[frame], Fade(note, i) * source.Gain);
                     for (var c = 0; c < channels; c++)
                     {
                         var songIndex = frame * channels + c;
@@ -213,6 +213,9 @@ public static class Reconstructor
         foreach (var sample in track.Samples) peak = Math.Max(peak, Math.Abs(sample));
         return peak;
     }
+
+    internal static float Share(TrackLevels levels,float max,float sum,float weight) =>
+        levels.Original * levels.Target * levels.Removal * max * (weight / sum);
 
     internal static float Fade(ChartNote note, int index)
     {

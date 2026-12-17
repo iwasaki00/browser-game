@@ -23,6 +23,7 @@ export function solve(
   limit: Limits,
   cancel = () => false,
   trace = false,
+  allowed?: (row: Cells) => boolean,
 ) {
   const start = performance.now();
   const rows: Cells[] = [],
@@ -88,7 +89,8 @@ export function solve(
       for (const p of cells) {
         check();
         const row = b.map((q) => q - b[0] + p);
-        if (!row.every((q) => index.has(q))) continue;
+        if (!row.every((q) => index.has(q)) || (allowed && !allowed(row)))
+          continue;
         let mask = 0n;
         for (const q of row) {
           const i = index.get(q)!;

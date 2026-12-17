@@ -24,6 +24,30 @@ public static class BeatTools
         public bool Weak => Correlation < .32 || Margin < .025;
     }
 
+    public static AudioTrack WithClicks(AudioTrack original, ArrangementOptions options)
+    {
+        // Mix into a temporary buffer. Positions are rounded independently to avoid drift.
+        var samples=(float[])original.Samples.Clone();
+        double step=60d*original.Rate*options.Meter.Pulse()/(double)options.Bpm;
+        int length=Math.Max(1,original.Rate/40);
+        for(int beat=(int)Math.Ceiling(-options.Origin/step); ;beat++)
+        {
+            int at=(int)Math.Round(options.Origin+beat*step);
+            if(at>=original.Frames) break;
+            double hz=beat%options.Meter.Pulses()==0 ? 1320 : 880;
+            for(int i=0;i<length && at+i<original.Frames;i++)
+            {
+                float click=(float)(.14*Math.Sin(2*Math.PI*hz*i/original.Rate)*Math.Exp(-6d*i/length));
+                for(int ch=0;ch<original.Channels;ch++)
+                {
+                    int index=(at+i)*original.Channels+ch;
+                    samples[index]=Math.Clamp(samples[index]+click,-1,1);
+                }
+            }
+        }
+        return original with { Samples=samples };
+    }
+
     public static Estimate? Analyze(AudioTrack audio)
     {
         const int hz = 200;

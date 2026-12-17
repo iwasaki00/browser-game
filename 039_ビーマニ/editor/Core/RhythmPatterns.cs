@@ -4,7 +4,7 @@ public sealed record PatternReport(int Matches, int SameBefore, int SameAfter, i
     double Similarity, string Example, string Trend)
 {
     public string Summary => Matches == 0 ? $"共通する位置が不足しています。拍外 {OffGrid}・対応なし {Unmatched} 件"
-        : $"共通 {Matches} 件　同じKEY {SameBefore/(double)Matches:P0} → {SameAfter/(double)Matches:P0}　リズム類似度 {Similarity:P0}　拍外 {OffGrid}・対応なし {Unmatched} 件";
+        : $"共通 {Matches} 件　同じKEY {SameBefore/(double)Matches:P1} → {SameAfter/(double)Matches:P1}（{SameAfter}/{Matches}）　リズム類似度 {Similarity:P0}　拍外 {OffGrid}・対応なし {Unmatched} 件";
 }
 
 public readonly record struct Attack(double Rms, double Crossings)
@@ -25,7 +25,7 @@ public readonly record struct Attack(double Rms, double Crossings)
     }
 }
 
-internal sealed class RhythmPatterns
+internal sealed partial class RhythmPatterns
 {
     private sealed record Event(int Index, int Block, int Slot, int Bar, int Pulse, string? Source, double Strength, int Length, Attack Attack);
     private readonly Dictionary<int,(Event Anchor, double Similarity, bool SimilarSound)> pairs = new();

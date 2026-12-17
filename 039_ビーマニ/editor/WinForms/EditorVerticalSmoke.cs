@@ -396,7 +396,7 @@ internal sealed partial class EditorForm
             CaptureControl(editor, Path.Combine(directory, "keys-playing.png"));
             editor.StopPlayback();
             if (preparedNote is { } note)
-                WriteAuditionFiles(Path.Combine(directory, "diagnostics"), note, NativeContext(note), boost: true, repeats: 3);
+                WriteAuditionFiles(Path.Combine(directory, "diagnostics"), note, NativeContext(note), boost: true, repeats: 3, raw);
             byBars.Checked = true;
             measures.SelectedIndex = 3;
             SetVerticalWindow(0);

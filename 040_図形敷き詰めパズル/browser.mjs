@@ -31,7 +31,7 @@ try {
             () => document.documentElement.scrollWidth <= innerWidth,
           ),
         );
-      await page.goto(server.resolvedUrls.local[0]);
+      await page.goto(server.resolvedUrls.local[0]+"?lab");
       await wait("progress", "0 / 8");
       await fit();
       await page.locator("#record summary").click();

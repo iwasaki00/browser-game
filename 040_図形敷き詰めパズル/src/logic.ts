@@ -43,6 +43,9 @@ export function logical(
     reverse?: boolean;
     skip?: number[];
     maxLog?: number;
+    allowed?: (row: Cells) => boolean;
+    firstOnly?: boolean;
+    localFirst?: boolean;
   } = {},
   cancel = () => false,
 ) {
@@ -67,13 +70,25 @@ export function logical(
     if (performance.now() - start >= cfg.ms) throw "TIMEOUT";
     if (++nodes > cfg.nodes) throw "NODE_LIMIT";
   }
+  // Each index is local to one board. Only build conflicts for tested rows.
+  const conflicts = new Map<number, Set<number>>();
+  function overlaps(id: number) {
+    let hit = conflicts.get(id);
+    if (!hit) {
+      hit = new Set<number>();
+      for (const cell of rows[id]) for (const j of by.get(cell)!) hit.add(j);
+      if (conflicts.size < 512) conflicts.set(id, hit);
+    }
+    return hit;
+  }
   function apply(s: State, id: number, place: boolean): State {
     if (!place) return { ...s, active: s.active.filter((j) => j !== id) };
-    const b = rows[id];
+    const b = rows[id],
+      hit = overlaps(id);
     return {
       fixed: [...s.fixed, id],
       left: s.left.filter((p) => !b.includes(p)),
-      active: s.active.filter((j) => !rows[j].some((p) => b.includes(p))),
+      active: s.active.filter((j) => !hit.has(j)),
     };
   }
   function infer(
@@ -111,11 +126,15 @@ export function logical(
     const trials = new Map<number, State>();
     for (const id of s.active) {
       check();
-      const next = apply(s, id, true);
-      trials.set(id, next);
-      const covered = new Set(next.active.flatMap((j) => rows[j]));
-      const cell = next.left.find((p) => !covered.has(p));
-      if (cell !== undefined && enabled(2))
+      // L2: a remaining cell must have a live placement disjoint from id.
+      if (!enabled(2)) continue;
+      const hit = overlaps(id);
+      const cell = s.left.find(
+        (p) =>
+          !rows[id].includes(p) &&
+          !by.get(p)!.some((j) => active.has(j) && !hit.has(j)),
+      );
+      if (cell !== undefined)
         return {
           level: 2,
           id,
@@ -125,9 +144,10 @@ export function logical(
         };
     }
     if (level < 3) return;
-    for (const [id, next] of trials) {
+    for (const id of s.active) {
       check();
-      const left = new Set(next.left);
+      const left = new Set(s.left);
+      for (const p of rows[id]) left.delete(p);
       while (left.size) {
         const cell = left.values().next().value!,
           old = [...left];
@@ -149,6 +169,8 @@ export function logical(
           };
       }
     }
+    if (level < 4) return;
+    for (const id of s.active) trials.set(id, apply(s, id, true));
     if (level >= 6) {
       for (const [id, next] of trials) {
         if (enabled(6)) {
@@ -227,12 +249,29 @@ export function logical(
     for (const b of variants(shape, r, f))
       for (const anchor of cells) {
         const row = b.map((p) => p - b[0] + anchor);
-        if (row.every((p) => set.has(p))) {
+        if (
+          row.every((p) => set.has(p)) &&
+          (!cfg.allowed || cfg.allowed(row))
+        ) {
           for (const p of row) by.get(p)!.push(rows.length);
           state.active.push(rows.length);
           rows.push(row);
         }
       }
+    if (cfg.localFirst) {
+      // Prefer compact, exposed forced moves that remove more competitors.
+      const rank = (p: number) => {
+        const a = by.get(p)!;
+        return a.length === 1
+          ? overlaps(a[0]).size +
+              [1, -1, 1024, -1024].filter((d) => !set.has(p + d)).length * 3
+          : 0;
+      };
+      const priority = new Map(cells.map((p) => [p, rank(p)]));
+      state.left = [...cells].sort(
+        (a, b) => priority.get(b)! - priority.get(a)!,
+      );
+    }
     if (cfg.reverse) {
       state.left = [...cells].reverse();
       state.active.reverse();
@@ -252,6 +291,7 @@ export function logical(
         uses[rule.level - 1]++;
       }
       longest = Math.max(longest, (chain = place ? chain + 1 : 0));
+      const live = new Set(state.active);
       steps.push({
         ...rule,
         before,
@@ -260,9 +300,10 @@ export function logical(
         depth: rule.assumption ?? 0,
         placed: place ? rows[rule.id] : [],
         removed: before.active.filter(
-          (i) => !state.active.includes(i) && (!place || i !== rule.id),
+          (i) => !live.has(i) && (!place || i !== rule.id),
         ),
       });
+      if (cfg.firstOnly && rule.level) break;
       if (!rule.level) {
         status = "CONTRADICTION";
         break;

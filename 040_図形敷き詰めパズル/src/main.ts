@@ -102,6 +102,10 @@ const pages = [
   "ranking",
   "difficulty",
   "evolution",
+  "bank4",
+  "structure",
+  "hintLab",
+  "analytics",
 ];
 const nav = document.querySelector("nav")!;
 nav.innerHTML = [
@@ -115,6 +119,10 @@ nav.innerHTML = [
   "SHAPE RANKING",
   "DIFFICULTY LAB",
   "EVOLUTION LAB",
+  "PUZZLE BANK",
+  "STRUCTURE LAB",
+  "HINT LAB",
+  "PLAYER ANALYTICS",
 ]
   .map((t, i) => btn("tab" + i, t))
   .join("");
@@ -130,6 +138,8 @@ function tab(n: number) {
     if (recording && !recording.end) recording.debug = true;
   }
   leave(n !== 0 || document.hidden);
+  if (n >= 12) lab5(n, problem, grid, download);
+  else if (n >= 10) void lab4(n, grid, () => problem, sendCandidate, say);
   if (n === 7) void ranking();
   if (n === 0) play();
   if (n === 2) solver();
@@ -567,7 +577,10 @@ function generate(c: Config, toPlay = false) {
     on("json", () => download("problem.json", p));
     last = undefined;
     solver();
-    if (toPlay) transfer(false);
+    if (toPlay) {
+      if (!$("play").hidden) transfer(false);
+      else if (!current) current = p;
+    }
   }).postMessage({ c });
 }
 function make() {
@@ -824,7 +837,7 @@ function runBatch(resume?: Awaited<ReturnType<typeof restore>>) {
           : [input("methods").value as Mode];
   const total = amount * methods.length;
   const config = {
-    version: "0.3.0",
+    version: "0.6.0",
     c,
     methods,
     range,
@@ -2062,3 +2075,7 @@ function relationList(state: Parameters<typeof relations>[0], l: Logic) {
 
 tab(0);
 generate(defaults, true);
+
+import { lab4 } from "./labs4.ts";
+
+import { lab5 } from "./labs5.ts";

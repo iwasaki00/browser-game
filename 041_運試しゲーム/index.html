@@ -4,18 +4,30 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fff8e9">
-  <title>01 ピタッとブロック｜運試しゲーム v0.1.0</title>
+  <title>運試しゲーム v0.7.0</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="input.js"></script>
   <script defer src="sound.js"></script>
   <script defer src="replay.js"></script>
   <script defer src="block.js"></script>
+  <script defer src="paper.js"></script>
+  <script defer src="coin.js"></script>
+  <script defer src="coin-view.js"></script>
+  <script defer src="bottle.js"></script>
+  <script defer src="bottle-view.js"></script>
+  <script defer src="hoops.js"></script>
+  <script defer src="hoops-view.js"></script>
+  <script defer src="pool.js"></script>
+  <script defer src="pool-view.js"></script>
+  <script defer src="puzzle.js"></script>
+  <script defer src="puzzle-view.js"></script>
   <script defer src="game.js"></script>
 </head>
 <body>
-  <main data-state="ready">
+  <main data-state="home">
     <header>
-      <h1><span>01</span>ピタッとブロック</h1>
+      <button id="home" aria-label="ホームへ戻る"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 11 12 2l10 9M5 9v12h5v-7h4v7h5V9"/></svg></button>
+      <h1>運試しゲーム</h1>
       <button id="sound" aria-label="音" aria-pressed="true">
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/>
@@ -24,8 +36,26 @@
         </svg>
       </button>
     </header>
+    <nav id="cards" aria-label="ゲーム選択"></nav>
     <div id="board">
       <div id="field">
+        <canvas id="puzzle" width="680" height="1000" aria-label="パズルのピース"></canvas>
+        <canvas id="table" width="680" height="1000" aria-hidden="true"></canvas>
+        <div id="cue" aria-label="白球"></div>
+        <canvas id="court" width="680" height="1000" aria-hidden="true"></canvas>
+        <div id="basketball" aria-label="バスケットボール"></div>
+        <div id="floor"></div>
+        <canvas id="bottle-view" width="680" height="1000" aria-hidden="true"></canvas>
+        <div id="bottle" aria-label="ペットボトル"></div>
+        <div id="slot"></div>
+        <div id="coin-shadow"></div>
+        <canvas id="coin" width="240" height="240" aria-label="コイン"></canvas>
+        <div id="basket">
+          <div id="opening"></div>
+          <div id="front"><b>★</b></div>
+          <div id="spark">✦　　✦</div>
+        </div>
+        <div id="paper"></div>
         <div id="hole"></div>
         <div id="ring"></div>
         <div id="block">
@@ -40,12 +70,13 @@
         <svg viewBox="0 0 32 32" aria-hidden="true">
           <path d="M5 14V3m-4 4 4-4 4 4M13 19V7a2 2 0 0 1 5 0v7c1-2 4-2 5 0 3-1 6 1 6 4v3q0 4-4 8H14L6 20q-1-4 3-3l4 3"/>
         </svg>
-        四角を弾いてみよう
+        <span></span>
       </p>
       <p id="slow">スロー再生中　×0.5</p>
       <div id="actions">
         <button id="again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>もう一度</button>
-        <button id="watch"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6v12l8-6zM15 6v12m5-12v12"/></svg>スローで見る</button>
+        <button id="watch" aria-label="スローで見る 0.5倍速">REPLAY <small>×0.5</small></button>
+        <button id="next" aria-label="次のゲームへ">NEXT →</button>
       </div>
     </footer>
   </main>

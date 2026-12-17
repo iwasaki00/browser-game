@@ -1,6 +1,6 @@
 {
   "name": "shape-bank-lab",
-  "version": "0.3.0",
+  "version": "0.6.0",
   "type": "module",
   "private": true,
   "scripts": {
@@ -8,11 +8,11 @@
     "build": "tsc && vite build --base ./",
     "audit:legacy": "node audit.mjs",
     "study": "node study.mjs",
-    "test": "node tests.mjs && node extra.mjs && node verify3.mjs",
+    "test": "node tests.mjs && node extra.mjs && node verify3.mjs && node verify4.mjs && node verify5.mjs && node verify6.mjs",
     "screen": "node screen.mjs",
     "experiment": "node experiment.mjs",
     "preview": "vite preview",
-    "browser": "node browser.mjs"
+    "browser": "node browser.mjs && node browser4.mjs && node browser5.mjs && node browser6.mjs"
   },
   "devDependencies": {
     "typescript": "5.9.3",

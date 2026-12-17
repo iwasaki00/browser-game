@@ -41,7 +41,7 @@ const Block = (() => {
       const axis = side ? 0 : 1;
       let wall;
       if (pass) {
-        wall = [170 + sign * (91 + 28 * Math.abs(dx)), 500 - radius];
+        wall = [170 + sign * (118 - 36 * Math.abs(dx)), 500 - radius];
       } else if (side) {
         wall = [170 + sign * (170 - radius), clamp(145 + 130 * dy / Math.abs(dx), 89, 318)];
       } else {
@@ -49,14 +49,14 @@ const Block = (() => {
       }
       const distance = Math.hypot(wall[0] - 170, wall[1] - 145);
       hit = pass ? 1.96 - .59 * power : 1.52 - .87 * power + (distance - 130) / 400;
-      const after = pass ? 1.68 : 2.36 - .43 * power;
+      const after = pass ? 1.68 : 2.30 - .43 * power;
       duration = hit + after;
       const velocity = distance / hit * (.94 + .76 * power);
       // Meet the rail corner-first, then damp normal and tangential speeds.
       const angle = sign * turn * (.5 + Math.round((.8 + 3.6 * power) * hit));
       const spin = .69 * angle / hit;
       const incoming = [(wall[0] - 170) * .55 / hit, (wall[1] - 145) * .55 / hit, spin];
-      if (pass) incoming[0] = -sign * 19;
+      if (pass) incoming[0] = -sign * 52;
       const outgoing = incoming.map((v, i) => v * (i === axis ? -.82 : .86));
       const endAngle = angle + sign * turn * (.5 + Math.round(Math.abs(outgoing[2]) * after / (2 * turn) - .5));
       first = curve(origin, [...wall, angle], [dx * velocity, dy * velocity, 1.31 * angle / hit], incoming, hit);

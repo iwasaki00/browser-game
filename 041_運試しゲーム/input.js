@@ -13,7 +13,7 @@ function bindFlick(board, target, onGrab, onRelease, onCancel) {
   }
   board.addEventListener('contextmenu', e => e.preventDefault());
   target.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0 || active !== null || !onGrab()) return;
+    if (!e.isPrimary || e.button !== 0 || active !== null || !onGrab(e)) return;
     e.preventDefault();
     active = e.pointerId;
     points = [];
@@ -28,8 +28,11 @@ function bindFlick(board, target, onGrab, onRelease, onCancel) {
     active = null;
     const end = points.at(-1);
     // Ignore the initial drag, including a long stationary hold before a flick.
-    const from = points.find(p => end.t - p.t <= 75);
-    const dt = Math.max(16, end.t - from.t);
+    let from = points[0];
+    // A first move after holding still has no recent starting timestamp.
+    // Keep its displacement unless the release itself followed a pause.
+    if (end.t - points.at(-2).t > 75) from = end;
+    const dt = Math.min(75, Math.max(16, end.t - from.t));
     const factor = 1000 * scale / dt;
     onRelease((end.x - from.x) * factor, (end.y - from.y) * factor);
   });
@@ -37,4 +40,5 @@ function bindFlick(board, target, onGrab, onRelease, onCancel) {
   target.addEventListener('lostpointercapture', cancel);
   window.addEventListener('blur', cancel);
   document.addEventListener('visibilitychange', cancel);
+  return () => cancel({});
 }

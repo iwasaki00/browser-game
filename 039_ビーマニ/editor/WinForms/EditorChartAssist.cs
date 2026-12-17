@@ -22,7 +22,11 @@ internal sealed partial class EditorForm
         redoAssist.Click += async (_, _) => await WorkAsync("譜面編集をやり直しています。", () => TravelAssistAsync(false));
         bpm.ValueChanged += (_, _) =>
         {
-            if (!busy && !settingAssistTempo && original is not null) RememberAssist(AssistSnapshot() with { Bpm=observedBpm });
+            if (!busy && !settingAssistTempo && original is not null)
+            {
+                RememberAssist(AssistSnapshot() with { Bpm=observedBpm });
+                assist = assist with { Grid = assist.Grid with { OriginConfirmed = false } };
+            }
             observedBpm = bpm.Value;
             RefreshAssist();
         };
@@ -455,7 +459,8 @@ internal sealed partial class EditorForm
             showGrid.Checked = grid.Visible;
         }
 
-        private BeatGrid GridFromFields() => new(Frame(origin), 4 << division.SelectedIndex, snap.Checked, showGrid.Checked, editor.assist.Grid.Meter);
+        private BeatGrid GridFromFields() => new(Frame(origin), 4 << division.SelectedIndex, snap.Checked, showGrid.Checked, editor.assist.Grid.Meter,
+            editor.assist.Grid.OriginConfirmed && Frame(origin) == editor.assist.Grid.Origin && tempo.Value == editor.bpm.Value);
 
         private void RestoreSourceOptions()
         {

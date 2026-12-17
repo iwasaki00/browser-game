@@ -3,9 +3,30 @@ const main = document.querySelector('main');
 const piece = document.querySelector('#block');
 const ring = document.querySelector('#ring');
 const sound = createSound(document.querySelector('#sound'));
-let tape;
+const paper = document.querySelector('#paper');
+const spark = document.querySelector('#spark');
+const title = document.querySelector('h1');
+const field = document.querySelector('#field');
+const games = [
+  { id:'01', name:'ピタッとブロック', hint:'四角を弾いてみよう', icon:'menu-icon.svg',
+    target:piece, model:Block, draw:drawBlock, effect:sound.knock },
+  { id:'02', name:'ゴミ箱シュート', hint:'紙を弾いてみよう', icon:'shoot.svg',
+    target:paper, model:Paper, draw:drawPaper, effect:sound.rustle },
+  { id:'03', name:'コイン投入口', hint:'コインを弾いてみよう', icon:'coin.svg',
+    target:document.querySelector('#coin'), model:Coin, draw:drawCoin, effect:sound.chime, rim:sound.rim },
+  { id:'04', name:'ボトルフリップ', hint:'ボトルを弾いてみよう', icon:'bottle.svg',
+    target:document.querySelector('#bottle'), model:Bottle, draw:drawBottle, effect:sound.bottle },
+  { id:'05', name:'奇跡のバスケット', hint:'ボールを弾いてみよう', icon:'hoops.svg',
+    target:document.querySelector('#basketball'), model:Hoops, draw:drawHoops, effect:sound.hoops },
+  { id:'06', name:'奇跡のビリヤード', hint:'白球を弾いてみよう', icon:'pool.svg',
+    target:document.querySelector('#cue'), model:Pool, draw:drawPool, effect:sound.pool },
+  { id:'07', name:'ピタッとパズル', hint:'ピースをひとつ弾いてみよう', icon:'puzzle.svg',
+    target:document.querySelector('#puzzle'), model:Puzzle, draw:PuzzleView.draw,
+    pick:PuzzleView.pick, effect:sound.puzzle }
+];
+let current, tape, stop;
 
-function draw({ x, y, angle, depth }, elapsed = -1) {
+function drawBlock({ x, y, angle, depth }, elapsed = -1) {
   const h = (1 - depth) * (main.dataset.state === 'held' ? 1.55 : 1);
   piece.style.transform = `translate(${x/10-3}em,${y/10-3}em) rotate(${angle}rad)`;
   // Counter-rotate the cast shadow so the light stays overhead.
@@ -17,30 +38,71 @@ function draw({ x, y, angle, depth }, elapsed = -1) {
   ring.style.opacity = elapsed < 0 ? 0 : 1 - pulse;
   ring.style.transform = `scale(${1 + pulse * .75})`;
 }
+function drawPaper({x,y,angle,depth}, elapsed = -10) {
+  const size = (1 - depth*.31) * (main.dataset.state === 'held' ? 1.1 : 1);
+  paper.style.transform = `translate(${x/10-3}em,${y/10-3}em) rotate(${angle}rad) scale(${size})`;
+  // Pass behind the front wall only once the ball is above the opening.
+  paper.style.zIndex = elapsed < -.56 ? 3 : 1;
+  const pulse = Math.max(0, Math.min(1, (elapsed+.16)/.47));
+  spark.style.opacity = Math.sin(Math.PI*pulse);
+  spark.style.transform = `translateY(${-pulse*3}em)`;
+}
+
 function reset() {
   main.dataset.state = 'ready';
-  draw(Block.start);
+  current.draw(current.model.start);
 }
 function run(slow) {
   main.dataset.state = slow ? 'slow' : 'playing';
   sound.unlock();
-  Replay.play(tape, slow ? .5 : 1, draw, sound.knock, () => {
+  stop = Replay.play(tape, slow ? .5 : 1, current.draw, current.effect, () => {
     main.dataset.state = 'done';
-  });
+  }, current.rim);
 }
-bindFlick(document.querySelector('#field'), piece, () => {
-  if (main.dataset.state !== 'ready') return false;
-  main.dataset.state = 'held';
-  draw(Block.start);
-  return true;
-}, (vx, vy) => {
-  tape = Replay.record(Block.launch(vx, vy));
-  run(false);
-}, reset);
+function select(game) {
+  stop?.();
+  current?.cancel();
+  current = game;
+  tape = null;
+  main.dataset.game = game?.id || '';
+  if (!game) {
+    title.textContent = '運試しゲーム';
+    main.dataset.state = 'home';
+    return;
+  }
+  const badge = document.createElement('span');
+  badge.textContent = game.id;
+  title.replaceChildren(badge, game.name);
+  document.querySelector('#hint span').textContent = game.hint;
+  reset();
+}
+
+for (const game of games) {
+  const card = document.createElement('button');
+  card.innerHTML = `<img alt="" src="${game.icon}"><span><small>${game.id}</small>
+    <strong>${game.name}</strong><b>PLAY ▸</b></span>`;
+  card.onclick = () => select(game);
+  document.querySelector('#cards').append(card);
+  let selected;
+  game.cancel = bindFlick(field, game.target, e => {
+    if (current !== game || main.dataset.state !== 'ready') return false;
+    selected = game.pick?.(e);
+    if (selected === -1) return false;
+    main.dataset.state = 'held';
+    game.draw(game.model.start, undefined, selected);
+    return true;
+  }, (vx, vy) => {
+    tape = Replay.record(game.model.launch(vx, vy, selected));
+    run(false);
+  }, reset);
+}
 document.querySelector('#again').onclick = () => {
   if (main.dataset.state === 'done') reset();
 };
 document.querySelector('#watch').onclick = () => {
   if (main.dataset.state === 'done') run(true);
 };
-reset();
+document.querySelector('#next').onclick = () => {
+  if (main.dataset.state === 'done') select(games[(games.indexOf(current)+1)%games.length]);
+};
+document.querySelector('#home').onclick = () => select(null);

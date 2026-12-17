@@ -1,7 +1,7 @@
 import type { Problem } from "./generator.ts";
 import type { Cells } from "./geometry.ts";
 export function session(
-  p: Problem,
+  p: Pick<Problem,"id">,
   grade: string,
   debug: boolean,
   now = Date.now(),

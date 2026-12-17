@@ -22,11 +22,13 @@ public sealed record NoteAudition(AudioTrack Source, AudioTrack Clip, FrameRange
     public SignalLevel SourceLevel { get; } = SignalLevel.Measure(Source.Samples.AsSpan(Cut.Start * Source.Channels, Cut.Length * Source.Channels));
     public SignalLevel ClipLevel { get; } = SignalLevel.Measure(Clip.Samples);
 
-    public float Gain(bool boost)
+    public float Gain(bool boost) => PreviewGain(ClipLevel, boost);
+
+    public static float PreviewGain(SignalLevel level, bool boost)
     {
-        var peak = ClipLevel.Peak;
+        var peak = level.Peak;
         if (peak == 0) return 1;
-        var requested = boost ? (float)Math.Min(Math.Clamp(.28 / peak, 1, 4), Math.Clamp(.09 / ClipLevel.Rms, 1, 4)) : 1;
+        var requested = boost ? (float)Math.Min(Math.Clamp(.28 / peak, 1, 4), Math.Clamp(.09 / level.Rms, 1, 4)) : 1;
         return Math.Min(.95f / peak, requested);
     }
 

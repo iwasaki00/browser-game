@@ -3,6 +3,17 @@
 
   const games = [
     {
+      number: "041",
+      title: "運試しゲーム",
+      genre: "Physics / Flick",
+      description: "01 ピタッとブロック。四角を指で弾いてみよう。弾く向きや強さで変わる軌道や回転を、スローでも楽しめます。",
+      href: "./041_運試しゲーム/index.html",
+      icon: "./041_運試しゲーム/menu-icon.svg",
+      alt: "ミント色の盤面で四角い穴に向かって跳ねるオレンジのブロック",
+      cta: "ピタッとブロックを遊ぶ",
+      ariaLabel: "運試しゲーム 01 ピタッとブロックを遊ぶ"
+    },
+    {
       number: "040",
       title: "図形敷き詰めパズル",
       genre: "Logic / Shape Bank Lab",

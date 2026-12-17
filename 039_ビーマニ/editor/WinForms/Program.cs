@@ -10,14 +10,20 @@ internal static class Program
             return TestQuality(args[1], args[2], args[3..]);
         if (args is ["--web-replay-test", var replayDirectory, var package, var log])
             return TestWebReplay(replayDirectory, package, log);
-        if (args is [var taskName and ("--arrange-test" or "--arrange-restore-test"),var folder])
+        if (args is [var taskName and ("--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
         {
             Directory.CreateDirectory(folder);
-            using var qa = new EditorForm(true,Path.Combine(folder,"ui-settings.json"));
-            int result=0;
-            qa.Shown += async (_,_)=>{
-                try { await qa.ArrangementTestAsync(folder,taskName=="--arrange-restore-test"); }
-                catch(Exception e) { File.WriteAllText(Path.Combine(folder,"arrange-error.txt"),e.ToString());result=1; }
+            using var qa = new EditorForm(true, Path.Combine(folder, "ui-settings.json"));
+            int result = 0;
+            qa.Shown += async (_, _) =>
+            {
+                try
+                {
+                    if (taskName=="--tail-test") await qa.TailTestAsync(folder);
+                    else if (taskName.StartsWith("--real-", StringComparison.Ordinal)) await qa.RealTestAsync(folder, taskName == "--real-restore-test");
+                    else await qa.ArrangementTestAsync(folder, taskName == "--arrange-restore-test");
+                }
+                catch (Exception e) { File.WriteAllText(Path.Combine(folder, "arrange-error.txt"), e.ToString()); result = 1; }
                 qa.Close();
             };
             Application.Run(qa);

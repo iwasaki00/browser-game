@@ -58,6 +58,9 @@ if (args is ["--player-demo", var output])
     .. PlaybackStartTests.Cases,
     .. EditingWorkflowTests.Cases,
     .. BeatArrangementTests.Cases,
+    .. PatternTests.Cases,
+    .. DistributionTests.Cases,
+    .. TailTests.Cases,
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)

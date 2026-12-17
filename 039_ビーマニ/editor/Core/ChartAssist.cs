@@ -3,7 +3,7 @@ namespace RhythmAudioLab;
 public enum CandidateStatus { Pending, Adopted, Excluded }
 public enum LanePolicy { Fixed, Cycle, PerSource, Manual }
 
-public sealed record BeatGrid(int Origin = 0, int Division = 4, bool Snap = false, bool Visible = true, Meter Meter = Meter.Four)
+public sealed record BeatGrid(int Origin = 0, int Division = 4, bool Snap = false, bool Visible = true, Meter Meter = Meter.Four, bool OriginConfirmed = false)
 {
     public double Step(int rate, decimal bpm) => rate * 60d / (double)bpm * 4 / Division;
     public int Place(int frame, int rate, int length, decimal bpm)

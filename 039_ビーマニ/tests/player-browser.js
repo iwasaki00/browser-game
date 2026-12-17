@@ -195,6 +195,33 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
     await writeFile(join(reportFolder, `${artifactName}-replay.json`), JSON.stringify(packageLog, null, 2) + '\n');
     await screenshot('player');
   }
+  if (process.env.LAB_CHECK_SIX === '1') {
+    const targets = await evaluate(`(async () => {
+      const { importSong } = await import('./song.js');
+      const song = await importSong(window.qaFiles);
+      return Array.from({length:6}, (_, lane) => song.notes.find(n => n.lane === lane)?.judge);
+    })()`);
+    assert.ok(targets.every(Number.isFinite), 'all lanes have a playable note');
+    await click('#stop');
+    await click('#timing-open');
+    await value('#input-offset', '0');
+    await evaluate('document.querySelector("#timing-dialog").close()');
+    await play();
+    for (const [lane, at] of [...targets.entries()].sort((a,b) => a[1]-b[1])) {
+      await untilFrame(at);
+      const code = DEFAULT_KEYS[lane];
+      const key = code === 'Space' ? ' ' : code.slice(-1).toLowerCase();
+      await send('Input.dispatchKeyEvent', { type:'keyDown', code, key });
+      await send('Input.dispatchKeyEvent', { type:'keyUp', code, key });
+    }
+    await screenshot('six-lanes');
+    await click('#pause');
+    await click('#save-log');
+    const actual = await evaluate('window.qaLog');
+    if (reportFolder) await writeFile(join(reportFolder, artifactName + '-six.json'), JSON.stringify(actual));
+    assert.equal(new Set(actual.inputs.filter(i => i.sounds.length).map(i => i.lane)).size, 6);
+    console.log(browser, '全6レーンの発音予約 OK');
+  }
   await click('#diagnostics-open');
   await value('#device-report', 'Windows・自動試験・出力推定と復帰');
   await wait('document.querySelector("#diagnostics-data").textContent.includes("出力推定")', '診断モード');

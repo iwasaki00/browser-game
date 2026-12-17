@@ -16,7 +16,7 @@ internal sealed partial class EditorForm
             testProjectPicker=save=>save?null:path;
             await ShortcutAsync(Keys.Control|Keys.O);
             var comparison=StudyJson.ReadProject(expected);
-            if(Unsaved || !notes.SequenceEqual(comparison.Notes) || !assist.Candidates.SequenceEqual(comparison.ChartAssist!.Candidates)
+            if(Unsaved || !assist.Grid.OriginConfirmed || !notes.SequenceEqual(comparison.Notes) || !assist.Candidates.SequenceEqual(comparison.ChartAssist!.Candidates)
                 || bpm.Value!=comparison.Bpm || assist.Grid!=comparison.ChartAssist.Grid || stems.Length!=4 || projectFile!=path)
                 throw new InvalidOperationException("再起動後の譜面が一致しません。"+status.Text);
             if(!assistOpen) ShowAssistPanel(vertical:true);
@@ -118,7 +118,11 @@ internal sealed partial class EditorForm
                 var controls=window.Controls[0].Controls.Cast<Control>().SelectMany(x=>x.Controls.Cast<Control>()).ToArray();
                 controls.OfType<ComboBox>().First().SelectedIndex=2;
                 controls.OfType<NumericUpDown>().First().Value=126;
+                var confirm=controls.OfType<CheckBox>().Single(x=>x.Text=="第1拍を確認済み");
+                confirm.Checked=true;
                 controls.OfType<NumericUpDown>().Last().Value=40;
+                if(confirm.Checked) throw new InvalidOperationException("第1拍の変更後は再確認が必要です");
+                confirm.Checked=true;
                 controls.OfType<Button>().Single(x=>x.Text=="別の提案を見る").PerformClick();
                 window.Controls[0].Controls.OfType<Panel>().SelectMany(x => x.Controls.OfType<VScrollBar>()).Single().Value = 0;
                 CaptureControl(window,Path.Combine(directory,"comparison.png"));
@@ -126,7 +130,7 @@ internal sealed partial class EditorForm
                 if(apply.Enabled) apply.PerformClick(); else window.Close();
             });
             var changed=editor.notes;
-            if(changed.SequenceEqual(manual) || changed[1]!=manual[1] || changed[3]!=manual[3] || editor.bpm.Value!=126)
+            if(changed.SequenceEqual(manual) || changed[1]!=manual[1] || changed[3]!=manual[3] || editor.bpm.Value!=126 || !editor.assist.Grid.OriginConfirmed)
                 throw new InvalidOperationException("適用・手動保護 "+feedback.Text);
             vertical.Focus();
             await editor.ShortcutAsync(Keys.Control|Keys.Z);

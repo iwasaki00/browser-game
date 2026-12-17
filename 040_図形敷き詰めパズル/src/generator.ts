@@ -205,14 +205,14 @@ function grow(
     offset = Math.min(...all.map(x)) + S * Math.min(...all.map(y));
   return parts.map((b) => sort(b.map((p) => p - offset)));
 }
-export function generate(c: Config, source?: Problem) {
+export function generate(c: Config, source?: Problem, research = false) {
   const start = performance.now(),
     deadline = start + c.budget,
     rng = random(c.seed);
   if (
     !valid(c.shape, c.shape.length) ||
     c.shape.length < 3 ||
-    c.shape.length > 8 ||
+    c.shape.length > (research ? 10 : 8) ||
     !Number.isInteger(c.count) ||
     c.count < 2 ||
     c.count > 40
@@ -331,7 +331,7 @@ export function generate(c: Config, source?: Problem) {
       ...p,
       id: "SB-" + c.mode + "-" + c.seed + "-" + tries + "-" + cells.join("."),
       format: 1,
-      version: "0.3.0",
+      version: "0.6.0",
       parentMs,
       parentScore,
       parentHash,

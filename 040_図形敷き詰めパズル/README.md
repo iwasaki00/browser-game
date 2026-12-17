@@ -1,4 +1,32 @@
-# SHAPE BANK LAB v0.3.0
+# SHAPE BANK LAB v0.6.0
+
+HTTPでbrowser-gameのindex.htmlを開き、040「図形敷き詰めパズル」を選択する。配信先はこのフォルダの dist/index.html。開発時はこのフォルダで npm.cmd ci、npm.cmd run dev の順に実行し、表示されたURLを開く。配信用ファイルは npm.cmd run build で更新する。
+
+## 遊び方
+
+見本の図形を回転・反転し、重なりや空きがないように盤面を分ける。入門から開始できる。困ったら段階ヒント、練習には10レッスンを使う。
+
+- A は縦横にドラッグして選択。B はマスをタップしてから確定。
+- C は見本を合わせ、指を離して配置。D はマスの間に境界線や結合線を引く。線はひと筆ずつ戻せる。
+- 今日のパズルは日本時間の日付で決まり、通常の途中盤面とは別に保存する。完成作品はギャラリーで見返せる。
+
+設定でテーマ、操作、拡大、通知、ヒント、記録、演出、効果音を調整する。初期状態は消音。JSONLのバックアップは問題・作品・進捗を含む。端末別の設定、途中盤面、操作ログは含まない。研究画面は設定の DEBUG LAB またはURL末尾の ?lab から開く。全14タブ。
+
+[操作設計](docs/GAME_UX_DESIGN_v0.6.0.md) ・ [テスト](docs/TEST_REPORT_v0.6.0.md) ・ [モバイル](docs/MOBILE_UX_REPORT_v0.6.0.md) ・ [ヒント計測](docs/HINT_PERFORMANCE_REPORT_v0.6.0.md)
+
+## v0.5.0
+
+040番のホームは通常プレイ用。遊び方・推理レッスン、4つの操作方式、段階式ヒント、メモを使える。クリア後または正解表示後に解き方を再生できる。自動エラー表示と記録の設定はホームの「設定」にある。
+
+研究用の DEBUG LAB（?lab）では既存12タブに加え、HINT LAB で途中状態の検証、PLAYER ANALYTICS で端末内記録の分析・出力ができる。大規模な実験は通常プレイから実行しない。
+
+npm.cmd test、npm.cmd run build、npm.cmd run browser の順で検証。node lessons.mjs は既存セットから教材を再生成、node study5.mjs は限定研究用。設計と結果は [ヒント](docs/HINT_ENGINE_DESIGN.md)、[教材](docs/TUTORIAL_DESIGN.md)、[境界](docs/BOUNDARY_MODE_DESIGN.md)、[記録](docs/PLAYER_ANALYTICS_DESIGN.md)、[モバイル表示の検証](docs/MOBILE_UX_REPORT_v0.5.0.md)、[テスト](docs/TEST_REPORT_v0.5.0.md) を参照。
+
+## v0.4.0
+
+リポジトリの040番をHTTPで開くと通常プレイに入る。初期セットは入門30・初級50・中級50。設定から操作方法を選べる。端末内に保存されるため、サイトデータを消す前に DEBUG LAB → PUZZLE BANK で問題をバックアップする。進行中のゲームは対象外。
+
+開発は npm.cmd ci、npm.cmd run dev。検証は npm.cmd test、npm.cmd run build、npm.cmd run browser。実験は node bench4.mjs、node study4.mjs、node report4.mjs。初期セットを再作成する場合は node makeSet.mjs の後に再ビルドする。詳細は [テスト報告](docs/TEST_REPORT_v0.4.0.md) と [構造研究](docs/STRUCTURAL_RESEARCH_REPORT.md) を参照。
 
 ## v0.3.0
 

@@ -1,4 +1,20 @@
-# 仕様 v0.3.0
+# 仕様 v0.6.0
+
+通常プレイの仮称はSHAPE BANK。初期130問と研究画面14タブを維持。途中状態は形式6へ移行する。テーマや演出は推理や正解判定に影響させない。
+
+- [通常プレイ](GAME_UX_DESIGN_v0.6.0.md) と [テーマ](THEME_SYSTEM_DESIGN.md)
+- [作品保存](ART_GALLERY_DESIGN.md) と [図形収集](SHAPE_COLLECTION_DESIGN.md)
+- [日替わりの仕様](DAILY_PUZZLE_DESIGN.md)
+
+## 仕様 v0.5.0
+
+初期130問を保持。通常プレイの4操作は共通の領域・辺・仮メモに対して動作し、途中状態を形式5で保存する。バンクの形式4とは別。HINT_ENGINE_DESIGN、TUTORIAL_DESIGN、BOUNDARY_MODE_DESIGN、PLAYER_ANALYTICS_DESIGN に詳細を記載。9・10マス図形はCLI予備実験だけに使用する。
+
+## 仕様 v0.4.0
+
+040 の dist/index.html は通常プレイ、?lab は研究用12タブ。形式4のデータは PUZZLE_BANK_DESIGN.md、通常操作は PLAYER_MODE_DESIGN.md、生成盤面と検証解の区別は STRUCTURAL_GENERATOR_DESIGN.md を参照。既存の形式1は読込時に検証し直す。
+
+## 仕様 v0.3.0
 
 3〜8マスの1形状。図形数は通常2〜20、研究用に最大40。既存の公開形式を維持。生成・評価の追加項目は DIFFICULTY_ENGINE_V2、ADVANCED_LOGIC_DESIGN、ADAPTIVE_GENERATOR_DESIGN、EVOLUTION_ENGINE_DESIGN に記載する。任意の端末内記録は PLAY_METRICS_DESIGN に記載。以下は旧版の基本仕様。
 
