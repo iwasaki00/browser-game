@@ -1,31 +1,31 @@
 [
   {
     "width": 390,
-    "search": "132 件　1 ページ　60.9 ms",
+    "search": "132 件　1 ページ　58.5 ms",
     "source": "A7",
     "storage": 585728,
-    "bytes": 249938,
-    "exportMs": 91,
+    "bytes": 250663,
+    "exportMs": 95,
     "added": 133,
     "duplicates": 133
   },
   {
     "width": 1280,
-    "search": "132 件　1 ページ　65.2 ms",
+    "search": "132 件　1 ページ　47.4 ms",
     "source": "A7",
-    "storage": 585728,
-    "bytes": 250137,
-    "exportMs": 114,
+    "storage": 593920,
+    "bytes": 250262,
+    "exportMs": 101,
     "added": 133,
     "duplicates": 133
   },
   {
     "width": 320,
-    "search": "132 件　1 ページ　79.5 ms",
+    "search": "132 件　1 ページ　48.8 ms",
     "source": "A7",
-    "storage": 589824,
-    "bytes": 250309,
-    "exportMs": 106,
+    "storage": 585728,
+    "bytes": 250189,
+    "exportMs": 94,
     "added": 133,
     "duplicates": 133
   }
