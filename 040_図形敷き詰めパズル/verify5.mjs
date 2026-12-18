@@ -128,5 +128,5 @@ const n = times.length,
     max: times.at(-1),
     rss: process.memoryUsage.rss(),
   };
-fs.writeFileSync("results/v6/guide.json", JSON.stringify(result, null, 2));
+fs.writeFileSync("results/v8/guide.json", JSON.stringify(result, null, 2));
 console.log(result);

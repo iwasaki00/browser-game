@@ -725,7 +725,9 @@ footer a {
     font-size: 11px;
   }
   .info button {
-    min-width: 38px;
+    min-width: 44px;
+    min-height: 44px;
+    padding-inline: 5px;
   }
   .info {
     padding: 6px;

@@ -11,7 +11,7 @@ import { solve, verify, type Public } from "./solver.ts";
 import { defaults, expose, type Problem, type Config } from "./generator.ts";
 import { canonical, evaluate, policy } from "./quality.ts";
 import { profile } from "./difficulty.ts";
-export const version = "0.6.0";
+export const version = "0.8.0";
 export type Board = Public & { generatedParts?: Cells[] };
 export function validate(p: Public) {
   for (const a of [p.shape, p.cells])
@@ -156,4 +156,8 @@ export function asset(input: Public, mode: string, seed: number) {
 }
 export type Asset = ReturnType<typeof asset>;
 export const playable = (p: Asset) =>
-  ["VERIFIED", "APPROVED"].includes(p.state) && p.grade !== "UNRATED";
+  ["VERIFIED", "APPROVED"].includes(p.state) &&
+  p.grade !== "UNRATED" &&
+  p.unique === true &&
+  p.checks?.exact === "UNIQUE" &&
+  p.checks.independent === true;

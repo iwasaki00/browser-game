@@ -309,3 +309,75 @@ main:not([data-game="07"]) #puzzle,
   #cards img {width:8.9dvh}
   #cards b {padding:.23em .9em}
 }
+
+/* 08 */
+main:not([data-game="08"]) :is(#usb,#usb-view),
+[data-game="08"] :is(#hole,#ring,#block,#paper,#basket),
+[data-game="08"] #field::before,[data-game="08"] #field::after {display:none}
+[data-game="08"] #field {
+  background:radial-gradient(circle,#9cb4ce60 .1em,transparent .12em) center/2em 2em,#e3eef6;
+  box-shadow:inset 0 0 0 .2em var(--ink),0 0 0 .7em #8daac3,
+    0 0 0 .97em var(--ink),0 .42em 0 .97em #58728b,0 .66em 0 .97em var(--ink);
+}
+#usb-view {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#usb {position:absolute;left:11.6em;top:25.85em;width:10.8em;height:18.3em;pointer-events:none}
+[data-state="ready"] #usb {cursor:grab;pointer-events:auto}
+[data-state="held"] #usb {cursor:grabbing;pointer-events:auto}
+
+[data-state="home"] #cards {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(4,minmax(103px,1fr));
+  gap:clamp(10px,1.9dvh,16px) 12px;
+  padding:2px 4px 9px;
+}
+#cards button {
+  position:relative;display:grid;grid-template-rows:minmax(0,1fr) 2.1em;
+  border-radius:16px;justify-items:stretch;align-items:stretch;
+  font-size:clamp(13px,3.9vw,16px);
+}
+#cards img {height:100%;width:100%;object-fit:contain;border:0;background:#f6f3e9}
+#cards span {display:flex;align-items:center;justify-content:center;padding:0;border-top:2px solid}
+#cards small,#cards b {position:absolute;top:5px;font:bold 11px/1 Arial;border-radius:10px;padding:4px 6px}
+#cards small {left:5px;color:var(--paper);background:var(--ink)}
+#cards b {right:5px;border-width:1px;font-size:9px;padding:4px}
+
+/* 09 */
+main:not([data-game="09"]) :is(#dartboard,#dart),
+[data-game="09"] :is(#hole,#ring,#block,#paper,#basket),
+[data-game="09"] #field::before,[data-game="09"] #field::after {display:none}
+[data-game="09"] #field {
+  background:radial-gradient(circle,#f3dfc3 0%,#edcb99 100%);
+  box-shadow:inset 0 0 0 .3em #442f2c,0 0 0 .7em #a05a3e,
+    0 0 0 .97em #462e28,0 .42em 0 .97em #633824;
+}
+#dartboard {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#dart {position:absolute;left:13em;top:30.8em;width:8em;height:15.6em;pointer-events:none}
+[data-state="ready"] #dart {cursor:grab;pointer-events:auto}
+[data-state="held"] #dart {cursor:grabbing;pointer-events:auto}
+[data-state="home"] #cards {
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  grid-template-rows:repeat(3,minmax(124px,1fr));
+  gap:14px 8px;
+}
+#cards button {font-size:clamp(12px,3.55vw,15px);grid-template-rows:minmax(0,1fr) 3.1em}
+#cards span {padding:0 2px;line-height:1.25;text-align:center;text-wrap:balance}
+#cards small,#cards b {top:4px;padding:3px 4px}
+#cards small {left:3px}
+#cards b {right:3px}
+
+/* 10 */
+[data-state="home"] #cards {grid-template-rows:repeat(4,minmax(146px,1fr));touch-action:pan-y}
+#cards button:last-child {grid-column:2}
+[data-game="10"] h1 {font-size:clamp(13px,4vw,17px);letter-spacing:0;gap:.25em;text-wrap:balance;line-height:1.3}
+main:not([data-game="10"]) :is(#cord,#plug),
+[data-game="10"] :is(#hole,#ring,#block,#paper,#basket),
+[data-game="10"] #field::before,[data-game="10"] #field::after {display:none}
+[data-game="10"] #field {
+  background:radial-gradient(circle,#4faaa844 .11em,transparent .13em) center/2em 2em,#e4f6ee;
+  box-shadow:inset 0 0 0 .2em var(--ink),0 0 0 .7em #61c8b8,
+    0 0 0 .97em var(--ink),0 .42em 0 .97em #317f79,0 .66em 0 .97em var(--ink);
+}
+#cord {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#plug {position:absolute;left:17.5em;top:30.6em;width:9em;height:9em;pointer-events:none}
+[data-state="ready"] #plug {cursor:grab;pointer-events:auto}
+[data-state="held"] #plug {cursor:grabbing;pointer-events:auto}

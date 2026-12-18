@@ -128,6 +128,13 @@ export function migrate(raw: any) {
     if (Array.isArray(a.human)) b.human = a.human.slice(-100);
     if (typeof a.created === "string") b.created = a.created;
     loadArt(b, a.art);
+    if (
+      a.art &&
+      (!b.art ||
+        b.art.runs.length !== a.art.runs.length ||
+        b.art.days.length !== a.art.days.length)
+    )
+      throw Error("作品の破損");
     b.favorite = a.favorite === true;
     b.legacyHash = String(a.legacyHash ?? "");
     if (
@@ -144,6 +151,7 @@ export async function restore(
   progress = (n: number) => true,
   combine = false,
 ) {
+  if (combine) return atomicRestore(file, progress);
   if (file.size < 16 * 1024 * 1024) {
     const raw = await file.text();
     try {
@@ -179,7 +187,6 @@ export async function restore(
       }
       if (await insert(b)) added++;
       else {
-        if (combine) await change(b.key, (old) => old && merge(old, b));
         duplicates++;
       }
     }
@@ -200,4 +207,97 @@ export async function restore(
     }
   }
   return { added, duplicates, invalid };
+}
+
+async function atomicRestore(file: Blob, progress: (n: number) => boolean) {
+  const raw = await file.text();
+  let entries: unknown[];
+  try {
+    const obj = JSON.parse(raw);
+    entries = Array.isArray(obj) ? obj : [obj];
+  } catch {
+    entries = raw
+      .split("\n")
+      .filter((s) => s.trim())
+      .map((s) => {
+        try {
+          return JSON.parse(s);
+        } catch {
+          return null;
+        }
+      });
+  }
+  const pending: Entry[] = [];
+  let invalid = 0;
+  for (const [i, entry] of entries.entries()) {
+    if (!progress(i + 1))
+      return { added: 0, duplicates: 0, invalid, stopped: true };
+    try {
+      const a = ((entry as { problem?: Entry }).problem ?? entry) as Entry;
+      const b = migrate(a);
+      if (
+        a.format === 4 &&
+        (a.key !== b.key ||
+          a.id !== b.id ||
+          !Array.isArray(a.human) ||
+          !Array.isArray(a.sets) ||
+          a.human.some((h) => !h || typeof h !== "object") ||
+          (a.number != null &&
+            (!Number.isSafeInteger(a.number) || a.number < 1)) ||
+          !Number.isSafeInteger(a.plays) ||
+          a.plays < 0 ||
+          !Number.isSafeInteger(a.clears) ||
+          a.clears < 0 ||
+          typeof a.favorite !== "boolean")
+      )
+        throw Error("不正な記録");
+      pending.push(b);
+    } catch {
+      invalid++;
+    }
+    if (i % 15 === 14) await new Promise((r) => setTimeout(r, 0));
+  }
+  if (invalid || !pending.length)
+    return { added: 0, duplicates: 0, invalid: invalid || 1 };
+  return new Promise<{
+    added: number;
+    duplicates: number;
+    invalid: number;
+    stopped?: boolean;
+  }>((ok, no) => {
+    const tx = db.transaction("bank", "readwrite"),
+      s = tx.objectStore("bank");
+    let added = 0,
+      duplicates = 0;
+    const next = () => {
+      const b = pending[added + duplicates];
+      if (!b) return;
+      const r = s.get(b.key);
+      r.onsuccess = () => {
+        const old = r.result;
+        if (old) duplicates++;
+        else added++;
+        s.put(old ? merge(old, b) : b);
+        next();
+      };
+    };
+    tx.oncomplete = () => ok({ added, duplicates, invalid: 0 });
+    tx.onabort = () => no(tx.error ?? Error("復元中止"));
+    try {
+      next();
+    } catch (e) {
+      tx.abort();
+      no(e);
+    }
+  });
+}
+export function knownKeys() {
+  return new Promise<IDBValidKey[]>((ok, no) => {
+    const r = db
+      .transaction("bank")
+      .objectStore("bank")
+      .getAllKeys(undefined, 5000);
+    r.onsuccess = () => ok(r.result);
+    r.onerror = () => no(r.error);
+  });
 }

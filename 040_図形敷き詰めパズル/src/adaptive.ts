@@ -29,7 +29,7 @@ export const targetDefaults = {
   epsilon: 0.2,
   config: defaults,
 };
-export type Request = typeof targetDefaults;
+export type Request = typeof targetDefaults & { fixedMode?: Mode };
 export type Prior = {
   id: number;
   mode: Mode;
@@ -116,7 +116,9 @@ export function target(
         const priorRow =
           !explore && ranked.length ? pick(ranked.slice(0, 24)) : undefined;
         const id = priorRow?.id ?? pick(allowed),
-          mode = priorRow && rng() < 0.67 ? priorRow.mode : pick(allModes);
+          mode =
+            req.fixedMode ??
+            (priorRow && rng() < 0.67 ? priorRow.mode : pick(allModes));
         const count = req.few + Math.floor(rng() * (req.many - req.few + 1));
         const key = JSON.stringify([
           id,

@@ -22,7 +22,14 @@ const games = [
     target:document.querySelector('#cue'), model:Pool, draw:drawPool, effect:sound.pool },
   { id:'07', name:'ピタッとパズル', hint:'ピースをひとつ弾いてみよう', icon:'puzzle.svg',
     target:document.querySelector('#puzzle'), model:Puzzle, draw:PuzzleView.draw,
-    pick:PuzzleView.pick, effect:sound.puzzle }
+    pick:PuzzleView.pick, effect:sound.puzzle },
+  { id:'08', name:'USB一発挿し', hint:'USB端子を弾いてみよう', icon:'usb.svg',
+    target:document.querySelector('#usb'), model:USB, draw:drawUSB, effect:sound.usb },
+  { id:'09', name:'奇跡のダーツ', hint:'ダーツを弾いてみよう', icon:'darts.svg',
+    target:document.querySelector('#dart'), model:Darts, draw:drawDarts, effect:sound.darts },
+  { id:'10', name:'スルスルほどけるケーブル', hint:'プラグを引いてみよう', icon:'cable.svg',
+    target:document.querySelector('#plug'), model:Cable, draw:CableView.draw,
+    pick:CableView.pick, effect:sound.cable }
 ];
 let current, tape, stop;
 

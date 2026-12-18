@@ -1,6 +1,10 @@
 import { guide, replayMoves, check, residual, compatible } from "./guide.ts";
 import { solve } from "./solver.ts";
 self.onmessage = ({ data: { p, s, basic, task } }) => {
+  if (task === "warm") {
+    self.postMessage({ ready: true });
+    return;
+  }
   try {
     if (task === "replay") {
       self.postMessage(replayMoves(p));

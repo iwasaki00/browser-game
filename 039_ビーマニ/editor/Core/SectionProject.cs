@@ -174,13 +174,21 @@ public sealed record SectionProject(int SchemaVersion, string Title, string? Ori
     {
         using var stream = File.OpenRead(path);
         using var json = JsonDocument.Parse(stream);
-        return json.RootElement.ValueKind == JsonValueKind.Object && json.RootElement.TryGetProperty("Sections", out _);
+        return json.RootElement.ValueKind == JsonValueKind.Object && json.RootElement.TryGetProperty("SchemaVersion", out var version)
+            && version.ValueKind == JsonValueKind.Number && version.TryGetInt32(out var number) && number == Version
+            && json.RootElement.TryGetProperty("Sections", out var entries) && entries.ValueKind == JsonValueKind.Array;
     }
 
     public static SectionProject Read(string path)
     {
         using var stream = File.OpenRead(path);
-        var project = JsonSerializer.Deserialize<SectionProject>(stream) ?? throw new InvalidDataException("区間プロジェクトを読み込めません。");
+        using var document = JsonDocument.Parse(stream);
+        return Parse(path, document.RootElement);
+    }
+
+    internal static SectionProject Parse(string path, JsonElement root)
+    {
+        var project = root.Deserialize<SectionProject>() ?? throw new InvalidDataException("区間プロジェクトを読み込めません。");
         project.Validate();
         return project.Paths(reference => StudyJson.ResolvePath(path, reference));
     }

@@ -18,15 +18,7 @@ internal sealed partial class EditorForm
     private void BindProjects()
     {
         saveAsProject.Click += async (_,_) => await ChooseSaveProjectAsync(asNew:true);
-        recentProjects.Click += (_,_) =>
-        {
-            var menu = new ContextMenuStrip();
-            foreach (var path in Recent())
-                menu.Items.Add(path.Replace("&","&&"),null,async (_,_)=>await OpenProjectFileAsync(path));
-            if(menu.Items.Count==0) menu.Items.Add("履歴はまだありません").Enabled=false;
-            menu.Closed += (_,_)=>BeginInvoke(menu.Dispose);
-            menu.Show(recentProjects,0,recentProjects.Height);
-        };
+        recentProjects.Click += async (_,_) => await ShowRecentProjectsAsync();
         foreach(var field in new[]{manualOffset,previewGain}) field.ValueChanged += (_,_)=>UpdateNavigation();
         foreach(var field in new[]{originalMute,originalSolo,sourceMute,sourceSolo}) field.CheckedChanged += (_,_)=>UpdateNavigation();
     }
@@ -52,6 +44,14 @@ internal sealed partial class EditorForm
         { SetStatus("プロジェクトの処理は完了しましたが、履歴を保存できません。"+e.Message,true); }
     }
 
+    private SaveFileDialog CreateSavePicker() => new()
+    {
+        Title = "編集プロジェクトを保存", Filter = ProjectFilter, DefaultExt = "ralproj.json",
+        SupportMultiDottedExtensions = true, OverwritePrompt = true, RestoreDirectory = true,
+        FileName = ProjectFile.SuggestedName(sectionProject?.Title ?? song.Text),
+        InitialDirectory = projectFile == null ? "" : Path.GetDirectoryName(projectFile) ?? ""
+    };
+
     private async Task<bool> ChooseSaveProjectAsync(bool includePending=false,bool asNew=false)
     {
         if(original is null || busy || tutorial is not null) return false;
@@ -59,8 +59,7 @@ internal sealed partial class EditorForm
         if ((asNew || path is null) && testProjectPicker is not null) path=testProjectPicker(true);
         else if(asNew || path is null)
         {
-            using var picker=new SaveFileDialog { Filter="編集プロジェクト (*.json)|*.json",DefaultExt="json",OverwritePrompt=true,
-                FileName=path is null ? "rhythm-project.json" : Path.GetFileName(path) };
+            using var picker = CreateSavePicker();
             if(picker.ShowDialog(this)!=DialogResult.OK) return false;
             path=picker.FileName;
         }
@@ -74,6 +73,12 @@ internal sealed partial class EditorForm
         bool success=false;
         await WorkAsync("プロジェクトを保存しています。",async ()=>
         {
+            if (File.Exists(path))
+            {
+                var destination = await Task.Run(() => ProjectFile.Inspect(path));
+                if (!destination.CanOpen)
+                    throw new InvalidOperationException($"「{destination.FileName}」は上書きできません（{destination.Description}）。「名前を付けて保存」で別の名前を指定してください。");
+            }
             var state=CaptureProject();
             if(includePending && settingsDirty)
             {
@@ -116,24 +121,55 @@ internal sealed partial class EditorForm
         finally { confirming=false; }
     }
 
+    private const string ProjectFilter = "RHYTHM AUDIO LAB編集プロジェクト (*.ralproj.json)|*.ralproj.json|旧形式の編集プロジェクトJSON (*.json)|*.json|すべてのJSON (*.json)|*.json";
+    private Action<ProjectFileDialog>? observeProjectDialog;
+
+    private async Task ShowRecentProjectsAsync()
+    {
+        using var history = new ProjectFileDialog(Recent(), true) { Loaded = observeProjectDialog };
+        var result = history.ShowDialog(this);
+        if (result == DialogResult.Retry) await ChooseOpenProjectAsync();
+        else if (result == DialogResult.OK && history.SelectedPath is string path) await OpenProjectFileAsync(path);
+    }
+
     private async Task ChooseOpenProjectAsync()
     {
         if(testProjectPicker is not null) { if(testProjectPicker(false) is string file) await OpenProjectFileAsync(file); return; }
-        using var picker=new OpenFileDialog { Filter="編集プロジェクト (*.json)|*.json",CheckFileExists=true };
-        if(picker.ShowDialog(this)==DialogResult.OK) await OpenProjectFileAsync(picker.FileName);
+        using var picker = new OpenFileDialog { Title = "編集プロジェクトを開く", Filter = ProjectFilter, CheckFileExists = true,
+            SupportMultiDottedExtensions = true, RestoreDirectory = true };
+        while (picker.ShowDialog(this) == DialogResult.OK)
+        {
+            if (!await OpenProjectFileAsync(picker.FileName)) return;
+            picker.FileName = "";
+        }
     }
 
-    private async Task OpenProjectFileAsync(string path)
+    // true requests another file. Validation and preview happen before the unsaved-work prompt.
+    private async Task<bool> OpenProjectFileAsync(string path)
     {
-        if(!File.Exists(path)) { SetStatus("プロジェクトが見つかりません。「開く」から移動先のJSONを選んでください。",true); return; }
-        if(!await ConfirmSwitchAsync("切り替えます")) return;
-        await WorkAsync("プロジェクトを読み込んでいます。",async ()=>
+        if (busy || tutorial != null) return false;
+        ProjectFile file;
+        if (testProjectPicker != null && observeProjectDialog == null)
+            file = ProjectFile.Inspect(path);
+        else
         {
-            mediaReassigned=false;
-            await RestoreProjectAsync(path);
+            using var preview = new ProjectFileDialog([path], false) { Loaded = observeProjectDialog };
+            var result = preview.ShowDialog(this);
+            if (result != DialogResult.OK || preview.Preview == null) return result == DialogResult.Retry;
+            file = preview.Preview;
+        }
+        if (!file.CanOpen) { SetStatus(file.Message,true); return false; }
+        if (!await ConfirmSwitchAsync("切り替えます")) return false;
+        await WorkAsync("編集プロジェクトを読み込んでいます。",async () =>
+        {
+            if (!file.Unchanged())
+                throw new InvalidOperationException("確認後にファイルが更新されました。「開く」から内容をもう一度確認してください。");
+            mediaReassigned = false;
+            await RestoreProjectAsync(path,file);
             RememberProject(path);
             if(mediaReassigned) { savedVersion=null; SetStatus("音源を再指定しました。保存すると新しい参照先を記録します。"); }
         });
+        return false;
     }
 
     private bool TryEditingCommand(Keys key,bool repeat)

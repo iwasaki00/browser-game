@@ -130,5 +130,50 @@ function createSound(button) {
     metal([[1260,0,.039,.12],[530,.005,.067,.105],[268,.011,.08,.08]]);
     if (name === 'complete') metal([[880,.045,.18,.08],[1320,.084,.25,.06]]);
   }
-  return { unlock, knock, rustle, rim, chime, bottle, hoops, pool, puzzle };
+  function usb(name) {
+    if (!enabled || !context) return;
+    if (name === 'air') return bottle('air');
+    if (name === 'wall') return metal([[274,0,.08,.09],[615,.003,.05,.045]]);
+    if (name === 'knock') return metal([[368,0,.105,.13],[790,.002,.053,.075]]);
+    if (name === 'click') return metal([[1560,0,.034,.10],[714,.009,.065,.11],[230,.015,.092,.09]]);
+    metal([[640,0,.047,.045],[1140,0,.032,.04]]);
+    const src=context.createBufferSource(), filter=context.createBiquadFilter();
+    src.buffer=context.createBuffer(1,Math.floor(context.sampleRate*.57),context.sampleRate);
+    const samples=src.buffer.getChannelData(0);
+    for(let i=0;i<samples.length;i++) {
+      samples[i]=(Math.random()-.5)*.17*Math.sin(Math.PI*i/samples.length);
+    }
+    filter.type='bandpass';
+    filter.frequency.value=2100;
+    src.connect(filter).connect(context.destination);
+    src.start();
+  }
+  function darts(name) {
+    if (!enabled || !context) return;
+    if (name === 'throw') return bottle('air');
+    if (name === 'rail') return metal([[422,0,.08,.11],[1170,.002,.055,.06]]);
+    if (name === 'quiver') return metal([[315,0,.13,.035],[296,.012,.18,.025]]);
+    metal([[145,0,.135,.26],[247,.002,.098,.13],[760,0,.034,.06]]);
+    if (name.startsWith('bull')) {
+      const note=[659,831,988][Number(name.at(-1))];
+      metal([[note,.06,.24,.075],[note*2,.065,.13,.018]]);
+    }
+  }
+  function cable(name) {
+    if (!enabled || !context) return;
+    if (name==='tap') return metal([[248,0,.08,.075],[765,0,.038,.04]]);
+    if (name==='tidy') return metal([[784,0,.16,.054],[1175,.055,.21,.048]]);
+    const slip=name==='slip',duration=slip?.19:.29;
+    const src=context.createBufferSource(),filter=context.createBiquadFilter();
+    src.buffer=context.createBuffer(1,Math.floor(context.sampleRate*duration),context.sampleRate);
+    const data=src.buffer.getChannelData(0);
+    for(let i=0;i<data.length;i++)
+      data[i]=(Math.random()-.5)*.18*Math.sin(Math.PI*i/data.length)**2;
+    filter.type='bandpass';
+    filter.frequency.setValueAtTime(slip?3300:820,context.currentTime);
+    filter.frequency.exponentialRampToValueAtTime(slip?1100:1650,context.currentTime+duration);
+    src.connect(filter).connect(context.destination);
+    src.start();
+  }
+  return { unlock, knock, rustle, rim, chime, bottle, hoops, pool, puzzle, usb, darts, cable };
 }

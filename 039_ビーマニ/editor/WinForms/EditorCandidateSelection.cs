@@ -406,6 +406,12 @@ internal sealed partial class EditorForm
         {
             var selected = Selection();
             var count = selected.Count;
+            if (!denseAwaitingChoice && (count > 0 || HasStandalone))
+            {
+                if (feedback.Text is SelectFirst or ChooseFirst) Report("");
+                if (editor.status.Text is SelectFirst or ChooseFirst) editor.SetStatus("F11で選択した音を試聴できます。");
+            }
+            editor.selectedCount.Text = editor.assistOpen ? $"選択：{count + (HasStandalone ? 1 : 0)}件" : "";
             var items = AdoptedFocus ? editor.assist.Candidates : SelectedSourceCandidates();
             filter.Enabled = !AdoptedFocus && !occupied;
             audition.Enabled = !denseAwaitingChoice && count > 0;
@@ -448,6 +454,7 @@ internal sealed partial class EditorForm
             auditionRevision++;
             auditionCancellation?.Cancel();
             trial.Stop();
+            if (chartPlaying.Text.StartsWith("試聴中")) chartPlaying.Text = "停止中";
         }
 
         private int auditionRevision;
@@ -457,6 +464,7 @@ internal sealed partial class EditorForm
 
         private Task PlaySelectionAsync(int? singleId, bool repeat, NoteAudition? prepared = null, FrameRange? mixRange = null)
         {
+            chartRequest++;
             StopTrial();
             var previous = auditionWork;
             auditionWork = PlayAfterAsync(previous, auditionRevision, Selection(), singleId, repeat, prepared, mixRange);
@@ -499,6 +507,7 @@ internal sealed partial class EditorForm
                         var clip = mixRange is { } range ? sound.WithOriginal(editor.mix?.Original ?? raw, range, auditionBoost.Checked)
                             : PreviewAudio.PadClip(sound.Clip, sound.Gain(auditionBoost.Checked), count == 1 && threeRepeats.Checked ? 3 : 1);
                         Report($"{sound.Clip.Name} を試聴しています。{(count > 1 ? $"{count}件を発音順に再生します。" : "")}");
+                        chartPlaying.Text = $"試聴中 {index + 1}/{count} 件　F9 停止";
                         auditionDevice.Text = "音声出力を準備しています。";
                         if (!await trial.StartAsync(PreviewMode.Monitor, clip, clip.Extent, 1, preparedClip: mixRange is null)) return;
                         if (await ended.Task.WaitAsync(TimeSpan.FromSeconds(Math.Max(3, clip.Frames / (double)clip.Rate + 3)), token) is { } error)
@@ -509,13 +518,18 @@ internal sealed partial class EditorForm
                         editor.UpdateTutorial();
                     }
                     finally { trial.Ended -= Finished; }
-                    if (count > 1 || repeat) await Task.Delay(100, token);
+                    if (index + 1 < count || repeat) await Task.Delay(100, token);
                 }
                 Report(played > 0 ? $"{played}件の試聴が完了しました。" : "再生できる信号がありません。試聴の波形とレベルを確認してください。");
             }
             catch (OperationCanceledException) { }
             catch (Exception error) { Report(error.Message, true); trial.Stop(); }
-            finally { auditionCancellation = null; auditionIds = null; }
+            finally
+            {
+                auditionCancellation = null;
+                auditionIds = null;
+                if (!IsDisposed && revision == auditionRevision) chartPlaying.Text = "停止中";
+            }
         }
     }
 }

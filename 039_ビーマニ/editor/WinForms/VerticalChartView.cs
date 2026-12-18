@@ -29,7 +29,9 @@ internal sealed class VerticalChartView : Control
     private DenseGroup[] denseGroups = [];
     private sealed record DenseGroup(Rectangle Badge, Item[] Items);
     private Keys modifiers;
-    private bool dragging;
+    private bool dragging, contextGesture;
+    private readonly System.Windows.Forms.Timer edgeScroll = new() { Interval = 45 };
+    internal event Action<Item[], Point>? MenuRequested;
     private Bitmap? scene;
     private bool sceneDirty = true;
     internal int ScenePaints { get; private set; }
@@ -53,6 +55,17 @@ internal sealed class VerticalChartView : Control
     internal VerticalChartView()
     {
         DoubleBuffered = true;
+        edgeScroll.Tick += (_, _) =>
+        {
+            // Only scroll after the pointer has left the lane area during a box drag.
+            if (!Capture || dragStart is not Point origin || !dragging || hitItems.Length != 0) return;
+            var direction = dragEnd.Y < 0 ? -1 : dragEnd.Y >= Height ? 1 : 0;
+            if (direction == 0) return;
+            var first = start;
+            ScrollRequested?.Invoke(start + direction * Math.Max(1, span / 40));
+            dragStart = new(origin.X, origin.Y + (int)Math.Round((first - start) * (double)BodyHeight / span));
+        };
+        Disposed += (_, _) => edgeScroll.Dispose();
         ResizeRedraw = true;
         TabStop = true;
         Dock = DockStyle.Fill;
@@ -330,7 +343,13 @@ internal sealed class VerticalChartView : Control
             if (nextOnset is int next) Mark(next, Excluded, Gutter - 19);
         }
         if (dropFrame is int judge) g.DrawLine(Pens.Orange, Gutter, Y(judge), Width, Y(judge));
-        if (dragging && dragItem is null && dragStart is Point origin) g.DrawRectangle(Pens.White, Box(origin, dragEnd));
+        if (dragging && hitItems.Length == 0 && dragStart is Point origin)
+        {
+            var box = Box(origin, dragEnd);
+            using var tint = new SolidBrush(Color.FromArgb(58, 64, 193, 255));
+            g.FillRectangle(tint, box);
+            g.DrawRectangle(Pens.LightCyan, box);
+        }
         g.ResetClip();
 
         void DrawItem(Item item, bool active)
@@ -359,7 +378,11 @@ internal sealed class VerticalChartView : Control
                 using var edge = new Pen(Color.Aqua, 2);
                 g.DrawRectangle(edge, Rectangle.Inflate(bounds, 1, 1));
             }
-            if (!active && item.CandidateId is int selectedId && selected.Contains(selectedId)) g.DrawRectangle(Pens.White, Rectangle.Inflate(bounds, 1, 1));
+            if (!active && item.CandidateId is int selectedId && selected.Contains(selectedId))
+            {
+                using var border = new Pen(Color.White, 2);
+                g.DrawRectangle(border, Rectangle.Inflate(bounds, 1, 1));
+            }
         }
 
         void Mark(int frame, Color color, int x)
@@ -414,7 +437,8 @@ internal sealed class VerticalChartView : Control
 
     internal void BeginGesture(Point location, MouseButtons button, Keys keys)
     {
-        if (button != MouseButtons.Left || location.Y < Header || span == 0) return;
+        if (button is not (MouseButtons.Left or MouseButtons.Right) || location.Y < Header || span == 0 || dragStart.HasValue) return;
+        contextGesture = button == MouseButtons.Right;
         Focus();
         Capture = true;
         dragStart = dragEnd = location;
@@ -428,17 +452,32 @@ internal sealed class VerticalChartView : Control
 
     internal void MoveGesture(Point location)
     {
-        if (dragStart is not Point origin) return;
+        if (contextGesture || dragStart is not Point origin) return;
         if (!dragging && Math.Abs(location.X - origin.X) < SystemInformation.DragSize.Width && Math.Abs(location.Y - origin.Y) < SystemInformation.DragSize.Height) return;
         dragging = true;
         dragEnd = location;
+        edgeScroll.Enabled = hitItems.Length == 0 && (location.Y < 0 || location.Y >= Height);
         dropLane = dragItem?.NoteId is not null && modifiers == Keys.None && ClientRectangle.Contains(location) ? Lane(location) : null;
         dropFrame = dragItem?.NoteId is not null && modifiers == Keys.Alt && ClientRectangle.Contains(location)
             ? Math.Clamp(At(location.Y), 0, frames - 1) : null;
         InvalidateScene();
     }
 
-    protected override void OnMouseUp(MouseEventArgs e) { if (e.Button == MouseButtons.Left) EndGesture(e.Location); }
+    protected override void OnMouseUp(MouseEventArgs e)
+    {
+        if (e.Button == (contextGesture ? MouseButtons.Right : MouseButtons.Left)) EndGesture(e.Location);
+    }
+
+    internal bool CancelGesture()
+    {
+        if (dragStart is null) return false;
+        ResetGesture();
+        Capture = false;
+        return true;
+    }
+
+    protected override bool ProcessCmdKey(ref Message msg, Keys keyData) =>
+        keyData == Keys.Escape && CancelGesture() || base.ProcessCmdKey(ref msg, keyData);
 
     internal void EndGesture(Point location)
     {
@@ -446,15 +485,21 @@ internal sealed class VerticalChartView : Control
         var item = dragItem;
         var hits = hitItems;
         var wasDragging = dragging;
+        var context = contextGesture;
         var target = dropLane;
         var judge = dropFrame;
         ResetGesture();
         Capture = false;
+        if (context)
+        {
+            if (hits.Length > 0 && ClientRectangle.Contains(location)) MenuRequested?.Invoke(hits, location);
+            return;
+        }
         if (!wasDragging && hits.Length > 1 && ClientRectangle.Contains(location)) DensePicked?.Invoke(hits, modifiers);
         else if (!wasDragging && item is not null && ClientRectangle.Contains(location)) Picked?.Invoke(item, modifiers);
         else if (!wasDragging && modifiers == Keys.None && origin.X < Gutter && location.X < Gutter && location.Y >= Header && ClientRectangle.Contains(location))
             StartRequested?.Invoke(TimelineViewport.SampleAt((location.Y - Header) / (double)BodyHeight, start, span, frames));
-        else if (!wasDragging && ClientRectangle.Contains(location)) EmptyPicked?.Invoke();
+        else if (!wasDragging && modifiers == Keys.None && ClientRectangle.Contains(location)) EmptyPicked?.Invoke();
         else if (wasDragging && item?.NoteId is not null && target is > 0 && item.Lane != target) LaneMoved?.Invoke(item, target.Value);
         else if (wasDragging && item?.NoteId is not null && judge is int sample && sample != item.Frame) JudgeMoved?.Invoke(item, sample);
         else if (wasDragging && hits.Length == 0)
@@ -468,6 +513,6 @@ internal sealed class VerticalChartView : Control
 
     protected override void OnMouseCaptureChanged(EventArgs e) { if (!Capture) ResetGesture(); base.OnMouseCaptureChanged(e); }
 
-    private void ResetGesture() { dragStart = null; dragItem = null; hitItems = []; dragging = false; dropLane = dropFrame = null; InvalidateScene(); }
+    private void ResetGesture() { edgeScroll.Stop(); contextGesture = false; dragStart = null; dragItem = null; hitItems = []; dragging = false; dropLane = dropFrame = null; InvalidateScene(); }
     private static Rectangle Box(Point a, Point b) => Rectangle.FromLTRB(Math.Min(a.X, b.X), Math.Min(a.Y, b.Y), Math.Max(a.X, b.X) + 1, Math.Max(a.Y, b.Y) + 1);
 }

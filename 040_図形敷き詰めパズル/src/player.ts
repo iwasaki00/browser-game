@@ -1,11 +1,24 @@
+import { getTrial, trialSlot, trialKey, route, pool } from "./routes.ts";
+import { advance, journey, modes7 } from "./journey.ts";
+import { stopForge, discover } from "./workshop.ts";
+import "./routes.css";
+import { verify } from "./solver.ts";
 import "./player.css";
 import "./studio.css";
 import { glyph, emblem, png } from "./art.ts";
 import { gallery, collect, today, settings, themeControl } from "./museum.ts";
 import { completed, themes, dayJST } from "./progress.ts";
 import { style, sound, sync } from "./sound.ts";
-import { init, scan, insert, change, update, type Entry } from "./bank.ts";
-import { playable } from "./asset.ts";
+import {
+  knownKeys,
+  init,
+  scan,
+  insert,
+  change,
+  update,
+  type Entry,
+} from "./bank.ts";
+import { playable, independent, validate } from "./asset.ts";
 import { levels } from "./quality.ts";
 import {
   blank,
@@ -54,7 +67,9 @@ const time = (ms: number) =>
 const slot = "sb4-current",
   hist = "sb4-history";
 const store = (k: string, v: unknown) => {
-  if (!save(k, v)) warn("保存できません。空き容量をご確認ください");
+  const ok = save(k, v);
+  if (!ok) warn("保存できません。空き容量をご確認ください");
+  return ok;
 };
 let mode = read("sb4-mode", 0),
   worker: Worker | undefined,
@@ -91,6 +106,7 @@ function fresh(a: Entry, infinite = false, source = "BANK") {
     infinite,
     ...blank(),
     format: 6,
+    trial: "",
     day: "",
     past: [] as Position[],
     future: [] as Position[],
@@ -110,8 +126,38 @@ type Game = ReturnType<typeof fresh>;
 let game: Game | undefined,
   paused = false;
 const records = () => read<Game["s"][]>(hist, []);
+const slotOf = (g: Game) => (g.trial ? trialSlot : g.day ? "sb6-daily" : slot);
+function safeBoard(a: Entry) {
+  validate(a);
+  if (!playable(a) || !verify(a, a.parts) || independent(a) !== 1)
+    throw Error("一意解を検証できない盤面は開けません");
+}
+async function continueTrial() {
+  const t = getTrial();
+  if (!t || t.results.length === t.ids.length) {
+    home();
+    $("challenge").click();
+    return;
+  }
+  const id = t.ids[t.results.length];
+  const old = read<Game | null>(trialSlot, null);
+  if (old?.trial === t.id && old.a.id === id && !old.s.end) {
+    safeBoard(old.a);
+    game = old;
+    mode = Math.max(0, modes.indexOf(old.s.mode));
+    old.s.last = Date.now();
+    old.s.away = false;
+    paused = false;
+    play();
+    return;
+  }
+  const a = (await pool()).find((a) => a.id === id);
+  if (!a)
+    throw Error("この問題は現在利用できません。バックアップを復元してください");
+  await begin(a, false, "TRIAL");
+}
 function persist() {
-  if (game && !game.s.end) store(game.day ? "sb6-daily" : slot, game);
+  if (game && !game.s.end) store(slotOf(game), game);
 }
 function pauseClock(away: boolean) {
   if (game) {
@@ -131,6 +177,7 @@ setInterval(() => {
   }
 }, 1000);
 function home() {
+  stopForge();
   dispose();
   run++;
   worker?.terminate();
@@ -154,6 +201,11 @@ function home() {
     '<h1>SHAPE BANK</h1><p>ひとつの形で、すべてのマスを埋めよう。</p></div><div class="primary">' +
     button("resume", "続きから　→", true) +
     button("start", last ? "はじめから" : "はじめる　→", !last) +
+    '</div><div class="ways">' +
+    button("journey", "✧　旅を進める") +
+    button("recommend", "おすすめ") +
+    button("challenge", "チャレンジ") +
+    button("dashboard", "達成状況") +
     '</div><div class="portals">' +
     button(
       "list",
@@ -188,7 +240,7 @@ function home() {
         "お気に入り",
     ) +
     button("records", icon("M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l4 2") + "記録") +
-    '</div><footer>v0.6.0　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
+    '</div><footer>v0.8.0　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
   $("settings").setAttribute("aria-label", "設定");
   $("resume").hidden = !last;
   scrollTo(0, 0);
@@ -197,13 +249,47 @@ function home() {
     on("home", home);
     scrollTo(0, 0);
   }
+  for (const [k, title] of Object.entries({
+    journey: "JOURNEY",
+    recommend: "おすすめ",
+    challenge: "チャレンジ",
+    dashboard: "ダッシュボード",
+  })) {
+    on(k, async () => {
+      hall(title);
+      await route(
+        k,
+        async (a, source) => {
+          if (source !== "TRIAL" && last?.a.key === a.key) {
+            last.s.source = source;
+            resume(last);
+            return;
+          }
+          if (source !== "TRIAL") {
+            for (const sk of ["sb6-daily", trialSlot]) {
+              const old = read<Game | null>(sk, null);
+              if (
+                old?.a.id === a.id &&
+                confirm("同じ問題の途中データから再開しますか？")
+              ) {
+                resume(old);
+                return;
+              }
+            }
+          }
+          await begin(a, false, source);
+        },
+        () => void continueTrial().catch(warn),
+      );
+    });
+  }
   on("gallery", () => {
     hall("完成作品ギャラリー");
     return gallery();
   });
   on("collectionLink", () => {
     hall("図形コレクション");
-    return collect();
+    return collect((a) => begin(a, false, "SHAPE"));
   });
   on("daily", () => {
     hall("今日のパズル");
@@ -217,6 +303,7 @@ function home() {
   });
   on("school", () => lessons(app, tiles, home));
   function resume(old: Game) {
+    safeBoard(old.a);
     game = old;
     mode = Math.max(0, modes.indexOf(old.s.mode));
     old.s.last = Date.now();
@@ -238,6 +325,7 @@ function home() {
   ($("resume") as HTMLButtonElement).disabled = !last;
   on("resume", () => {
     if (last) {
+      safeBoard(last.a);
       game = last;
       mode = Math.max(0, modes.indexOf(last.s.mode));
       last.s.last = Date.now();
@@ -445,6 +533,8 @@ async function endless(grade: string) {
   app.innerHTML = head(label(grade)) + "<h2>新しい盤面を作っています…</h2>";
   on("home", home);
   const last = read("sb4-last", "");
+  const seen = await knownKeys();
+  if (token !== run) return;
   const result = await new Promise<Entry | null>((ok) => {
     const w = (worker = new Worker(new URL("./infinite.ts", import.meta.url), {
       type: "module",
@@ -457,7 +547,7 @@ async function endless(grade: string) {
     const timer = setTimeout(() => finish(null), 2500);
     w.onmessage = (e) => finish(e.data);
     w.onerror = () => finish(null);
-    w.postMessage({ grade, last });
+    w.postMessage({ grade, last, seen });
   });
   if (token !== run) return;
   if (
@@ -493,6 +583,7 @@ async function endless(grade: string) {
   }
 }
 async function begin(a: Entry, infinite = false, source = "BANK", day = "") {
+  safeBoard(a);
   await change(
     a.key,
     (b) =>
@@ -500,6 +591,8 @@ async function begin(a: Entry, infinite = false, source = "BANK", day = "") {
   );
   game = fresh(a, infinite, source);
   game.day = day;
+  discover(a);
+  if (source === "TRIAL") game.trial = getTrial()!.id;
   scrollTo(0, 0);
   paused = false;
   store("sb4-last", a.key);
@@ -549,8 +642,54 @@ function play() {
     '</div><div class="tools four">' +
     modes.map((v, i) => button("mode" + i, v, i === mode)).join("") +
     '</div><div id="learn"></div><div id="finish"></div>';
+  const trial = g.trial ? getTrial() : null;
+  if (s.source === "JOURNEY") $("next").textContent = "章へ";
+  if (trial) {
+    $("next").textContent = "中断";
+    document
+      .querySelector("header")!
+      .insertAdjacentHTML(
+        "afterend",
+        '<small class="sessionTag">' +
+          modes7[trial.mode] +
+          "　" +
+          (trial.results.length + 1) +
+          " / " +
+          trial.ids.length +
+          (trial.mode === 6 && !trial.normal
+            ? button("normalPlay", "通常に切替")
+            : "") +
+          "</small>",
+      );
+    if ($("normalPlay"))
+      on("normalPlay", () => {
+        trial.normal = true;
+        store(trialKey, trial);
+        play();
+      });
+  }
   const board = document.querySelector<HTMLElement>(".board")!;
   const cells = Array.from(board.querySelectorAll("i"));
+  if (mode === 1)
+    cells.forEach((tile, i) => {
+      tile.tabIndex = 0;
+      tile.setAttribute("role", "button");
+      const q = a.cells[i];
+      tile.setAttribute("aria-label", y(q) + 1 + "行 " + (x(q) + 1) + "列");
+      tile.onkeydown = (e) => {
+        if (
+          ["Enter", " "].includes(e.key) &&
+          !paused &&
+          !show &&
+          !s.end &&
+          !e.repeat
+        ) {
+          e.preventDefault();
+          invalidate();
+          pick(q, true);
+        }
+      };
+    });
   const chooser = $("liveTheme") as HTMLSelectElement;
   document.querySelector("header")!.append(chooser);
   chooser.selectedIndex = style.theme;
@@ -617,6 +756,18 @@ function play() {
       const q = a.cells[i],
         k = parts.findIndex((b) => b.includes(q)),
         b = parts[k];
+      if (mode === 1) {
+        el.setAttribute("aria-pressed", String(selected.includes(q)));
+        el.setAttribute(
+          "aria-label",
+          y(q) +
+            1 +
+            "行 " +
+            (x(q) + 1) +
+            "列" +
+            (b ? " ・ 図形 " + (k + 1) : ""),
+        );
+      }
       el.style.border = "";
       el.textContent = b && Math.min(...b) === q ? String(k + 1) : "";
       el.className = selected.includes(q) ? "selected" : b ? "fixed" : "";
@@ -636,6 +787,38 @@ function play() {
     pen = "WALL",
     stroke: Position | null = null,
     preview: Cells[] | undefined;
+  const newGuide = () =>
+    new Worker(new URL("./guideWorker.ts", import.meta.url), {
+      type: "module",
+    });
+  let idle: Worker | undefined;
+  // Prepare only the module. No puzzle state is sent until a request.
+  let preloadMs: number | null = null;
+  const warm = window.setTimeout(() => {
+    if (
+      !board.isConnected ||
+      job ||
+      idle ||
+      s.end ||
+      !style.hint ||
+      document.hidden
+    )
+      return;
+    try {
+      const started = performance.now();
+      const w = (idle = newGuide());
+      w.onmessage = (e) => {
+        if (e.data.ready) preloadMs = performance.now() - started;
+      };
+      w.postMessage({ task: "warm" });
+      w.onerror = () => {
+        w.terminate();
+        if (idle === w) idle = undefined;
+      };
+    } catch {
+      /* An unavailable Worker must not block normal play. */
+    }
+  }, 0);
   let job: Worker | undefined,
     auto = 0,
     revision = 0,
@@ -659,7 +842,12 @@ function play() {
     preview = undefined;
     box.innerHTML = "";
   }
-  dispose = invalidate;
+  dispose = () => {
+    clearTimeout(warm);
+    invalidate();
+    idle?.terminate();
+    idle = undefined;
+  };
   function apply(pos: Position, check = true) {
     invalidate();
     g.past.push(snapshot());
@@ -1005,10 +1193,10 @@ function play() {
       box.innerHTML = "推理中…" + button("stopHint", "中止");
       on("stopHint", close);
     }
-    const w = (job = new Worker(new URL("./guideWorker.ts", import.meta.url), {
-      type: "module",
-    }));
+    const w = (job = idle ?? newGuide());
+    idle = undefined;
     w.onerror = () => {
+      w.terminate();
       if (revision === id) box.textContent = "推理を開始できませんでした";
     };
     w.onmessage = ({
@@ -1016,9 +1204,15 @@ function play() {
     }: {
       data: Result & { logicMs: number; startAt: number };
     }) => {
+      if ("ready" in r) return;
       const received = performance.now();
-      w.terminate();
-      if (id !== revision || !board.isConnected) return;
+      if (id !== revision || !board.isConnected) {
+        w.terminate();
+        return;
+      }
+      job = undefined;
+      idle = w;
+      w.onmessage = null;
       if (r.move) hint(r.move, 1);
       else if (r.moves?.length) replay(r.moves);
       else if (r.status === "CONTRADICTION" && prefs.errors) alertConflict(r);
@@ -1034,6 +1228,7 @@ function play() {
           new CustomEvent("hintTiming", {
             detail: {
               status: r.status,
+              preloadMs,
               total: end - started,
               worker: r.startAt - performance.timeOrigin - started,
               logic: r.logicMs,
@@ -1050,7 +1245,17 @@ function play() {
       basic: prefs.basic,
     });
   }
+  function allowHelp() {
+    if (trial?.mode !== 6 || trial.normal) return true;
+    if (!window.confirm("通常プレイに切り替えて続けますか？ 進捗は残ります。"))
+      return false;
+    trial.normal = true;
+    store(trialKey, trial);
+    $("normalPlay")?.remove();
+    return true;
+  }
   on("hint", () => {
+    if (!allowHelp()) return;
     if (!s.end && !paused && !show && !stroke) {
       selected = [];
       request("hint");
@@ -1271,7 +1476,7 @@ function play() {
     apply(blank());
   });
   on("answer", () => {
-    if (paused || s.end) return;
+    if (paused || s.end || !allowHelp()) return;
     invalidate();
     show = !show;
     if (show) {
@@ -1320,19 +1525,44 @@ function play() {
       });
   }
   function record() {
-    if (!prefs.record) return;
-    store(
+    if (!prefs.record) return false;
+    return store(
       hist,
       [s, ...records().filter((t) => t.start !== s.start)].slice(0, 200),
     );
   }
+  let saving = Promise.resolve();
   async function next() {
+    if (g.trial && !s.end) return home();
+    if (s.source === "JOURNEY" && !s.end) {
+      home();
+      $("journey").click();
+      return;
+    }
+    await saving;
     dispose();
+    if (g.trial) return continueTrial();
+    if (s.source === "RECOMMEND" && s.end) {
+      home();
+      $("recommend").click();
+      return;
+    }
+    if (s.source === "JOURNEY" && s.end) {
+      const stages = journey(await pool()).flat(),
+        idx = stages.findIndex((b) => b.id === a.id);
+      const next = [...stages.slice(idx + 1), ...stages.slice(0, idx)].find(
+        (b) => !b.clears,
+      );
+      if (next) return begin(next, false, "JOURNEY");
+      home();
+      $("journey").click();
+      return;
+    }
     if (!s.end) {
       tick(s, false);
       s.end = Date.now();
       record();
-      store(g.day ? "sb6-daily" : slot, null);
+      store(slotOf(g), null);
     }
     if (g.day) return home();
     if (g.infinite) return endless(a.grade);
@@ -1352,7 +1582,6 @@ function play() {
     $("clock").textContent = time(s.active);
     meter.classList.add("done");
     learn();
-    store(g.day ? "sb6-daily" : slot, null);
     record();
     const parts = regions(a, g),
       hints = s.hints.reduce((n, v) => n + v, 0);
@@ -1364,9 +1593,28 @@ function play() {
       answer: s.answer,
       day: g.day || "",
     };
-    void change(a.key, (b) =>
-      completed(b ?? a, parts, result, prefs.record),
-    ).catch(warn);
+    const event = {
+      a,
+      parts,
+      result,
+      keep: prefs.record,
+      trial: g.trial,
+      slot: slotOf(g),
+      start: s.start,
+    };
+    store("sb7-pending", event);
+    saving = commitEvent(event);
+    saving
+      .then(() => {
+        if (board.isConnected && $("writeState"))
+          $("writeState").textContent = "作品を保存しました";
+      })
+      .catch((e) => {
+        if (board.isConnected && $("writeState"))
+          $("writeState").textContent =
+            "保存失敗 ・ 空き容量を確認し、再起動してください";
+        warn(e);
+      });
     sound("clear");
     board.classList.add("finished");
     $("surface").classList.remove("expanded");
@@ -1390,7 +1638,7 @@ function play() {
       (hints ? "ヒント " + hints + "回" : s.answer ? "" : "ヒントなし") +
       "　・　" +
       a.count +
-      "個</p>" +
+      '個</p><p id="writeState" role="status">保存中…</p>' +
       button("saveArt", "PNGを保存") +
       button("skipFx", "演出スキップ") +
       "</div>";
@@ -1410,7 +1658,17 @@ function play() {
     board.scrollIntoView({ block: "center" });
     const keys = ["difficulty", "fun", "reward", "usability", "again"] as const;
     $("finish").innerHTML =
-      button("skip", g.day ? "ホームへ" : "次の問題へ", true) +
+      button(
+        "skip",
+        g.day
+          ? "ホームへ"
+          : trial && trial.results.length + 1 === trial.ids.length
+            ? "結果へ"
+            : s.source === "RECOMMEND"
+              ? "おすすめへ"
+              : "次の問題へ",
+        true,
+      ) +
       "<p>任意の評価　1 低い → 5 高い</p>" +
       keys
         .map(
@@ -1430,7 +1688,13 @@ function play() {
     if (!prefs.record) {
       $("finish").innerHTML = button(
         "skip",
-        g.day ? "ホームへ" : "次の問題へ",
+        g.day
+          ? "ホームへ"
+          : trial && trial.results.length + 1 === trial.ids.length
+            ? "結果へ"
+            : s.source === "RECOMMEND"
+              ? "おすすめへ"
+              : "次の問題へ",
         true,
       );
       on("skip", next);
@@ -1440,8 +1704,8 @@ function play() {
     on("rate", async () => {
       for (const k of keys) s[k] = Number(($(k) as HTMLSelectElement).value);
       s.comment = ($("comment") as HTMLInputElement).value;
-      record();
-      if (!s.auto && prefs.record)
+      if (!record()) return;
+      if (!s.auto && !s.debug && !s.answer && prefs.record)
         await change(
           a.key,
           (b) => b && { ...b, human: [...b.human, { ...s }].slice(-100) },
@@ -1452,4 +1716,37 @@ function play() {
   }
   paint();
 }
-init().then(home).catch(warn);
+type Completion = {
+  a: Entry;
+  parts: Cells[];
+  result: import("./progress.ts").Run;
+  keep: boolean;
+  trial: string;
+  slot: string;
+  start: number;
+};
+async function commitEvent(e: Completion) {
+  const { a, parts, result } = e;
+  safeBoard(a);
+  await change(a.key, (b) => completed(b ?? a, parts, result, e.keep));
+  const t = getTrial();
+  if (t && e.trial === t.id) {
+    const updated = advance(t, { ...result, id: a.id });
+    if (!save(trialKey, updated))
+      throw Error("チャレンジの保存容量が不足しています");
+  }
+  if (
+    [slot, trialSlot, "sb6-daily"].includes(e.slot) &&
+    read<Game | null>(e.slot, null)?.s.start === e.start
+  )
+    if (!store(e.slot, null)) throw Error("途中盤面の更新失敗");
+  if (read<Completion | null>("sb7-pending", null)?.start === e.start)
+    if (!store("sb7-pending", null)) throw Error("完了記録の更新失敗");
+}
+init()
+  .then(async () => {
+    const pending = read<Completion | null>("sb7-pending", null);
+    if (pending) await commitEvent(pending).catch(warn);
+    home();
+  })
+  .catch(warn);

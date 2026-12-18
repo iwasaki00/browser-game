@@ -139,9 +139,11 @@ public static class StudyJson
         finally { if (File.Exists(pending)) File.Delete(pending); }
     }
 
-    public static StudyProject ReadProject(string path)
+    public static StudyProject ReadProject(string path) =>
+        ValidateProject(JsonSerializer.Deserialize<StudyProject>(File.ReadAllText(path), Options));
+
+    internal static StudyProject ValidateProject(StudyProject? project)
     {
-        var project = JsonSerializer.Deserialize<StudyProject>(File.ReadAllText(path), Options);
         if (project is null || project.SchemaVersion is not (1 or 2) || project.Notes is null || project.Levels is null
             || project.Bpm is < 1 or > 999 || !double.IsFinite(project.AlignmentMs) || Math.Abs(project.AlignmentMs) > 180000
             || !double.IsFinite(project.ManualOffsetMs) || Math.Abs(project.ManualOffsetMs) > 300 || project.PreviewGain is < 0 or > 1

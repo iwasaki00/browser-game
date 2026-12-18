@@ -71,7 +71,7 @@ internal sealed partial class EditorForm
             SelectVertical(marks[5], Keys.None);
             await Task.Delay(100);
             CaptureControl(editor, Path.Combine(directory, "editor-wide.png"));
-            foreach (var command in new[] { playChart, stopChart, playMarked, adopt, exclude, resetState, analyze, notePlay, editor.exportPlayer })
+            foreach (var command in new[] { playChart, stopChart, playMarked, listenKeys, adopt, exclude, resetState, analyze, notePlay, editor.exportPlayer })
                 if (command.Image == null || string.IsNullOrWhiteSpace(editor.hints.GetToolTip(command))) throw new InvalidOperationException(command.Text);
             if (!editor.Explanation(adopt).Contains("候補")) throw new InvalidOperationException("無効な操作の説明がありません。");
             playMarked.Focus();

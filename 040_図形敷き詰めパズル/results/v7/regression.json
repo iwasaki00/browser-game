@@ -1,0 +1,32 @@
+[
+  {
+    "width": 390,
+    "search": "132 件　1 ページ　64.6 ms",
+    "source": "A7",
+    "storage": 585728,
+    "bytes": 250553,
+    "exportMs": 97,
+    "added": 133,
+    "duplicates": 133
+  },
+  {
+    "width": 1280,
+    "search": "132 件　1 ページ　79.2 ms",
+    "source": "A7",
+    "storage": 585728,
+    "bytes": 250097,
+    "exportMs": 98,
+    "added": 133,
+    "duplicates": 133
+  },
+  {
+    "width": 320,
+    "search": "132 件　1 ページ　68.4 ms",
+    "source": "A7",
+    "storage": 589824,
+    "bytes": 250322,
+    "exportMs": 99,
+    "added": 133,
+    "duplicates": 133
+  }
+]

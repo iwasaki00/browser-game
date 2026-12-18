@@ -1,3 +1,6 @@
+import { workshop, type Open, options as opts } from "./workshop.ts";
+import { shapeId } from "./journey.ts";
+import { boardEditor } from "./sheet.ts";
 import { scan, update, backup, restore, type Entry } from "./bank.ts";
 import { playable } from "./asset.ts";
 import { enumerate, key } from "./geometry.ts";
@@ -42,7 +45,7 @@ export function settings() {
     options(["テーマに合わせる", "グラス", "ウッド", "ドロップ", "電子音"]) +
     "</select></label>" +
     btn("listen", "試聴") +
-    '<h2>保存と管理</h2><label>推理ヒントを表示<input type="checkbox" id="visibleHint"></label><p>問題・作品・収集状況を保存します。回答途中の盤面と端末の操作履歴は含みません。</p>' +
+    '<h2>保存と管理</h2><label>推理ヒントを表示<input type="checkbox" id="visibleHint"></label><p>問題・作品・収集状況を保存します。途中の盤面、チャレンジのセッション、推薦用の端末履歴は含みません。</p>' +
     btn("export6", "バックアップ") +
     '<label class="import">復元するファイル<input type="file" id="restore6"></label><p id="feedback6"></p>' +
     btn("default6", "表示・音の設定を初期化") +
@@ -88,7 +91,24 @@ export function settings() {
     const file = ($("restore6") as HTMLInputElement).files?.[0];
     if (!file) return;
     $("feedback6").textContent = "読み込み中…";
-    const r = await restore(file, () => true, true);
+    const input = $("restore6") as HTMLInputElement;
+    input.disabled = true;
+    const home = $("home") as HTMLButtonElement;
+    home.disabled = true;
+    const r = await restore(file, () => true, true)
+      .catch((e) => {
+        $("feedback6").textContent = "復元に失敗しました。変更はありません";
+        throw e;
+      })
+      .finally(() => {
+        input.disabled = false;
+        home.disabled = false;
+      });
+    if (r.invalid) {
+      $("feedback6").textContent =
+        "復元中止 ・ 無効 " + r.invalid + "件。変更はありません";
+      return;
+    }
     $("feedback6").textContent =
       "追加 " + r.added + " ・照合 " + r.duplicates + " ・無効 " + r.invalid;
   });
@@ -130,6 +150,7 @@ function pager(id: string, n: number, draw: (page: number) => void, size = 12) {
 export async function gallery() {
   const items = (await all()).filter((a) => a.art);
   const panel = $("hall");
+  const shapes = [...new Set(items.map(shapeId))].sort((a, b) => a - b);
   panel.innerHTML =
     '<div class="filters"><select id="order">' +
     options(["新しい順", "古い順", "お気に入り"]) +
@@ -140,7 +161,12 @@ export async function gallery() {
     ]) +
     '</select><select id="rank">' +
     options(["全難易度", "入門", "初級", "中級"]) +
-    '</select></div><div id="exhibit"></div><div class="cards" id="walls"></div><div id="pages"></div>';
+    '</select><select aria-label="図形ID" id="shapeFilter">' +
+    opts(["全図形", ...shapes.map((n) => "図形 #" + n)]) +
+    '</select><select id="wallTheme" aria-label="一覧のテーマ">' +
+    opts(["完成時", ...themes]) +
+    '</select></div><details id="sheet"><summary>▦　コレクションボード</summary><div id="editor"></div></details><div id="exhibit"></div><div class="cards" id="walls"></div><div id="pages"></div>';
+  const sheet = boardEditor();
   const idx = (id: string) => ($(id) as HTMLSelectElement).selectedIndex;
   function show() {
     const n = idx("area"),
@@ -149,6 +175,8 @@ export async function gallery() {
     const rows = items
       .filter(
         (a) =>
+          (!idx("shapeFilter") ||
+            shapes[idx("shapeFilter") - 1] === shapeId(a)) &&
           (!n || n + 2 === a.shape.length) &&
           (!rank || a.grade === levels[rank - 1]) &&
           (order !== 2 || a.favorite),
@@ -174,8 +202,16 @@ export async function gallery() {
           .join("") || '<p class="wide">完成した作品がここに並びます。</p>';
       group.forEach((a, i) => {
         const b = $("art" + i);
-        artwork(b.querySelector("canvas")!, a, a.art!.last.theme);
-        b.onclick = () => detail(a);
+        artwork(
+          b.querySelector("canvas")!,
+          a,
+          idx("wallTheme") ? idx("wallTheme") - 1 : a.art!.last.theme,
+        );
+        b.onclick = () => {
+          if (($("sheet") as HTMLDetailsElement).open) sheet(a, b);
+          else detail(a);
+        };
+        sheet(a, b, true);
       });
     });
   }
@@ -194,6 +230,11 @@ export async function gallery() {
       "　" +
       a.clears +
       "回完成</p>" +
+      "図形 #" +
+      shapeId(a) +
+      " ・ " +
+      dayJST(art.last.at) +
+      btn("compare", "同じ図形を比較") +
       themeSelect("previewTheme") +
       btn("artFav", a.favorite ? "★" : "☆") +
       btn("png", "PNG保存") +
@@ -213,6 +254,13 @@ export async function gallery() {
         )
         .join("") +
       "</details>";
+    $("compare").onclick = () => {
+      for (const s of ["order", "rank", "area"])
+        ($(s) as HTMLSelectElement).selectedIndex = 0;
+      ($("shapeFilter") as HTMLSelectElement).selectedIndex =
+        shapes.indexOf(shapeId(a)) + 1;
+      show();
+    };
     const select = $("previewTheme") as HTMLSelectElement;
     select.selectedIndex = art.last.theme;
     const render = () =>
@@ -229,10 +277,11 @@ export async function gallery() {
     $("closeArt").onclick = () => (el.innerHTML = "");
     el.scrollIntoView({ block: "start" });
   }
-  for (const k of ["area", "rank", "order"]) $(k).onchange = show;
+  for (const k of ["area", "rank", "order", "shapeFilter", "wallTheme"])
+    $(k).onchange = show;
   show();
 }
-export async function collect() {
+export async function collect(open: Open) {
   const lib = enumerate(),
     items = (await all()).filter(playable);
   const states = collection(items, read("sb4-history", []));
@@ -251,7 +300,15 @@ export async function collect() {
     states.size +
     "</small></strong> 検証済みのうちクリア<br>全531種　・　発見 " +
     found +
-    '種</div><p>初期セット85種。無限パズルなどで対象が増えます。</p><div class="sizes">' +
+    "種<br>ヒントなし " +
+    [...states.values()].filter((v) => v === 3).length +
+    "種 ・ 未検証 " +
+    (531 - states.size) +
+    "種</div><p>最近の発見　" +
+    read<number[]>("sb7-recent", [])
+      .map((v) => "#" + v)
+      .join("　") +
+    '</p><small>図形をタップして問題を選択・生成</small><div class="sizes">' +
     sizes
       .map((n) =>
         btn(
@@ -276,18 +333,32 @@ export async function collect() {
           .map((b) => {
             const v = states.get(key(b));
             return (
-              '<div class="specimen s' +
+              '<button class="specimen s' +
               (v ?? 0) +
               '">' +
               glyph(b) +
-              "<small>" +
+              "<small>#" +
+              shapeId({ shape: b }) +
+              "<br>" +
               (v === undefined
                 ? "未発見・未検証"
                 : ["未発見", "出題済み", "✓ クリア", "✧ ヒントなし"][v]) +
-              "</small></div>"
+              "</small></button>"
             );
           })
           .join("");
+        $("collection")
+          .querySelectorAll("button")
+          .forEach(
+            (el, i) =>
+              (el.onclick = () =>
+                void workshop(
+                  lib[n][page * 18 + i],
+                  items,
+                  open,
+                  () => void collect(open),
+                )),
+          );
       },
       18,
     );

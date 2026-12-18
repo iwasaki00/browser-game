@@ -1,6 +1,6 @@
 import { target, targetDefaults } from "./adaptive.ts";
 import { asset } from "./asset.ts";
-self.onmessage = ({ data: { grade, last } }) => {
+self.onmessage = ({ data: { grade, last, seen = [] } }) => {
   const small = grade === "BEGINNER";
   const result = target(
     {
@@ -15,13 +15,13 @@ self.onmessage = ({ data: { grade, last } }) => {
         width: 11,
         height: 13,
         budget: 1500,
-        attempts: 32,
+        attempts: 64,
         seed: Math.floor(Math.random() * 1e9),
       },
     },
     [],
     {},
-    new Set([last]),
+    new Set([last, ...seen]),
   );
   const p = result.best?.p;
   self.postMessage(

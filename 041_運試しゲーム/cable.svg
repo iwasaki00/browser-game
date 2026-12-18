@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 120">
+<g stroke="#173848" stroke-linecap="round" stroke-linejoin="round">
+<defs><path id="wire" fill="none" d="M45 43C42 109 124 67 92 40S45 93 78 96S113 58 129 71"/></defs>
+<use href="#wire" stroke-width="9"/><use href="#wire" stroke="#20bfb0" stroke-width="4"/>
+<path fill="none" stroke-width="4" d="M45 43L28 31M45 43L54 25"/>
+<g stroke-width="3" fill="#fff"><rect x="15" y="19" width="19" height="15" rx="7"/><rect x="45" y="11" width="19" height="15" rx="7"/></g>
+<g transform="translate(126 70) rotate(28)" stroke-width="3" fill="#ffbb42"><path d="M-3 10h6v23h-6z"/><rect x="-8" y="-6" width="16" height="23" rx="4"/></g>
+</g></svg>

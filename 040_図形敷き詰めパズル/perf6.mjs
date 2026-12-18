@@ -108,5 +108,5 @@ try {
   }
 } finally {
   server.httpServer.close();
-  fs.writeFileSync("results/v6/hints.json", JSON.stringify(out, null, 2));
+  fs.writeFileSync("results/v8/hints.json", JSON.stringify(out, null, 2));
 }

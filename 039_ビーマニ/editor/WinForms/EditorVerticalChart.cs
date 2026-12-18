@@ -70,7 +70,7 @@ internal sealed partial class EditorForm
         private readonly CheckBox adoptedFocus = new() { Text = "採用ノートのみ表示", AutoSize = true };
         private readonly Button playAdopted = ButtonFor("採用ノートのみ再生");
         private readonly Button playChart = ButtonFor("再生／一時停止 F8"), stopChart = ButtonFor("停止 F9"),
-            playMarked = ButtonFor("指定位置から再生 F10");
+            playMarked = ButtonFor("指定位置から再生 F10"), listenKeys = ButtonFor("選択ノートを試聴 F11");
         private readonly Label markerText = new() { Width = 155, Height = 22, AutoEllipsis = true };
         private readonly ComboBox followMode = Choice();
         private int? markedFrame;
@@ -246,6 +246,9 @@ internal sealed partial class EditorForm
             chartVolume.Width = 51;
             chartVolume.AccessibleName = "再生音量パーセント";
             playChart.Click += async (_, _) => await ToggleChartPlaybackAsync();
+            listenKeys.Click += async (_, _) => await ListenToSelectionAsync();
+            vertical.MenuRequested += OpenNoteMenu;
+            Disposed += (_, _) => noteMenu.Dispose();
             playMarked.Click += async (_, _) => await PlayMarkedAsync();
             followMode.Items.AddRange(["滑らかにスクロール", "ページ送り", "追従なし"]);
             followMode.SelectedIndex = 0;
@@ -276,7 +279,7 @@ internal sealed partial class EditorForm
             leftStack = Stack();
             leftScroll = ScrollPane(leftStack); leftScroll.BackColor = Color.White;
             chartWorkspace.Panel1.Controls.Add(leftScroll);
-            transportKeys = Buttons(playChart, stopChart, playMarked);
+            transportKeys = Buttons(playChart, stopChart, playMarked, listenKeys);
             compactKeys = Buttons();
             var transport = Stack();
             AddRow(transport, transportKeys);
@@ -389,15 +392,8 @@ internal sealed partial class EditorForm
             vertical.StartRequested += frame => { if (!editor.busy) MarkStart(frame); };
             vertical.Picked += async (item, keys) => { ClearDenseChoices(); await PickVerticalAsync(item, keys); };
             vertical.DensePicked += ShowDenseChoices;
-            vertical.EmptyPicked += () => { ClearDenseChoices(); UpdateAdoption(); };
-            vertical.BoxSelected += (ids, extend) =>
-            {
-                if (occupied) return;
-                ClearDenseChoices();
-                if (!extend) selection.Clear();
-                selection.UnionWith(ids);
-                FocusVertical(ids.FirstOrDefault());
-            };
+            vertical.EmptyPicked += () => SelectBox([], false);
+            vertical.BoxSelected += SelectBox;
             vertical.LaneMoved += async (item, lane) => await MoveVerticalAsync(item, lane, item.Frame);
             vertical.JudgeMoved += async (item, frame) => await MoveVerticalAsync(item, item.Lane, frame);
         }
@@ -431,7 +427,7 @@ internal sealed partial class EditorForm
             {
                 chartWorkspace.Panel1Collapsed = value;
                 var target = value ? compactKeys : transportKeys;
-                target.Controls.AddRange([playChart, stopChart, playMarked]);
+                target.Controls.AddRange([playChart, stopChart, playMarked, listenKeys]);
                 toggleFocus.Text = value ? "操作パネルを表示" : "譜面集中";
                 SetWorkspaceWidth(); FitInspector(); editor.UpdateNavigation();
                 SizeChartSurface();
@@ -488,6 +484,16 @@ internal sealed partial class EditorForm
 
         internal bool TryTransportShortcut(Keys key, bool repeat)
         {
+            if (key == Keys.F9 && !auditionWork.IsCompleted)
+            {
+                if (!repeat) StopChartPlayback();
+                return true;
+            }
+            if (key == Keys.F11)
+            {
+                if (!repeat) _ = ListenToSelectionAsync();
+                return true;
+            }
             if (!VerticalMode || key is not (Keys.F8 or Keys.F9 or Keys.F10)) return false;
             if (repeat) return true;
             if (key == Keys.F9) StopChartPlayback();
@@ -580,7 +586,7 @@ internal sealed partial class EditorForm
             if (!VerticalMode || !editor.assistOpen) return;
             lastPlayhead = frame;
             if (raw is not null) positionLabel.Text = $"{(frame ?? verticalStart) / (double)raw.Rate:F2} / {raw.Frames / (double)raw.Rate:F1} 秒";
-            if (moving && frame is int position && raw is not null && followMode.SelectedIndex >= 0 && !vertical.Capture)
+            if (moving && frame is int position && raw is not null && followMode.SelectedIndex >= 0 && !vertical.Capture && !noteMenu.Visible)
             {
                 var first = TimelineViewport.Follow(position, verticalStart, verticalSpan, raw.Frames, (TimelineFollow)followMode.SelectedIndex);
                 if (first != verticalStart) SetVerticalWindow(first);
@@ -631,11 +637,6 @@ internal sealed partial class EditorForm
             if (occupied || editor.busy) return;
             denseModifiers = keys;
             denseAwaitingChoice = true;
-            if (keys == Keys.None)
-            {
-                selection.Clear();
-                FocusVertical(0);
-            }
             fillingDense = true;
             denseList.Items.Clear();
             foreach (var hit in hits)
@@ -694,7 +695,7 @@ internal sealed partial class EditorForm
                 if (!selection.Add(id)) selection.Remove(id);
                 anchor = id;
             }
-            FocusVertical(id);
+            FocusVertical(selection.Contains(id) ? id : Selection().FirstOrDefault());
             return true;
         }
 

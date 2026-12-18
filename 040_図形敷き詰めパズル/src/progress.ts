@@ -57,6 +57,13 @@ export function completed(
     },
   };
 }
+function validDay(day: string) {
+  return (
+    /^\d{4}-\d\d-\d\d$/.test(day) &&
+    Number.isFinite(Date.parse(day)) &&
+    new Date(day).toISOString().slice(0, 10) === day
+  );
+}
 function validRun(r: Run) {
   return (
     r &&
@@ -64,12 +71,14 @@ function validRun(r: Run) {
     r.at > 0 &&
     r.at < 8e15 &&
     Number.isFinite(r.ms) &&
+    r.ms >= 0 &&
+    r.hints >= 0 &&
     Number.isSafeInteger(r.hints) &&
     Number.isInteger(r.theme) &&
     !!themes[r.theme] &&
     typeof r.answer === "boolean" &&
     typeof r.day === "string" &&
-    (!r.day || /^\d{4}-\d\d-\d\d$/.test(r.day))
+    (!r.day || validDay(r.day))
   );
 }
 export function loadArt(a: Entry, art?: Art) {
@@ -84,9 +93,7 @@ export function loadArt(a: Entry, art?: Art) {
       last: art.last,
       clean: art.clean === true,
       runs: art.runs.filter(validRun).slice(-50),
-      days: art.days.filter(
-        (d) => typeof d === "string" && /^\d{4}-\d\d-\d\d$/.test(d),
-      ),
+      days: art.days.filter((d) => typeof d === "string" && validDay(d)),
     };
   }
 }

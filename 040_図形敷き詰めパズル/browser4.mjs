@@ -11,7 +11,7 @@ try {
   try {
     for (const width of [390, 1280, 320]) {
       const mobile = width < 600,
-        page = await browser.newPage({
+        page = await browser.newPage({serviceWorkers:"block",
           viewport: { width, height: width === 320 ? 640 : 844 },
           hasTouch: mobile,
           isMobile: mobile,
@@ -222,7 +222,7 @@ try {
       await page.close();
     }
     fs.writeFileSync(
-      "results/v6/regression.json",
+      "results/v8/regression.json",
       JSON.stringify(results, null, 2),
     );
   } finally {

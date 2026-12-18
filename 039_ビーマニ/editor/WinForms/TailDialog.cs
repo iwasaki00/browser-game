@@ -48,6 +48,16 @@ internal sealed partial class EditorForm
 
 internal sealed class TailDialog : Form
 {
+    internal void ToggleOutputHelp()
+    {
+        OutputText.Visible = !OutputText.Visible;
+        OutputHelp.Text = OutputText.Visible ? "説明を閉じる" : "短い音が聞こえないとき";
+        if (OutputText.Visible) ((ScrollableControl)OutputText.Parent!.Parent!).ScrollControlIntoView(OutputText);
+    }
+
+    internal readonly LinkLabel OutputHelp = new() { Text="短い音が聞こえないとき",AutoSize=true,Anchor=AnchorStyles.Left };
+    internal readonly Label OutputText = new() { AutoSize=true,MaximumSize=new(590,0),Visible=false,
+        BackColor=Color.AliceBlue,Padding=new(8),Text=NoteHelp.Output+"\n接続環境による一例です。原因は未確定で、音声データの破損を示すものではありません。" };
     internal readonly TailBank Bank;
     internal readonly TailWave Plot=new() { Dock=DockStyle.Fill };
     internal readonly ListBox List=new() { Dock=DockStyle.Fill, IntegralHeight=false, HorizontalScrollbar=true };
@@ -144,7 +154,12 @@ internal sealed class TailDialog : Form
         right.Controls.Add(playing,0,7);
         var close=new Button { Text="変更せず閉じる",AutoSize=true,DialogResult=DialogResult.Cancel };
         CancelButton=close;
-        right.Controls.Add(Row(Apply,close),0,8);
+        var help = new TableLayoutPanel { Dock=DockStyle.Top, AutoSize=true, ColumnCount=1, RowCount=2 };
+        help.Controls.Add(Row(Apply,close,OutputHelp),0,0);
+        help.Controls.Add(OutputText,0,1);
+        right.Controls.Add(help,0,8);
+        tips.SetToolTip(OutputHelp, NoteHelp.Output);
+        OutputHelp.LinkClicked += (_,_) => ToggleOutputHelp();
         tips.SetToolTip(Apply,"切り抜きの変更のみを反映します。保留・除外を採用ノートに変更しません。");
         tips.SetToolTip(length,"自動提案は余韻が続く間だけ、次の発音の5ms手前まで最大100ms延長します。");
         tips.SetToolTip(Boost,"現在のキー音に合わせ、4種類に同じ倍率を適用します。ピークが高いときは抑えます。");

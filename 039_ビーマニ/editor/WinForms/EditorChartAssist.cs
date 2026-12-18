@@ -77,6 +77,7 @@ internal sealed partial class EditorForm
         if (verticalListening) StopPlayback();
         SetVerticalWorkspace(false);
         candidateSplit.Panel2Collapsed = true;
+        selectedCount.Text = "";
         RefreshAssist();
         UpdateTutorial();
     }

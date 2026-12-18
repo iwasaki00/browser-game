@@ -68,15 +68,19 @@ internal sealed partial class EditorForm
         return desk;
     }
 
+    private readonly Label selectedCount = new() { Width = 115, Height = 24, TextAlign = ContentAlignment.MiddleCenter, ForeColor = Color.FromArgb(26,90,170) };
+
     private Control BuildStatus()
     {
-        var bar = new TableLayoutPanel { ColumnCount = 3, RowCount = 1, Dock = DockStyle.Fill, Height = 30, BackColor = Color.White };
+        var bar = new TableLayoutPanel { ColumnCount = 4, RowCount = 1, Dock = DockStyle.Fill, Height = 30, BackColor = Color.White };
         bar.ColumnStyles.Add(new(SizeType.Percent, 100));
         bar.ColumnStyles.Add(new(SizeType.AutoSize));
         bar.ColumnStyles.Add(new(SizeType.AutoSize));
         bar.Controls.Add(status, 0, 0);
         bar.Controls.Add(keyBar, 1, 0);
-        bar.Controls.Add(savedLabel, 2, 0);
+        bar.ColumnStyles.Add(new(SizeType.AutoSize));
+        bar.Controls.Add(selectedCount, 2, 0);
+        bar.Controls.Add(savedLabel, 3, 0);
         return bar;
     }
 
@@ -129,7 +133,7 @@ internal sealed partial class EditorForm
         if (savedVersion?.Sources != version.Sources || !ReferenceEquals(savedVersion?.Track, original)) savedVersion = null;
         if (exportedVersion?.Sources != version.Sources || !ReferenceEquals(exportedVersion?.Track, original)) exportedVersion = null;
         savedLabel.Text = original is null ? "曲未選択" : savedVersion != version ? "未保存" : "保存済み";
-        projectName.Text = (projectFile is null ? original is null ? "新規プロジェクト" : song.Text : Path.GetFileNameWithoutExtension(projectFile)) + (Unsaved ? " *" : "");
+        projectName.Text = (projectFile is null ? original is null ? "新規プロジェクト" : song.Text : Path.GetFileName(projectFile)) + (Unsaved ? " *" : "");
         keyBar.Text = keySummary.Text;
         var ready = new[] { original is not null, stems.Any(s => s.Aligned is not null), assist.Candidates.Length > 0, notes.Length > 0, exportedVersion == version && !settingsDirty };
         var next = Math.Clamp(Array.IndexOf(ready, false), 0, 4);
@@ -247,17 +251,23 @@ internal sealed partial class EditorForm
 
         private void FitCommandButtons()
         {
+            var space = leftScroll.ClientSize.Width - LogicalToDeviceUnits(32);
+            var transportWidth = Math.Clamp(space / 4, LogicalToDeviceUnits(55), LogicalToDeviceUnits(96));
+            foreach (var b in new[] { playChart, stopChart, playMarked, listenKeys })
+                if (b.Width != transportWidth) b.Width = transportWidth;
             var width = Math.Clamp((leftScroll.ClientSize.Width - LogicalToDeviceUnits(52)) / 3,
                 LogicalToDeviceUnits(72), LogicalToDeviceUnits(101));
-            foreach (var button in new[] { playChart, stopChart, playMarked, adopt, exclude, resetState })
+            foreach (var button in new[] { adopt, exclude, resetState })
                 if (button.Width != width) button.Width = width;
+            var label = transportWidth < LogicalToDeviceUnits(72) ? "試聴\nF11" : "選択を試聴\nF11";
+            if (listenKeys.Text != label) listenKeys.Text = label;
             if (editor.CurrentLesson?.Id == "detect" && editor.LessonReady("detect") && Visible && adopt.Visible)
                 leftScroll.ScrollControlIntoView(adopt);
         }
 
         private void StyleCommands()
         {
-            foreach (var b in new[] { playChart, stopChart, playMarked, adopt, exclude, resetState })
+            foreach (var b in new[] { playChart, stopChart, playMarked, listenKeys, adopt, exclude, resetState })
             {
                 b.AutoSize = false;
                 b.Size = new(101, 68);
@@ -266,7 +276,11 @@ internal sealed partial class EditorForm
                 b.Text = b.Text.Replace(" (F", "\n(F").Replace(" F", "\nF");
             }
             stopChart.Text = "停止\nF9";
-            playMarked.Text = "指定位置から\nF10";
+            playMarked.Text = "指定位置\nF10";
+            listenKeys.Text = "選択を試聴\nF11";
+            listenKeys.AccessibleName = "選択ノートを試聴（F11）";
+            foreach (var button in new[] { playChart, stopChart, playMarked, listenKeys })
+                button.Margin = new Padding(1, 3, 1, 3);
             playChart.Text = "再生\nF8";
             chartVolume.AccessibleDescription = "再生音量をパーセントで指定します。書き出し音量には影響しません。";
             fromView.AccessibleDescription = "開始位置の指定がなければ、画面の先頭から再生します。";
@@ -282,7 +296,7 @@ internal sealed partial class EditorForm
 
             leftScroll.ClientSizeChanged += (_, _) => FitCommandButtons();
             positionLabel.AccessibleDescription = "現在位置と曲全体の長さを秒で表示します。";
-            vertical.AccessibleDescription = "左の時刻目盛りで開始位置を指定。ノートをクリックして選択します。";
+            vertical.AccessibleDescription = "右クリックで編集・試聴。Ctrl＋クリックで追加・解除。空白からドラッグして範囲選択、Escで中止。左目盛りで再生位置を指定します。";
             chartMode.AccessibleDescription = "F8で聴く音を選びます。採用ノートのみでは伴奏は鳴りません。";
             chartLoop.AccessibleDescription = "譜面の表示範囲を繰り返します。";
             followMode.AccessibleDescription = "再生に合わせて譜面を動かす方法を選びます。";

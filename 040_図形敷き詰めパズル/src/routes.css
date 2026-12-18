@@ -1,0 +1,113 @@
+.ways {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0;
+}
+.ways button {
+  min-height: 45px;
+  font-weight: 650;
+  font-size: 14px;
+}
+.routes .figures {
+  margin: 12px 0;
+}
+.routes button[id^="chapter"] {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  flex-wrap: wrap;
+  width: 100%;
+  margin: 5px 0;
+  padding: 10px 14px;
+}
+.routes progress {
+  width: 100%;
+  height: 4px;
+  margin: 0;
+}
+#stages button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin: 6px 0;
+  text-align: left;
+}
+#stages span {
+  flex: 1;
+}
+#stages small,
+.sessionTag {
+  display: block;
+  margin: 5px 0;
+}
+#stages svg,
+#hall > .specimen svg {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+}
+.routes input,
+#forge input[type="number"] {
+  max-width: 5em;
+}
+.routes select {
+  max-width: 66%;
+}
+.routes #launch,
+#suggest,
+#produce {
+  width: 100%;
+}
+#hall .specimen {
+  cursor: pointer;
+  min-width: 0;
+}
+#hall .specimen small {
+  white-space: normal;
+}
+#montage {
+  width: 100%;
+  height: auto;
+}
+#sheet label {
+  flex-wrap: wrap;
+}
+#sheet input {
+  max-width: 55%;
+}
+#sheet select {
+  max-width: 65%;
+}
+#sheet summary {
+  padding: 14px 0;
+  cursor: pointer;
+}
+.welcome .hero > svg {
+  max-height: 18svh;
+}
+
+#hall .filters {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+#hall .filters select {
+  width: 100%;
+  max-width: 100%;
+}
+#hall .filters #wallTheme {
+  grid-column: 1/-1;
+}
+.routes #why {
+  font-size: 14px;
+  text-wrap: balance;
+}
+.routes select {
+  font-size: 16px;
+}
+#matched button {
+  margin: 3px;
+}

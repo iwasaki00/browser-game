@@ -1,0 +1,23 @@
+{
+  "id": "./",
+  "name": "SHAPE BANK 図形敷き詰めパズル",
+  "short_name": "SHAPE BANK",
+  "lang": "ja",
+  "scope": "./",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#091725",
+  "theme_color": "#091725",
+  "icons": [
+    {
+      "src": "./glass-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "./glass-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

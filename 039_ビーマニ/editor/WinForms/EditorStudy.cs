@@ -5,7 +5,7 @@ namespace RhythmAudioLab.Editor;
 
 internal sealed partial class EditorForm
 {
-    private readonly Button openCompare = ButtonFor("A/B/C/D 比較"), saveProject = ButtonFor("保存"), openProject = ButtonFor("開く");
+    private readonly Button openCompare = ButtonFor("A/B/C/D 比較"), saveProject = ButtonFor("プロジェクトを保存"), openProject = ButtonFor("開く");
     private readonly Button estimateAlignment = ButtonFor("位置ずれを推定"), showTiming = ButtonFor("入力ログ・分布"), showWavReport = ButtonFor("直近のWAV検証");
     private readonly Label alignmentResult = Info("選択範囲から補正の候補を求めます。");
     private readonly NumericUpDown cutStart = Number(0, 180000, 0, 3), noteRemoval = Number(0, 100, 100), manualOffset = Number(-300, 300, 0, 3);
@@ -64,18 +64,19 @@ internal sealed partial class EditorForm
         stems.Select(stem => stem.Spec).ToArray(), FocusedStem?.Spec.Id, includeResults ? evaluations.ToArray() : null,
         includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null, assist, workflow);
 
-    private async Task RestoreProjectAsync(string path)
+    private async Task RestoreProjectAsync(string path, ProjectFile? file = null)
     {
-        if (await Task.Run(() => SectionProject.IsSectionFile(path)))
+        file ??= await Task.Run(() => ProjectFile.Inspect(path));
+        if (!file.CanOpen) throw new InvalidDataException(file.Message);
+        if (file.Multiple is { } sections)
         {
-            var sections = await Task.Run(() => SectionProject.Read(path));
             var source = sections.DemoOriginal ? null : ResolveMedia(path, sections.OriginalPath, "原曲");
             var mediaList = sections.Media.Select(stem => stem.Demo ? stem : stem with { Path = ResolveMedia(path, stem.Path, $"分離音源 {Path.GetFileName(stem.Path)}") }).ToArray();
             await WithSectionProgressAsync("区間プロジェクトを読み込む", (progress, token) =>
                 OpenSectionAsync(sections with { OriginalPath = source, Media = mediaList }, progress, token));
             return;
         }
-        var data = await Task.Run(() => StudyJson.Migrate(StudyJson.ReadProject(path)));
+        var data = file.Single!;
         string? media = data.DemoOriginal ? null : ResolveMedia(path, data.OriginalPath, "原曲");
         var specs = data.Stems!.Select(spec => spec.Demo ? spec : spec with { Path = ResolveMedia(path, spec.Path, spec.Name) }).ToArray();
         var (raw, loaded) = await Task.Run(() =>

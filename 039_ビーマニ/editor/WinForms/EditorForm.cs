@@ -166,6 +166,11 @@ internal sealed partial class EditorForm : Form
         if ((message.Msg == keyDown || message.Msg == 0x0104 && keyData == Keys.F10) && Enabled && ContainsFocus && !EditingInput())
         {
             var repeat = (message.LParam.ToInt64() & previouslyDown) != 0;
+            if (!assistOpen && keyData == Keys.F11 && !busy)
+            {
+                SetStatus("「ノート候補生成」で譜面を開き、試聴する音を選んでください。");
+                return true;
+            }
             if (assistOpen && !busy && assistPanel?.TryTransportShortcut(keyData, repeat) == true) return true;
             if (assistOpen && !busy && assistPanel?.TryCandidateShortcut(keyData, repeat) == true) return true;
             if (output.Active && output.Mode == PreviewMode.Manual)

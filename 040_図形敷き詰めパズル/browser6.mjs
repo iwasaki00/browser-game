@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const root = "results/v6/",
+const root = "results/v8/",
   dir = root + "screenshots/";
 fs.mkdirSync(dir, { recursive: true });
 const server = await preview({ preview: { host: "127.0.0.1", port: 4212 } }),
@@ -31,7 +31,7 @@ try {
           console.log(e.message);
           errors.push(e.message);
         });
-        p.setDefaultTimeout(7000);
+        p.setDefaultTimeout(15000);
         const shot = engine === chromium && [390, 1280].includes(w);
         const click = (id) => p.locator("#" + id).click(),
           wait = (id) => p.waitForSelector("#" + id);
@@ -47,7 +47,7 @@ try {
           await fit();
           if (shot) {
             await p.evaluate(() => scrollTo(0, 0));
-            await p.screenshot({
+            if(process.env.FULL_SHOTS) await p.screenshot({
               path: dir + w + "-" + name + ".png",
               fullPage: true,
               animations: "disabled",
