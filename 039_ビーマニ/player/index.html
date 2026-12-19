@@ -12,7 +12,7 @@
   <main class="shell">
     <header>
       <div><h1>RHYTHM AUDIO LAB</h1><p class="song" id="song">曲を選択してください</p></div>
-      <div class="links"><span>PLAYER v0.9.2.7</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
+      <div class="links"><span>PLAYER v0.9.4.3</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
     </header>
     <section class="key-strip" aria-label="現在の操作キー">
       <strong>現在のキー設定</strong>
@@ -30,6 +30,10 @@
           <button id="practice-exit" type="button">練習を終了</button>
           <details><summary>判定・ゲージ・やり直し</summary>近いほど良い判定です。連続成功がコンボ、成功やミスで増減するのがグルーブゲージです。止めたいときは「一時停止」、もう一度試したいときは「リトライ」を押します。</details>
         </section>
+        <section class="free-settings" title="ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。">
+          <label><input type="checkbox" id="free-keys" aria-describedby="free-help">アドリブ演奏 <strong id="free-state">OFF</strong></label>
+          <small id="free-help">手動専用。空打ちで直前の音を鳴らせます。最初の音より前は無音です。</small>
+        </section>
         <details id="setup" open>
           <summary>曲・再生設定</summary>
           <div class="settings">
@@ -40,6 +44,7 @@
             <label class="file">曲ファイルをまとめて選ぶ<input id="files" type="file" multiple accept=".json,.wav"></label>
             <label class="file">曲ZIPを選ぶ<input id="zip" type="file" accept=".zip,application/zip"></label>
             <label>再生モード<select id="mode"><option value="background">A 背景のみ</option><option value="auto">B オートプレイ</option><option value="manual" selected>C 手動プレイ</option></select></label>
+            <label class="repeat" title="開始位置から繰り返します。スコアとログは周回ごとにリセットします。"><input id="repeat" type="checkbox">ループ（周回ごとに採点）</label>
             <label>音量 <input id="volume" type="range" min="0" max="1" value="0.75" step="0.01"></label>
             <button id="verify" type="button" disabled>オートWAVとの誤差を測定</button>
             <button id="timing-open" type="button">タイミング調整</button>
@@ -57,6 +62,7 @@
       <section class="playfield" aria-label="6レーンの演奏画面">
         <div class="board">
           <canvas id="highway" aria-label="落下ノートと判定ライン"></canvas>
+          <div id="free-flash" hidden aria-hidden="true"></div>
           <div id="judgment" class="judgment" aria-hidden="true"></div>
         </div>
         <div id="pads" class="pads" aria-label="5鍵とスクラッチ"></div>

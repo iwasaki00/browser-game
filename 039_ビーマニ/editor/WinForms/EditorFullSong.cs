@@ -129,14 +129,16 @@ internal sealed partial class EditorForm
                 var song = PlayerPackage.ReadAndValidate(path);
                 VerifyGrid(song);
                 Dictionary<int, int>? manual = null;
+                IEnumerable<WebReplay.FreeSound>? extras=null;
                 if (take is not null)
                 {
                     var info = WebReplay.Inspect(take, path);
                     if (info.Take.StartFrame > first || info.Limit < first + frames)
                         throw new InvalidDataException("手動ログが選択した試聴範囲を収録していません。範囲を変更してください。");
+                    extras=info.Take.Inputs.SelectMany(i=>i.FreeSounds??[]);
                     manual = info.Take.Inputs.SelectMany(input => input.Sounds).ToDictionary(sound => sound.NoteId, sound => sound.ScheduledFrame);
                 }
-                return FullSong.ReadWindow(path, song, project.OriginalPath!, first, frames, manual);
+                return FullSong.ReadWindow(path, song, project.OriginalPath!, first, frames, manual, extras);
             });
             var raw = window.Original;
             var choices = new List<Audition> { new("A 原曲", raw), new("B 全曲背景", window.Background), new("C 全曲オート", window.Auto) };

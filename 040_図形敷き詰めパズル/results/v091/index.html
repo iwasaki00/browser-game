@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ja"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SHAPE BANK｜v0.9.1 画面比較</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#081523;color:#f1f6f5;font:15px/1.5 system-ui,sans-serif}
+main{width:min(840px,100%);margin:auto;padding:0 12px 28px}
+h1{font:normal 24px Georgia,serif;letter-spacing:.08em;color:#ffd995}
+nav{display:flex;gap:6px;position:sticky;top:0;padding:8px 0;background:#081523}
+button,select{font:inherit;color:inherit;background:#193348;border:1px solid #405c75;border-radius:10px;min-height:44px;padding:4px 10px;cursor:pointer}
+select{flex:1;min-width:0}
+img{display:block;width:100%;height:auto}
+p{color:#abc1cf;font-size:14px}
+a{color:#50dfca}
+</style>
+<main>
+<h1>SHAPE BANK <small> / 画面比較</small></h1>
+<p>Chromium 390×844。左が変更前、右が変更後です。画面外に続いていた部分も含めています。</p>
+<nav><button id="prev" aria-label="前の画面">‹ 前</button>
+<select aria-label="比較する画面" id="screenName">
+<option value="home">1　ホーム</option>
+<option value="play">2　プレイ</option>
+<option value="mode0">3　A ドラッグ</option>
+<option value="mode1">4　B タップ</option>
+<option value="mode2">5　C 図形配置</option>
+<option value="mode3">6　D 境界線</option>
+<option value="theme0">7　ステンドグラス</option>
+<option value="theme1">8　木工</option>
+<option value="theme2">9　パステル</option>
+<option value="theme3">10　ネオン</option>
+<option value="hint">11　推理ヒント</option>
+<option value="clear">12　クリア</option>
+<option value="rating">13　任意評価</option>
+<option value="list">14　問題一覧</option>
+<option value="infinite">15　無限</option>
+<option value="favorites">16　お気に入り</option>
+<option value="journey">17　JOURNEY</option>
+<option value="recommend">18　おすすめ</option>
+<option value="challenge">19　チャレンジ</option>
+<option value="dashboard">20　達成記録・ダッシュボード</option>
+<option value="daily">21　日替わり</option>
+<option value="records">22　プレイ記録</option>
+<option value="school">23　レッスン選択</option>
+<option value="lesson">24　教材1</option>
+<option value="gallery">25　ギャラリー</option>
+<option value="sheet">26　コレクションボード</option>
+<option value="sheetOptions">27　ボードの配置と表示</option>
+<option value="collectionLink">28　図形図鑑</option>
+<option value="forge">29　指定生成</option>
+<option value="settings">30　設定</option>
+<option value="settings0">31　設定・操作</option>
+<option value="settings1">32　設定・表示</option>
+<option value="settings2">33　設定・サウンド</option>
+<option value="settings3">34　設定・データ管理</option>
+</select>
+<button id="next" aria-label="次の画面">次 ›</button></nav>
+<a id="full" href="./compare/home.png"><img id="pair" src="./compare/home.png" alt="ホーム画面比較"></a>
+<p>画像を選択すると原寸で開きます。設定の変更前は共通の縦長画面、コレクションボードの配置と表示は従来の編集画面です。</p>
+</main>
+<script>
+const list=document.getElementById("screenName");
+function show(){
+ const url="./compare/"+list.value+".png";
+ document.getElementById("full").href=url;
+ const pair=document.getElementById("pair");
+ pair.src=url;
+ pair.alt=list.selectedOptions[0].textContent+"の比較";
+ history.replaceState(null,"","#"+list.value);
+ window.scrollTo(0,0);
+}
+function move(d){
+ list.selectedIndex=(list.selectedIndex+d+list.length)%list.length;
+ show();
+}
+document.getElementById("prev").onclick=()=>move(-1);
+document.getElementById("next").onclick=()=>move(1);
+list.onchange=show;
+if([...list.options].some(o=>o.value===location.hash.slice(1)))list.value=location.hash.slice(1);
+show();
+</script></html>

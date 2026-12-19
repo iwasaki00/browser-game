@@ -46,7 +46,7 @@ export async function lessons(
       btn("backHome", "‹ ホーム") +
       "<h2>遊び方・推理レッスン</h2>" +
       btn("continueLesson", "前回の続き") +
-      "<p>各課のガイドに続き、練習に正解すると ✓ がつきます。</p><details><summary>通常プレイの操作ガイド</summary><p>画面下の4方式を選んで切り替えます。見本と同じ形なら置けますが、残りも埋まるとは限りません。</p><p>形が違うと置けません。先で行き詰まったら「推理ヒント」で注目・理由・結論の順に確認できます。</p><p>メモは仮の印。結合の●は同じ領域、境界の太線は別の領域という確定情報です。</p></details>" +
+      "<p>各課のガイドに続き、練習に正解すると ✓ がつきます。</p><details><summary>通常プレイの操作ガイド</summary><p>画面下の操作方法ボタンから4方式を選んで切り替えます。見本と同じ形なら置けますが、残りも埋まるとは限りません。</p><p>形が違うと置けません。先で行き詰まったら「推理ヒント」で注目・理由・結論の順に確認できます。</p><p>メモは仮の印。結合の●は同じ領域、境界の太線は別の領域という確定情報です。</p></details>" +
       '<div class="school">' +
       titles
         .map((v, i) =>
@@ -205,7 +205,7 @@ export async function lessons(
         $("reason" + (1 - j)).onclick = () => fail($("reason" + (1 - j)));
       };
     }
-    board.scrollIntoView({ block: "center" });
+    app.scrollTop=0;
   }
   choose();
 }

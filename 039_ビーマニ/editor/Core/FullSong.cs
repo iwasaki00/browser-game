@@ -136,7 +136,7 @@ public static class FullSong
     }
 
     public static Window ReadWindow(string folder, PlayerPackage.Manifest song, string original, long start, int frames,
-        IReadOnlyDictionary<int, int>? manual = null)
+        IReadOnlyDictionary<int, int>? manual = null, IEnumerable<WebReplay.FreeSound>? extras = null)
     {
         var raw = WaveFiles.ReadFrames(original, start, frames, default);
         var bed = raw with { Name = "背景", Samples = new float[raw.Samples.Length] };
@@ -154,6 +154,15 @@ public static class FullSong
         if (manual is null) return new(start, raw, bed, auto, null);
         var played = bed with { Name = "手動", Samples = (float[])bed.Samples.Clone() };
         MixKeys(folder, played, (int)start, song.Notes, keys, note => manual.TryGetValue(note.Id, out var frame) ? frame : null, 1, default);
+        if(extras!=null)
+        {
+            var lookup=song.Notes.ToDictionary(n=>n.Id);
+            var free=extras.Select(hit=>{
+                var n=lookup[hit.NoteId];
+                return n with {PlaybackSample=hit.ScheduledFrame,Gain=n.Gain*hit.Gain};
+            });
+            MixKeys(folder,played,(int)start,free,keys,n=>n.PlaybackSample,1,default);
+        }
         return new(start, raw, bed, auto, played);
     }
 

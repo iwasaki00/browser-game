@@ -59,7 +59,7 @@ internal sealed partial class EditorForm
         var bounds = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
         var chart = beforeTutorialView ?? assistPanel?.CaptureWorkspace()
             ?? workspaceSettings.Chart ?? new(AdoptedOnly: normalAdoptedFocus);
-        var settings = new WorkspaceSettings(Window: new(bounds.X, bounds.Y, bounds.Width, bounds.Height, DeviceDpi, restoreMaximized), Chart: chart);
+        var settings = new WorkspaceSettings(Window: new(bounds.X, bounds.Y, bounds.Width, bounds.Height, DeviceDpi, restoreMaximized), Chart: chart, FreeKeys: workspaceSettings.FreeKeys);
         try
         {
             var path = UiSettingsFile;
@@ -75,7 +75,7 @@ internal sealed partial class EditorForm
         var screen = Screen.FromControl(this).WorkingArea;
         var size = new Size(Math.Min(initialWindow.Width, screen.Width), Math.Min(initialWindow.Height, screen.Height));
         Bounds = new(screen.Left + (screen.Width - size.Width) / 2, screen.Top + (screen.Height - size.Height) / 2, size.Width, size.Height);
-        workspaceSettings = new();
+        workspaceSettings = new(FreeKeys: workspaceSettings.FreeKeys);
         restoreWorkspaceOnLoad = false;
         workspacePositionApplied = true;
         normalAdoptedFocus = false;
@@ -98,7 +98,7 @@ internal sealed partial class EditorForm
             workspaceGroups.Select((group, index) => group.Switch.Checked ? 1 << index : 0).Sum(), (int)secondsView.Value,
             (TimelineFollow)followMode.SelectedIndex, adoptedFocus.Checked, filter.SelectedIndex, chartMode.SelectedIndex, (int)chartVolume.Value,
             editor.WorkspaceProject, (source.SelectedItem as LoadedStem)?.Spec.Id, verticalStart, markedFrame, ShowHorizontalWave,
-            editor.FocusedStem?.Spec.Id, displayToggle.Checked, suggestionToggle.Checked, hideInspector.Checked);
+            editor.FocusedStem?.Spec.Id, displayToggle.Checked, suggestionToggle.Checked, hideInspector.Checked, -leftScroll.AutoScrollPosition.Y);
 
         internal void ApplyWorkspace(ChartWorkspaceSettings settings, bool restorePosition)
         {
@@ -133,6 +133,7 @@ internal sealed partial class EditorForm
             if (playbackStem >= 0) editor.stemPicker.SelectedIndex = playbackStem;
             MarkStart(settings.Marker is int frame ? Math.Clamp(frame, 0, raw.Frames - 1) : null);
             SetVerticalWindow(settings.First);
+            leftScroll.AutoScrollPosition=new(0,Math.Clamp(settings.PanelScroll,0,leftScroll.VerticalScroll.Maximum));
         }
     }
 }

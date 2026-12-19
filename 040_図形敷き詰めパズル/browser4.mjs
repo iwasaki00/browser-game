@@ -82,6 +82,7 @@ try {
       await click("pause");
       await tap(row[0]);
       assert.equal((await load()).parts.length, 0);
+      await click("modeMenu");
       await click("mode2");
       await click("flip");
       await click("flip");
@@ -92,11 +93,13 @@ try {
       }
       await tap(row[0]);
       assert.equal((await load()).parts.length, 1);
+      await click("modeMenu");
       await click("mode1");
       for (const b of a.parts.slice(1)) {
         for (const q of b) await tap(q);
         await click("confirm");
       }
+      await click("rating");
       await wait("rate");
       await page.selectOption("#fun", "4");
       await click("rate");
@@ -109,6 +112,7 @@ try {
           );
         }),
       );
+      await click("closeRating");
       await click("skip");
       await page.waitForFunction(
         (key) =>
@@ -127,6 +131,8 @@ try {
       await wait("progress");
       const first = await load();
       assert(first.infinite && first.a.grade === "BEGINNER");
+      page.once("dialog", (d) => d.accept());
+      await click("options");
       await click("next");
       await wait("progress");
       assert.notEqual(first.a.key, (await load()).a.key);
@@ -223,7 +229,7 @@ try {
       await page.close();
     }
     fs.writeFileSync(
-      "results/v9/regression.json",
+      "results/v091/regression/regression.json",
       JSON.stringify(results, null, 2),
     );
   } finally {

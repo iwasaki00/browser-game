@@ -98,7 +98,7 @@ try {
           } else await p.goto(origin + base + "index.html");
           await p.locator("#start").waitFor();
           assert.equal(decodeURI(p.url()), origin + base + "index.html");
-          assert.match(await p.innerText("footer"), /0\.9\.0/);
+          assert.match(await p.innerText("footer"), /0\.9\.1/);
           assert.equal(
             await p.locator("#bench:visible,#solver:visible").count(),
             0,
@@ -116,11 +116,15 @@ try {
           }
           const click = (id) => p.click("#" + id);
           await click("settings");
+          await p.click("#cat1");
           await p.selectOption("#motion", "0");
           await click("home");
           await click("start");
+          await click("modeMenu");
           await click("mode" + mode);
+          await p.click("#options");
           await p.selectOption("#liveTheme", { index: theme });
+          await p.click("#closeOptions");
           const tile = (q) => p.locator('.board i[data-q="' + q + '"]');
           await p.locator(".board").scrollIntoViewIfNeeded();
           const center = async (q) => {
@@ -168,7 +172,7 @@ try {
           assert.deepEqual(errors, []);
           runs.push([engine.name(), mode, theme]);
           fs.writeFileSync(
-            "results/v9/release.json",
+            "results/v091/regression/release.json",
             JSON.stringify({ runs, files }, null, 2),
           );
           console.log(runs.at(-1));

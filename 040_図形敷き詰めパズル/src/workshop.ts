@@ -96,6 +96,7 @@ export function discover(a: Entry) {
 }
 export const options = (arr: string[]) =>
   arr.map((v, i) => '<option value="' + i + '">' + v + "</option>").join("");
+import { paginate } from "./screen.ts";
 export async function workshop(
   shape: Cells,
   items: Entry[],
@@ -123,7 +124,7 @@ export async function workshop(
     id +
     " ・ " +
     shape.length +
-    'マス</div><p id="prior"></p><h2>この図形の問題</h2><div id="matched"></div><h2>新しく作る</h2><form id="forge"><label>難易度<select id="want">' +
+    'マス</div><details id="matches"><summary>既存の問題と生成実績</summary><p id="prior"></p><div id="matched"></div></details><form id="forge"><label>難易度<select id="want">' +
     options(["入門", "初級", "中級"]) +
     '</select></label><label>図形数<input id="copies" type="number" min="2" max="20" required value="3"></label><label>回転<input id="allowR" type="checkbox" checked></label><label>反転<input id="allowF" type="checkbox" checked></label><label>盤面の生成方式<select id="formMode">' +
     options(modes) +
@@ -135,27 +136,30 @@ export async function workshop(
   };
   const list = $("matched");
   function draw() {
-    list.innerHTML =
-      matches
-        .map((a, i) =>
-          btn(
-            "found" + i,
-            grade(a) +
-              " #" +
-              (a.number ?? "∞" + (i + 1)) +
-              " ×" +
-              a.count +
-              (a.clears ? " ✓" : ""),
-          ),
-        )
-        .join("") || "未検証";
-    matches.forEach(
-      (a, i) =>
-        ($("found" + i).onclick = () => {
-          cancel();
-          void open(a);
-        }),
-    );
+    paginate("matched" + id, list, matches.length, "list", (first, size) => {
+      const visible = matches.slice(first, first + size);
+      list.innerHTML =
+        visible
+          .map((a, i) =>
+            btn(
+              "found" + i,
+              grade(a) +
+                " #" +
+                (a.number ?? "∞" + (i + 1)) +
+                " ×" +
+                a.count +
+                (a.clears ? " ✓" : ""),
+            ),
+          )
+          .join("") || "未検証";
+      visible.forEach(
+        (a, i) =>
+          ($("found" + i).onclick = () => {
+            cancel();
+            void open(a);
+          }),
+      );
+    });
   }
   draw();
   const prior = $("prior");
@@ -209,6 +213,7 @@ export async function workshop(
       matches.unshift(a);
       items.push(a);
       draw();
+      ($("matches") as HTMLDetailsElement).open = false;
       out.innerHTML = btn("generated", "検証済み ・ 今すぐ遊ぶ →");
       $("generated").onclick = () => void open(a);
     } catch (err) {

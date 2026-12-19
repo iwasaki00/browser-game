@@ -1,0 +1,68 @@
+[
+  {
+    "engine": "chromium",
+    "width": 400,
+    "height": 800,
+    "dpr": 1,
+    "physical": 400,
+    "ratio": 0.6799852244043588,
+    "overflow": 0,
+    "pointer": "function",
+    "canvas": true
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 640,
+    "dpr": 1.25,
+    "physical": 400,
+    "ratio": 0.6799874872917807,
+    "overflow": 0,
+    "pointer": "function",
+    "canvas": true
+  },
+  {
+    "engine": "chromium",
+    "width": 400,
+    "height": 800,
+    "dpr": 3,
+    "physical": 1200,
+    "ratio": 0.6799852244043588,
+    "overflow": 0,
+    "pointer": "function",
+    "canvas": true
+  },
+  {
+    "engine": "webkit",
+    "width": 400,
+    "height": 800,
+    "dpr": 1,
+    "physical": 400,
+    "ratio": 0.6799852244043588,
+    "overflow": 0,
+    "pointer": "function",
+    "canvas": true
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "height": 640,
+    "dpr": 1.25,
+    "physical": 400,
+    "ratio": 0.6799874353601134,
+    "overflow": 0,
+    "pointer": "function",
+    "canvas": true
+  },
+  {
+    "engine": "webkit",
+    "width": 400,
+    "height": 800,
+    "dpr": 3,
+    "physical": 1200,
+    "ratio": 0.6799852244043588,
+    "overflow": 0,
+    "pointer": "function",
+    "canvas": true
+  }
+]

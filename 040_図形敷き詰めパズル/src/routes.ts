@@ -51,6 +51,9 @@ const summary = (t: Trial) =>
   t.results.reduce((s, r) => s + r.hints, 0) +
   "回";
 const num = (id: string) => Number(($(id) as HTMLSelectElement).value);
+import { paginate } from "./screen.ts";
+let chapter = -1,
+  pick = 0;
 export async function route(
   name: string,
   open: (a: Entry, source: string) => Promise<void>,
@@ -73,25 +76,34 @@ export async function route(
     grade(a) + " #" + (a.number ?? "∞") + " ・ 図形 " + shapeId(a);
   root.className = "routes";
   function cards(list: Entry[], source: string, notes: string[]) {
-    $("stages").innerHTML =
-      list
-        .map((a, i) =>
-          btn(
-            "stage" + i,
-            glyph(a.shape) +
-              "<span>" +
-              (source === "JOURNEY"
-                ? String(i + 1).padStart(2, "0") + "　"
-                : "") +
-              label(a) +
-              "<small>" +
-              notes[i] +
-              "</small></span>›",
-          ),
-        )
-        .join("") || "対象の問題はありません";
-    list.forEach(
-      (a, i) => ($("stage" + i).onclick = guard(() => open(a, source))),
+    paginate(
+      source + chapter + ":" + pick,
+      $("stages"),
+      list.length,
+      "rows",
+      (first, size) => {
+        const visible = list.slice(first, first + size);
+        $("stages").innerHTML =
+          visible
+            .map((a, i) =>
+              btn(
+                "stage" + i,
+                glyph(a.shape) +
+                  "<span>" +
+                  (source === "JOURNEY"
+                    ? String(first + i + 1).padStart(2, "0") + "　"
+                    : "") +
+                  label(a) +
+                  "<small>" +
+                  notes[first + i] +
+                  "</small></span>›",
+              ),
+            )
+            .join("") || "対象の問題はありません";
+        visible.forEach(
+          (a, i) => ($("stage" + i).onclick = guard(() => open(a, source))),
+        );
+      },
     );
   }
   if (name === "journey" || name === "dashboard") {
@@ -130,21 +142,19 @@ export async function route(
           "</p>" +
           medals(bank, history, read("sb5-school", { done: [] }).done)
         : "") +
+      '<div id="chapters">' +
       groups
         .map((g, i) => {
           const done = g.filter((a) => state(a) >= 2).length;
           return btn(
             "chapter" + i,
-            "<small>CHAPTER 0" +
+            "0" +
               (i + 1) +
-              "　" +
+              "<small>" +
               done +
-              " / " +
+              "/" +
               g.length +
-              "　" +
-              Math.round((100 * done) / g.length) +
-              "%</small>" +
-              chapters[i] +
+              "</small>" +
               '<progress value="' +
               done +
               '" max="' +
@@ -153,8 +163,22 @@ export async function route(
           );
         })
         .join("") +
-      '<div id="chapterTitle"></div><div id="stages"></div>';
+      '</div><div id="chapterTitle"></div><div id="stages"></div>';
+    if (dashboard) {
+      const toggle = document.createElement("button");
+      toggle.textContent = "章の進捗を見る";
+      $("badges").after(toggle);
+      const change = () => {
+        root.classList.toggle("summaryView");
+        toggle.textContent = root.classList.contains("summaryView")
+          ? "章の進捗を見る"
+          : "達成記録を見る";
+      };
+      toggle.onclick = change;
+      change();
+    }
     function select(i: number) {
+      chapter = i;
       const list = groups[i],
         next = list.find((a) => state(a) < 2);
       groups.forEach((_, j) =>
@@ -165,6 +189,11 @@ export async function route(
         (i + 1) +
         "　" +
         chapters[i] +
+        " ・ " +
+        Math.round(
+          (list.filter((a) => state(a) >= 2).length / list.length) * 100,
+        ) +
+        "%" +
         "</h2>" +
         (next ? btn("suggest", "次のおすすめ　" + label(next)) : "全問完成 ✧");
       if (next) $("suggest").onclick = guard(() => open(next, "JOURNEY"));
@@ -186,14 +215,16 @@ export async function route(
       (_, i) =>
         ($("chapter" + i).onclick = () => {
           select(i);
-          $("chapterTitle").scrollIntoView();
+          root.scrollTop = 0;
         }),
     );
     select(
-      Math.max(
-        0,
-        groups.findIndex((g) => g.some((a) => state(a) < 2)),
-      ),
+      chapter >= 0
+        ? chapter
+        : Math.max(
+            0,
+            groups.findIndex((g) => g.some((a) => state(a) < 2)),
+          ),
     );
   } else if (name === "recommend") {
     root.innerHTML =
@@ -201,6 +232,7 @@ export async function route(
       options(types) +
       '</select></label><label>個人向け推薦を始める件数<input id="minimum" type="number" min="1" max="200" value="10"></label><p id="why"></p><div id="stages"></div><div id="moreShapes"></div>';
     const input = $("minimum") as HTMLInputElement;
+    ($("pick") as HTMLSelectElement).selectedIndex = pick;
     input.value = String(read("sb7-min", 10));
     function draw() {
       const threshold = Math.max(
@@ -209,7 +241,7 @@ export async function route(
       );
       input.value = String(threshold);
       save("sb7-min", threshold);
-      const type = num("pick"),
+      const type = (pick = num("pick")),
         { personal, n, picks, target } = recommend(
           bank,
           history,

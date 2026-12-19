@@ -4,7 +4,8 @@
   const names=['ピタッとブロック','ゴミ箱シュート','コイン投入口','ボトルフリップ','奇跡のバスケット',
     '奇跡のビリヤード','ピタッとパズル','USB一発挿し','奇跡のダーツ','スルスルほどけるケーブル'];
   const labels=['操作感','動きの自然さ','成功した瞬間の爽快感','もう一度遊びたい度'];
-  const versions=['v1.0.0','v1.1.0','v1.2.0'];
+  const versions=['v1.0.0','v1.1.0','v1.2.0','v1.3.0','v1.4.0'];
+  const supportsPlay=version=>versions.indexOf(version)>=2;
   const modes=['BALANCED','SURPRISE','QUICK'];
   const mode=el('mode'),link=el('link');
   mode.onchange=()=>el('play').href='index.html?mode='+mode.value;
@@ -42,7 +43,7 @@
       seen.add(id);
       const row={id,game,version,time,scores,comment};
       if(play!==undefined) {
-        if(version!==versions[2]||!validPlay(play))throw Error();
+        if(!supportsPlay(version)||!validPlay(play))throw Error();
         row.play={mode:play.mode,route:play.route,time:play.time};
       }
       return row;
@@ -137,7 +138,7 @@
     const sets=versions.map(v=>list.filter(r=>r.version===v));
     const compare=el('comparison'),history=el('history'),ranking=el('ranking');
     for(const n of [compare,history,ranking])n.replaceChildren();
-    for(const start of [1,0]) {
+    for(let start=versions.length-2;start>=0;start--) {
       const table=node(compare,'table'),pair=sets.slice(start,start+2);
       const header=node(table,'tr');
       for(const text of ['項目',...pair.map((s,i)=>versions[start+i]+' ('+s.length+')'),'差'])node(header,'th',text);
@@ -183,7 +184,7 @@
     for(const r of form.querySelectorAll('input'))r.checked=false;
     el('comment').value='';
     link.value='';
-    el('linkLabel').hidden=el('version').value!==versions[2];
+    el('linkLabel').hidden=!supportsPlay(el('version').value);
   }
   game.onchange=()=>{clearInputs();render();};
   el('version').onchange=clearInputs;
@@ -193,7 +194,7 @@
     const record={id:crypto.randomUUID?.()??Date.now()+'-'+Math.random(),
       game:game.value,version:el('version').value,time:new Date().toISOString(),
       scores:labels.map((_,i)=>Number(values.get('q'+i))),comment:el('comment').value};
-    if(record.version===versions[2]&&link.value)record.play=JSON.parse(link.value);
+    if(supportsPlay(record.version)&&link.value)record.play=JSON.parse(link.value);
     if(store([...rows,record])) {
       clearInputs();
       notice.textContent=record.game+' の評価を保存しました。';
@@ -223,4 +224,100 @@
     e.target.value='';
   };
   render();
+
+  // Device observations never enter the four-score ratings or their backups.
+  const schema='luck.satisfaction.iphone.v1';
+  const status=el('deviceStatus'),device=el('deviceName'),memo=el('deviceMemo');
+  const target=el('deviceGame'),history=el('deviceHistory');
+  names.forEach((name,i)=>target.add(new Option(ids[i]+' '+name,ids[i])));
+  const fields={
+    display:'表示',flick:'フリックの感触',smooth:'滑らかさ',volume:'効果音の音量',
+    timing:'発音タイミング',thrill:'成功時の爽快感',replay:'0.5倍リプレイ',again:'もう一度遊びたい度',
+    bar:'アドレスバー伸縮',safe:'セーフエリア',rotate:'画面回転',scroll:'タッチとスクロール',
+    audio:'初回の音声再生',resume:'バックグラウンド復帰',tabs:'タブ切り替え',
+    memory:'メモリ負荷',stability:'長時間の安定性'
+  };
+  const keys=Object.keys(fields),controls={};
+  for(const k of keys){
+    if(k==='bar')node(el('checks'),'h3','Safari 固有の確認');
+    const scored=['flick','smooth','thrill','again'].includes(k);
+    const label=node(el('checks'),'label',fields[k]+(scored?'（1 低い〜5 高い）':''));
+    const select=controls[k]=node(label,'select');
+    select.name=k;
+    select.add(new Option('未確認',''));
+    for(const value of scored?['1','2','3','4','5']:['正常','要修正'])select.add(new Option(value,value));
+  }
+  function decodeDevice(raw){
+    const data=JSON.parse(raw);
+    if(data?.schema!==schema||!Array.isArray(data.records))throw Error();
+    const seen=new Set();
+    return data.records.map(({id,game,version,time,model,notes,checks})=>{
+      if(typeof id!=='string'||!id||id.length>100||seen.has(id)||!ids.includes(game)||
+        version!=='v1.4.0'||typeof time!=='string'||!Number.isFinite(Date.parse(time))||
+        typeof model!=='string'||!model.trim()||model.length>100||typeof notes!=='string'||notes.length>1500||
+        Object.keys(checks).length!==keys.length||
+        !keys.every(k=>Array.from(controls[k].options).some(o=>o.value===checks[k])))throw Error();
+      seen.add(id);
+      return {id,game,version,time,model,notes,checks:Object.fromEntries(keys.map(k=>[k,checks[k]]))};
+    });
+  }
+  const pack=records=>JSON.stringify({schema,records},null,2);
+  function readDevice(){
+    const raw=localStorage.getItem(schema);
+    return raw===null?[]:decodeDevice(raw);
+  }
+  function showDevice(rows){
+    history.replaceChildren();
+    for(const r of rows.slice().sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))){
+      const item=node(history,'details');
+      item.style.overflowWrap='anywhere';
+      node(item,'summary',r.game+' '+names[ids.indexOf(r.game)]+' · '+r.model+' · '+
+        new Date(r.time).toLocaleString('ja-JP')+' · 未確認 '+keys.filter(k=>!r.checks[k]).length+'件');
+      for(const k of keys)node(item,'div',fields[k]+'　'+(r.checks[k]||'未確認'));
+      node(item,'p',r.notes);
+    }
+    if(!rows.length)history.textContent='記録なし';
+  }
+  const failure='実機記録を処理できません。形式・保存容量・ブラウザ設定を確認してください。';
+  function appendDevice(raw){
+    const rows=readDevice(),known=new Map(rows.map(r=>[r.id,r]));
+    const fresh=decodeDevice(raw).filter(r=>{
+      if(!known.has(r.id))return true;
+      if(JSON.stringify(known.get(r.id))!==JSON.stringify(r))throw Error();
+      return false;
+    });
+    rows.push(...fresh);
+    if(fresh.length)localStorage.setItem(schema,pack(rows));
+    showDevice(rows);
+    status.textContent=fresh.length+'件追加 · 実機記録 '+rows.length+'件';
+  }
+  function resetChecks(){
+    for(const k of keys)controls[k].value='';
+    memo.value='';
+  }
+  el('deviceForm').onsubmit=e=>{
+    e.preventDefault();
+    try{
+      appendDevice(pack([{id:Date.now()+'-'+crypto.getRandomValues(new Uint32Array(2)).join('-'),
+        game:target.value,version:'v1.4.0',time:new Date().toISOString(),model:device.value.trim(),
+        notes:memo.value,checks:Object.fromEntries(keys.map(k=>[k,controls[k].value]))}]));
+      resetChecks();
+    }catch{status.textContent=failure;}
+  };
+  target.onchange=resetChecks;
+  el('deviceImport').onchange=async e=>{
+    try{appendDevice(await e.target.files[0].text());}
+    catch{status.textContent=failure;}
+    e.target.value='';
+  };
+  el('deviceExport').onclick=()=>{
+    try{
+      const a=document.createElement('a');
+      a.href=URL.createObjectURL(new Blob([pack(readDevice())],{type:'application/json'}));
+      a.download='iphone-1.4.0-'+Date.now()+'.json';
+      a.click();
+      setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+    }catch{status.textContent=failure;}
+  };
+  try{showDevice(readDevice());}catch{status.textContent=failure;}
 })();

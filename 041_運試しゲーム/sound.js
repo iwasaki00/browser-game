@@ -27,16 +27,20 @@ function createSound(button) {
     }
     if (context.state !== 'running') context.resume().catch(() => {});
   }
+  // Cancelling rAF stops future cues, but already scheduled sources keep
+  // running. Disconnect this game's entire graph before leaving or muting.
+  function stop() {
+    if (!context) return;
+    output.disconnect();
+    context.close().catch(()=>{});
+    context=null;
+    output=null;
+  }
   button.onclick = () => {
     enabled = !enabled;
     button.setAttribute('aria-pressed', String(enabled));
     if (enabled) unlock();
-    else if (context) {
-      // Unmuting must not resume a suspended impact.
-      output.disconnect();
-      context.close().catch(()=>{});
-      context=null;
-    }
+    else stop();
   };
   function knock(name) {
     if (name==='wood') return metal([[245,0,.074,.083],[560,0,.041,.034]]);
@@ -199,5 +203,5 @@ function createSound(button) {
     src.connect(filter).connect(output);
     src.start();
   }
-  return { unlock, knock, rustle, rim, chime, bottle, hoops, pool, puzzle, usb, darts, cable };
+  return { unlock, stop, knock, rustle, rim, chime, bottle, hoops, pool, puzzle, usb, darts, cable };
 }

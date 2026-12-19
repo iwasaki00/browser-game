@@ -8,7 +8,7 @@ export function boardEditor() {
   const selected = new Set<Entry>();
   const el = $("editor");
   el.innerHTML =
-    '<small>下の作品をタップして選択・解除</small><label>配置<select id="gridSize">' +
+    '<small>作品をタップして選択・解除</small><button id="sheetOptions">配置と表示</button><dialog id="sheetDialog" aria-label="配置と表示"><header>配置と表示<button id="sheetDone">閉じる</button></header><label>配置<select id="gridSize">' +
     options(["2 × 2", "3 × 3", "4 × 4"]) +
     '</select></label><label>背景<input type="color" id="paper" value="#102336"></label><label>テーマ<select id="sheetTheme">' +
     options(["完成時", ...themes]) +
@@ -23,9 +23,12 @@ export function boardEditor() {
           '"></label>',
       )
       .join("") +
-    '<p id="total"></p><canvas id="montage"></canvas>' +
+    '</dialog><p id="total"></p><canvas id="montage"></canvas>' +
     btn("saveSheet", "まとめてPNG保存") +
     btn("emptySheet", "選択解除");
+  const dialog = $("sheetDialog") as HTMLDialogElement;
+  $("sheetOptions").onclick = () => dialog.showModal();
+  $("sheetDone").onclick = () => dialog.close();
   const input = (id: string) => $(id) as HTMLInputElement;
   const size = () => Number(input("gridSize").value) + 2;
   function draw() {

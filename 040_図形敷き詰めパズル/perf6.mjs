@@ -8,15 +8,17 @@ import os from "node:os";
 const baseline = process.argv.includes("--baseline"),
   warm = process.argv.includes("--warm");
 const frames = process.argv.includes("--frames");
-const file = process.argv.includes("--quiet") ? "quiet" : frames
-  ? "frames"
-  : baseline
-    ? "baseline"
-    : warm
-      ? "preloaded"
-      : process.argv.includes("--repeat")
-        ? "repeat"
-        : "hints";
+const file = process.argv.includes("--quiet")
+  ? "quiet"
+  : frames
+    ? "frames"
+    : baseline
+      ? "baseline"
+      : warm
+        ? "preloaded"
+        : process.argv.includes("--repeat")
+          ? "repeat"
+          : "hints";
 const server = await preview({
   build: {
     outDir: baseline ? path.join(os.tmpdir(), "sb040-v7-original-qa") : "dist",
@@ -166,7 +168,7 @@ try {
 } finally {
   server.httpServer.close();
   fs.writeFileSync(
-    "results/v9/" + file + ".json",
+    "results/v091/regression/" + file + ".json",
     JSON.stringify(out, null, 2),
   );
 }

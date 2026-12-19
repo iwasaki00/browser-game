@@ -1,0 +1,103 @@
+test.mjs
+{
+  count: 1801,
+  routes: Set(3) { 'direct', 'bounce', 'return' },
+  min: 2.891789321881345,
+  max: 4.444138845321574
+}
+{
+  shots: Map(3) { 'direct' => 208, 'wall' => 1455, 'rim' => 138 },
+  longestStep: 5.150648162709395
+}
+{
+  patterns: { flip: 381, roll: 1165, return: 975 },
+  shortest: 3.3475156088200095,
+  longest: 4.536282058618763,
+  maxStep: 2.6465274036865836,
+  maxAngularChange: 0.11225306040138255
+}
+{
+  flips: { clean: 481, rock: 1027, bounce: 917, cap: 96 },
+  samples: 2521,
+  capPercent: 3.8080126933756446,
+  minTime: 3.040097787676785,
+  maxTime: 5.669442719099992,
+  maxMove: 3.5883772574457398,
+  maxSpinChange: 0.33835881440786864
+}
+{
+  buckets: { swish: 318, bank: 1626, rim: 802, buzzer: 135 },
+  total: 2881,
+  buzzerPercent: 4.685872960777508,
+  minShot: 3.5974328500708666,
+  maxShot: 5.749999510204332,
+  maxJump: 4.090681940177655
+}
+test-pool.mjs
+{"stats":{"direct":{"count":429,"banks":{"0":429},"chains":{"1":429}},"bank":{"count":1840,"banks":{"2":627,"3":1213},"chains":{"1":927,"2-3":913}},"combo":{"count":439,"banks":{"0":439},"chains":{"2-3":439}},"long":{"count":173,"banks":{"5":173},"chains":{"1":85,"2-3":88}}},"total":2881,"longPercent":6.004859423811177,"shortest":3.369052065305436,"longest":6.350017646237978,"maxStep":3.5436106637259397,"maxDelta":22.625911541041187}
+{ draws: 100000, longShots: 5064, longPercent: 5.064 }
+test-puzzle.mjs
+{
+  counts: { single: 610, bounce: 1526, chain: 612, together: 136 },
+  choices: [ 721, 721, 721, 721 ],
+  total: 2884,
+  togetherPercent: 4.715672676837725,
+  minTime: 4.32,
+  maxTime: 6.769999597938352,
+  maxStep: 1.5514128774974303,
+  maxSpinDelta: 0.6071914182682446
+}
+test-usb.mjs
+{
+  counts: { straight: 537, flip: 1104, retry: 1091, wall: 149 },
+  total: 2881,
+  wallPercent: 5.171815341895175,
+  minTime: 3.48,
+  maxTime: 5.60999962886617,
+  maxStep: 1.5033510790592572,
+  maxSpinDelta: 0.15874202078834992
+}
+test-darts.mjs
+{
+  counts: { direct: 377, spin: 1129, wall: 1229, triple: 146 },
+  total: 2881,
+  triplePercent: 5.067684831655675,
+  shortest: 3.611770580093269,
+  longest: 4.46999947474774,
+  longTriple: 6.3899997979799,
+  maxMove: 5.762422724099397,
+  maxOmegaChange: 0.053904366388550784
+}
+test-cable.mjs
+{
+  counts: { slide: 559, chain: 1137, tight: 1058, ring: 127 },
+  cases: 2881,
+  rate: 0.04408191600138841,
+  steps: 407314,
+  minLength: 380.30813908236985,
+  maxLength: 388.5982296384874,
+  maxSpeed: 202.64204161532143,
+  replays: 67
+}
+test-polish.mjs
+{ speed: 0, mouse: [ 0, 0 ], touch: [ 0, -0 ] }
+{
+  speed: 140,
+  mouse: [ 140.00000000000006, -70.00000000000003 ],
+  touch: [ 140.00000000000003, -70.00000000000001 ]
+}
+{ speed: 750, mouse: [ 750, -375 ], touch: [ 750, -375 ] }
+{ speed: 2200, mouse: [ 2200, -1100 ], touch: [ 2200, -1100 ] }
+contact cues at 1x and 0.5x OK
+test-variety.mjs
+01 578 []
+02 1176 []
+03 1882 []
+04 3038 []
+05 3932 []
+06 4799 []
+07 10047 []
+08 11203 []
+09 12124 []
+10 12512 []
+{ count: 12512, duets: 1156, replays: 38 }

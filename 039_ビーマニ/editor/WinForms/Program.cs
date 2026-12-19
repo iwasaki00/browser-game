@@ -10,7 +10,7 @@ internal static class Program
             return TestQuality(args[1], args[2], args[3..]);
         if (args is ["--web-replay-test", var replayDirectory, var package, var log])
             return TestWebReplay(replayDirectory, package, log);
-        if (args is [var taskName and ("--practice-test" or "--practice-long" or "--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
+        if (args is [var taskName and ("--free-test" or "--practice-test" or "--practice-long" or "--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
         {
             Directory.CreateDirectory(folder);
             using var qa = new EditorForm(true, Path.Combine(folder, "ui-settings.json"));
@@ -19,7 +19,8 @@ internal static class Program
             {
                 try
                 {
-                    if(taskName.StartsWith("--practice-")) await qa.PracticeTestAsync(folder,taskName=="--practice-long");
+                    if(taskName=="--free-test") await qa.FreeTestAsync(folder);
+                    else if(taskName.StartsWith("--practice-")) await qa.PracticeTestAsync(folder,taskName=="--practice-long");
                     else if (taskName.StartsWith("--files-", StringComparison.Ordinal)) await qa.ProjectFilesTestAsync(folder, taskName == "--files-restart-test");
                     else if (taskName=="--menu-test") await qa.TestNoteMenuAsync(folder);
                     else if (taskName=="--tail-test") await qa.TailTestAsync(folder);
@@ -81,6 +82,7 @@ internal static class Program
         {
             window.Shown += async (_, _) =>
             {
+                Directory.CreateDirectory(tutorialDirectory);
                 try { await window.RunTutorialSmokeAsync(tutorialDirectory); }
                 catch (Exception error) { File.WriteAllText(Path.Combine(tutorialDirectory, "tutorial-error.txt"), error.ToString()); exitCode = 1; }
                 window.Close();
@@ -125,6 +127,7 @@ internal static class Program
         {
             window.Shown += async (_, _) =>
             {
+                Directory.CreateDirectory(verticalDirectory);
                 try { await window.RunVerticalSmokeAsync(verticalDirectory); }
                 catch (Exception error)
                 {

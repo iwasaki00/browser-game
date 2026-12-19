@@ -136,6 +136,51 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
     await mkdir(reportFolder, { recursive: true });
     await writeFile(join(reportFolder, `${artifactName}-${tag}.png`), Buffer.from(data, 'base64'));
   };
+  if (process.env.LAB_CHECK_FREE === '1') {
+    await value('#mode','manual');
+    await click('#free-keys');
+    assert.equal(await evaluate('localStorage.getItem("ral.freeKeys")'), 'on');
+    await screenshot('free-settings');
+    const pressKey5 = async () => {
+      for (const type of ['keyDown','keyUp']) await send('Input.dispatchKeyEvent',{type,code:'KeyG',key:'g'});
+    };
+    await play();
+    // Trigger the scored key inside the test tab. Polling over CDP can overshoot the judgement window.
+    await evaluate(`new Promise((resolve,reject)=>{
+      const deadline=performance.now()+7000;
+      const tick=()=>{
+        if (performance.now()>deadline) return reject(new Error('KEY5 playback clock stalled'));
+        if (+document.querySelector('#position').dataset.frame<76425) return requestAnimationFrame(tick);
+        for (const type of ['keydown','keyup']) document.dispatchEvent(new KeyboardEvent(type,{code:'KeyG',key:'g',bubbles:true}));
+        resolve();
+      };
+      tick();
+    })`);
+    await untilFrame(105840);
+    await pressKey5();
+    await delay(66);
+    await pressKey5();
+    assert.equal(await evaluate('document.querySelector("#free-flash").hidden'),false);
+    await screenshot('free');
+    await click('#pause');
+    await play();
+    await untilFrame(231525);
+    await pressKey5();
+    await untilFrame(245000);
+    await click('#pause');
+    await click('#save-log');
+    const take = await evaluate('window.qaLog');
+    if(reportFolder) await writeFile(join(reportFolder,artifactName+'-free.json'),JSON.stringify(take,null,2));
+    assert.equal(take.inputs[0]?.sounds[0]?.noteId,1, JSON.stringify(take.inputs[0]));
+    assert.deepEqual(take.inputs.flatMap(i=>i.freeSounds??[]).map(s=>s.noteId),[3,3,9]);
+    assert.ok([3,9].every(id=>take.misses.some(m=>m.noteId===id)));
+    assert.equal(take.summary.maxCombo,1);
+    assert.equal(take.inputs.filter(i=>i.grade).length,1);
+    assert.ok(take.inputs.slice(1).every(i=>!i.sounds.length && !i.noteIds.length));
+    await click('#stop');
+    await click('#free-keys');
+    console.log(browser+' · LazySong KEY5 #1, FREE #3 #3 #9 OK');
+  }
   if (process.env.LAB_PLAYER_ZIP) {
     await nativeFiles('#zip', [resolve(process.env.LAB_PLAYER_ZIP)]);
     await wait(`${state('ready')} || ${state('error')}`, 'WinForms曲ZIP');
@@ -329,6 +374,32 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
   const maxDraw = Math.max(...log.inputs.map(input => Math.abs(input.clockFrame - input.lastDraw.songFrame) * 1000 / log.sourceSampleRate));
   assert.ok(maxDraw < 110, `draw vs audio clock: ${maxDraw} ms`);
   await click('#stop');
+  if (process.env.LAB_CHECK_FREE === '1') {
+    await click('#free-keys');
+    await click('#repeat');
+    await play();
+    await untilFrame(125000);
+    const touch = async (index,id) => {
+      await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{...points[index],id}]});
+      if(index===5) await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{...points[index],x:points[index].x-32,id}]});
+      await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    };
+    await touch(5,32);
+    await click('#save-log');
+    const firstRound=await evaluate('window.qaLog');
+    assert.equal(firstRound.inputs[0]?.freeSounds?.[0]?.noteId,4);
+    await untilFrame(445000);
+    await wait(`Number(document.querySelector('#position').dataset.frame)<30000 && ${state('playing')}`,'次の周回');
+    await untilFrame(6000);
+    await touch(0,33);
+    await click('#save-log');
+    const nextRound=await evaluate('window.qaLog');
+    assert.notEqual(firstRound.takeId,nextRound.takeId);
+    assert.equal(nextRound.inputs[0].freeSounds.length,0);
+    assert.equal(nextRound.summary.score,0);
+    await click('#stop');
+    console.log(browser+' · swipe FREE #4 and silent before first note on repeat OK');
+  }
   if (foregroundResumes) console.log(`${browser} · 非表示から再表示して再開 ${foregroundResumes} 回`);
   console.log(`${browser} · WinForms曲フォルダ、v1、3モード、停止／再開／リトライ、中断、同時押し、スワイプ、入力ログ OK`);
   console.log(`${browser} · 判定/発音フレーム ${measured.frames.join('/')} · offline ${JSON.stringify({ same: measured.same, resampled: measured.resampled })} · 入力時の直近描画との差 最大 ${maxDraw.toFixed(2)} ms`);

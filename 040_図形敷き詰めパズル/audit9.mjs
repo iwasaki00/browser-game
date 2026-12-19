@@ -53,7 +53,7 @@ try {
           const btn = p.locator("#tab" + i);
           await btn.click();
           await p.locator("main > section:not([hidden])").waitFor();
-          assert(await btn.evaluate(el=>el.classList.contains("active")));
+          assert(await btn.evaluate((el) => el.classList.contains("active")));
           const sections = await p
             .locator("main section:visible")
             .evaluateAll((els) =>
@@ -68,7 +68,10 @@ try {
       }
       assert.deepEqual(errors, []);
       log.push({ engine: engine.name(), recovered, tabs });
-      fs.writeFileSync("results/v9/lab.json", JSON.stringify(log, null, 2));
+      fs.writeFileSync(
+        "results/v091/regression/lab.json",
+        JSON.stringify(log, null, 2),
+      );
       console.log(engine.name(), tabs.length);
     } finally {
       await b.close();

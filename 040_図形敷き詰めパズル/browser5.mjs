@@ -6,7 +6,7 @@ const server = await preview({ preview: { host: "127.0.0.1", port: 4199 } });
 const url = server.resolvedUrls.local[0];
 const logs = [],
   lessons = JSON.parse(fs.readFileSync("public/lessons.json"));
-const out = "results/v9/legacy/";
+const out = "results/v091/regression/legacy/";
 fs.mkdirSync(out, { recursive: true });
 try {
   for (const engine of [chromium, webkit]) {
@@ -103,6 +103,7 @@ try {
         assert.equal((await state()).parts.length, 0);
         await click("note");
         await tap(0);
+        await click("modeMenu");
         await click("mode3");
         await click("pen1");
         await line(0, 1);
@@ -119,6 +120,8 @@ try {
         await click("undo");
         assert.equal((await state()).notes["0"], "☆");
         await click("note");
+        page.on("dialog", (d) => d.accept());
+        await click("options");
         await click("reset");
         await click("pen0");
         await line(0, 1);
@@ -135,7 +138,7 @@ try {
           [1026, 1027],
         ])
           await line(a, b);
-        await wait("rate");
+        await wait("rating");
         await click("study");
         await wait("nextMove");
         await click("nextMove");
@@ -196,6 +199,7 @@ try {
         });
         await page.reload();
         await click("resume");
+        await click("modeMenu");
         await click("mode0");
         await click("zoom");
         await fit();

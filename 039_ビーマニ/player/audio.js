@@ -2,6 +2,12 @@ import { lowerBound } from './game.js';
 
 const LEAD_SECONDS = 0.08;
 const KEY_LEAD_SECONDS = 0.003;
+const MAX_FREE_VOICES = 32;
+// Leave normal levels linear. Protect the output when many free tails overlap.
+const limiterCurve = Float32Array.from({ length: 4097 }, (_, i) => {
+  const v = i / 2048 - 1;
+  return Math.abs(v) <= .9 ? v : Math.sign(v) * (.9 + .1 * Math.tanh((Math.abs(v) - .9) * 10));
+});
 const LOOKAHEAD_SECONDS = 0.25;
 
 export async function resumeAudio(context, timeoutMs = 3000) {
@@ -165,7 +171,7 @@ export class AudioTransport {
     }
   }
 
-  async play(mode) {
+  async play(mode, freeKeys = false) {
     if (this.state === 'playing' || this.state === 'starting') return;
     const prior = this.state;
     const token = ++this.generation;
@@ -191,7 +197,13 @@ export class AudioTransport {
       if (this.context.state !== 'running') { this.setState('interrupted'); return; }
       this.master = this.context.createGain();
       this.master.gain.value = this.volume;
-      this.master.connect(this.context.destination);
+      this.freeKeys = mode === 'manual' && freeKeys;
+      if (this.freeKeys && this.context.createWaveShaper) {
+        this.limiter = this.context.createWaveShaper();
+        this.limiter.curve = limiterCurve;
+        this.master.connect(this.limiter);
+        this.limiter.connect(this.context.destination);
+      } else this.master.connect(this.context.destination);
       const rate = this.context.sampleRate;
       this.anchor = Math.ceil((this.context.currentTime + LEAD_SECONDS) * rate) / rate;
       for (const [event, buffer] of initial) this.reserveBackground(event, buffer);
@@ -219,20 +231,26 @@ export class AudioTransport {
     if (this.master) this.master.gain.setTargetAtTime(value, this.context.currentTime, 0.008);
   }
 
-  hit(notes) {
-    if (!this.started) return [];
+  hit(notes, free = false) {
+    if (!this.started || this.mode !== 'manual' || (free && !this.freeKeys) || !notes.length) return [];
     const now = this.context.currentTime;
     const rate = this.song.rate;
     const requested = this.offset + Math.max(0, Math.ceil((now + KEY_LEAD_SECONDS - this.anchor) * rate));
     const when = this.anchor + (requested - this.offset) / rate;
+    // Resume only needs live or pending voices. Keep full history in the take.
+    this.manual = this.manual.filter(e => e.frame + e.length > this.frame);
+    const total = free ? notes.length + this.manual.filter(e => e.free && e.frame + e.length > requested).length : 0;
+    if (total > MAX_FREE_VOICES) return [];
+    const scale = free ? .70 / Math.sqrt(total) : 1;
     const events = [];
     for (const note of notes) {
       const event = keyEvent(note, requested);
+      if (free) { event.free = true; event.gain *= scale; }
       const clip = segment(event, requested, this.song.duration);
       if (clip) {
         this.reserve(event, clip);
         this.manual.push(event);
-        events.push({ noteId: note.id, scheduledFrame: requested, scheduledContextTime: when, schedulingLeadMs: (when - now) * 1000 });
+        events.push({ noteId: note.id, ...(free ? { keySoundId: note.key.id, gain: scale } : {}), scheduledFrame: requested, scheduledContextTime: when, schedulingLeadMs: (when - now) * 1000 });
       }
     }
     return events;
@@ -257,6 +275,8 @@ export class AudioTransport {
     this.nodes.clear();
     this.chunkNodes.clear();
     this.chunkTask = null;
+    this.limiter?.disconnect();
+    this.limiter = null;
     this.master?.disconnect();
     this.master = null;
   }

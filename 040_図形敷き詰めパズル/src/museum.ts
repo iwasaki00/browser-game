@@ -120,33 +120,9 @@ async function all() {
   });
   return items;
 }
-function pager(id: string, n: number, draw: (page: number) => void, size = 12) {
-  let page = 0;
-  function show() {
-    $(id).innerHTML =
-      n > size
-        ? btn("backPage", "‹ 前") +
-          "　" +
-          (page + 1) +
-          " / " +
-          Math.ceil(n / size) +
-          "　" +
-          btn("nextPage", "次 ›")
-        : "";
-    if (n > size) {
-      $("backPage").onclick = () => {
-        page = Math.max(0, page - 1);
-        show();
-      };
-      $("nextPage").onclick = () => {
-        page = Math.min(Math.ceil(n / size) - 1, page + 1);
-        show();
-      };
-    }
-    draw(page);
-  }
-  show();
-}
+import { paginate } from "./screen.ts";
+let currentSize = 3;
+const filters = new Map<string, string>();
 export async function gallery() {
   const items = (await all()).filter((a) => a.art);
   const panel = $("hall");
@@ -167,6 +143,11 @@ export async function gallery() {
     opts(["完成時", ...themes]) +
     '</select></div><details id="sheet"><summary>▦　コレクションボード</summary><div id="editor"></div></details><div id="exhibit"></div><div class="cards" id="walls"></div><div id="pages"></div>';
   const sheet = boardEditor();
+  for (const [id, value] of filters) {
+    const select = $(id) as HTMLSelectElement;
+    if (Array.from(select.options).some((o) => o.value === value))
+      select.value = value;
+  }
   const idx = (id: string) => ($(id) as HTMLSelectElement).selectedIndex;
   function show() {
     const n = idx("area"),
@@ -185,35 +166,43 @@ export async function gallery() {
         (a, b) => (order === 1 ? 1 : -1) * (a.art!.last.at - b.art!.last.at),
       );
     $("exhibit").innerHTML = "";
-    pager("pages", rows.length, (page) => {
-      const group = rows.slice(page * 12, page * 12 + 12);
-      $("walls").innerHTML =
-        group
-          .map((a, i) =>
-            btn(
-              "art" + i,
-              "<canvas></canvas>" +
-                (a.favorite ? "★ " : "") +
-                label(a) +
-                " #" +
-                (a.number ?? "∞"),
-            ),
-          )
-          .join("") || '<p class="wide">完成した作品がここに並びます。</p>';
-      group.forEach((a, i) => {
-        const b = $("art" + i);
-        artwork(
-          b.querySelector("canvas")!,
-          a,
-          idx("wallTheme") ? idx("wallTheme") - 1 : a.art!.last.theme,
-        );
-        b.onclick = () => {
-          if (($("sheet") as HTMLDetailsElement).open) sheet(a, b);
-          else detail(a);
-        };
-        sheet(a, b, true);
-      });
-    });
+    for (const id of ["area", "rank", "order", "shapeFilter", "wallTheme"])
+      filters.set(id, ($(id) as HTMLSelectElement).value);
+    paginate(
+      "art" + [...filters.values()].join(","),
+      $("walls"),
+      rows.length,
+      "art",
+      (first, size) => {
+        const group = rows.slice(first, first + size);
+        $("walls").innerHTML =
+          group
+            .map((a, i) =>
+              btn(
+                "art" + i,
+                "<canvas></canvas>" +
+                  (a.favorite ? "★ " : "") +
+                  label(a) +
+                  " #" +
+                  (a.number ?? "∞"),
+              ),
+            )
+            .join("") || '<p class="wide">完成した作品がここに並びます。</p>';
+        group.forEach((a, i) => {
+          const b = $("art" + i);
+          artwork(
+            b.querySelector("canvas")!,
+            a,
+            idx("wallTheme") ? idx("wallTheme") - 1 : a.art!.last.theme,
+          );
+          b.onclick = () => {
+            if (($("sheet") as HTMLDetailsElement).open) sheet(a, b);
+            else detail(a);
+          };
+          sheet(a, b, true);
+        });
+      },
+    );
   }
   function detail(a: Entry) {
     const art = a.art!,
@@ -275,7 +264,7 @@ export async function gallery() {
       if (a.favorite || idx("order") !== 2) detail(a);
     });
     $("closeArt").onclick = () => (el.innerHTML = "");
-    el.scrollIntoView({ block: "start" });
+    panel.scrollTop = 0;
   }
   for (const k of ["area", "rank", "order", "shapeFilter", "wallTheme"])
     $(k).onchange = show;
@@ -324,12 +313,15 @@ export async function collect(open: Open) {
     '</div><div id="collection" class="cards"></div><div id="pages"></div>';
   function show(n: number) {
     for (const j of sizes) $("size" + j).classList.toggle("accent", j === n);
-    pager(
-      "pages",
+    currentSize = n;
+    paginate(
+      "shapes" + n,
+      $("collection"),
       lib[n].length,
-      (page) => {
+      "shapes",
+      (first, size) => {
         $("collection").innerHTML = lib[n]
-          .slice(page * 18, page * 18 + 18)
+          .slice(first, first + size)
           .map((b) => {
             const v = states.get(key(b));
             return (
@@ -353,18 +345,17 @@ export async function collect(open: Open) {
             (el, i) =>
               (el.onclick = () =>
                 void workshop(
-                  lib[n][page * 18 + i],
+                  lib[n][first + i],
                   items,
                   open,
                   () => void collect(open),
                 )),
           );
       },
-      18,
     );
   }
   sizes.forEach((n) => ($("size" + n).onclick = () => show(n)));
-  show(3);
+  show(currentSize);
 }
 export async function today(
   begin: (a: Entry, day: string) => void,

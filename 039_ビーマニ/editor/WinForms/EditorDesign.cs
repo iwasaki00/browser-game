@@ -114,7 +114,7 @@ internal sealed partial class EditorForm
             0 => loadOriginal,
             1 => loadStem,
             2 => assistPanel?.AnalyzeTarget ?? openAssist,
-            3 => assistPanel?.VerticalTarget ?? openAssist,
+            3 => assistPanel?.EditTarget ?? openAssist,
             _ => exportPlayer
         };
         if (index is 2 or 3) assistPanel?.ShowVertical();
@@ -174,6 +174,7 @@ internal sealed partial class EditorForm
         private readonly CheckBox hideInspector = new() { Appearance = Appearance.Button, AutoSize = true, Text = "右欄を隠す", Height = 30 };
         private readonly Label positionLabel = new() { Width = 113, Height = 28, TextAlign = ContentAlignment.MiddleCenter, Text = "編集中", BackColor = Color.AliceBlue };
         private CheckBox displayToggle = null!, suggestionToggle = null!;
+        internal Control EditTarget => tool;
         internal void RevealEditing() => RevealWorkspaceControl(adopt);
         internal bool InFocus => VerticalMode && ChartFocused;
 
@@ -241,8 +242,8 @@ internal sealed partial class EditorForm
             var (icon, color) = title switch
             {
                 "再生操作" => ("play", 0xDBF1DA),
-                "ノート編集" => ("edit", 0xEFE3FF),
-                "音源管理" => ("audio", 0xDEE5FD),
+                "ノート編集・譜面配置提案" => ("edit", 0xEFE3FF),
+                "音源管理・発音解析" => ("audio", 0xDEE5FD),
                 "選択した候補" => ("note", 0xE0EBFF),
                 _ => ("export", 0xDEEEF4)
             };

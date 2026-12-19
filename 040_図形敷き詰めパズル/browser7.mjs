@@ -41,7 +41,12 @@ try {
           if (engine === chromium && [390, 1280].includes(width))
             if (process.env.FULL_SHOTS)
               await p.screenshot({
-                path: "results/v9/screenshots/" + width + "-" + name + ".png",
+                path:
+                  "results/v091/regression/screenshots/" +
+                  width +
+                  "-" +
+                  name +
+                  ".png",
                 fullPage: true,
                 animations: "disabled",
               });
@@ -58,7 +63,9 @@ try {
         for (let i = 0; i < 8; i++) await p.selectOption("#pick", String(i));
         await click("home");
         await click("dashboard");
-        await shot("dashboard", "#chapter0");
+        await shot("dashboard", "#badges");
+        await p.getByText("章の進捗を見る", { exact: true }).click();
+        await p.waitForSelector("#chapter0");
         await click("home");
         await click("challenge");
         await shot("challenge", "#launch");

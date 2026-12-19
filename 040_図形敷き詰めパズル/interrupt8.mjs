@@ -24,6 +24,7 @@ try {
   };
   await open();
   await click("start");
+  await click("modeMenu");
   await click("mode1");
   const one = async (row) => {
     for (const q of row)
@@ -121,7 +122,7 @@ try {
   console.log(result);
 } finally {
   fs.writeFileSync(
-    "results/v9/interruption.json",
+    "results/v091/regression/interruption.json",
     JSON.stringify(result, null, 2),
   );
   await browser.close();

@@ -1,0 +1,235 @@
+# v0.9.1 試験ログ 2026-12-20
+
+## エンジン・既存機能
+
+> shape-bank-lab@0.9.1 test
+> node tests.mjs && node extra.mjs && node verify3.mjs && node verify4.mjs && node verify5.mjs && node verify6.mjs && node verify7.mjs && node verify8.mjs
+
+shapes [ 2, 5, 12, 35, 108, 369 ]
+reference 676
+generation 40 + replay OK
+{ cases: 700, uses: [ 1938, 7259, 147, 805 ], multi: 410 }
+IRREGULAR 1000 verified
+quality & mutation OK
+{
+  cases: 210,
+  use: [
+    2175, 1011,   6,
+       0,  633, 523,
+      45,  772
+  ],
+  deep: 3
+}
+v3 verified
+v4 PASS: 130 independent, 1040 parity, A8–10, migration
+{
+  n: 1890,
+  fixed: 742,
+  banned: 1018,
+  bad: 119,
+  mean: 1.0864807936507963,
+  median: 0.7898999999999887,
+  p95: 2.3454999999999018,
+  max: 43.1255000000001,
+  rss: 92844032
+}
+v6 OK: 366 daily, 85 shapes, 520 themed records, restore and dedup
+v7 OK: journey 130, recommendation 8, challenges 7, forge 4 flags, prior 51880
+v8 checks OK: 130 unique, 1461 dates, achievements, timeout, additional independent 16
+EXIT 0
+
+## 通常操作・ブラウザ（見本の列幅の最終調整前）
+
+> shape-bank-lab@0.9.1 browser
+> node browser.mjs && node browser4.mjs && node browser5.mjs && node browser6.mjs && node browser7.mjs && node recover7.mjs && node drag6.mjs
+
+390 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 245 ms 12632632
+390 OK
+1280 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 257 ms 12916975
+1280 OK
+390 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 390,
+  search: '132 件　1 ページ　47.9 ms',
+  source: 'A7',
+  storage: 589824,
+  bytes: 250268,
+  exportMs: 73,
+  added: 133,
+  duplicates: 133
+}
+1280 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 1280,
+  search: '132 件　1 ページ　50.1 ms',
+  source: 'A7',
+  storage: 589824,
+  bytes: 250260,
+  exportMs: 64,
+  added: 133,
+  duplicates: 133
+}
+320 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 320,
+  search: '132 件　1 ページ　43.9 ms',
+  source: 'A7',
+  storage: 585728,
+  bytes: 250102,
+  exportMs: 71,
+  added: 133,
+  duplicates: 133
+}
+chromium 390
+{
+  engine: 'chromium',
+  width: 390,
+  times: [ 22.100000001490116, 12.600000001490116, 8.199999999254942 ],
+  heap: 10136468
+}
+chromium 320
+{
+  engine: 'chromium',
+  width: 320,
+  times: [ 27.800000000745058, 5.899999998509884, 10.600000001490116 ],
+  heap: 14713025
+}
+chromium 375
+{
+  engine: 'chromium',
+  width: 375,
+  times: [ 25.899999998509884, 9.199999999254942, 10.900000002235174 ],
+  heap: 14480847
+}
+chromium 430
+{
+  engine: 'chromium',
+  width: 430,
+  times: [ 17.300000000745058, 8.200000002980232, 9.699999999254942 ],
+  heap: 18254906
+}
+chromium 1280
+{
+  engine: 'chromium',
+  width: 1280,
+  times: [ 26, 12.699999999254942, 11.399999998509884 ],
+  heap: 14272813
+}
+webkit 390
+{ engine: 'webkit', width: 390, times: [ 20, 12, 7 ], heap: undefined }
+webkit 320
+{ engine: 'webkit', width: 320, times: [ 20, 5, 20 ], heap: undefined }
+webkit 375
+{
+  engine: 'webkit',
+  width: 375,
+  times: [ 20, 10, 15 ],
+  heap: undefined
+}
+webkit 430
+{ engine: 'webkit', width: 430, times: [ 40, 9, 21 ], heap: undefined }
+webkit 1280
+{
+  engine: 'webkit',
+  width: 1280,
+  times: [ 25, 14, 13 ],
+  heap: undefined
+}
+{ engine: 'chromium', w: 390, audio: true, heap: 14529394 }
+{ engine: 'chromium', w: 1280, audio: true, heap: 13111247 }
+{ engine: 'chromium', w: 320, audio: true, heap: 9329800 }
+{ engine: 'chromium', w: 375, audio: true, heap: 9475364 }
+{ engine: 'chromium', w: 430, audio: true, heap: 9360119 }
+{ engine: 'webkit', w: 390, audio: false, heap: undefined }
+{ engine: 'webkit', w: 1280, audio: false, heap: undefined }
+{ engine: 'webkit', w: 320, audio: false, heap: undefined }
+{ engine: 'webkit', w: 375, audio: false, heap: undefined }
+{ engine: 'webkit', w: 430, audio: false, heap: undefined }
+chromium 390 OK
+chromium 320 OK
+chromium 375 OK
+chromium 430 OK
+chromium 1280 OK
+webkit 390 OK
+webkit 320 OK
+webkit 375 OK
+webkit 430 OK
+webkit 1280 OK
+chromium recovery, dedup, stale, retry OK
+webkit recovery, dedup, stale, retry OK
+chromium drag OK
+webkit drag OK
+EXIT 0
+
+## 最終ビルドと全形状の寸法
+
+> shape-bank-lab@0.9.1 build
+> tsc && vite build --base ./ && node pack8.mjs
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 41 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              1.70 kB │ gzip:   0.67 kB
+dist/assets/guideWorker-DPmRy_oS.js         12.30 kB
+dist/assets/structureWorker-CCuMx4vt.js     16.68 kB
+dist/assets/infinite-S4VHX-su.js            23.10 kB
+dist/assets/forgeWorker-O_biA4tY.js         23.62 kB
+dist/assets/worker-O1rGlEVO.js              24.13 kB
+dist/assets/study-DlN0Pz_o.json            215.99 kB │ gzip:  15.35 kB
+dist/assets/screen-BO6TQlJf.json         1,061.46 kB │ gzip: 112.56 kB
+dist/assets/index-Cb4AiMaz.css               1.10 kB │ gzip:   0.59 kB
+dist/assets/main-DYdG20W7.css                5.34 kB │ gzip:   2.04 kB
+dist/assets/player-Z-gDdRuP.css             32.45 kB │ gzip:   8.95 kB
+dist/assets/index-BRtnaJGX.js                4.76 kB │ gzip:   2.41 kB
+dist/assets/visual-Bl7fN5Mc.js              29.72 kB │ gzip:  13.16 kB
+dist/assets/main-CiVTkgq0.js                45.00 kB │ gzip:  19.47 kB
+dist/assets/player-B657YKLx.js              72.57 kB │ gzip:  30.16 kB
+✓ built in 826ms
+040 offline assets 22
+chromium 390 844 130 max overflow 0 sample 0 min cell 33.078125
+chromium 320 568 130 max overflow 0 sample 0 min cell 20
+chromium 375 667 130 max overflow 0 sample 0 min cell 26.734375
+chromium 375 812 130 max overflow 0 sample 0 min cell 31.71875
+chromium 430 932 130 max overflow 0 sample 0 min cell 36.71875
+chromium 844 390 130 max overflow 0 sample 0 min cell 23.203125
+chromium 1280 720 130 max overflow 0 sample 0 min cell 30.140625
+chromium 1280 900 130 max overflow 0 sample 0 min cell 42.140625
+chromium 390 650 130 max overflow 0 sample 0 min cell 25.640625
+webkit 390 844 130 max overflow 0 sample 0 min cell 33.078125
+webkit 320 568 130 max overflow 0 sample 0 min cell 20
+webkit 375 667 130 max overflow 0 sample 0 min cell 26.734375
+webkit 375 812 130 max overflow 0 sample 0 min cell 31.71875
+webkit 430 932 130 max overflow 0 sample 0 min cell 36.71875
+webkit 844 390 130 max overflow 0 sample 0 min cell 23.203125
+webkit 1280 720 130 max overflow 0 sample 0 min cell 30.140625
+webkit 1280 900 130 max overflow 0 sample 0 min cell 42.140625
+webkit 390 650 130 max overflow 0 sample 0 min cell 25.640625
+EXIT 0

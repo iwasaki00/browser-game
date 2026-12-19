@@ -1,0 +1,806 @@
+[
+  {
+    "engine": "chromium",
+    "w": 320,
+    "views": [
+      {
+        "w": 568,
+        "h": 320,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799803729146222,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 320,
+        "h": 463,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800283208975546,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 320,
+        "h": 608,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799874872917807,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.680008210180624,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          106.79780808631143,
+          -106.79780808631143
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          6216.254672544234,
+          -7704.52403363202
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -16.633411863261102,
+          36.59350609917433
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": [
+      [
+        "click",
+        "block",
+        8,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        9,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        10,
+        "touch",
+        "playing"
+      ]
+    ],
+    "scale": 1.25
+  },
+  {
+    "engine": "chromium",
+    "w": 375,
+    "views": [
+      {
+        "w": 667,
+        "h": 375,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.68001800180018,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 375,
+        "h": 562,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799900074943792,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 375,
+        "h": 707,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799775769966365,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 375,
+        "h": 667,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799920047971217,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          115.87386788440432,
+          -115.87386788440432
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          5344.440706863713,
+          -6533.909065372766
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -44.96000280369756,
+          98.91200616813471
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": [
+      [
+        "click",
+        "block",
+        8,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        9,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        10,
+        "touch",
+        "playing"
+      ]
+    ],
+    "scale": 1.25
+  },
+  {
+    "engine": "chromium",
+    "w": 390,
+    "views": [
+      {
+        "w": 844,
+        "h": 390,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800338290224822,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 390,
+        "h": 739,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800012649421289,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 390,
+        "h": 884,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800012649421289,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800012649421289,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          75.23805358083052,
+          -75.23805358083052
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          5860.366162461884,
+          -9401.689589824675
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -18.258803311514104,
+          40.16936728533172
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": [
+      [
+        "click",
+        "block",
+        8,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        9,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        10,
+        "touch",
+        "playing"
+      ]
+    ],
+    "scale": 1.25
+  },
+  {
+    "engine": "chromium",
+    "w": 430,
+    "views": [
+      {
+        "w": 932,
+        "h": 430,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.68,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 430,
+        "h": 827,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799988596841325,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 430,
+        "h": 972,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799988596841325,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799988596841325,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          90.3222003699894,
+          -90.3222003699894
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          2659.7150676341826,
+          -4274.15868662521
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -24.188558963378682,
+          53.214829719432686
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": [
+      [
+        "click",
+        "block",
+        8,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        9,
+        "touch",
+        "playing"
+      ],
+      [
+        "click",
+        "block",
+        10,
+        "touch",
+        "playing"
+      ]
+    ],
+    "scale": 1.25
+  },
+  {
+    "engine": "webkit",
+    "w": 320,
+    "views": [
+      {
+        "w": 568,
+        "h": 320,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799803729146222,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 320,
+        "h": 463,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800283208975546,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 320,
+        "h": 608,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799874872917807,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 320,
+        "h": 568,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.680008210180624,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          164.20162994265016,
+          -164.20162994265016
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          13136.130395412012,
+          -16173.86054935104
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -89.76355770198208,
+          168.58034007445414
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": []
+  },
+  {
+    "engine": "webkit",
+    "w": 375,
+    "views": [
+      {
+        "w": 667,
+        "h": 375,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.68001800180018,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 375,
+        "h": 562,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799900074943792,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 375,
+        "h": 707,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799775769966365,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 375,
+        "h": 667,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799920047971217,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          133.25494806976286,
+          -133.25494806976286
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          4333.682658964462,
+          -5283.848375635815
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -59.6982167352536,
+          139.29583904892561
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": []
+  },
+  {
+    "engine": "webkit",
+    "w": 390,
+    "views": [
+      {
+        "w": 844,
+        "h": 390,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800338290224822,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 390,
+        "h": 739,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800012649421289,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 390,
+        "h": 884,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800012649421289,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 390,
+        "h": 844,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6800012649421289,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          37.47969706208091,
+          -37.47969706208091
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          8969.572955993455,
+          -14305.318919558791
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -70.94543947106145,
+          134.05641323366234
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": []
+  },
+  {
+    "engine": "webkit",
+    "w": 430,
+    "views": [
+      {
+        "w": 932,
+        "h": 430,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.68,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 430,
+        "h": 827,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799988596841325,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 430,
+        "h": 972,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799988596841325,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      },
+      {
+        "w": 430,
+        "h": 932,
+        "dpr": 2,
+        "zoom": 1,
+        "overflow": 0,
+        "aspect": 0.6799988596841325,
+        "scroll": [
+          0,
+          0
+        ],
+        "fits": true
+      }
+    ],
+    "actions": [
+      {
+        "name": "short",
+        "v": [
+          114.03177797342055,
+          -114.03177797342055
+        ]
+      },
+      {
+        "name": "fast-edge",
+        "v": [
+          12201.400243155998,
+          -19556.449922441625
+        ]
+      },
+      {
+        "name": "slow-diagonal",
+        "v": [
+          -50.173982308305035,
+          104.9092357355469
+        ]
+      },
+      {
+        "name": "hold-release",
+        "v": [
+          0,
+          0
+        ]
+      }
+    ],
+    "tapClicks": []
+  }
+]

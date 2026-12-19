@@ -71,6 +71,7 @@ function run(slow) {
 }
 function select(game) {
   stop?.();
+  sound.stop();
   current?.cancel();
   current = game;
   tape = null;

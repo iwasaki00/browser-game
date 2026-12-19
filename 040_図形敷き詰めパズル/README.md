@@ -1,8 +1,16 @@
-# SHAPE BANK LAB v0.9.0
+# SHAPE BANK LAB v0.9.1
 
 HTTPでbrowser-gameのindex.htmlを開き、040「図形敷き詰めパズル」を選択する。配信先はこのフォルダの dist/index.html。開発時はこのフォルダで npm.cmd ci、npm.cmd run dev の順に実行し、表示されたURLを開く。配信用ファイルは npm.cmd run build で更新する。
 
-## v0.9.0 の利用と検証
+## v0.9.1 の操作
+
+画面下の方式名を押すとA〜Dを変更できる。右上の「•••」にテーマ、最初から、正解、次へをまとめた。クリア後はそのまま次へ進める。任意評価は記録を有効にして「評価する」を開く。バックアップと復元は設定の「データ管理」にある。
+
+[変更点](docs/UI_UX_POLISH_v0.9.1.md) ・ [画面比較と実測](docs/ONE_SCREEN_LAYOUT_REPORT.md) ・ [検証結果](docs/TEST_REPORT_v0.9.1.md)
+
+npm.cmd run ui で現行ビルドの寸法・座標・比較を検証する。基準の results/v091/before は旧版の実測なので上書きしない。npm.cmd run rc は研究タブ、親メニューと4操作×4テーマの試験。旧版からの更新確認には退避済みdistを使う。v0.9.0は一時ディレクトリの sb040-v9-original-qa に退避し、node offline8.mjs --v9 で確認できる。
+
+## v0.9.0 から継続する利用条件
 
 正式版候補。iPhone実機は未確認。[最終QA](docs/FINAL_QA_REPORT.md) ・ [受入判定](docs/RELEASE_READINESS.md) ・ [ヒント遅延](docs/HINT_LATENCY_INVESTIGATION.md)
 

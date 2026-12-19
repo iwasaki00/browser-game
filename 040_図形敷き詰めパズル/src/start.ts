@@ -3,6 +3,7 @@ const info = document.createElement("aside");
 info.id = "availability";
 info.setAttribute("role", "status");
 function notice(message: string) {
+  info.dataset.ready = String(message === "オフライン利用可能");
   info.textContent = message;
   document.body.append(info);
 }

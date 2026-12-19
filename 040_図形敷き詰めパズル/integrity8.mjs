@@ -8,7 +8,10 @@ const log = [];
 function passed(s) {
   log.push(s);
   console.log(s);
-  fs.writeFileSync("results/v9/integrity.json", JSON.stringify(log, null, 2));
+  fs.writeFileSync(
+    "results/v091/regression/integrity.json",
+    JSON.stringify(log, null, 2),
+  );
 }
 try {
   for (const engine of [chromium, webkit]) {
@@ -56,6 +59,7 @@ try {
         );
       await go();
       await click("start");
+      await click("modeMenu");
       await click("mode1");
       await press([0, 1, 1024]);
       assert.equal((await state()).parts.length, 1);
@@ -89,6 +93,7 @@ try {
           " keyboard, reload, IDB abort, close and journal retry, dedup",
       );
       await click("settings");
+      await click("cat3");
       const backup = { ...(await check()), favorite: true };
       const restore = async (text) => {
         await p.setInputFiles("#restore6", {
@@ -115,6 +120,7 @@ try {
         };
       });
       const old = await p.evaluate(() => localStorage.getItem("sb6-style"));
+      await click("cat2");
       await click("mute");
       await p.waitForSelector("#saveAlert");
       assert.equal(

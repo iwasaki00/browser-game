@@ -15,6 +15,7 @@ try {
       });
       p.setDefaultTimeout(15000);
       await p.goto(server.resolvedUrls.local[0]);
+      p.on("dialog", (d) => d.accept());
       await p.click("#start");
       await p.waitForSelector("#hint");
       const event = await p.evaluate(() => {

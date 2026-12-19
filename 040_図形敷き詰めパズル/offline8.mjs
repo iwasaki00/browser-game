@@ -4,10 +4,15 @@ import http from "node:http";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const v8 = process.argv.includes("--v8");
+const v9 = process.argv.includes("--v9");
+const v8 = v9 || process.argv.includes("--v8");
 const old = path.join(
   process.env.TEMP,
-  v8 ? "sb040-v8-original-qa" : "sb040-v7-original-qa",
+  v9
+    ? "sb040-v9-original-qa"
+    : v8
+      ? "sb040-v8-original-qa"
+      : "sb040-v7-original-qa",
 );
 const canUpgrade = fs.existsSync(path.join(old, "index.html"));
 let phase = canUpgrade ? "legacy" : "current",
@@ -62,7 +67,11 @@ function pass(s) {
   log.push(s);
   console.log(s);
   fs.writeFileSync(
-    v8 ? "results/v9/upgrade.json" : "results/v9/offline.json",
+    v9
+      ? "results/v091/regression/upgrade90.json"
+      : v8
+        ? "results/v091/regression/upgrade.json"
+        : "results/v091/regression/offline.json",
     JSON.stringify(log, null, 2),
   );
 }
@@ -79,20 +88,33 @@ try {
     const observer = await ctx.newPage();
     await observer.goto(new URL("/watch", url).href);
     // Wait for installation to finish before closing the last controlled client.
-    await p.waitForFunction(() => document.querySelector("#availability")?.textContent.includes("更新があります"));
+    await p.waitForFunction(() =>
+      document
+        .querySelector("#availability")
+        ?.textContent.includes("更新があります"),
+    );
     await p.close();
     // Wait outside the controlled scope until the new release owns the cache.
-    const revision = fs.readFileSync("dist/sw.js","utf8").split("'")[1];
+    const revision = fs.readFileSync("dist/sw.js", "utf8").split("'")[1];
     const expected = (phase === "upgrade" ? "test-" : "") + revision;
     let active = false;
-    for (let attempt=0; attempt<45 && !active; attempt++) {
+    for (let attempt = 0; attempt < 45 && !active; attempt++) {
       await observer.waitForTimeout(250);
-      active = await observer.evaluate(async ({url,expected})=>{
-        const reg=await navigator.serviceWorker.getRegistration(url);
-        const keys=(await caches.keys()).filter(k=>k.startsWith("shape-bank-040:"));
-        return reg?.active?.state==="activated" && !reg.waiting &&
-          keys.length===1 && keys[0].endsWith(":"+expected);
-      },{url,expected});
+      active = await observer.evaluate(
+        async ({ url, expected }) => {
+          const reg = await navigator.serviceWorker.getRegistration(url);
+          const keys = (await caches.keys()).filter((k) =>
+            k.startsWith("shape-bank-040:"),
+          );
+          return (
+            reg?.active?.state === "activated" &&
+            !reg.waiting &&
+            keys.length === 1 &&
+            keys[0].endsWith(":" + expected)
+          );
+        },
+        { url, expected },
+      );
     }
     assert(active, "new service worker not activated");
     await observer.close();
@@ -130,7 +152,7 @@ try {
   await p.goto(url);
   if (v8) {
     await ready();
-    assert.match(await p.innerText("footer"), /0\.8\.0/);
+    assert.match(await p.innerText("footer"), v9 ? /0\.9\.0/ : /0\.8\.0/);
     await p.evaluate(async () => {
       await caches.open("other-game");
       localStorage.setItem("other-game", "kept");
@@ -141,6 +163,7 @@ try {
     await click("home");
   }
   await click("start");
+  if (!canUpgrade) await click("modeMenu");
   await click("mode1");
   await p.locator('.board [data-q="0"]').first().tap();
   await p.locator('.board [data-q="1"]').tap();
@@ -160,7 +183,7 @@ try {
     assert.equal((await state()).s.start, g.s.start);
     await reopen();
     await ready();
-    assert.match(await p.innerText("footer"), /0\.9\.0/);
+    assert.match(await p.innerText("footer"), /0\.9\.1/);
     assert.equal(
       await p.evaluate(() => localStorage.getItem("sb6-daily")),
       before,
@@ -170,14 +193,20 @@ try {
       "kept",
     );
     assert((await p.evaluate(() => caches.keys())).includes("other-game"));
-    pass("v8 cached -> v9 daily and unrelated cache/storage preserved");
+    pass(
+      (v9 ? "v9" : "v8") +
+        " cached -> v091 daily and unrelated cache/storage preserved",
+    );
   }
   await p.reload();
   await ready();
   await wait("resume");
   assert.deepEqual((await state()).parts, g.parts);
   if (canUpgrade)
-    pass((v8 ? "v0.8.0" : "v0.7.0") + " to v0.9.0 with played board");
+    pass(
+      (v9 ? "v0.9.0" : v8 ? "v0.8.0" : "v0.7.0") +
+        " to v0.9.1 with played board",
+    );
   assert.equal(
     await p.evaluate(
       async () => new URL((await navigator.serviceWorker.ready).scope).pathname,

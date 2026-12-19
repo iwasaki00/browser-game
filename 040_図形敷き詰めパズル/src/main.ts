@@ -837,7 +837,7 @@ function runBatch(resume?: Awaited<ReturnType<typeof restore>>) {
           : [input("methods").value as Mode];
   const total = amount * methods.length;
   const config = {
-    version: "0.9.0",
+    version: "0.9.1",
     c,
     methods,
     range,

@@ -17,6 +17,15 @@ const lanePressStarted = Array(LANES.length).fill(null);
 const laneFlashMs = 140;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const mode = () => $('mode').value;
+const freeBox = $('free-keys');
+try { freeBox.checked = localStorage.getItem('ral.freeKeys') === 'on'; } catch { /* Local settings unavailable. */ }
+const freeEnabled = () => mode() === 'manual' && freeBox.checked;
+let freeFlashTimer;
+freeBox.addEventListener('change', () => {
+  try { localStorage.setItem('ral.freeKeys', freeBox.checked ? 'on' : 'off'); }
+  catch { $('feedback').textContent = 'アドリブ設定はこの画面だけで使用します。'; }
+  refresh();
+});
 const timing = installTiming(ensureContext, () => transport?.pause());
 let song, context, transport, game;
 let log, drawSample, lastFeedback;
@@ -61,7 +70,13 @@ function refresh() {
   $('seek').hidden = $('seek-control').hidden = song?.version !== 3;
   $('seek').disabled = !available || state === 'starting';
   const active = state === 'playing' && mode() === 'manual';
-  if (!active) clearInputs();
+  $('repeat').disabled = song?.practiceStage != null;
+  freeBox.disabled = mode() !== 'manual' || ['playing', 'starting', 'paused', 'interrupted'].includes(state);
+  $('free-state').textContent = mode() !== 'manual' ? '対象外' : freeBox.checked ? 'ON' : 'OFF';
+  if (!active) {
+    clearInputs();
+    $('free-flash').hidden = true;
+  }
   $('timing-open').disabled = ['playing', 'starting'].includes(state);
   for (const pad of pads) pad.disabled = !active;
 }
@@ -147,7 +162,7 @@ function newRun(startFrame = 0) {
       missDeliveryGraceMs: MISS_DELIVERY_GRACE_MS,
       sound: 'scheduledFrame on source sample grid; scheduledContextTime is an AudioContext reservation',
     },
-    initialTiming: timing(), inputStates: [],
+    freeKeys: freeEnabled(), initialTiming: timing(), inputStates: [],
     sourceSampleRate: song.rate, contextSampleRate: context.sampleRate, durationSamples: song.duration, chartOffsetSamples: song.shift,
     chartNotes: song.notes.map(note => ({ id: note.id, lane: LANES[note.lane], judgeSample: note.judge, playbackSample: note.playback,
       keySoundId: note.key.id, sliceStartSample: note.start, sliceLengthSamples: note.length, gain: note.gain })),
@@ -166,7 +181,8 @@ async function start(retry = false) {
       newRun();
     }
     transport.setVolume(Number($('volume').value));
-    await transport.play(mode());
+    log.freeKeys = freeEnabled();
+    await transport.play(mode(), log.freeKeys);
   } catch (error) {
     if (context?.state !== 'running') rebuildContext = true;
     deviceEvent('error', error.message);
@@ -219,8 +235,17 @@ function hit(lane, timestamp, kind) {
   const raw = estimateInput(now, timestamp, clockFrame, song.rate);
   const correction = timing();
   const correctedFrame = judgmentFrame(raw.frame, correction.inputMs, song.rate);
-  const result = game.hit(lane, correctedFrame);
+  const { result, free } = game.press(lane, correctedFrame, clockFrame, log.freeKeys);
   const sounds = result ? transport.hit(result.notes) : [];
+  const freeSounds = free.length ? transport.hit(free, true) : [];
+  if (freeSounds.length) {
+    $('feedback').textContent = LANES[lane] + ' · FREE（採点対象外）';
+    const tag = $('free-flash');
+    tag.textContent = '♪ FREE  ·  ' + LANES[lane];
+    tag.hidden = false;
+    clearTimeout(freeFlashTimer);
+    freeFlashTimer = setTimeout(() => { tag.hidden = true; }, 420);
+  }
   if (song.practiceStage != null && result && result.grade !== 'BAD') {
     for (const sound of sounds) practiceHits.add(sound.noteId);
     refreshPractice();
@@ -234,6 +259,7 @@ function hit(lane, timestamp, kind) {
     inputHandlerDelayMs: raw.handlerDelayMs, clockFrame, contextTime: context.currentTime,
     inputFrame: raw.handlerDelayMs === null ? null : raw.frame,
     correctedInputFrame: raw.handlerDelayMs === null ? null : correctedFrame,
+    ...(log.freeKeys && !result ? { freeSounds } : {}),
     judgedFrame: correctedFrame, grade: result?.grade ?? null,
     judgeSample: result?.notes[0]?.judge ?? null, rawDeltaMs: raw.handlerDelayMs !== null && result ? (raw.frame - result.notes[0].judge) * 1000 / song.rate : null,
     deltaMs: result?.deltaMs ?? null, correction, noteIds: result?.notes.map(note => note.id) ?? [], sounds, lastDraw: drawSample, output: observedOutput });
@@ -349,7 +375,13 @@ function animate(rafMs) {
     refreshNumbers();
     if (finished) {
       transport.finish();
-      $('feedback').textContent = `最高コンボ ${game.maxCombo} · MISS ${game.counts.MISS}`;
+      if ($('repeat').checked && song.practiceStage == null && !document.hidden) {
+        const from = game.startFrame;
+        transport.seek(from);
+        newRun(from);
+        refreshNumbers();
+        void start();
+      } else $('feedback').textContent = `最高コンボ ${game.maxCombo} · MISS ${game.counts.MISS}`;
     }
   }
   draw(frame, rafMs);
@@ -507,7 +539,7 @@ $('zip').addEventListener('change', event => {
   event.target.value = '';
   if (file) load(async progress => importSong(await zipFiles(file), progress));
 });
-$('mode').addEventListener('change', () => { if (transport?.state === 'ended') stop(); });
+$('mode').addEventListener('change', () => { if (transport?.state === 'ended') stop(); refresh(); });
 $('play').addEventListener('click', () => { if (matchMedia('(orientation: landscape) and (max-height: 520px)').matches) $('setup').open = false; start(); });
 $('pause').addEventListener('click', () => transport?.pause());
 $('stop').addEventListener('click', stop);

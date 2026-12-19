@@ -9,7 +9,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
     await c.send('Performance.enable');
     await p.locator('#sound').tap();
     await p.locator('#cards button').first().tap();
-    const log=path.join(out,'soak.jsonl');
+    const log=path.join(out,'soak-'+Date.now()+'.jsonl');
     const start=Date.now(),clock=performance.now(),duration=3600000;
     const write=data=>fs.appendFileSync(log,JSON.stringify(data)+'\n');
     write({start:new Date(start),title:await p.title(),browser:b.version()});

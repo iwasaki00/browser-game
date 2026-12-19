@@ -295,11 +295,13 @@ internal sealed partial class EditorForm
             editStack.RowCount = 3;
             editStack.RowStyles.Add(new(SizeType.AutoSize));
             editStack.RowStyles.Add(new(SizeType.AutoSize));
-            AddWorkspaceGroup("ノート編集", editStack);
             var audio = Stack();
-            AddRow(audio, analysisStack);
             AddRow(audio, trackSlot);
-            AddWorkspaceGroup("音源管理", audio);
+            AddRow(audio, analysisStack);
+            AddWorkspaceGroup("音源管理・発音解析", audio);
+            AddWorkspaceGroup("ノート編集・譜面配置提案", editStack);
+            // Keep existing workspace bits: editing = 1, audio = 2.
+            (workspaceGroups[1],workspaceGroups[2])=(workspaceGroups[2],workspaceGroups[1]);
             var display = Stack();
             AddRow(display, Buttons(adoptedFocus, toggleWave));
             AddRow(display, Buttons(byBars, measures, toPlayhead));

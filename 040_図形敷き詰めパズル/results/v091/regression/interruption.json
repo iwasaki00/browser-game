@@ -1,0 +1,8 @@
+[
+  "freeze and resume",
+  "closed mid-save offline, recovered once",
+  "incomplete cache reported, art retained",
+  "repaired resource after reconnect",
+  "corrupt content rejected offline, repaired online",
+  "test renderer crash, takeover, one completion"
+]

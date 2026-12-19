@@ -1,0 +1,1079 @@
+/* Shared viewport. Reserve the live status line on the landing page only. */
+#app {
+  --gap: clamp(4px, 1dvh, 10px);
+  --side: max(10px, env(safe-area-inset-left), env(safe-area-inset-right));
+  height: 100vh;
+  height: 100dvh;
+  padding: max(5px, env(safe-area-inset-top)) var(--side)
+    max(7px, env(safe-area-inset-bottom));
+  display: flex;
+  flex-flow: column;
+  gap: var(--gap);
+  max-width: 680px;
+}
+#app > * {
+  flex: none;
+  min-width: 0;
+}
+#app :where(button, select, a, summary) {
+  min-height: 44px;
+  min-width: 44px;
+}
+#app button {
+  padding: 6px 8px;
+  font-size: 14px;
+  line-height: 1.3;
+}
+#app header {
+  margin: 0;
+  min-height: 44px;
+  font-size: 14px;
+}
+#app p {
+  font-size: 14px;
+  margin: 4px 0;
+}
+#app h2,
+#app h3 {
+  margin: 6px 0;
+}
+#app small {
+  font-size: 13px;
+}
+#app summary {
+  padding: 10px 0;
+  cursor: pointer;
+}
+#app select,
+#app input {
+  font-size: 16px;
+  padding: 6px;
+}
+#app label {
+  margin: 0;
+  min-height: 48px;
+  gap: 5px;
+}
+#app input {
+  margin: 0;
+}
+#app nav,
+#turn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+#app nav:empty,
+#turn:empty,
+#zoomBar:empty,
+#learn:empty,
+#finish:empty,
+#feedback:empty {
+  display: none;
+}
+#app nav button,
+#turn button {
+  min-width: 88px;
+}
+#app :is(#hall, #preferences, .school, #choices, #logs) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  align-content: start;
+}
+#app:has(#logs) details[open],
+#app:has(.school) details[open] {
+  max-height: 40dvh;
+  overflow: auto;
+}
+#app:has(.welcome),
+#app:has(#categories) {
+  height: calc(100dvh - 23px - max(5px, env(safe-area-inset-bottom)));
+  padding-bottom: 0;
+}
+
+body:has(#app) #availability {
+  padding: 3px 6px max(3px, env(safe-area-inset-bottom));
+  line-height: 20px;
+  font-size: 13px;
+}
+#app:not(:has(.welcome, #categories)) ~ #availability[data-ready="true"] {
+  display: none;
+}
+#app:not(:has(.welcome, #categories)) ~ #availability:not([data-ready="true"]) {
+  position: fixed;
+  top: max(48px, env(safe-area-inset-top));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(94%, 510px);
+  background: var(--raised);
+  color: var(--text);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  z-index: 50;
+  pointer-events: none;
+}
+#app .welcome {
+  width: 100%;
+  max-width: 560px;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: var(--gap);
+  margin: auto;
+}
+.welcome .hero,
+.welcome .portals,
+.welcome .ways,
+.welcome footer {
+  margin: 0;
+}
+.welcome .hero {
+  min-height: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+.welcome .hero .butterfly {
+  height: min(21dvh, 188px);
+  max-height: none;
+  min-height: 36px;
+}
+#app .mast button {
+  padding: 7px;
+}
+.welcome .hero h1 {
+  font-size: clamp(29px, 9.5vw, 46px);
+  margin: 5px 0;
+}
+#app .hero p {
+  font-size: 13px;
+  letter-spacing: 0;
+}
+#app .primary .accent {
+  min-height: 50px;
+  font-size: 17px;
+}
+#app .portals {
+  gap: 7px;
+}
+#app .portals button {
+  min-height: clamp(52px, 8.6dvh, 82px);
+  gap: 4px;
+}
+#app .shelf {
+  padding-top: 6px;
+  gap: 0;
+}
+#app .shelf button {
+  font-size: 13px;
+  padding: 2px 0;
+}
+#app footer {
+  font-size: 12px;
+  letter-spacing: 0.07em;
+}
+#app footer a {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  padding: 0 8px;
+}
+@media (max-height: 710px) {
+  #app .portals button {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 4px;
+  }
+  #app .portals svg {
+    margin: 0;
+    height: 18px;
+    width: 18px;
+  }
+  #app .shelf svg {
+    margin-bottom: 2px;
+    height: 18px;
+  }
+  .welcome .hero h1 {
+    font-size: 28px;
+    margin: 0;
+  }
+  #app .hero p {
+    margin: 0;
+  }
+}
+@media (max-height: 600px) {
+  #app .hero p {
+    display: none;
+  }
+  #app .portals button {
+    font-size: 13px;
+  }
+  #app .welcome {
+    gap: 4px;
+  }
+}
+:root[data-theme="3"] {
+  --cell: #404577;
+  --outline: #a8afff;
+  --soft: #d4d5ff;
+}
+#app .board i:not(.fixed, .selected, .ghost) {
+  border-width: 1.5px;
+}
+#app .board .wrong::after {
+  content: "!";
+  font-weight: 900;
+}
+#app .board .selected:empty::after {
+  content: "✓";
+}
+#app:has(#surface) {
+  --gap: 5px;
+  max-width: 840px;
+}
+#app:has(#surface) header {
+  justify-content: space-between;
+}
+#app #options {
+  letter-spacing: 2px;
+  background: var(--panel);
+}
+#app #clock {
+  font-size: 15px;
+}
+#app .info {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(100px, 1.25fr) repeat(3, 44px);
+  grid-template-rows: auto auto;
+  column-gap: clamp(4px, 1.3vw, 12px);
+  row-gap: 0;
+  line-height: 1.18;
+  position: static;
+  padding: 4px 6px;
+  justify-content: space-around;
+  height: clamp(62px, 10dvh, 84px);
+}
+#app .info button {
+  grid-row: 1/3;
+  padding: 2px;
+}
+#app .info br {
+  display: none;
+}
+#app #progress,
+#sizeTag {
+  display: block;
+  font-size: 13px;
+  color: var(--soft);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+#regions {
+  display: block;
+  color: var(--accent);
+  font-size: 15px;
+}
+#app #sample {
+  grid-area: 1/1/3/2;
+  container-type: size;
+  padding: 0;
+  min-width: 0;
+  width: 100%;
+  height: 100%;
+}
+#app #sizeTag {
+  grid-area: 1/2;
+  align-self: end;
+}
+#app .info > div:has(#regions) {
+  grid-area: 2/2;
+  align-self: start;
+}
+#app .info #star {
+  grid-column: 3;
+}
+#app #pause {
+  grid-column: 4;
+}
+#app #zoom {
+  grid-column: 5;
+}
+#sample .piece {
+  --unit: min(30px, (100cqw - 6px) / var(--w), (100cqh - 6px) / var(--h));
+}
+#app #meter {
+  margin: 0 auto;
+  height: 5px;
+}
+#app #surface {
+  flex: 1 1 auto;
+  min-height: 100px;
+  max-height: none;
+  padding: 0;
+  margin: 0;
+  container-type: size;
+  grid-template-rows: minmax(0, 1fr);
+}
+#surface .board:not(.large) {
+  --unit: min(108px, (100cqw - 6px) / var(--w), (100cqh - 6px) / var(--h));
+}
+#surface.expanded .large {
+  margin: auto;
+  --unit: max(var(--zoom), var(--magnified, 0px));
+}
+#app #tip {
+  font-size: 14px;
+  line-height: 20px;
+  min-height: 40px;
+  display: grid;
+  align-items: center;
+  margin: 0;
+}
+#dock {
+  display: grid;
+  gap: 6px;
+}
+#commands,
+#modeRow,
+#artActions,
+#zoomBar {
+  display: flex;
+  gap: 5px;
+  justify-content: center;
+}
+#commands > *,
+#artActions > *,
+#modeRow > button,
+#extra button,
+#picker button {
+  flex: 1;
+  padding: 5px 2px;
+  margin: 0;
+}
+#app #commands button,
+#app #artActions button,
+#app #modeRow button {
+  padding-inline: 3px;
+}
+#app #hint,
+#app #confirm {
+  background: var(--accent);
+  color: var(--ink);
+}
+#app #modeMenu {
+  color: var(--accent);
+  border-color: var(--accent);
+  flex: 1.4;
+}
+#app #picker,
+#app #extra {
+  display: contents;
+}
+#modeRow.memo {
+  flex-wrap: wrap;
+}
+#modeRow.memo #extra button,
+#modeRow.memo #cancel {
+  display: none;
+}
+#modeRow.memo button {
+  flex: 1 0 20%;
+}
+#app #modeRow.memo #modeMenu {
+  flex: 1 0 28%;
+}
+#app #guide:empty {
+  display: none;
+}
+#app #guide:not(:empty) {
+  width: 100%;
+  margin: 0;
+  padding: 5px;
+  max-height: 28dvh;
+  overflow: auto;
+}
+#app:has(#guide:not(:empty)) #tip {
+  display: none;
+}
+#app:has(#guide #dismiss, #guide #stopHint) #modeRow {
+  display: none;
+}
+#app .sessionTag {
+  margin: 0;
+}
+#app dialog {
+  width: min(94%, 430px);
+  max-height: 90dvh;
+  overflow: auto;
+  padding: 14px;
+  margin: auto auto max(10px, env(safe-area-inset-bottom));
+  border: 1px solid var(--line);
+  background: var(--panel);
+  color: var(--text);
+  border-radius: 22px;
+  text-align: left;
+}
+#app dialog::backdrop {
+  background: #030919a8;
+}
+#app dialog[open] {
+  display: grid;
+  gap: 8px;
+}
+#app dialog header {
+  color: var(--accent);
+  font-size: 17px;
+}
+#app #liveTheme {
+  font-size: 16px;
+  color: var(--text);
+  width: 100%;
+  max-width: none;
+  background: var(--raised);
+}
+#app:has(.result) :is(.info, #meter, #tip, #dock, .sessionTag) {
+  display: none;
+}
+#app:has(.result) .result {
+  padding: 0;
+}
+#app .result h2 {
+  font-size: 21px;
+  letter-spacing: 0.04em;
+}
+#app #finish:not(:empty) {
+  padding: 0;
+  border: 0;
+  margin: 0;
+}
+#app #skip {
+  font-size: 17px;
+  min-height: 52px;
+}
+#app #learn:not(:empty) {
+  display: contents;
+}
+#app #artActions #star {
+  flex: 0 0 48px;
+}
+#app #artActions #study {
+  margin: 0;
+}
+#app #artActions #saveArt {
+  flex: 1.2;
+}
+#app:has(.result) #guide:not(:empty) ~ :is(.result, #finish, #artActions) {
+  display: none;
+}
+#app:has(.result) #guide:not(:empty) {
+  max-height: 40dvh;
+}
+#app:has(#study):not(:has(.result)) #dock {
+  display: none;
+}
+@media (max-width: 370px) {
+  #app #progress {
+    font-size: 12px;
+  }
+  #app .info {
+    padding-inline: 2px;
+  }
+  #app #regions {
+    font-size: 14px;
+  }
+  #app #modeRow button {
+    font-size: 13px;
+  }
+  #app header button {
+    padding-inline: 3px;
+  }
+}
+#app #categories,
+#chapters {
+  display: flex;
+  gap: 4px;
+}
+#app #categories button,
+#app #chapters button {
+  flex: 1;
+  padding: 4px;
+  min-width: 0;
+  display: block;
+}
+#app #chapters small {
+  display: block;
+  font-size: 12px;
+}
+#app #chapters progress {
+  display: block;
+  margin-top: 5px;
+}
+#app #preferences {
+  padding: 6px 0;
+}
+#preferences section {
+  display: grid;
+  gap: 8px;
+}
+#app #preferences #defaultMode {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#app #preferences :is(button, a) {
+  margin: 0;
+}
+#app #preferences label {
+  padding: 7px;
+  border-bottom: 1px solid var(--line);
+}
+#app #preferences .import {
+  flex-wrap: wrap;
+}
+#app #preferences .import input {
+  max-width: 100%;
+}
+#app #preferences #feedback6 {
+  overflow-wrap: anywhere;
+}
+#app .figures {
+  padding: 6px;
+  margin: 5px auto;
+}
+#app .figures strong {
+  font-size: 22px;
+}
+#hall:has(#badges):not(.summaryView) > :is(.figures, p, #badges, h2),
+.summaryView :is(#chapters, #chapterTitle, #stages, #stagesNav) {
+  display: none;
+}
+#app #chapterTitle h2 {
+  font-size: 17px;
+}
+#app #stages button {
+  padding: 4px 8px;
+  gap: 6px;
+}
+#app #stages small {
+  margin: 2px 0;
+}
+#app .cards {
+  margin: 5px 0;
+  gap: 6px;
+}
+#app .cards button {
+  font-size: 14px;
+  gap: 3px;
+  padding: 5px 2px;
+}
+#app .cards small {
+  font-size: 12px;
+  gap: 2px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+#app .cards button > svg {
+  height: clamp(46px, 9dvh, 78px);
+}
+#app .cards canvas {
+  width: 100%;
+  height: clamp(45px, 9dvh, 76px);
+  object-fit: contain;
+}
+#app .grades button,
+#app .sizes button {
+  padding: 5px 1px;
+}
+#app .grades small {
+  font-size: 12px;
+}
+#app .sizes {
+  grid-template-columns: repeat(6, 1fr);
+}
+#app .sizes button {
+  font-size: 13px;
+}
+#app #collection .specimen svg {
+  height: clamp(38px, 7dvh, 60px);
+}
+#app #collection small {
+  line-height: 1.3;
+}
+#app #hall details {
+  margin: 0;
+}
+#app #hall .filters select {
+  max-width: 100%;
+  padding: 4px;
+}
+#app #hall:has(#master) > :not(#exhibit),
+#hall:has(#matches[open]) #forge {
+  display: none;
+}
+#app #master {
+  margin: 4px auto;
+  max-height: 45dvh;
+  object-fit: contain;
+}
+#app #hall #montage {
+  width: min(28vw, 17dvh);
+  display: block;
+  grid-area: 1/1/4/2;
+  align-self: center;
+  margin: auto;
+}
+#app #hall:has(#sheet[open]) .filters {
+  display: none;
+}
+#app #sheet[open] #editor {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 4px;
+  align-items: center;
+}
+#editor small,
+#editor #emptySheet {
+  grid-column: 1/-1;
+}
+#app #editor small {
+  grid-row: 4;
+}
+#app #editor #emptySheet {
+  grid-column: 2;
+}
+#app #editor #total {
+  grid-column: 1/-1;
+  grid-row: 5;
+}
+#app #editor #sheetOptions {
+  grid-column: 2;
+}
+#app #editor #saveSheet {
+  grid-column: 2;
+  grid-row: 2;
+}
+#app #editor dialog header {
+  color: var(--accent);
+}
+#app #editor dialog label {
+  display: flex;
+}
+#app #editor dialog input {
+  max-width: 50%;
+}
+#app #editor dialog input[type="color"] {
+  min-width: 60px;
+}
+#app #editor dialog select {
+  max-width: 70%;
+}
+#app .day {
+  margin: 4px 0;
+}
+#app .day svg {
+  height: min(30dvh, 210px);
+  margin: 8px auto;
+}
+#app #hall > .specimen {
+  flex-direction: row;
+  justify-content: center;
+  padding: 3px;
+}
+#app #backShapes {
+  float: left;
+  margin-right: 6px;
+}
+#forge {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5px;
+}
+#forge label {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  background: var(--panel);
+  border-radius: 10px;
+  padding: 4px;
+}
+#forge label:has(#formMode),
+#produce {
+  grid-column: 1/-1;
+}
+#app #forge select {
+  max-width: 100%;
+}
+#app #forge input[type="number"] {
+  max-width: 4.6em;
+}
+#app .school {
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+}
+#app .school button {
+  min-height: 52px;
+}
+#app #lessonShape,
+#app #lessonBoard {
+  margin: 0;
+}
+#app #lessonBoard {
+  flex: 1;
+  min-height: 80px;
+  display: grid;
+  align-items: center;
+  container-type: size;
+}
+#lessonBoard .board {
+  --unit: min(94px, (100cqw - 6px) / var(--w), (100cqh - 6px) / var(--h));
+}
+#app #navigation {
+  margin: 0;
+}
+#app #navigation button {
+  padding-inline: 4px;
+}
+#app #challenge:not(button) {
+  max-height: 18dvh;
+  overflow: auto;
+}
+#app #challenge:empty {
+  display: none;
+}
+#app #feedback:not(:empty) {
+  margin: 0;
+  padding: 3px;
+}
+#app #analysis {
+  font-size: 14px;
+}
+#app #logs p {
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+@media (min-width: 700px) {
+  #app .cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+@media (max-height: 510px) and (min-width: 640px) {
+  #app {
+    max-width: 920px;
+    --gap: 3px;
+  }
+  #app .welcome {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 38% 1fr;
+    grid-template-rows: auto auto 1fr auto auto;
+    gap: 4px 12px;
+  }
+  .welcome .mast {
+    grid-area: 1/1;
+  }
+  .welcome .hero {
+    grid-area: 2/1/5;
+  }
+  .welcome .hero .butterfly {
+    height: 35dvh;
+  }
+  .welcome .primary {
+    grid-area: 1/2;
+  }
+  .welcome .ways {
+    grid-area: 2/2;
+  }
+  .welcome .portals {
+    grid-area: 3/2;
+  }
+  .welcome .shelf {
+    grid-area: 4/2;
+  }
+  .welcome footer {
+    grid-area: 5/1/6/3;
+  }
+  #app:has(#surface) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 330px;
+    grid-template-rows: 44px repeat(8, auto) 1fr;
+    gap: 3px 10px;
+  }
+  #app:has(#surface) > :not(dialog, #surface) {
+    grid-column: 2;
+  }
+  #app:has(#surface) > header {
+    grid-column: 1/-1 !important;
+    grid-row: 1;
+  }
+  #app #surface {
+    grid-column: 1;
+    grid-row: 2/-1;
+  }
+  #app #tip {
+    min-height: 24px;
+  }
+  #app #guide:not(:empty) {
+    max-height: 31dvh;
+  }
+  #app:has(#guide #dismiss) #commands {
+    display: none;
+  }
+  #app:has(#guide:not(:empty)) .info {
+    height: 62px;
+  }
+  #app .school {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #app .school button {
+    min-height: 44px;
+  }
+  #app:has(#lessonBoard) {
+    display: grid;
+    grid-template-columns: 44% 1fr;
+    grid-template-rows: auto auto auto auto auto auto auto 1fr;
+  }
+  #app:has(#lessonBoard) > :not(#lessonBoard) {
+    grid-column: 2;
+  }
+  #app #lessonBoard {
+    grid-column: 1;
+    grid-row: 1/-1;
+  }
+  #app .day svg {
+    height: 19dvh;
+  }
+  #app .day {
+    padding: 3px;
+  }
+  #app #preferences section {
+    grid-template-columns: 1fr 1fr;
+  }
+  #app #hall .filters {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  #app #hall #wallTheme {
+    grid-column: auto;
+  }
+  #app #forge {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #app #forge label:has(#formMode) {
+    grid-column: span 2;
+  }
+  #app #badges {
+    grid-template-columns: repeat(4, 1fr);
+    margin: 4px;
+  }
+  #app #hall:has(#collection) > .figures {
+    float: left;
+    width: 40%;
+    margin: 0;
+  }
+  #app #hall .sizes {
+    clear: both;
+  }
+  #app #hall #chapters button {
+    margin: 0;
+  }
+  #app #chapterTitle {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+  }
+  #app #chapterTitle button {
+    width: auto;
+  }
+}
+@media (max-height: 360px), (max-width: 315px) {
+  #app {
+    height: auto;
+    min-height: 100dvh;
+  }
+  #app #surface {
+    min-height: 230px;
+  }
+}
+
+#app .summaryView :is(#chapters, #chapterTitle, #stages, #stagesNav) {
+  display: none;
+}
+#app .info:has(#regions) #sizeTag {
+  font-size: 13px;
+}
+#app #sample {
+  display: grid;
+  place-content: center;
+}
+#app #sample .piece {
+  filter: drop-shadow(0 1px 3px #0002);
+}
+:root[data-theme="3"] #sample .piece i {
+  background-image: none;
+  border: 1px solid var(--text);
+}
+#app #optionsPanel button,
+#app #modesPanel button {
+  min-height: 46px;
+}
+#app .summaryView #badges span {
+  border-color: var(--line);
+}
+@media (max-height: 510px) and (min-width: 640px) {
+  #app .summaryView .figures {
+    margin: 0;
+    padding: 2px;
+  }
+  #app .summaryView p {
+    margin: 2px 0;
+    line-height: 1.25;
+  }
+  #app .summaryView h2 {
+    font-size: 16px;
+    margin: 2px;
+  }
+  #app .summaryView #badges span {
+    padding: 3px;
+  }
+  #app #hall:has(#pick) label {
+    min-height: 44px;
+  }
+  #app #hall:has(#pick) #why {
+    margin: 0;
+  }
+  #app #hall:has(#pick) #stages button {
+    margin: 2px 0;
+  }
+  #app:has(#surface) .sessionTag:not(:has(button)) {
+    font-size: 12px;
+  }
+}
+@media (max-width: 360px) {
+  #app #chapters small {
+    font-size: 11px;
+  }
+  #app #chapterTitle h2 {
+    margin: 2px;
+  }
+  #app .figures {
+    padding: 3px;
+  }
+}
+@media (max-height: 600px) {
+  #app #ratingPanel {
+    gap: 4px;
+    padding: 10px;
+  }
+  #app #ratingPanel label {
+    min-height: 44px;
+  }
+}
+
+#app #star {
+  font-size: 20px;
+}
+#app #picker .accent {
+  background: var(--accent);
+  color: var(--ink);
+}
+#app #answer:focus-visible {
+  outline-color: var(--accent);
+}
+#app #optionsPanel #reset,
+#app #optionsPanel #answer {
+  border-style: dashed;
+}
+#app #ratingPanel select {
+  min-width: 78px;
+}
+@media (max-height: 510px) and (min-width: 640px) {
+  #app #ratingPanel[open],
+  #app #editor dialog[open] {
+    width: min(96%, 680px);
+    grid-template-columns: 1fr 1fr;
+    gap: 4px 14px;
+  }
+  #app dialog header,
+  #app #ratingPanel p {
+    grid-column: 1/-1;
+  }
+  #app #ratingPanel p {
+    margin: 0;
+  }
+  #app #ratingPanel label,
+  #app #editor dialog label {
+    min-height: 44px;
+  }
+  #app #group3 small {
+    display: flex;
+    align-items: center;
+  }
+  #app #group3 p:empty {
+    display: none;
+  }
+  #app #preferences #group3 {
+    gap: 3px;
+  }
+  #app #preferences #group3 label {
+    padding: 0;
+  }
+  #app #preferences #group3 .import {
+    font-size: 13px;
+  }
+  #app #preferences #group3 input[type="file"] {
+    font-size: 13px;
+  }
+  #app #editor small {
+    display: none;
+  }
+  #app #sheet[open] #editor {
+    grid-template-columns: 70px repeat(3, 1fr);
+  }
+  #app #hall #montage {
+    grid-area: 1/1/3/2;
+  }
+  #app #editor #emptySheet,
+  #app #editor #saveSheet,
+  #app #editor #sheetOptions {
+    grid-row: 1;
+    grid-column: auto;
+  }
+  #app #editor #total {
+    grid-area: 2/2/3/-1;
+  }
+  #app #sheet summary {
+    padding: 7px;
+  }
+  #app:has(.school) > p {
+    margin: 0;
+  }
+  #app:has(.school) > h2 {
+    position: absolute;
+    align-self: center;
+    top: 6px;
+    pointer-events: none;
+  }
+  #app:has(.school) > #backHome {
+    width: 125px;
+  }
+}
+@media (max-width: 360px) {
+  #app #categories button {
+    font-size: 13px;
+    padding: 4px 1px;
+  }
+  #app #modeRow.memo button {
+    min-width: 0;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  #app .info #progress {
+    white-space: normal;
+  }
+}

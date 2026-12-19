@@ -1,0 +1,61 @@
+{
+  seconds: 602.6183667,
+  completed: 135,
+  fps: 59.8157119031281,
+  gap: 50,
+  heapMiB: 5.017974853515625,
+  nodes: 601,
+  listeners: 122,
+  errors: 0
+}
+{
+  seconds: 1200.0069482,
+  completed: 271,
+  fps: 59.949800960076566,
+  gap: 17.100000000093132,
+  heapMiB: 5.068187713623047,
+  nodes: 606,
+  listeners: 122,
+  errors: 0
+}
+{
+  seconds: 1800.0516186,
+  completed: 408,
+  fps: 59.94786830113368,
+  gap: 17.4000000001397,
+  heapMiB: 4.408061981201172,
+  nodes: 611,
+  listeners: 122,
+  errors: 0
+}
+{
+  seconds: 2403.3709101,
+  completed: 545,
+  fps: 59.948407448369565,
+  gap: 17.5,
+  heapMiB: 4.2730560302734375,
+  nodes: 601,
+  listeners: 122,
+  errors: 0
+}
+{
+  seconds: 3001.8294265,
+  completed: 680,
+  fps: 59.95051868570685,
+  gap: 19.799999999813735,
+  heapMiB: 5.568492889404297,
+  nodes: 601,
+  listeners: 122,
+  errors: 0
+}
+{
+  seconds: 3600.4090912,
+  completed: 816,
+  fps: 59.9511561007564,
+  gap: 17.5,
+  heapMiB: 4.463794708251953,
+  nodes: 619,
+  listeners: 122,
+  errors: 0
+}
+PASS 816 3600.4105261

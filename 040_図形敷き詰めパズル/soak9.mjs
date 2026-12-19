@@ -18,7 +18,7 @@ try {
   const errors = [];
   p.on("pageerror", (e) => errors.push(String(e)));
 
-  const root = "results/v9/",
+  const root = "results/v091/regression/",
     path = root + "soak.json";
   const prev =
     process.env.RESUME && fs.existsSync(path)
@@ -136,6 +136,7 @@ try {
   try {
     await p.goto(server.resolvedUrls.local[0]);
     await p.click("#settings");
+    await p.click("#cat1");
     await p.selectOption("#motion", "0");
     await p.click("#home");
     await p.click("#infinite");
@@ -155,8 +156,13 @@ try {
         .slice(0, 24);
       assert(!keys.has(digest), "duplicate");
       if (i % 20 === 0) {
-        for (const j of [0, 1, 2, 3]) await p.click("#mode" + j);
+        for (const j of [0, 1, 2, 3]) {
+          await p.click("#modeMenu");
+          await p.click("#mode" + j);
+        }
+        await p.click("#options");
         await p.selectOption("#liveTheme", { index: (i / 20) % 4 });
+        await p.click("#closeOptions");
         await p.click("#hint");
         await p.click("#dismiss");
         hints++;

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const root = "results/v9/",
+const root = "results/v091/regression/",
   dir = root + "screenshots/";
 fs.mkdirSync(dir, { recursive: true });
 const server = await preview({ preview: { host: "127.0.0.1", port: 4212 } }),
@@ -73,6 +73,7 @@ try {
         await snap("home");
         await click("settings");
         await snap("settings");
+        await click("cat2");
         assert(await p.isChecked("#mute"));
         await click("listen");
         assert.equal(await p.evaluate(() => window.sounds), 0);
@@ -88,6 +89,7 @@ try {
         await snap("beginner");
         await snap("modeA");
         const { a } = await state();
+        await click("modeMenu");
         await click("mode1");
         await tap(0);
         await snap("modeB");
@@ -96,7 +98,9 @@ try {
         await tap(1024);
         await click("confirm");
         for (let t = 0; t < 4; t++) {
+          await click("options");
           await select("liveTheme", t);
+          await click("closeOptions");
           assert.equal((await state()).parts.length, 1);
           await snap("theme" + t);
         }
@@ -104,7 +108,9 @@ try {
         await fit();
         await p.setViewportSize(viewport);
         assert.equal((await state()).parts.length, 1);
+        await click("options");
         await select("liveTheme", 0);
+        await click("closeOptions");
         await click("undo");
         await click("hint");
         await wait("more");
@@ -114,8 +120,10 @@ try {
         await click("more");
         await snap("hint3");
         await click("dismiss");
+        await click("modeMenu");
         await click("mode2");
         await snap("modeC");
+        await click("modeMenu");
         await click("mode3");
         await click("pen1");
         await p.locator(".board").evaluate((b) => {
@@ -144,6 +152,7 @@ try {
         await snap("modeD");
         await click("undo");
         assert.equal(Object.keys((await state()).edges).length, 0);
+        await click("modeMenu");
         await click("mode1");
         await click("zoom");
         await click("center");
@@ -208,12 +217,16 @@ try {
           await click("settings");
           const [backup] = await Promise.all([
             p.waitForEvent("download"),
-            click("export6"),
+            (async () => {
+              await click("cat3");
+              await click("export6");
+            })(),
           ]);
           const other = await browser.newPage({ viewport });
           other.setDefaultTimeout(15000);
           await other.goto(url);
           await other.click("#settings");
+          await other.click("#cat3");
           await other.setInputFiles("#restore6", await backup.path());
           await other.waitForFunction(() =>
             document.querySelector("#feedback6").textContent.includes("照合"),

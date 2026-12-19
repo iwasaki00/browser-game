@@ -50,6 +50,7 @@ try {
       assert.equal(next.a.number, daily(next.day).index + 1);
       await click("home");
       await click("start");
+      await click("modeMenu");
       await click("mode1");
       const touch = p.locator('.board [data-q="0"]');
       await touch.tap();
@@ -106,9 +107,12 @@ try {
       await p.locator("#badges").waitFor();
       assert.equal(await p.locator("#badges span").count(), 7);
       if (engine === chromium)
-        await p.screenshot({ path: "results/v9/dashboard.png" });
+        await p.screenshot({ path: "results/v091/regression/dashboard.png" });
       assert.deepEqual(errors, []);
-      fs.writeFileSync("results/v9/mobile.json", JSON.stringify(logs, null, 2));
+      fs.writeFileSync(
+        "results/v091/regression/mobile.json",
+        JSON.stringify(logs, null, 2),
+      );
       console.log(engine.name(), first.a.number, next.a.number, logs.at(-1));
     } finally {
       await browser.close();

@@ -37,6 +37,15 @@ let dispose = () => {};
 
 import { norm, variants, x, y, rotate, flip, type Cells } from "./geometry.ts";
 import { session, tick, save, read } from "./metrics.ts";
+import {
+  desk,
+  resultPanel,
+  preferences,
+  capacity,
+  onResize,
+  paginate,
+} from "./screen.ts";
+import "./screen.css";
 const $ = (id: string) => document.getElementById(id)!;
 document.title = "SHAPE BANK | 図形敷き詰めパズル";
 document.body.innerHTML =
@@ -240,7 +249,7 @@ function home() {
         "お気に入り",
     ) +
     button("records", icon("M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l4 2") + "記録") +
-    '</div><footer>v0.9.0　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
+    '</div><footer>v0.9.1　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
   $("settings").setAttribute("aria-label", "設定");
   $("resume").hidden = !last;
   scrollTo(0, 0);
@@ -349,6 +358,11 @@ function home() {
       modes.map((v, i) => button("m" + i, v, mode === i)).join("") +
       '<h2>ヒントと記録</h2><label>矛盾のお知らせ<select id="errors"><option>オフ</option><option>ヒント時のみ</option><option>確定時</option></select></label><label>基本の推理を優先<input type="checkbox" id="basic"></label><label>プレイ履歴を残す<input type="checkbox" id="record"></label><small>途中の盤面は常に端末内に保存します。</small><div id="preferences"></div>';
     settings();
+    preferences();
+    $("default6").addEventListener("click", () => {
+      home();
+      $("settings").click();
+    });
     scrollTo(0, 0);
     const errors = $("errors") as HTMLSelectElement;
     errors.selectedIndex = prefs.errors;
@@ -369,7 +383,7 @@ function home() {
       on("m" + i, () => {
         mode = i;
         store("sb4-mode", i);
-        home();
+        modes.forEach((_, j) => $("m" + j).classList.toggle("accent", i === j));
       }),
     );
   });
@@ -377,27 +391,32 @@ function home() {
     app.innerHTML =
       head("プレイ記録") +
       '<details><summary>プレイ評価分析</summary><pre id="analysis"></pre></details>' +
-      records()
-        .map(
-          (s) =>
-            "<p>" +
-            label(s.grade) +
-            "　" +
-            time(s.active) +
-            "　" +
-            s.mode +
-            "　" +
-            (s.answer
-              ? "解答参照"
-              : s.clear
-                ? s.hints?.some(Boolean)
-                  ? "ヒントあり"
-                  : "クリア"
-                : "中断") +
-            "</p>",
-        )
-        .join("") +
-      "<small>直近200件・端末内のみ</small>";
+      '<div id="logs"></div><small>直近200件・端末内のみ</small>';
+    const logs = records();
+    paginate("history", $("logs"), logs.length, "rows", (first, size) => {
+      $("logs").innerHTML =
+        logs
+          .slice(first, first + size)
+          .map(
+            (s) =>
+              "<p>" +
+              label(s.grade) +
+              "　" +
+              time(s.active) +
+              "　" +
+              s.mode +
+              "　" +
+              (s.answer
+                ? "解答参照"
+                : s.clear
+                  ? s.hints?.some(Boolean)
+                    ? "ヒントあり"
+                    : "クリア"
+                  : "中断") +
+              "</p>",
+          )
+          .join("") || "<p>まだ記録がありません</p>";
+    });
     $("analysis").textContent = summary(records());
     on("home", home);
   });
@@ -415,6 +434,7 @@ async function library() {
   return a.sort((a, b) => (a.number ?? 9999) - (b.number ?? 9999));
 }
 const shelfState = { grade: 0, page: 0, y: 0 };
+const favState = { grade: -1, page: 0 };
 async function list(fav = false, infinite = false) {
   const items = (await library()).filter((a) => !fav || a.favorite),
     old = read<Game | null>(slot, null);
@@ -442,9 +462,14 @@ async function list(fav = false, infinite = false) {
     '</div><div id="choices" class="cards"></div><div id="turn"></div>';
   on("home", home);
   const history = records();
+  const shelf = fav ? favState : shelfState;
+  if (!infinite) onResize($("choices"), () => draw(shelf.grade, shelf.page));
   function draw(i: number, page: number) {
     const pool = items.filter((a) => a.grade === levels[i]);
-    const row = pool.slice(page * 12, page * 12 + 12);
+    const size = capacity("list");
+    page = Math.max(0, Math.min(page, Math.ceil(pool.length / size) - 1));
+    Object.assign(shelf, { grade: i, page });
+    const row = pool.slice(page * size, (page + 1) * size);
     for (let k = 0; k < 5; k++) $("g" + k).classList.toggle("accent", k === i);
     $("choices").innerHTML =
       row
@@ -474,7 +499,7 @@ async function list(fav = false, infinite = false) {
             "<span>" +
               label(a.grade) +
               " #" +
-              (a.number ?? page * 12 + j + 1) +
+              (a.number ?? page * size + j + 1) +
               (a.favorite ? " ★" : "") +
               "</span>" +
               glyph(a.cells) +
@@ -501,9 +526,9 @@ async function list(fav = false, infinite = false) {
       "　" +
       (page + 1) +
       " / " +
-      Math.max(1, Math.ceil(pool.length / 12)) +
+      Math.max(1, Math.ceil(pool.length / size)) +
       "　" +
-      ((page + 1) * 12 < pool.length ? button("nextP", "次 ›") : "");
+      ((page + 1) * size < pool.length ? button("nextP", "次 ›") : "");
     if ($("prevP"))
       on("prevP", () => {
         draw(i, page - 1);
@@ -520,8 +545,10 @@ async function list(fav = false, infinite = false) {
   );
   if (!infinite) {
     draw(
-      fav ? Math.max(0, levels.indexOf(items[0]?.grade)) : shelfState.grade,
-      fav ? 0 : shelfState.page,
+      shelf.grade < 0
+        ? Math.max(0, levels.indexOf(items[0]?.grade))
+        : shelf.grade,
+      shelf.page,
     );
     scrollTo(0, fav ? 0 : shelfState.y);
   } else
@@ -691,7 +718,7 @@ function play() {
       };
     });
   const chooser = $("liveTheme") as HTMLSelectElement;
-  document.querySelector("header")!.append(chooser);
+  desk(mode, a.shape.length, a.count);
   chooser.selectedIndex = style.theme;
   chooser.onchange = () => {
     style.theme = chooser.selectedIndex;
@@ -719,6 +746,7 @@ function play() {
       parts = preview ?? (show ? a.parts : settled),
       n = settled.length * a.shape.length;
     meter.value = n;
+    $("regions").textContent = settled.length + " / " + a.count + " 領域";
     $("sample").innerHTML = tiles(piece, true);
     $("progress").textContent =
       n +
@@ -736,7 +764,7 @@ function play() {
             "形をなぞる ・ 確定済みをタップで削除",
             "マスを選び「確定」 ・ 確定済みをタップで削除",
             "形の最上段の左端をタップ",
-            "マスの間をタップ。●は結合、太線は境界。",
+            "辺をタップ ・ 太線は境界、●は結合",
           ][mode]);
     const match = forms.includes(String(norm(selected)));
     if (selected.length && !memo && !msg)
@@ -884,11 +912,12 @@ function play() {
     });
   }
   function picker() {
+    $("modeRow").classList.toggle("memo", memo);
     $("note").classList.toggle("accent", memo);
     const names = memo
       ? ["注目", "同じ？", "別？", "候補", "除外", "消去"]
       : mode === 3
-        ? ["境界", "結合", "消去"]
+        ? ["境界", "結合", "未定"]
         : [];
     const values = memo
       ? ["☆", "＝", "≠", "○", "×", "erase"]
@@ -921,12 +950,15 @@ function play() {
     paint();
   });
   on("zoom", () => {
+    const original = board.getBoundingClientRect().width / a.metrics.w;
     const big = board.classList.toggle("large");
+    if (big)
+      board.style.setProperty("--magnified", Math.ceil(original * 1.2) + "px");
     if (big) {
       const center = document.createElement("button");
       center.id = "center";
       center.textContent = "中央へ";
-      $("surface").before(center);
+      $("zoomBar").append(center);
       center.onclick = () => {
         const v = $("surface");
         v.scrollTo(
@@ -939,7 +971,7 @@ function play() {
       const pan = document.createElement("button");
       pan.id = "pan";
       pan.textContent = "スクロールに切替";
-      $("surface").before(pan);
+      $("zoomBar").append(pan);
       pan.onclick = () => {
         const active = board.classList.toggle("panning");
         pan.textContent = active ? "入力に戻る" : "スクロールに切替";
@@ -1182,7 +1214,7 @@ function play() {
       $("auto").textContent = auto ? "停止" : "自動";
     });
     frame();
-    board.scrollIntoView({ block: "center" });
+    $("guide").scrollTop = 0;
   }
   function request(task: string) {
     const requested = performance.now();
@@ -1198,7 +1230,8 @@ function play() {
     const w = (job = idle ?? newGuide());
     idle = undefined;
     const prepared = performance.now();
-    let sent = 0, posted = 0;
+    let sent = 0,
+      posted = 0;
     w.onerror = () => {
       w.terminate();
       if (revision === id) box.textContent = "推理を開始できませんでした";
@@ -1233,11 +1266,20 @@ function play() {
           new CustomEvent("hintTiming", {
             detail: {
               status: r.status,
-              preloadMs, reuse, requested, started, prepared, sent, posted,
+              preloadMs,
+              reuse,
+              requested,
+              started,
+              prepared,
+              sent,
+              posted,
               workerStart: r.startAt - performance.timeOrigin,
               logicEnd: r.startAt - performance.timeOrigin + r.logicMs,
               reply: r.replyAt - performance.timeOrigin,
-              received, dom, end, visibility: document.visibilityState,
+              received,
+              dom,
+              end,
+              visibility: document.visibilityState,
               total: end - started,
               worker: r.startAt - performance.timeOrigin - started,
               logic: r.logicMs,
@@ -1401,7 +1443,7 @@ function play() {
     if (!lift) {
       lift = document.createElement("div");
       lift.id = "lift";
-      board.parentElement!.append(lift);
+      app.append(lift);
     }
     lift.innerHTML = glyph(piece) + (okGhost ? "✓" : "×");
     lift.style.left =
@@ -1483,11 +1525,20 @@ function play() {
     }
   });
   action("reset", () => {
+    if (!window.confirm("この問題の盤面とメモを最初からやり直しますか？"))
+      return;
     s.reset++;
     apply(blank());
   });
   on("answer", () => {
-    if (paused || s.end || !allowHelp()) return;
+    if (
+      paused ||
+      s.end ||
+      (!show &&
+        !window.confirm("正解を表示しますか？ 解答参照として記録されます。")) ||
+      !allowHelp()
+    )
+      return;
     invalidate();
     show = !show;
     if (show) {
@@ -1584,7 +1635,17 @@ function play() {
       );
     else home();
   }
-  on("next", next);
+  on("next", () =>
+    g.trial ||
+    s.source === "JOURNEY" ||
+    window.confirm(
+      g.day
+        ? "この問題を終了しますか？"
+        : "現在の問題を終了し、次へ進みますか？",
+    )
+      ? next()
+      : undefined,
+  );
   function finish() {
     if (s.end) return;
     tick(s, false);
@@ -1666,7 +1727,7 @@ function play() {
       setTimeout(() => {
         if (board.isConnected) skipFx();
       }, 1100);
-    board.scrollIntoView({ block: "center" });
+    $("surface").scrollTo(0, 0);
     const keys = ["difficulty", "fun", "reward", "usability", "again"] as const;
     $("finish").innerHTML =
       button(
@@ -1709,9 +1770,10 @@ function play() {
         true,
       );
       on("skip", next);
-
+      resultPanel();
       return;
     }
+    resultPanel();
     on("rate", async () => {
       for (const k of keys) s[k] = Number(($(k) as HTMLSelectElement).value);
       s.comment = ($("comment") as HTMLInputElement).value;
@@ -1721,6 +1783,7 @@ function play() {
           a.key,
           (b) => b && { ...b, human: [...b.human, { ...s }].slice(-100) },
         );
+      if (!board.isConnected) return;
       $("rate").textContent = "保存しました";
       ($("rate") as HTMLButtonElement).disabled = true;
     });

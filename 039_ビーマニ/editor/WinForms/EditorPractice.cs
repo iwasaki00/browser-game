@@ -49,6 +49,8 @@ internal sealed partial class EditorForm
     private sealed class PlayPanel : UserControl
     {
         internal readonly ComboBox area=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=169};
+        internal readonly CheckBox repeat=new(){Text="ループ",AutoSize=true,Margin=new(4,9,8,0)};
+        internal readonly CheckBox freeKeys=new(){Text="アドリブ演奏 OFF",AutoSize=true,Margin=new(6,9,10,0)};
         internal readonly CheckBox automatic=new(){Text="オート演奏",AutoSize=true,Margin=new(10,9,10,0)};
         internal readonly Button start=ButtonFor("▶ スタート"), pause=ButtonFor("一時停止"), stop=ButtonFor("■ 停止"),
             retry=ButtonFor("↻ リトライ"), back=ButtonFor("譜面編集に戻る");
@@ -86,7 +88,14 @@ internal sealed partial class EditorForm
             layout.ColumnStyles.Add(new(SizeType.Percent,100));
             layout.ColumnStyles.Add(new(SizeType.Absolute,310));
             Controls.Add(layout);
-            var bar=Buttons(back,Info("テストプレイ"),area,automatic,start,pause,stop,retry);
+            freeKeys.Checked=editor.workspaceSettings.FreeKeys;
+            editor.hints.SetToolTip(freeKeys,"ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。\n最初のノートより前は無音です。FREEは採点されません。");
+            freeKeys.CheckedChanged+=(_,_)=>{
+                editor.workspaceSettings=editor.workspaceSettings with {FreeKeys=freeKeys.Checked};
+                ResetRound();
+            };
+            editor.hints.SetToolTip(repeat,"同じ範囲を2秒のカウントから繰り返します。結果とログは周回ごとにリセットします。");
+            var bar=Buttons(back,Info("テストプレイ"),area,automatic,freeKeys,start,pause,stop,retry,repeat);
             layout.Controls.Add(bar,0,0); layout.SetColumnSpan(bar,2);
             layout.Controls.Add(board,0,1);
             var stats=new TableLayoutPanel{RowCount=4,ColumnCount=1,Dock=DockStyle.Fill,BackColor=Color.White,Padding=new(10)};
@@ -122,7 +131,7 @@ internal sealed partial class EditorForm
                 {
                     using var cancel=new CancellationTokenSource();
                     loading=cancel;
-                    area.Enabled=start.Enabled=retry.Enabled=automatic.Enabled=log.Enabled=jump.Enabled=false;
+                    area.Enabled=start.Enabled=retry.Enabled=automatic.Enabled=freeKeys.Enabled=log.Enabled=jump.Enabled=false;
                     info.Text="全区間のキー音を準備しています。譜面編集に戻るとキャンセルできます。";
                     try
                     {
@@ -152,10 +161,15 @@ internal sealed partial class EditorForm
                 if(selected!=null && !jump.Enabled)info.Text="別の区間のMISSです。区間一覧から該当区間を開いてください。";
             };
             timer.Tick+=(_,_)=>Step();
-            audio.Ended+=(error,_)=>{
+            audio.Ended+=async (error,_)=>{
                 if(error!=null){ResetRound();info.Text=error.Message;return;}
                 timer.Stop();
                 game.Advance(game.End);
+                if(repeat.Checked && editor.ContainsFocus && !IsDisposed)
+                {
+                    await StartAsync();
+                    return;
+                }
                 Finished=true;
                 board.Frame=game.Range.End;
                 board.ShowResults=true;
@@ -176,11 +190,12 @@ internal sealed partial class EditorForm
             timer.Stop(); audio.Stop();
             Finished=false;
             float gain=(float)editor.previewGain.Value/100;
-            game=Whole?new Practice(full!,automatic.Checked,gain):new Practice(snapshot,ranges[area.SelectedIndex],automatic.Checked,gain);
+            game=Whole?new Practice(full!,automatic.Checked,gain,freeKeys.Checked):new Practice(snapshot,ranges[area.SelectedIndex],automatic.Checked,gain,freeKeys.Checked);
             board.Game=game;
             board.ShowResults=false;
             board.Frame=game.First;
             Array.Clear(board.Flash);
+            Array.Clear(board.FreeFlash);
             misses.Items.Clear();
             jump.Enabled=false;
             UpdateState("待機中");
@@ -188,7 +203,7 @@ internal sealed partial class EditorForm
         internal async Task StartAsync()
         {
             ResetRound();
-            if(game.Notes.Length==0) return;
+            if(!game.CanPlay) return;
             int token=revision;
             try
             {
@@ -217,7 +232,14 @@ internal sealed partial class EditorForm
                 if(lane.HasValue && !game.Auto)
                 {
                     board.Flash[lane.Value-1]=frame+game.Rate/8;
+                    var previous=game.FreeCount;
                     game.Hit(lane.Value,frame);
+                    if(game.FreeCount!=previous)
+                    {
+                        board.FreeFlash[lane.Value-1]=frame+game.Rate/3;
+                        UpdateStats("演奏中");
+                    }
+                    else board.FreeFlash[lane.Value-1]=0;
                 }
                 if(count!=game.Results.Count)
                 {
@@ -234,13 +256,16 @@ internal sealed partial class EditorForm
         {
             var idle=!audio.Active && state!="準備中";
             log.Enabled=Finished && !game.Auto && editor.sectionProject==null;
-            start.Enabled=idle && game.Notes.Length>0;
+            start.Enabled=idle && game.CanPlay;
+            freeKeys.Enabled=idle && !game.Auto;
+            freeKeys.Text=game.Auto ? "アドリブ演奏 対象外" : game.FreeKeys ? "アドリブ演奏 ON" : "アドリブ演奏 OFF";
             area.Enabled=automatic.Enabled=idle;
             pause.Enabled=audio.Active;
             pause.Text=audio.Paused?"再開":"一時停止";
             stop.Enabled=!idle;
-            retry.Enabled=state!="準備中" && game.Notes.Length>0;
-            info.Text=game.Notes.Length==0 ? "この範囲に採用ノートがありません。範囲を変更してください。" :
+            retry.Enabled=state!="準備中" && game.CanPlay;
+            info.Text=!game.CanPlay ? "この範囲に採用ノートがありません。範囲を変更してください。" :
+                game.FreeKeys ? "2秒後に開始。ノートがない場所でもKEYを押すと直前の音が鳴ります。最初の音より前は無音、FREEは採点対象外です。" :
                 "開始前に2秒カウントします。指定位置は縦譜面の時刻目盛りで設定できます。判定幅はWebと共通です。出力・入力の遅れは環境で異なります。";
             UpdateStats(state);
             board.Invalidate();
@@ -253,7 +278,7 @@ internal sealed partial class EditorForm
             score.Text=$"{(game.Auto?"オート":"手動")}   /   {state}　　{game.Notes.Length} ノート\n\n"+
                 $"スコア　{game.Score:N0}\nコンボ　{game.Combo}　 最大 {game.MaxCombo}\n\n"+
                 $"PERFECT   {c["PERFECT"]}　 GREAT   {c["GREAT"]}\nGOOD   {c["GOOD"]}　 BAD   {c["BAD"]}　 MISS   {c["MISS"]}\n"+
-                $"早押し {game.Results.Count(h=>h.DeltaMs<0)}　 遅押し {game.Results.Count(h=>h.DeltaMs>0)}\n\n発音 / 対象\n"+lanes;
+                $"早押し {game.Results.Count(h=>h.DeltaMs<0)}　 遅押し {game.Results.Count(h=>h.DeltaMs>0)}\n\n発音 / 対象\n"+lanes+(game.FreeKeys?$"\n\nFREE　{game.FreeCount} 回（採点対象外）":"");
         }
         protected override void Dispose(bool disposing)
         {
@@ -268,7 +293,7 @@ internal sealed partial class EditorForm
         internal string[] KeysText=[];
         internal bool ShowResults;
         internal int Frame;
-        internal readonly int[] Flash=new int[6];
+        internal readonly int[] Flash=new int[6], FreeFlash=new int[6];
         public GameBoard(){DoubleBuffered=true;BackColor=Color.FromArgb(10,20,34);TabStop=true;}
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -319,6 +344,13 @@ internal sealed partial class EditorForm
                 int y=line-(int)Math.Round((n.Start-Frame)*(line-top)/(1.7*Game.Rate));
                 g.FillRectangle(n.Lane==6?Brushes.Orange:Brushes.Turquoise,left+(n.Lane-1)*w+4,Math.Min(line,y)-6,w-8,10);
             }
+            for(int i=0;i<6;i++)
+                if(FreeFlash[i]!=0 && FreeFlash[i]>Frame)
+                {
+                    var tag=new Rectangle(left+i*w+3,line+4,w-6,Height-line-6);
+                    g.FillRectangle(Brushes.DarkSlateBlue,tag);
+                    Center($"FREE\n{KeysText[i]}",tag,Color.White);
+                }
             g.FillRectangle(Brushes.LightCyan,left,line,6*w,3);
             int now=Math.Clamp(Frame,Game.Range.Start,Game.Range.End);
             Center($"{(Game.Auto?"AUTO":"MANUAL")}     {now/(double)Game.Rate:F2} 秒      残り {(Game.Range.End-now)/(double)Game.Rate:F2} 秒      /      {Game.Score:N0} pts",new(0,0,Width,top),Color.White);

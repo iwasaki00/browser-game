@@ -1,0 +1,18 @@
+{
+  "chromium": {
+    "ratings": 20,
+    "games": 10,
+    "patterns": 38,
+    "modes": 3,
+    "quota": "simulated full primary key, recovered original",
+    "backup": "restored"
+  },
+  "webkit": {
+    "ratings": 20,
+    "games": 10,
+    "patterns": 38,
+    "modes": 3,
+    "quota": "simulated full primary key, recovered original",
+    "backup": "restored"
+  }
+}

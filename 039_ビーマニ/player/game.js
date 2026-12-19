@@ -64,6 +64,19 @@ export class Game {
     return results;
   }
 
+  // Assignment follows the song clock, independent of input correction and scoring.
+  assigned(lane, clockFrame) {
+    const notes = this.lanes[lane];
+    const end = lowerBound(notes, clockFrame + 1);
+    if (!end) return [];
+    return notes.slice(lowerBound(notes, notes[end - 1].judge), end);
+  }
+
+  press(lane, judgedFrame, clockFrame, freeKeys) {
+    const result = this.hit(lane, judgedFrame);
+    return { result, free: !result && freeKeys ? this.assigned(lane, clockFrame) : [] };
+  }
+
   hit(lane, frame) {
     const notesInLane = this.lanes[lane];
     const edge = look * this.song.rate / 1000;

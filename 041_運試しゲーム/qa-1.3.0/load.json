@@ -1,0 +1,62 @@
+{
+  "passes": 1000,
+  "replays": 1000,
+  "frames": 776222,
+  "cues": 5572,
+  "perGame": {
+    "10": {
+      "slide": 57,
+      "chain": 18,
+      "tight": 18,
+      "ring": 7
+    },
+    "01": {
+      "direct": 64,
+      "return": 36
+    },
+    "02": {
+      "direct": 63,
+      "rim": 37
+    },
+    "03": {
+      "return": 37,
+      "flip": 63
+    },
+    "04": {
+      "clean": 57,
+      "bounce": 25,
+      "rock": 14,
+      "cap": 4
+    },
+    "05": {
+      "swish": 58,
+      "buzzer": 5,
+      "rim": 22,
+      "bank": 15
+    },
+    "06": {
+      "direct": 62,
+      "bank": 35,
+      "long": 3
+    },
+    "07": {
+      "single": 58,
+      "duet": 16,
+      "chain": 25,
+      "together": 1
+    },
+    "08": {
+      "straight": 61,
+      "flip": 20,
+      "retry": 16,
+      "wall": 3
+    },
+    "09": {
+      "direct": 62,
+      "spin": 34,
+      "triple": 4
+    }
+  },
+  "peakLag": 16.66666666666606,
+  "elapsed": 568.368
+}
