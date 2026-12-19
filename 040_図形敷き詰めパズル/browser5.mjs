@@ -6,7 +6,7 @@ const server = await preview({ preview: { host: "127.0.0.1", port: 4199 } });
 const url = server.resolvedUrls.local[0];
 const logs = [],
   lessons = JSON.parse(fs.readFileSync("public/lessons.json"));
-const out = "results/v8/legacy/";
+const out = "results/v9/legacy/";
 fs.mkdirSync(out, { recursive: true });
 try {
   for (const engine of [chromium, webkit]) {
@@ -54,10 +54,11 @@ try {
         const snap = async (name) => {
           if (width === 390 && engine === chromium) {
             await page.evaluate(() => scrollTo(0, 0));
-            if(process.env.FULL_SHOTS) await page.screenshot({
-              path: out + name + ".png",
-              fullPage: true,
-            });
+            if (process.env.FULL_SHOTS)
+              await page.screenshot({
+                path: out + name + ".png",
+                fullPage: true,
+              });
           }
         };
         await page.goto(url);

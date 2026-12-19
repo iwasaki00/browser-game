@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const root = "results/v8/",
+const root = "results/v9/",
   dir = root + "screenshots/";
 fs.mkdirSync(dir, { recursive: true });
 const server = await preview({ preview: { host: "127.0.0.1", port: 4212 } }),
@@ -47,11 +47,12 @@ try {
           await fit();
           if (shot) {
             await p.evaluate(() => scrollTo(0, 0));
-            if(process.env.FULL_SHOTS) await p.screenshot({
-              path: dir + w + "-" + name + ".png",
-              fullPage: true,
-              animations: "disabled",
-            });
+            if (process.env.FULL_SHOTS)
+              await p.screenshot({
+                path: dir + w + "-" + name + ".png",
+                fullPage: true,
+                animations: "disabled",
+              });
           }
         };
         const tile = (q) => p.locator('.board [data-q="' + q + '"]');

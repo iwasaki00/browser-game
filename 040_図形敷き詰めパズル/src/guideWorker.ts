@@ -35,6 +35,7 @@ self.onmessage = ({ data: { p, s, basic, task } }) => {
         ...result,
         startAt: performance.timeOrigin + start,
         logicMs: performance.now() - start,
+        replyAt: performance.timeOrigin + performance.now(),
       });
   } catch {
     self.postMessage({ status: "ERROR" });

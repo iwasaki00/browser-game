@@ -1,8 +1,23 @@
-# SHAPE BANK LAB v0.7.0
+# SHAPE BANK LAB v0.9.0
 
 HTTPでbrowser-gameのindex.htmlを開き、040「図形敷き詰めパズル」を選択する。配信先はこのフォルダの dist/index.html。開発時はこのフォルダで npm.cmd ci、npm.cmd run dev の順に実行し、表示されたURLを開く。配信用ファイルは npm.cmd run build で更新する。
 
-## v0.7.0 の遊び方
+## v0.9.0 の利用と検証
+
+正式版候補。iPhone実機は未確認。[最終QA](docs/FINAL_QA_REPORT.md) ・ [受入判定](docs/RELEASE_READINESS.md) ・ [ヒント遅延](docs/HINT_LATENCY_INVESTIGATION.md)
+
+キャッシュ破損を検知したときはオンラインに戻し、該当画面を開き直してからホームの通信表示を再確認する。更新表示が続く場合は040のタブをすべて閉じ、数秒待って再度開く。サイトデータを消すと進捗も消える。設定のJSONLには途中盤面や端末設定は含まれない。
+
+初回は通信可能な状態でゲーム本体を開く。HTTPSまたはlocalhostで「オフライン利用可能」と表示された後は本体のURLから直接起動できる。ホーム画面に追加する際はSafariの共有メニューを使う。更新はホームに戻り全タブを閉じて再起動する。複数タブで編集しない。
+
+達成状況で7つの達成記録を確認できる。タップ方式のマスはTabで移動し、Enterまたはスペースで選択する。設定から問題・作品をJSONLで保存できる。復元失敗時は元データを残す。
+
+- npm.cmd test、npm.cmd run build、npm.cmd run browser、npm.cmd run qa で検証する。試験にはChromeとPlaywright WebKitが必要。node perf6.mjs はヒント計測。耐久試験は npm.cmd run endurance（既定300問・120分、環境変数 BOARDS と MINUTES で変更）。node release9.mjs はメニューと操作方式の組合せ試験。旧版移行には一時ディレクトリの sb040-v7-original-qa と sb040-v8-original-qa に退避した各版の dist 内容が必要。検証は順に単独で実行する。
+- [機能監査](docs/FEATURE_COMPLETION_AUDIT.md) ・ [試験結果](docs/TEST_REPORT_v0.9.0.md) ・ [耐久試験](docs/ENDURANCE_TEST_REPORT.md)
+- [保存と復元](docs/SAVE_DATA_INTEGRITY_REPORT.md) ・ [PWAと更新](docs/OFFLINE_PWA_DESIGN.md) ・ [実機受入](docs/IPHONE_ACCEPTANCE_CHECKLIST.md)
+- [制限事項](docs/KNOWN_LIMITATIONS.md) ・ [正式版までの工程](docs/RELEASE_ROADMAP.md)
+
+## 遊び方
 
 - 「旅を進める」から全5章を自由に選ぶ。従来の「問題を選ぶ」からも同じ進捗を更新できる。
 - 「おすすめ」で選び方と個人化の開始件数を変更する。「達成状況」で章ごとの進捗、図形、作品と体感難易度を確認する。

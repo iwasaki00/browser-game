@@ -58,6 +58,14 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     public Task<bool> StartAsync(PreviewMode mode, AudioTrack track, FrameRange selection, float gain, IReadOnlyList<NoteClip>? notes = null,
         bool preparedClip = false, bool paused = false) => StartDevice(PreparePreview(mode, track, selection, gain, notes, preparedClip), paused, true);
 
+    public Task<bool> StartPracticeAsync(Practice game)
+    {
+        Stop();
+        Mode = PreviewMode.Monitor;
+        range = new(game.First, game.End);
+        return StartDevice(game, false, true);
+    }
+
     public void StartComparison(ComparePlayback stream, bool paused = false)
     {
         Stop();

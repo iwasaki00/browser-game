@@ -3,7 +3,26 @@ import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import { solve } from "./src/solver.ts";
 import assert from "node:assert/strict";
-const server = await preview({ preview: { host: "127.0.0.1", port: 4211 } });
+import path from "node:path";
+import os from "node:os";
+const baseline = process.argv.includes("--baseline"),
+  warm = process.argv.includes("--warm");
+const frames = process.argv.includes("--frames");
+const file = process.argv.includes("--quiet") ? "quiet" : frames
+  ? "frames"
+  : baseline
+    ? "baseline"
+    : warm
+      ? "preloaded"
+      : process.argv.includes("--repeat")
+        ? "repeat"
+        : "hints";
+const server = await preview({
+  build: {
+    outDir: baseline ? path.join(os.tmpdir(), "sb040-v7-original-qa") : "dist",
+  },
+  preview: { host: "127.0.0.1", port: 4211 },
+});
 const set = JSON.parse(fs.readFileSync("public/set.json"));
 const boards = set.map((a, i) => ({
   ...a,
@@ -25,6 +44,34 @@ try {
         hasTouch: true,
       });
       page.setDefaultTimeout(6000);
+      if (frames)
+        await page.addInitScript(() => {
+          const events = (window.activity = []);
+          const point = (kind) => events.push({ kind, at: performance.now() });
+          document.addEventListener("visibilitychange", () =>
+            point(document.visibilityState),
+          );
+          const tx = IDBDatabase.prototype.transaction;
+          IDBDatabase.prototype.transaction = function (...args) {
+            const t = tx.apply(this, args);
+            if (t.mode === "readwrite") {
+              point("write");
+              t.addEventListener("complete", () => point("saved"));
+            }
+            return t;
+          };
+          for (const type of ["resource", "longtask"])
+            if (PerformanceObserver.supportedEntryTypes.includes(type))
+              new PerformanceObserver((list) => {
+                for (const e of list.getEntries())
+                  events.push({
+                    kind: type,
+                    at: e.startTime,
+                    duration: e.duration,
+                    sw: e.workerStart,
+                  });
+              }).observe({ type });
+        });
       await page.goto(server.resolvedUrls.local[0]);
       await page.click("#start");
       await page.waitForSelector("#hint");
@@ -70,6 +117,7 @@ try {
         await page.reload();
         await page.click("#resume");
         await page.waitForSelector("#hint");
+        if (warm) await page.waitForTimeout(300);
         for (let i = 0; i < 10; i++) {
           const r = await page.evaluate(
             () =>
@@ -82,7 +130,15 @@ try {
                   "hintTiming",
                   (e) => {
                     clearTimeout(timer);
-                    ok(e.detail);
+                    if (!window.activity) return ok(e.detail);
+                    requestAnimationFrame(() =>
+                      ok({
+                        ...e.detail,
+                        frame: performance.now(),
+                        activity: window.activity.splice(0),
+                        heap: performance.memory?.usedJSHeapSize,
+                      }),
+                    );
                   },
                   { once: true },
                 );
@@ -91,6 +147,7 @@ try {
           );
           assert.equal(r.status, name === "wrong" ? "CONTRADICTION" : "MOVE");
           out.push({
+            iteration: i,
             engine: engine.name(),
             name,
             id: a.number,
@@ -108,5 +165,8 @@ try {
   }
 } finally {
   server.httpServer.close();
-  fs.writeFileSync("results/v8/hints.json", JSON.stringify(out, null, 2));
+  fs.writeFileSync(
+    "results/v9/" + file + ".json",
+    JSON.stringify(out, null, 2),
+  );
 }

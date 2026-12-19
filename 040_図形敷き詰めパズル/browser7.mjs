@@ -39,11 +39,12 @@ try {
             name + " overflow " + width,
           );
           if (engine === chromium && [390, 1280].includes(width))
-            if(process.env.FULL_SHOTS) await p.screenshot({
-              path: "results/v8/screenshots/" + width + "-" + name + ".png",
-              fullPage: true,
-              animations: "disabled",
-            });
+            if (process.env.FULL_SHOTS)
+              await p.screenshot({
+                path: "results/v9/screenshots/" + width + "-" + name + ".png",
+                fullPage: true,
+                animations: "disabled",
+              });
         };
         await p.goto(server.resolvedUrls.local[0]);
         await click("journey");

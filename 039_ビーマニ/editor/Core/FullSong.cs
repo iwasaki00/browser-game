@@ -157,7 +157,7 @@ public static class FullSong
         return new(start, raw, bed, auto, played);
     }
 
-    private static void ProtectBoundary(NoteClip clip, int sectionLength)
+    internal static void ProtectBoundary(NoteClip clip, int sectionLength)
     {
         var audio = clip.Audio;
         var samples = audio.Samples;

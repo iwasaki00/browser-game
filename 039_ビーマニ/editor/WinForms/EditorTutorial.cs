@@ -19,8 +19,9 @@ internal sealed partial class EditorForm
     {
         var header = Stack();
         header.Dock = DockStyle.Fill;
-        AddRow(header, Buttons(heading, editMode, openProject, recentProjects, saveProject, saveAsProject, projectName, learn, configureKeys, resetWorkspace));
+        AddRow(header, Buttons(heading, editMode, practiceButton, openProject, recentProjects, saveProject, saveAsProject, projectName, learn, configureKeys, resetWorkspace));
         AddRow(header, stepSummary);
+        practiceButton.Click += (_,_) => OpenPractice();
         learn.Click += async (_, _) => await ShowTutorialMenuAsync();
         stemPicker.SelectionChangeCommitted += (_, _) =>
         {

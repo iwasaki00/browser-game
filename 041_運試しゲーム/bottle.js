@@ -18,13 +18,13 @@ const Bottle = (() => {
   const arc = u => 4*u*(1-u);
   const capRate = .04;
 
-  function launch(vx,vy,random=Math.random) {
+  function launch(vx,vy,random=Math.random,forced) {
     const speed = Math.hypot(vx,vy);
     const power = 1-Math.exp(-speed/1000);
     const dx = speed ? vx/speed : 0, dy = speed ? vy/speed : -1;
     const sign = Math.sign(dx) || 1;
-    const route = random()<capRate ? 'cap' : dy>.38 ? 'bounce' :
-      Math.abs(dx)>.58 ? 'rock' : 'clean';
+    const route = forced ?? (random()<capRate ? 'cap' : dy>.38 ? 'bounce' :
+      Math.abs(dx)>.58 ? 'rock' : 'clean');
     const cap = route==='cap', rock = route==='rock', bounce = route==='bounce';
     const turns = power>.55 ? 3 : 2;
     const hit = (bounce ? 2.12 : 2.68) + .32*power - .16*dy;

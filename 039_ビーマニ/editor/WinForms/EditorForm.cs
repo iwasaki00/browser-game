@@ -162,6 +162,20 @@ internal sealed partial class EditorForm : Form
     {
         const int keyDown = 0x0100;
         const long previouslyDown = 1L << 30;
+        if (practice is { } panel)
+        {
+            if (message.Msg==keyDown && Enabled && ContainsFocus)
+            {
+                int lane=Array.IndexOf(laneKeys,keyData);
+                if (lane>=0 && panel.Running)
+                {
+                    if ((message.LParam.ToInt64() & previouslyDown)==0) panel.Step(lane+1);
+                    return true;
+                }
+                if (keyData==Keys.Escape) { panel.back.PerformClick(); return true; }
+            }
+            return base.ProcessCmdKey(ref message,keyData);
+        }
         if (message.Msg == keyDown && Enabled && ContainsFocus && TryEditingCommand(keyData, (message.LParam.ToInt64() & previouslyDown) != 0)) return true;
         if ((message.Msg == keyDown || message.Msg == 0x0104 && keyData == Keys.F10) && Enabled && ContainsFocus && !EditingInput())
         {

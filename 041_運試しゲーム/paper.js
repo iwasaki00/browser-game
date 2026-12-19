@@ -10,12 +10,12 @@ const Paper = (() => {
     };
   }
 
-  function launch(vx, vy) {
+  function launch(vx, vy, _random, forced) {
     const speed = Math.hypot(vx,vy);
     const dx = speed ? vx/speed : 0, dy = speed ? vy/speed : -1;
     const power = 1-Math.exp(-speed/940);
     const sign = Math.sign(dx) || 1;
-    const route = dy > -.82 ? 'wall' : power > .61 ? 'rim' : 'direct';
+    const route = forced ?? (dy > -.82 ? 'wall' : power > .61 ? 'rim' : 'direct');
     const origin = [170,390], mouth = [170,155];
     const spin = sign*(4+power*9);
     let hit = 0, pause = 0, duration, flight, entry;
@@ -42,7 +42,8 @@ const Paper = (() => {
       hit = 2.22-.55*power;
       pause = .24;
       const edge = [170+sign*52,130];
-      const up = 710+130*power;
+      // A sideways or downward pull needs room below the launch point.
+      const up = dy>-.82 ? 380+80*power : 710+130*power;
       // Contact with the lip arrests the fall before rolling in.
       const arc = path(origin,edge,[dx*up/hit,dy*up/hit],[0,140],hit);
       const roll = path(edge,mouth,[0,0],[0,128],.57);

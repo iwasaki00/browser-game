@@ -9,13 +9,13 @@ const Coin = (() => {
   const smooth = t => t*t*(3-2*t);
   const width = angle => 2*radius*Math.abs(Math.cos(angle))+thickness*Math.abs(Math.sin(angle));
 
-  function launch(vx,vy) {
+  function launch(vx,vy,_random,forced) {
     const speed = Math.hypot(vx,vy);
     const power = 1-Math.exp(-speed/950);
     const dx = speed ? vx/speed : 0, dy = speed ? vy/speed : 1;
     const sign = Math.sign(dx) || 1;
-    const route = dy > .67 && power < .65 ? 'flip' :
-      dy < -.45 || power < .32 ? 'roll' : 'return';
+    const route = forced ?? (dy > .67 && power < .65 ? 'flip' :
+      dy < -.45 || power < .32 ? 'roll' : 'return');
     const bounce = route === 'return', rolling = route === 'roll';
     const hit = bounce ? 2.55-.62*power : rolling ? 2.85-.8*power : 0;
     const duration = bounce ? hit+1.55 : rolling ? hit+.92 : 3.1-.7*power;

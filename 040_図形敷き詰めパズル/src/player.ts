@@ -240,7 +240,7 @@ function home() {
         "お気に入り",
     ) +
     button("records", icon("M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l4 2") + "記録") +
-    '</div><footer>v0.8.0　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
+    '</div><footer>v0.9.0　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
   $("settings").setAttribute("aria-label", "設定");
   $("resume").hidden = !last;
   scrollTo(0, 0);
@@ -1185,6 +1185,7 @@ function play() {
     board.scrollIntoView({ block: "center" });
   }
   function request(task: string) {
+    const requested = performance.now();
     invalidate();
     paint();
     const id = revision,
@@ -1193,8 +1194,11 @@ function play() {
       box.innerHTML = "推理中…" + button("stopHint", "中止");
       on("stopHint", close);
     }
+    const reuse = !!idle;
     const w = (job = idle ?? newGuide());
     idle = undefined;
+    const prepared = performance.now();
+    let sent = 0, posted = 0;
     w.onerror = () => {
       w.terminate();
       if (revision === id) box.textContent = "推理を開始できませんでした";
@@ -1202,7 +1206,7 @@ function play() {
     w.onmessage = ({
       data: r,
     }: {
-      data: Result & { logicMs: number; startAt: number };
+      data: Result & { logicMs: number; startAt: number; replyAt: number };
     }) => {
       if ("ready" in r) return;
       const received = performance.now();
@@ -1222,13 +1226,18 @@ function play() {
             ? "推理が止まりました。"
             : "今はヒントを提示できません。";
       if (task === "hint") {
+        const dom = performance.now();
         void board.offsetWidth;
         const end = performance.now();
         window.dispatchEvent(
           new CustomEvent("hintTiming", {
             detail: {
               status: r.status,
-              preloadMs,
+              preloadMs, reuse, requested, started, prepared, sent, posted,
+              workerStart: r.startAt - performance.timeOrigin,
+              logicEnd: r.startAt - performance.timeOrigin + r.logicMs,
+              reply: r.replyAt - performance.timeOrigin,
+              received, dom, end, visibility: document.visibilityState,
               total: end - started,
               worker: r.startAt - performance.timeOrigin - started,
               logic: r.logicMs,
@@ -1238,12 +1247,14 @@ function play() {
         );
       }
     };
+    sent = performance.now();
     w.postMessage({
       task,
       p: { cells: a.cells, shape: a.shape, r: a.r, f: a.f },
       s: snapshot(),
       basic: prefs.basic,
     });
+    posted = performance.now();
   }
   function allowHelp() {
     if (trial?.mode !== 6 || trial.normal) return true;

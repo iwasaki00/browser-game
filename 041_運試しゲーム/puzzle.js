@@ -45,28 +45,30 @@ const Puzzle = (() => {
   pieces.forEach((p,i)=>Object.assign(start,{['x'+i]:p.from[0],['y'+i]:p.from[1],
     ['a'+i]:p.angle,['z'+i]:5,['fit'+i]:0,['light'+i]:0}));
 
-  function launch(vx,vy,selected=0,random=Math.random) {
+  function launch(vx,vy,selected=0,random=Math.random,forced) {
     const lead=pieces[selected];
     const speed=Math.hypot(vx,vy), power=1-Math.exp(-speed/970);
     const dx=speed?vx/speed:-lead.sx*.4, dy=speed?vy/speed:-lead.sy*.9165;
     const outward=[dx*lead.sx,dy*lead.sy];
-    const route=random()<chance?'together':Math.max(...outward)>.58?'bounce':
-      power>.5?'chain':'single';
+    const route = forced ?? (random()<chance?'together':Math.max(...outward)>.58?'bounce':
+      power>.5?'chain':'single');
     const together=route==='together', chain=route==='chain', bounce=route==='bounce';
     const step=dx<0?-1:1;
-    const order=pieces.map((_,i)=>(selected+step*i+4)%4);
+    const duet=route==='duet';
+    const order=(duet?[0,2,1,3]:[0,1,2,3]).map(i=>(selected+step*i+4)%4);
     const first=(together?3.95:bounce?2.65:2.12)-.39*power;
     const slide=together ? .7 : .46, sink=.16;
     const hit=bounce ? .82-.25*power : 0;
     const tracks=order.map((id,rank)=>{
       const p=pieces[id], {sx,sy,from}=p;
-      const begin=!rank ? 0 : together ? .22*rank :
+      const begin=duet ? [0,.18,first+.09,first+.21][rank] : !rank ? 0 : together ? .22*rank :
         chain ? first+.04+.33*(rank-1) : first+.04+.79*(rank-1);
-      const finish=!rank||together?first:begin+(chain?1.36:1.74);
+      const finish=duet ? (rank<2?first:first+1.94) : !rank||together?first:begin+(chain?1.36:1.74);
       const align=finish-sink-slide;
       const stage=[170+sx*60,250+sy*60], goal=[p.x,p.y];
       const inward=[-sx*40/slide,-sy*40/slide];
-      const spin=rank?(id%2?-1:1):Math.sign(dx||-dy);
+      const spin=duet ? Math.sign(dx||-dy)*(rank%2?-1:1) :
+        rank?(id%2?-1:1):Math.sign(dx||-dy);
       const end=spin*2*pi*(rank?(together&&rank===2?2:1):power>.58?2:1);
       const leadBounce=bounce&&!rank;
       const flight=align-begin;
@@ -116,7 +118,7 @@ const Puzzle = (() => {
       return {id,begin,align,finish,contact,axis,sample};
     });
     const impact=tracks[3].finish;
-    const cues=together?[]:tracks.slice(0,3).map(p=>({time:p.finish,name:'snap'}));
+    const cues=together?[]:tracks.slice(0,duet?1:3).map(p=>({time:p.finish,name:'snap'}));
     if(bounce) cues.unshift({time:hit,name:'bounce'});
     function pose(t) {
       const frame={flash:t>=impact+.55?0:Math.sin(pi*unit((t-impact)/.55))**2};

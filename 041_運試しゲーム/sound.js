@@ -1,12 +1,28 @@
 'use strict';
+// Attach sound on the replay clock without changing any motion model.
+function withContacts(id,motion) {
+  const name = {'01':'wood','02':motion.route==='rim'?'lip':'paperWall','03':'coinWall'}[id];
+  if (!name || !motion.hit || motion.rim!=null) return motion;
+  return {...motion,cues:[{time:motion.hit,name}]};
+}
 function createSound(button) {
-  let context, enabled = true;
+  let context, output, enabled = true;
   function unlock() {
     const Audio = window.AudioContext || window.webkitAudioContext;
     if (!enabled || !Audio) return;
     try {
-      context ??= new Audio();
+      if (!context) {
+        context = new Audio();
+        // Keep quiet hits linear and round off stacked impulses without look-ahead.
+        output = context.createWaveShaper();
+        output.curve = Float32Array.from({length:2049},(_,i)=>{
+          const x=i/1024-1, a=Math.abs(x);
+          return a<=.42 ? x : Math.sign(x)*(.42+.29*Math.tanh((a-.42)/.29));
+        });
+        output.connect(context.destination);
+      }
     } catch {
+      context=null;
       return;
     }
     if (context.state !== 'running') context.resume().catch(() => {});
@@ -15,9 +31,15 @@ function createSound(button) {
     enabled = !enabled;
     button.setAttribute('aria-pressed', String(enabled));
     if (enabled) unlock();
-    else context?.suspend().catch(() => {});
+    else if (context) {
+      // Unmuting must not resume a suspended impact.
+      output.disconnect();
+      context.close().catch(()=>{});
+      context=null;
+    }
   };
-  function knock() {
+  function knock(name) {
+    if (name==='wood') return metal([[245,0,.074,.083],[560,0,.041,.034]]);
     if (!enabled || !context) return;
     for (const [hz, volume, offset, length] of [[920,.12,0,.034],[330,.36,.009,.106],[174,.23,.02,.11]]) {
       const t = context.currentTime + offset;
@@ -27,24 +49,26 @@ function createSound(button) {
       amp.gain.setValueAtTime(0, t);
       amp.gain.linearRampToValueAtTime(volume, t + .002);
       amp.gain.exponentialRampToValueAtTime(.0001, t + length);
-      osc.connect(amp).connect(context.destination);
+      osc.connect(amp).connect(output);
       osc.start(t);
       osc.stop(t + length);
     }
   }
-  function rustle() {
+  function rustle(name) {
     if (!enabled || !context) return;
+    const contact=name==='lip'||name==='paperWall';
     const noise = context.createBuffer(1, Math.floor(context.sampleRate*.19), context.sampleRate);
     const data = noise.getChannelData(0);
     for (let i=0; i<data.length; i++) {
       const t = i/context.sampleRate;
-      data[i] = (Math.random()*2-1)*Math.exp(-18*t)*(.45+.2*Math.sin(120*t));
+      data[i] = (Math.random()*2-1)*Math.exp(-(contact?38:18)*t)*(.45+.2*Math.sin(120*t))*(contact?.42:1);
     }
     const source = context.createBufferSource();
     source.buffer = noise;
     const filter = context.createBiquadFilter();
     filter.frequency.value = 1650;
-    source.connect(filter).connect(context.destination);
+    if(name==='lip') metal([[560,0,.08,.044],[975,0,.04,.023]]);
+    source.connect(filter).connect(output);
     source.start();
   }
   function metal(notes) {
@@ -56,13 +80,13 @@ function createSound(button) {
       envelope.gain.setValueAtTime(0,start);
       envelope.gain.linearRampToValueAtTime(level,start+.002);
       envelope.gain.exponentialRampToValueAtTime(.0001,start+duration);
-      tone.connect(envelope).connect(context.destination);
+      tone.connect(envelope).connect(output);
       tone.start(start);
       tone.stop(start+duration);
     }
   }
   const rim = () => metal([[1740,0,.09,.08],[3170,0,.06,.026]]);
-  const chime = () => metal([[1320,0,.14,.11],[2790,0,.09,.035],
+  const chime = name => name==='coinWall' ? metal([[940,0,.08,.065],[2270,0,.053,.025]]) : metal([[1320,0,.14,.11],[2790,0,.09,.035],
     [1976,.065,.29,.10],[4060,.065,.15,.022]]);
   function bottle(name) {
     if (!enabled || !context) return;
@@ -77,7 +101,7 @@ function createSound(button) {
       filter.type = 'bandpass';
       filter.frequency.setValueAtTime(1500,context.currentTime);
       filter.frequency.exponentialRampToValueAtTime(410,context.currentTime+.19);
-      src.connect(filter).connect(context.destination);
+      src.connect(filter).connect(output);
       src.start();
     } else if (name === 'plastic') metal([[623,0,.09,.11],[1135,.004,.06,.06],[283,.01,.12,.14]]);
     else if (name === 'settle') metal([[454,0,.06,.08],[235,.012,.09,.15]]);
@@ -95,7 +119,7 @@ function createSound(button) {
       tone.frequency.value = 214;
       amp.gain.setValueAtTime(.065,t);
       amp.gain.exponentialRampToValueAtTime(.0001,t+.29);
-      tone.connect(amp).connect(context.destination);
+      tone.connect(amp).connect(output);
       tone.start(t);
       tone.stop(t+.29);
       return;
@@ -111,7 +135,7 @@ function createSound(button) {
     filter.type = 'bandpass';
     filter.frequency.setValueAtTime(4900,context.currentTime);
     filter.frequency.exponentialRampToValueAtTime(900,context.currentTime+.21);
-    src.connect(filter).connect(context.destination);
+    src.connect(filter).connect(output);
     src.start();
   }
   // Short envelopes and a combined peak below unity even on delayed frames.
@@ -145,7 +169,7 @@ function createSound(button) {
     }
     filter.type='bandpass';
     filter.frequency.value=2100;
-    src.connect(filter).connect(context.destination);
+    src.connect(filter).connect(output);
     src.start();
   }
   function darts(name) {
@@ -162,7 +186,7 @@ function createSound(button) {
   function cable(name) {
     if (!enabled || !context) return;
     if (name==='tap') return metal([[248,0,.08,.075],[765,0,.038,.04]]);
-    if (name==='tidy') return metal([[784,0,.16,.054],[1175,.055,.21,.048]]);
+    if (name==='tidy') return metal([[784,0,.16,.086],[1175,.055,.21,.068]]);
     const slip=name==='slip',duration=slip?.19:.29;
     const src=context.createBufferSource(),filter=context.createBiquadFilter();
     src.buffer=context.createBuffer(1,Math.floor(context.sampleRate*duration),context.sampleRate);
@@ -172,7 +196,7 @@ function createSound(button) {
     filter.type='bandpass';
     filter.frequency.setValueAtTime(slip?3300:820,context.currentTime);
     filter.frequency.exponentialRampToValueAtTime(slip?1100:1650,context.currentTime+duration);
-    src.connect(filter).connect(context.destination);
+    src.connect(filter).connect(output);
     src.start();
   }
   return { unlock, knock, rustle, rim, chime, bottle, hoops, pool, puzzle, usb, darts, cable };

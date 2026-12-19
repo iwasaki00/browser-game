@@ -48,12 +48,12 @@ const Cable=(()=>{
     return p;
   }
   const rest=(x=0,y=0)=>shape(knots,-.46,0,x,y,.64);
-  function launch(vx,vy,drag={},random=Math.random) {
+  function launch(vx,vy,drag={},random=Math.random,forced) {
     const x=drag.x||0,y=drag.y||0;
     if(Math.hypot(vx,vy)<15 && (x||y)) {vx=x*12;vy=y*12;}
     const v=Math.hypot(vx,vy),power=1-Math.exp(-v/950);
     const dx=v?vx/v:0,dy=v?vy/v:1;
-    const route=random()<chance?'ring':dy<-.35?'tight':Math.abs(dx)>.6?'chain':'slide';
+    const route = forced ?? (random()<chance?'ring':dy<-.35?'tight':Math.abs(dx)>.6?'chain':'slide');
     const ring=route==='ring',tight=route==='tight',slide=route==='slide';
     const start=tight?1.26:.42,step=slide?.105:ring?.48:.74;
     const duration=(slide?2.17:1.75)-.42*power;

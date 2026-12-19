@@ -1,4 +1,8 @@
-# 仕様 v0.7.0
+# 仕様 v0.8.0
+
+単一図形の既存ルールを維持する。[機能監査](FEATURE_COMPLETION_AUDIT.md)、[保存](SAVE_DATA_INTEGRITY_REPORT.md)、[配信と更新](OFFLINE_PWA_DESIGN.md)を参照。問題の難易度と日替わりSB-D1の定義は変更しない。
+
+## 仕様 v0.7.0
 
 従来の単一図形パズル、問題ID、日替わり、難易度判定を維持する。新規の通常プレイ機能は [JOURNEYと個人向け出題](JOURNEY_v0.7.0.md)、検証範囲は [テスト記録](TEST_REPORT_v0.7.0.md) を参照。
 

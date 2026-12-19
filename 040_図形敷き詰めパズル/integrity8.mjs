@@ -8,7 +8,7 @@ const log = [];
 function passed(s) {
   log.push(s);
   console.log(s);
-  fs.writeFileSync("results/v8/integrity.json", JSON.stringify(log, null, 2));
+  fs.writeFileSync("results/v9/integrity.json", JSON.stringify(log, null, 2));
 }
 try {
   for (const engine of [chromium, webkit]) {
@@ -139,6 +139,14 @@ try {
       await other.goto(url);
       if (await p.evaluate(() => !!navigator.locks)) {
         await other.getByText("再試行", { exact: true }).waitFor();
+        await p.reload();
+        await p.locator("#start").waitFor();
+        await Promise.all([
+          other.waitForEvent("load"),
+          other.getByText("再試行", { exact: true }).click(),
+        ]);
+        await other.getByText("再試行", { exact: true }).waitFor();
+        passed(engine.name() + " leader reload still exclusive");
         await p.close();
         await other.getByText("再試行", { exact: true }).click();
         await other.waitForSelector("#start");

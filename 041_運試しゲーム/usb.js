@@ -24,11 +24,11 @@ const USB = (() => {
     if(port.tongueTop<freeTop || port.tongueBottom>freeBottom) return 'inverted';
     return 'fits';
   }
-  function launch(vx,vy,random=Math.random) {
+  function launch(vx,vy,random=Math.random,forced) {
     const speed=Math.hypot(vx,vy), power=1-Math.exp(-speed/970);
     const dx=speed?vx/speed:0, dy=speed?vy/speed:-1;
     const sign=Math.sign(dx)||1;
-    const route=random()<chance?'wall':dy>.32?'retry':Math.abs(dx)>.58?'flip':'straight';
+    const route = forced ?? (random()<chance?'wall':dy>.32?'retry':Math.abs(dx)>.58?'flip':'straight');
     const wall=route==='wall', retry=route==='retry', flip=route==='flip';
     const first=retry?1.79-.36*power:flip?1.97-.39*power:wall?3.55-.55*power:2.94-.58*power;
     const hit=wall?1.24-.33*power:first;

@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:0;background:#faf6eb;color:#173d43;font:15px/1.6 system-ui,sans-serif}
+main{max-width:740px;margin:auto;padding:24px 12px 64px}
+header,section{padding:clamp(14px,4vw,26px);border-radius:18px;margin-bottom:18px}
+header{background:#163f44;color:white}
+header a,small{color:#92f3cd}
+h1{font-size:clamp(21px,6vw,36px);line-height:1.15;margin:.35em 0}
+h2{font-size:19px;margin:0 0 12px}
+h3{color:#177256}
+section{background:white;border:2px solid #173d43;box-shadow:0 4px #173d43}
+label,legend,button,small{font-weight:700}
+label{display:block;margin:12px 0}
+select,input,button,textarea{font:inherit;color:inherit;max-width:100%}
+select,textarea,button{display:block;border:1px solid;border-radius:10px;width:100%;padding:10px;background:#fffdf8;font-size:16px}
+button{font-weight:700;background:#a4efd1;cursor:pointer;border:2px solid}
+fieldset{display:flex;border:0;padding:0;margin:16px 0;gap:6px;min-width:0}
+legend{padding:0}
+fieldset label{flex:1;margin:5px 0;position:relative;cursor:pointer}
+fieldset input{position:absolute;opacity:0}
+span{display:block;text-align:center;border:1px solid;border-radius:10px;line-height:44px}
+input:checked+span{background:#17464b;color:white}
+input:focus-visible+span{outline:3px solid orange}
+table{width:100%;border-collapse:collapse;font-size:clamp(12px,3.5vw,15px);margin-bottom:22px}
+th,td{padding:8px 3px;border-bottom:1px solid #b4cdc5;text-align:right}
+th:first-child{text-align:left;width:34%}
+tr:last-child{background:#e3f7ed}
+article{border-top:1px solid #cee5dd;padding:12px 0;overflow-wrap:anywhere;white-space:pre-wrap}
+p{margin:.5em 0}
+input[type=file]{display:block;padding:10px 0}
+[role=status]{font-weight:bold;color:#89511d}
+#notice:not(:empty){position:sticky;top:0;padding:10px;background:#fff1c7;z-index:1}
+[hidden]{display:none}
+header select{color:#173d43}
+#distribution progress{display:block;width:100%;accent-color:#198571;height:12px}
+#distribution p,#plays p,#linked p{font-size:14px;overflow-wrap:anywhere}
+#plays{max-height:320px;overflow:auto}
+summary{cursor:pointer;font-weight:bold;padding:12px 0}

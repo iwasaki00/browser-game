@@ -4,6 +4,7 @@ internal static class FullSongTests
 {
     internal static (string, Action)[] Cases =>
     [
+        ("in-editor multi-section stream crosses original gaps and reuses keys", () => Temp(PracticeStream)),
         ("full song preserves untouched original, global note IDs, PCM and project round trip", () => Temp(Unedited)),
         ("full song rejects overlapping edited sections, duplicate judgments and size limit", () => Temp(RejectOverlap)),
         ("full chunks stay contiguous and preserve a key tail across a section and chunk", () => Temp(Tail)),
@@ -34,6 +35,21 @@ internal static class FullSongTests
         if (tail) notes.Add(new(100, 6, entry.Length - rate / 10, rate / 5, rate / 100, rate / 20, .5f,
             CutStart: entry.Length - rate / 5, SourceId: source));
         return project.Update(entry with { State = entry.State with { Notes = notes.ToArray() } });
+    }
+
+    private static void PracticeStream(string root)
+    {
+        var project=Append(Append(SectionTests.WritePair(root,8),0,2),4,2);
+        var song=new PracticeSong(project);
+        var source=WaveFiles.Read(project.OriginalPath!);
+        var game=new Practice(song,true,1);
+        var pcm=new float[game.Rate*2*song.Channels+source.Samples.Length];
+        Check(game.Read(pcm,0,pcm.Length)==pcm.Length,"stream ended early");
+        var data=pcm.Skip(game.Rate*2*song.Channels);
+        Check(data.Zip(source.Samples).All(x=>Math.Abs(x.First-x.Second)<1e-6),"full song output");
+        game.Advance(game.End);
+        Check(game.Score==6000 && game.Notes[3].Note.Start==72000 && song.LocalIds[4]==1,"absolute frames");
+        Check(new Practice(song,false,1).Score==0,"retry");
     }
 
     private static void Unedited(string root)

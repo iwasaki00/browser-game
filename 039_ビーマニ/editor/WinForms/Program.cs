@@ -10,7 +10,7 @@ internal static class Program
             return TestQuality(args[1], args[2], args[3..]);
         if (args is ["--web-replay-test", var replayDirectory, var package, var log])
             return TestWebReplay(replayDirectory, package, log);
-        if (args is [var taskName and ("--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
+        if (args is [var taskName and ("--practice-test" or "--practice-long" or "--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
         {
             Directory.CreateDirectory(folder);
             using var qa = new EditorForm(true, Path.Combine(folder, "ui-settings.json"));
@@ -19,7 +19,8 @@ internal static class Program
             {
                 try
                 {
-                    if (taskName.StartsWith("--files-", StringComparison.Ordinal)) await qa.ProjectFilesTestAsync(folder, taskName == "--files-restart-test");
+                    if(taskName.StartsWith("--practice-")) await qa.PracticeTestAsync(folder,taskName=="--practice-long");
+                    else if (taskName.StartsWith("--files-", StringComparison.Ordinal)) await qa.ProjectFilesTestAsync(folder, taskName == "--files-restart-test");
                     else if (taskName=="--menu-test") await qa.TestNoteMenuAsync(folder);
                     else if (taskName=="--tail-test") await qa.TailTestAsync(folder);
                     else if (taskName.StartsWith("--real-", StringComparison.Ordinal)) await qa.RealTestAsync(folder, taskName == "--real-restore-test");

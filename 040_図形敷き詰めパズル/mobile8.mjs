@@ -106,9 +106,9 @@ try {
       await p.locator("#badges").waitFor();
       assert.equal(await p.locator("#badges span").count(), 7);
       if (engine === chromium)
-        await p.screenshot({ path: "results/v8/dashboard.png" });
+        await p.screenshot({ path: "results/v9/dashboard.png" });
       assert.deepEqual(errors, []);
-      fs.writeFileSync("results/v8/mobile.json", JSON.stringify(logs, null, 2));
+      fs.writeFileSync("results/v9/mobile.json", JSON.stringify(logs, null, 2));
       console.log(engine.name(), first.a.number, next.a.number, logs.at(-1));
     } finally {
       await browser.close();

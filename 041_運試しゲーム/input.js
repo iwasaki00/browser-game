@@ -32,6 +32,12 @@ function bindFlick(board, target, onGrab, onRelease, onCancel) {
     // A first move after holding still has no recent starting timestamp.
     // Keep its displacement unless the release itself followed a pause.
     if (end.t - points.at(-2).t > 75) from = end;
+    else if (points.length>2 && from.t<end.t-75 && points[1].t-from.t<=75) {
+      // Interpolate at the window boundary so sparse touch and dense mouse
+      // samples represent the same travel at constant speed.
+      const next=points[1], u=(end.t-75-from.t)/(next.t-from.t);
+      from={x:from.x+(next.x-from.x)*u,y:from.y+(next.y-from.y)*u,t:end.t-75};
+    }
     const dt = Math.min(75, Math.max(16, end.t - from.t));
     const factor = 1000 * scale / dt;
     onRelease((end.x - from.x) * factor, (end.y - from.y) * factor);

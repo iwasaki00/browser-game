@@ -4,13 +4,21 @@ import http from "node:http";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const old = path.join(process.env.TEMP, "sb040-v7-original-qa");
+const v8 = process.argv.includes("--v8");
+const old = path.join(
+  process.env.TEMP,
+  v8 ? "sb040-v8-original-qa" : "sb040-v7-original-qa",
+);
 const canUpgrade = fs.existsSync(path.join(old, "index.html"));
 let phase = canUpgrade ? "legacy" : "current",
   broken = false;
 const scope = "/040/dist/";
 const server = http.createServer((req, res) => {
   const pathname = new URL(req.url, "http://localhost").pathname;
+  if (pathname === "/watch") {
+    res.setHeader("Content-Type", "text/html");
+    return res.end("test");
+  }
   const file = pathname.slice(scope.length) || "index.html";
   if (
     !pathname.startsWith(scope) ||
@@ -53,7 +61,10 @@ const log = [];
 function pass(s) {
   log.push(s);
   console.log(s);
-  fs.writeFileSync("results/v8/offline.json", JSON.stringify(log, null, 2));
+  fs.writeFileSync(
+    v8 ? "results/v9/upgrade.json" : "results/v9/offline.json",
+    JSON.stringify(log, null, 2),
+  );
 }
 try {
   const ctx = await browser.newContext({
@@ -64,6 +75,30 @@ try {
   });
   let p = await ctx.newPage();
   ctx.setDefaultTimeout(18000);
+  const reopen = async () => {
+    const observer = await ctx.newPage();
+    await observer.goto(new URL("/watch", url).href);
+    // Wait for installation to finish before closing the last controlled client.
+    await p.waitForFunction(() => document.querySelector("#availability")?.textContent.includes("更新があります"));
+    await p.close();
+    // Wait outside the controlled scope until the new release owns the cache.
+    const revision = fs.readFileSync("dist/sw.js","utf8").split("'")[1];
+    const expected = (phase === "upgrade" ? "test-" : "") + revision;
+    let active = false;
+    for (let attempt=0; attempt<45 && !active; attempt++) {
+      await observer.waitForTimeout(250);
+      active = await observer.evaluate(async ({url,expected})=>{
+        const reg=await navigator.serviceWorker.getRegistration(url);
+        const keys=(await caches.keys()).filter(k=>k.startsWith("shape-bank-040:"));
+        return reg?.active?.state==="activated" && !reg.waiting &&
+          keys.length===1 && keys[0].endsWith(":"+expected);
+      },{url,expected});
+    }
+    assert(active, "new service worker not activated");
+    await observer.close();
+    p = await ctx.newPage();
+    await p.goto(url);
+  };
   const click = (id) => p.click("#" + id);
   const wait = (id) => p.waitForSelector("#" + id);
   const ready = () =>
@@ -76,7 +111,35 @@ try {
     p.evaluate(() => JSON.parse(localStorage.getItem("sb4-current")));
   const errors = [];
   ctx.on("page", (page) => page.on("pageerror", (e) => errors.push(e.message)));
+  if (v8) {
+    assert(canUpgrade);
+    phase = "current";
+    broken = true;
+    const fail = await browser.newPage();
+    await fail.goto(url);
+    await fail.getByText(/更新を取得できません|オフライン準備未完了/).waitFor();
+    assert.equal(
+      await fail.evaluate(async () => (await caches.keys()).length),
+      0,
+    );
+    await fail.close();
+    pass("initial interrupted install, no partial release");
+    broken = false;
+    phase = "legacy";
+  }
   await p.goto(url);
+  if (v8) {
+    await ready();
+    assert.match(await p.innerText("footer"), /0\.8\.0/);
+    await p.evaluate(async () => {
+      await caches.open("other-game");
+      localStorage.setItem("other-game", "kept");
+    });
+    await click("daily");
+    await click("dailyStart");
+    await wait("hint");
+    await click("home");
+  }
   await click("start");
   await click("mode1");
   await p.locator('.board [data-q="0"]').first().tap();
@@ -86,11 +149,35 @@ try {
   const g = await state();
   assert.equal(g.parts.length, 1);
   phase = "current";
+  if (v8) {
+    const before = await p.evaluate(() => localStorage.getItem("sb6-daily"));
+    await p.evaluate(async () =>
+      (await navigator.serviceWorker.ready).update(),
+    );
+    await p.waitForFunction(
+      async () => !!(await navigator.serviceWorker.ready).waiting,
+    );
+    assert.equal((await state()).s.start, g.s.start);
+    await reopen();
+    await ready();
+    assert.match(await p.innerText("footer"), /0\.9\.0/);
+    assert.equal(
+      await p.evaluate(() => localStorage.getItem("sb6-daily")),
+      before,
+    );
+    assert.equal(
+      await p.evaluate(() => localStorage.getItem("other-game")),
+      "kept",
+    );
+    assert((await p.evaluate(() => caches.keys())).includes("other-game"));
+    pass("v8 cached -> v9 daily and unrelated cache/storage preserved");
+  }
   await p.reload();
   await ready();
   await wait("resume");
   assert.deepEqual((await state()).parts, g.parts);
-  if (canUpgrade) pass("v0.7.0 to v0.8.0 with played board");
+  if (canUpgrade)
+    pass((v8 ? "v0.8.0" : "v0.7.0") + " to v0.9.0 with played board");
   assert.equal(
     await p.evaluate(
       async () => new URL((await navigator.serviceWorker.ready).scope).pathname,
@@ -192,9 +279,7 @@ try {
   );
   assert.equal((await state()).s.start, prior.s.start);
   await click("home");
-  await p.close();
-  p = await ctx.newPage();
-  await p.goto(url);
+  await reopen();
   await ready();
   await wait("resume");
   assert.equal((await state()).s.start, prior.s.start);

@@ -1,0 +1,232 @@
+
+> shape-bank-lab@0.9.0 test
+> node tests.mjs && node extra.mjs && node verify3.mjs && node verify4.mjs && node verify5.mjs && node verify6.mjs && node verify7.mjs && node verify8.mjs
+
+shapes [ 2, 5, 12, 35, 108, 369 ]
+reference 676
+generation 40 + replay OK
+{ cases: 700, uses: [ 1938, 7259, 147, 805 ], multi: 410 }
+IRREGULAR 1000 verified
+quality & mutation OK
+{
+  cases: 210,
+  use: [
+    2175, 1011,   6,
+       0,  633, 523,
+      45,  772
+  ],
+  deep: 3
+}
+v3 verified
+v4 PASS: 130 independent, 1040 parity, A8–10, migration
+{
+  n: 1890,
+  fixed: 742,
+  banned: 1018,
+  bad: 119,
+  mean: 0.3435147089947093,
+  median: 0.28199999999998226,
+  p95: 0.8179999999999836,
+  max: 2.6503000000000156,
+  rss: 89714688
+}
+v6 OK: 366 daily, 85 shapes, 520 themed records, restore and dedup
+v7 OK: journey 130, recommendation 8, challenges 7, forge 4 flags, prior 51880
+v8 checks OK: 130 unique, 1461 dates, achievements, timeout, additional independent 16
+STATUS 0
+
+
+> shape-bank-lab@0.9.0 browser
+> node browser.mjs && node browser4.mjs && node browser5.mjs && node browser6.mjs && node browser7.mjs && node recover7.mjs && node drag6.mjs
+
+390 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 314 ms 15900343
+390 OK
+1280 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 293 ms 13028406
+1280 OK
+390 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 390,
+  search: '132 件　1 ページ　58.5 ms',
+  source: 'A7',
+  storage: 585728,
+  bytes: 250222,
+  exportMs: 69,
+  added: 133,
+  duplicates: 133
+}
+1280 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 1280,
+  search: '132 件　1 ページ　51.0 ms',
+  source: 'A7',
+  storage: 589824,
+  bytes: 250298,
+  exportMs: 96,
+  added: 133,
+  duplicates: 133
+}
+320 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 320,
+  search: '132 件　1 ページ　55.9 ms',
+  source: 'A7',
+  storage: 589824,
+  bytes: 250207,
+  exportMs: 173,
+  added: 133,
+  duplicates: 133
+}
+chromium 390
+{
+  engine: 'chromium',
+  width: 390,
+  times: [ 17.399999976158142, 12.400000035762787, 12.300000011920929 ],
+  heap: 22015739
+}
+chromium 320
+{
+  engine: 'chromium',
+  width: 320,
+  times: [ 20.30000001192093, 4.099999964237213, 10.199999988079071 ],
+  heap: 13656148
+}
+chromium 375
+{
+  engine: 'chromium',
+  width: 375,
+  times: [ 20.19999998807907, 7.300000011920929, 7 ],
+  heap: 14042340
+}
+chromium 430
+{
+  engine: 'chromium',
+  width: 430,
+  times: [ 34.60000002384186, 3.599999964237213, 4.800000011920929 ],
+  heap: 14058320
+}
+chromium 1280
+{
+  engine: 'chromium',
+  width: 1280,
+  times: [ 20.100000023841858, 9.199999988079071, 11.900000035762787 ],
+  heap: 15051411
+}
+webkit 390
+{ engine: 'webkit', width: 390, times: [ 27, 27, 9 ], heap: undefined }
+webkit 320
+{
+  engine: 'webkit',
+  width: 320,
+  times: [ 20, 15, 16 ],
+  heap: undefined
+}
+webkit 375
+{ engine: 'webkit', width: 375, times: [ 20, 7, 15 ], heap: undefined }
+webkit 430
+{
+  engine: 'webkit',
+  width: 430,
+  times: [ 20, 21, 14 ],
+  heap: undefined
+}
+webkit 1280
+{
+  engine: 'webkit',
+  width: 1280,
+  times: [ 169, 48, 22 ],
+  heap: undefined
+}
+{ engine: 'chromium', w: 390, audio: true, heap: 16626165 }
+{ engine: 'chromium', w: 1280, audio: true, heap: 15404657 }
+{ engine: 'chromium', w: 320, audio: true, heap: 8355241 }
+{ engine: 'chromium', w: 375, audio: true, heap: 8124021 }
+{ engine: 'chromium', w: 430, audio: true, heap: 9047407 }
+{ engine: 'webkit', w: 390, audio: false, heap: undefined }
+{ engine: 'webkit', w: 1280, audio: false, heap: undefined }
+{ engine: 'webkit', w: 320, audio: false, heap: undefined }
+{ engine: 'webkit', w: 375, audio: false, heap: undefined }
+{ engine: 'webkit', w: 430, audio: false, heap: undefined }
+chromium 390 OK
+chromium 320 OK
+chromium 375 OK
+chromium 430 OK
+chromium 1280 OK
+webkit 390 OK
+webkit 320 OK
+webkit 375 OK
+webkit 430 OK
+webkit 1280 OK
+chromium recovery, dedup, stale, retry OK
+webkit recovery, dedup, stale, retry OK
+chromium drag OK
+webkit drag OK
+STATUS 0
+
+chromium 84
+webkit 84
+STATUS 0
+
+[ 'chromium', 0, 0 ]
+[ 'chromium', 0, 1 ]
+[ 'chromium', 0, 2 ]
+[ 'chromium', 0, 3 ]
+[ 'chromium', 1, 0 ]
+[ 'chromium', 1, 1 ]
+[ 'chromium', 1, 2 ]
+[ 'chromium', 1, 3 ]
+[ 'chromium', 2, 0 ]
+[ 'chromium', 2, 1 ]
+[ 'chromium', 2, 2 ]
+[ 'chromium', 2, 3 ]
+[ 'chromium', 3, 0 ]
+[ 'chromium', 3, 1 ]
+[ 'chromium', 3, 2 ]
+[ 'chromium', 3, 3 ]
+[ 'webkit', 0, 0 ]
+[ 'webkit', 0, 1 ]
+[ 'webkit', 0, 2 ]
+[ 'webkit', 0, 3 ]
+[ 'webkit', 1, 0 ]
+[ 'webkit', 1, 1 ]
+[ 'webkit', 1, 2 ]
+[ 'webkit', 1, 3 ]
+[ 'webkit', 2, 0 ]
+[ 'webkit', 2, 1 ]
+[ 'webkit', 2, 2 ]
+[ 'webkit', 2, 3 ]
+[ 'webkit', 3, 0 ]
+[ 'webkit', 3, 1 ]
+[ 'webkit', 3, 2 ]
+[ 'webkit', 3, 3 ]
+STATUS 0
+
+100 32494
+200 67292
+300 97885
+STATUS 0

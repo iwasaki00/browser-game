@@ -54,6 +54,9 @@ internal sealed partial class EditorForm
         title.ForeColor = Color.FromArgb(23,48,82);
         title.Padding = new(3);
         title.Margin = new(5, 2, 14, 6);
+        void FitTitle() => title.Text = ClientSize.Width < LogicalToDeviceUnits(1480) ? "RAL" : "RHYTHM AUDIO LAB";
+        Resize += (_,_)=>FitTitle();
+        FitTitle();
         var header = StackHeader(title);
         root.Controls.Add(header, 0, 0);
         root.Controls.Add(BuildNavigation(), 0, 1);

@@ -68,7 +68,13 @@ for (const [d, before, after] of [
 }
 for (let i = 0; i < 1461; i++) {
   const d = dayJST(Date.UTC(2026, 0, 1 + i));
-  assert.deepEqual(daily(d), daily(d));
+  let hash = 2166136261n;
+  for (const byte of Buffer.from("SB-D1:" + d))
+    hash = ((hash ^ BigInt(byte)) * 16777619n) & 0xffffffffn;
+  assert.deepEqual(daily(d), {
+    seed: Number(hash),
+    index: Number(hash % 130n),
+  });
   assert(known.has(bank[daily(d).index].key));
 }
 let count = 0;

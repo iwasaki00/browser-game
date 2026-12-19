@@ -14,12 +14,12 @@ const Hoops = (() => {
   const netLength = 72, slope = 30/netLength;
   const touchY = (50-radius*Math.hypot(1,slope))/slope;
 
-  function launch(vx,vy,random=Math.random) {
+  function launch(vx,vy,random=Math.random,forced) {
     const speed = Math.hypot(vx,vy);
     const dx = speed ? vx/speed : 0, dy = speed ? vy/speed : -1;
     const power = 1-Math.exp(-speed/980), sign = Math.sign(dx)||1;
-    const route = random()<chance ? 'buzzer' : dy<-.84 && power<.68 ? 'swish' :
-      Math.abs(dx)>.59 ? 'bank' : 'rim';
+    const route = forced ?? (random()<chance ? 'buzzer' : dy<-.84 && power<.68 ? 'swish' :
+      Math.abs(dx)>.59 ? 'bank' : 'rim');
     const bank = route==='bank', rim = route==='rim', special = route==='buzzer';
     const hit = special ? 1.95-.22*power : bank || rim ? 2.17-.48*power : 0;
     const orbit = 1.73;

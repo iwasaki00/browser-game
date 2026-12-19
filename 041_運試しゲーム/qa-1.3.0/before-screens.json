@@ -1,0 +1,2738 @@
+[
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "00-home",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "00-more",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "01-ready",
+    "id": "01",
+    "state": "ready",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "01-moving",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "01-approach",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "01-done",
+    "id": "01",
+    "state": "done",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "02-ready",
+    "id": "02",
+    "state": "ready",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "02-moving",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "02-approach",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "02-done",
+    "id": "02",
+    "state": "done",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "03-ready",
+    "id": "03",
+    "state": "ready",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "03-moving",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "03-approach",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "03-done",
+    "id": "03",
+    "state": "done",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "04-ready",
+    "id": "04",
+    "state": "ready",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "04-moving",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "04-approach",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "04-done",
+    "id": "04",
+    "state": "done",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "05-ready",
+    "id": "05",
+    "state": "ready",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "05-moving",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "05-approach",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "05-done",
+    "id": "05",
+    "state": "done",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "06-ready",
+    "id": "06",
+    "state": "ready",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "06-moving",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "06-approach",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "06-done",
+    "id": "06",
+    "state": "done",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "07-ready",
+    "id": "07",
+    "state": "ready",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "07-moving",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "07-approach",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "07-done",
+    "id": "07",
+    "state": "done",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "08-ready",
+    "id": "08",
+    "state": "ready",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "08-moving",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "08-approach",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "08-done",
+    "id": "08",
+    "state": "done",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "09-ready",
+    "id": "09",
+    "state": "ready",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "09-moving",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "09-approach",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "09-done",
+    "id": "09",
+    "state": "done",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "10-ready",
+    "id": "10",
+    "state": "ready",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 42.1875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 42.1875"
+    ]
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "10-moving",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 42.1875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 42.1875"
+    ]
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "10-approach",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 42.1875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 42.1875"
+    ]
+  },
+  {
+    "dir": "before-screens/chromium/320",
+    "name": "10-done",
+    "id": "10",
+    "state": "done",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 42.1875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 42.1875"
+    ]
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "00-home",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "00-more",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "01-ready",
+    "id": "01",
+    "state": "ready",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "01-moving",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "01-approach",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "01-done",
+    "id": "01",
+    "state": "done",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "02-ready",
+    "id": "02",
+    "state": "ready",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "02-moving",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "02-approach",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "02-done",
+    "id": "02",
+    "state": "done",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "03-ready",
+    "id": "03",
+    "state": "ready",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "03-moving",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "03-approach",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "03-done",
+    "id": "03",
+    "state": "done",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "04-ready",
+    "id": "04",
+    "state": "ready",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "04-moving",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "04-approach",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "04-done",
+    "id": "04",
+    "state": "done",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "05-ready",
+    "id": "05",
+    "state": "ready",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "05-moving",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "05-approach",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "05-done",
+    "id": "05",
+    "state": "done",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "06-ready",
+    "id": "06",
+    "state": "ready",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "06-moving",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "06-approach",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "06-done",
+    "id": "06",
+    "state": "done",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "07-ready",
+    "id": "07",
+    "state": "ready",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "07-moving",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "07-approach",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "07-done",
+    "id": "07",
+    "state": "done",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "08-ready",
+    "id": "08",
+    "state": "ready",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "08-moving",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "08-approach",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "08-done",
+    "id": "08",
+    "state": "done",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "09-ready",
+    "id": "09",
+    "state": "ready",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "09-moving",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "09-approach",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "09-done",
+    "id": "09",
+    "state": "done",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "10-ready",
+    "id": "10",
+    "state": "ready",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "10-moving",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "10-approach",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/chromium/430",
+    "name": "10-done",
+    "id": "10",
+    "state": "done",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "00-home",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "00-more",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "01-ready",
+    "id": "01",
+    "state": "ready",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "01-moving",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "01-approach",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "01-done",
+    "id": "01",
+    "state": "done",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "02-ready",
+    "id": "02",
+    "state": "ready",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "02-moving",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "02-approach",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "02-done",
+    "id": "02",
+    "state": "done",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "03-ready",
+    "id": "03",
+    "state": "ready",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "03-moving",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "03-approach",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "03-done",
+    "id": "03",
+    "state": "done",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "04-ready",
+    "id": "04",
+    "state": "ready",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "04-moving",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "04-approach",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "04-done",
+    "id": "04",
+    "state": "done",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "05-ready",
+    "id": "05",
+    "state": "ready",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "05-moving",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "05-approach",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "05-done",
+    "id": "05",
+    "state": "done",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "06-ready",
+    "id": "06",
+    "state": "ready",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "06-moving",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "06-approach",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "06-done",
+    "id": "06",
+    "state": "done",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "07-ready",
+    "id": "07",
+    "state": "ready",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "07-moving",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "07-approach",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "07-done",
+    "id": "07",
+    "state": "done",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "08-ready",
+    "id": "08",
+    "state": "ready",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "08-moving",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "08-approach",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "08-done",
+    "id": "08",
+    "state": "done",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "09-ready",
+    "id": "09",
+    "state": "ready",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "09-moving",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "09-approach",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "09-done",
+    "id": "09",
+    "state": "done",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "10-ready",
+    "id": "10",
+    "state": "ready",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 41.96875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 41.96875"
+    ]
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "10-moving",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 41.96875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 41.96875"
+    ]
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "10-approach",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 41.96875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 41.96875"
+    ]
+  },
+  {
+    "dir": "before-screens/webkit/320",
+    "name": "10-done",
+    "id": "10",
+    "state": "done",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 41.96875,
+    "field": [
+      258.828125,
+      380.625
+    ],
+    "failures": [
+      "hit 41.96875"
+    ]
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "00-home",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "00-more",
+    "state": "home",
+    "title": "運試しゲーム",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      0,
+      0
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "01-ready",
+    "id": "01",
+    "state": "ready",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "01-moving",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "01-approach",
+    "id": "01",
+    "state": "playing",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "01-done",
+    "id": "01",
+    "state": "done",
+    "route": "direct",
+    "title": "01ピタッとブロック",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "02-ready",
+    "id": "02",
+    "state": "ready",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "02-moving",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "02-approach",
+    "id": "02",
+    "state": "playing",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "02-done",
+    "id": "02",
+    "state": "done",
+    "route": "direct",
+    "title": "02ゴミ箱シュート",
+    "canvases": [],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "03-ready",
+    "id": "03",
+    "state": "ready",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "03-moving",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "03-approach",
+    "id": "03",
+    "state": "playing",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "03-done",
+    "id": "03",
+    "state": "done",
+    "route": "flip",
+    "title": "03コイン投入口",
+    "canvases": [
+      "coin"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "04-ready",
+    "id": "04",
+    "state": "ready",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "04-moving",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "04-approach",
+    "id": "04",
+    "state": "playing",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "04-done",
+    "id": "04",
+    "state": "done",
+    "route": "clean",
+    "title": "04ボトルフリップ",
+    "canvases": [
+      "bottle-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "05-ready",
+    "id": "05",
+    "state": "ready",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "05-moving",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "05-approach",
+    "id": "05",
+    "state": "playing",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "05-done",
+    "id": "05",
+    "state": "done",
+    "route": "swish",
+    "title": "05奇跡のバスケット",
+    "canvases": [
+      "court"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "06-ready",
+    "id": "06",
+    "state": "ready",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "06-moving",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "06-approach",
+    "id": "06",
+    "state": "playing",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "06-done",
+    "id": "06",
+    "state": "done",
+    "route": "direct",
+    "title": "06奇跡のビリヤード",
+    "canvases": [
+      "table"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "07-ready",
+    "id": "07",
+    "state": "ready",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "07-moving",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "07-approach",
+    "id": "07",
+    "state": "playing",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "07-done",
+    "id": "07",
+    "state": "done",
+    "route": "duet",
+    "title": "07ピタッとパズル",
+    "canvases": [
+      "puzzle"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "08-ready",
+    "id": "08",
+    "state": "ready",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "08-moving",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "08-approach",
+    "id": "08",
+    "state": "playing",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "08-done",
+    "id": "08",
+    "state": "done",
+    "route": "straight",
+    "title": "08USB一発挿し",
+    "canvases": [
+      "usb-view"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "09-ready",
+    "id": "09",
+    "state": "ready",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "09-moving",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "09-approach",
+    "id": "09",
+    "state": "playing",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "09-done",
+    "id": "09",
+    "state": "done",
+    "route": "triple",
+    "title": "09奇跡のダーツ",
+    "canvases": [
+      "dartboard"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "10-ready",
+    "id": "10",
+    "state": "ready",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "10-moving",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "10-approach",
+    "id": "10",
+    "state": "playing",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  },
+  {
+    "dir": "before-screens/webkit/430",
+    "name": "10-done",
+    "id": "10",
+    "state": "done",
+    "route": "slide",
+    "title": "10スルスルほどけるケーブル",
+    "canvases": [
+      "cord"
+    ],
+    "min": 44,
+    "field": [
+      372.703125,
+      548.09375
+    ],
+    "failures": []
+  }
+]

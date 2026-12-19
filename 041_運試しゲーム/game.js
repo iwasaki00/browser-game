@@ -32,6 +32,8 @@ const games = [
     pick:CableView.pick, effect:sound.cable }
 ];
 let current, tape, stop;
+const requestedMode=new URLSearchParams(location.search).get('mode');
+const mode=Variety.modes.includes(requestedMode)?requestedMode:'BALANCED';
 
 function drawBlock({ x, y, angle, depth }, elapsed = -1) {
   const h = (1 - depth) * (main.dataset.state === 'held' ? 1.55 : 1);
@@ -64,6 +66,7 @@ function run(slow) {
   sound.unlock();
   stop = Replay.play(tape, slow ? .5 : 1, current.draw, current.effect, () => {
     main.dataset.state = 'done';
+    if(!slow)Variety.complete(current.id,mode,tape);
   }, current.rim);
 }
 function select(game) {
@@ -99,7 +102,10 @@ for (const game of games) {
     game.draw(game.model.start, undefined, selected);
     return true;
   }, (vx, vy) => {
-    tape = Replay.record(game.model.launch(vx, vy, selected));
+    const motion=Variety.choose(game,vx,vy,selected,mode,Variety.history(game.id,mode));
+    tape = Replay.record(withContacts(game.id,motion));
+    tape.route=motion.route;
+    tape.natural=motion.natural;
     run(false);
   }, reset);
 }

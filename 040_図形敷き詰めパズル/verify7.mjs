@@ -44,7 +44,7 @@ const rows = groups.flatMap((g, c) =>
     effort: effort(a),
   })),
 );
-fs.writeFileSync("results/v8/journey.json", JSON.stringify(rows, null, 2));
+fs.writeFileSync("results/v9/journey.json", JSON.stringify(rows, null, 2));
 for (let m = 0; m < 7; m++) {
   const a = challenge(bank, m, []);
   assert.equal(new Set(a.map((x) => x.id)).size, m === 1 ? 10 : 5);

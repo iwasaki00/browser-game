@@ -17,8 +17,10 @@ public static class WebReplay
     public sealed record PackageId(string Id, string Manifest, string ManifestCrc32, WaveHash[] Waves);
     public sealed record ChartPosition(int Id, string Lane, int JudgeSample, int PlaybackSample, string KeySoundId,
         int SliceStartSample, int SliceLengthSamples, float Gain);
+    public sealed record FreeSound(int NoteId,int ScheduledFrame,string KeySoundId,float Gain);
     public sealed record Sound(int NoteId, int ScheduledFrame);
-    public sealed record Input(string Lane, string? Grade, int? InputFrame, int? CorrectedInputFrame, Sound[] Sounds, int[]? NoteIds = null, Timing? Correction = null);
+    public sealed record Input(string Lane, string? Grade, int? InputFrame, int? CorrectedInputFrame, Sound[] Sounds, int[]? NoteIds = null, Timing? Correction = null,
+        FreeSound[]? FreeSounds = null, int? ClockFrame = null);
     public sealed record Miss(int NoteId);
     public sealed record Transition(string State, int Frame);
     public sealed record Timing(string Profile, int DisplayMs, int InputMs, string? Memo);
@@ -26,7 +28,7 @@ public static class WebReplay
     public sealed record Take(string Format, int Version, string Title, string Mode, int ChartFormatVersion, int SourceSampleRate,
         int DurationSamples, int ChartOffsetSamples, PackageId? Package, ChartPosition[] ChartNotes, Input[] Inputs,
         Transition[] Transitions, int? CapturedThroughFrame, Miss[]? Misses = null, string? TakeId = null, DateTimeOffset? StartedAt = null,
-        Timing? InitialTiming = null, string[]? InputDevices = null, TakeScore? Summary = null, int StartFrame = 0);
+        Timing? InitialTiming = null, string[]? InputDevices = null, TakeScore? Summary = null, int StartFrame = 0,bool FreeKeys = false);
     public sealed record Row(int Id, string Lane, string Result, int JudgeFrame, int? InputFrame, int? ScheduledFrame,
         int? CorrectedFrame, double? RawDeltaMs, double? CorrectedDeltaMs, string? Judgment = null);
     public sealed record Result(string Title, AudioTrack Original, AudioTrack Recorded, AudioTrack Corrected, AudioTrack Auto,
@@ -98,6 +100,7 @@ public static class WebReplay
         var limit = take.CapturedThroughFrame ?? lastStop?.Frame ?? song.DurationSamples;
         if (take.StartFrame < 0 || limit < take.StartFrame || limit > song.DurationSamples) throw new InvalidDataException("ログの記録範囲が不正です。");
         var hits = new Dictionary<int, Row>();
+        long freeFrames=0;
         foreach (var input in take.Inputs)
         {
             if (input is null || input.Sounds is null || input.Sounds.Length > notes.Count || Array.IndexOf(Lanes, input.Lane) < 0)
@@ -105,6 +108,20 @@ public static class WebReplay
             if (input.InputFrame is < 0 || input.InputFrame >= song.DurationSamples || input.CorrectedInputFrame is < 0
                 || input.CorrectedInputFrame > song.DurationSamples + song.SampleRate)
                 throw new InvalidDataException("入力補正のサンプル位置が不正です。");
+            if(input.FreeSounds is {Length:>0} free)
+            {
+                if(free.Length>Practice.MaxFreeVoices || input.Grade!=null || input.Sounds.Length!=0 || input.NoteIds?.Length>0 ||
+                   input.ClockFrame is not int clock || clock<take.StartFrame || clock>=song.DurationSamples)
+                    throw new InvalidDataException("アドリブ入力の時刻または判定が不正です。");
+                foreach(var s in free)
+                {
+                    if(s==null || !notes.TryGetValue(s.NoteId,out var n) || input.Lane!=Lanes[n.Lane-1] ||
+                        n.KeySoundId!=s.KeySoundId || n.JudgeSample+song.ChartOffsetSamples>clock ||
+                        s.ScheduledFrame<clock || s.ScheduledFrame>=song.DurationSamples || !float.IsFinite(s.Gain) ||
+                        s.Gain is <=0 or >1 || (freeFrames+=n.SliceLengthSamples)>Practice.MaxFreeVoices*(long)song.DurationSamples)
+                        throw new InvalidDataException("アドリブ音の参照・長さ・音量を確認してください。");
+                }
+            }
             foreach (var sound in input.Sounds)
             {
                 if (sound is null || !notes.TryGetValue(sound.NoteId, out var note) || input.Lane != Lanes[note.Lane - 1]
@@ -174,6 +191,15 @@ public static class WebReplay
             if (sound.ScheduledFrame >= limit) continue;
             Add(recorded, notes[sound.NoteId], sound.ScheduledFrame, limit);
             Add(corrected, notes[sound.NoteId], byId[sound.NoteId].CorrectedFrame ?? sound.ScheduledFrame, limit);
+        }
+        // Free hits can reuse an ID many times. They never enter scored rows or the auto mix.
+        foreach(var sound in take.Inputs.SelectMany(input=>input.FreeSounds??[]))
+        {
+            if(sound.ScheduledFrame>=limit)continue;
+            var note=notes[sound.NoteId];
+            var extra=note with {Gain=note.Gain*sound.Gain};
+            Add(recorded,extra,sound.ScheduledFrame,limit);
+            Add(corrected,extra,sound.ScheduledFrame,limit);
         }
         return new(song.Title, original, recorded, corrected, auto, rows, limit, description, SignalStats.Of(auto, auto.Extent, reference));
     }

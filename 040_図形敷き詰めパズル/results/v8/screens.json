@@ -3,31 +3,31 @@
     "engine": "chromium",
     "w": 390,
     "audio": true,
-    "heap": 12381889
+    "heap": 14458321
   },
   {
     "engine": "chromium",
     "w": 1280,
     "audio": true,
-    "heap": 12102333
+    "heap": 15435722
   },
   {
     "engine": "chromium",
     "w": 320,
     "audio": true,
-    "heap": 8009556
+    "heap": 8454289
   },
   {
     "engine": "chromium",
     "w": 375,
     "audio": true,
-    "heap": 9804690
+    "heap": 9891547
   },
   {
     "engine": "chromium",
     "w": 430,
     "audio": true,
-    "heap": 9759230
+    "heap": 9242827
   },
   {
     "engine": "webkit",

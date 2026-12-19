@@ -51,7 +51,8 @@ internal sealed partial class EditorForm
 
     private static (string Icon, string Help) Describe(string text) => text switch
     {
-        "譜面の配置を提案" => ("edit","拍や小節に合わせてKEY配置を提案します。採用するまで譜面は変わりません。"),
+        "テストプレイ" => ("play","今の譜面をこの画面で演奏します。縦譜面の表示範囲や指定位置からも始められます。"),
+        "譜面の配置を提案" => ("edit","音色・音階や拍に合わせてKEY配置を提案します。採用するまで譜面は変わりません。"),
         "原曲WAVを開く" => ("open", "ゲームにしたい元の曲を読み込みます。最初に行う操作です。"),
         "分離済みWAVを追加" => ("audio", "UVRなどで分離したドラムやボーカルのWAVを登録します。"),
         "指定位置から" => ("mark", "時刻目盛りのオレンジの線から再生します。F10"),

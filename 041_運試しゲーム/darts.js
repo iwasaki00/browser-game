@@ -9,12 +9,12 @@ const Darts = (() => {
     return a+(b-a)*ease(u)+d*u*(1-u)*(v*(1-u)-w*u);
   }
   const point=66, length=140, wall=3;
-  function launch(vx,vy,random=Math.random) {
+  function launch(vx,vy,random=Math.random,forced) {
     const speed=Math.hypot(vx,vy), power=1-Math.exp(-speed/990);
     const dx=speed?vx/speed:0, dy=speed?vy/speed:-1;
     const sign=Math.sign(dx)||1;
-    const route=random()<chance?'triple':Math.abs(dx)>.76?'wall':
-      dy>.12 || power>.63?'spin':'direct';
+    const route = forced ?? (random()<chance?'triple':Math.abs(dx)>.76?'wall':
+      dy>.12 || power>.63?'spin':'direct');
     const triple=route==='triple', bank=route==='wall', spin=route==='spin';
     const duration=(bank?3.47:spin?3.26:2.9)-.52*power;
     const hit=bank?1.22-.31*power:0;

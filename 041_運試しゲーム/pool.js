@@ -28,11 +28,11 @@ const Pool = (() => {
     return points;
   }
 
-  function launch(vx,vy,random=Math.random) {
+  function launch(vx,vy,random=Math.random,forced) {
     const speed=Math.hypot(vx,vy), power=1-Math.exp(-speed/980);
     const dx=speed?vx/speed:.38, dy=speed?vy/speed:-.925;
     const side=dx<0?-1:1;
-    const route=random()<chance?'long':dy>-.54?'bank':side>0?'direct':'combo';
+    const route = forced ?? (random()<chance?'long':dy>-.54?'bank':side>0?'direct':'combo');
     const long=route==='long', bank=long||route==='bank';
     const target=side>0?1:2, last=side>0?1:3, pocket=pockets[side>0?1:0];
     const line=dir(rack[target],side>0?pocket:rack[3]);

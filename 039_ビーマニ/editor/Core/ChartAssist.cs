@@ -26,6 +26,7 @@ public sealed record NoteCandidate(int Id, string SourceId, int SourceOffset, in
 public sealed record CandidateAction(DateTimeOffset At, string Action, int[] CandidateIds);
 public sealed record AssistState(BeatGrid Grid, AnalysisRun[] Runs, NoteCandidate[] Candidates, CandidateAction[] History)
 {
+    public MusicalSettings? Musical { get; init; }
     public static AssistState Empty { get; } = new(new(), [], [], []);
 }
 
@@ -266,6 +267,10 @@ public static class ChartAssist
 
     public static void Validate(AssistState state, int frames, int rate)
     {
+        if (state.Musical is { } music && (!Enum.IsDefined(music.Mode) || music.Bars is not (1 or 2 or 4 or 8)
+            || music.Sources is null || music.Pins is null || music.Sources.Values.Any(x=>!Enum.IsDefined(x))
+            || music.Pins.Values.Any(x=>x is <1 or >5)))
+            throw new InvalidDataException("音色・音階の設定を確認してください。");
         ValidateGrid(state.Grid ?? throw new InvalidDataException("拍グリッドがありません。"), frames);
         if (state.Candidates is null || state.Runs is null || state.History is null
             || state.Candidates.Length > MaxCandidates || state.Runs.Length > 2000 || state.History.Length > 2000)

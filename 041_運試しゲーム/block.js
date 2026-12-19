@@ -19,14 +19,13 @@ const Block = (() => {
     };
   }
 
-  function launch(vx, vy) {
+  function launch(vx, vy, _random, forced) {
     const speed = Math.hypot(vx, vy);
     const dx = speed ? vx / speed : 0, dy = speed ? vy / speed : 1;
     const power = 1 - Math.exp(-speed / 980);
     const sign = Math.sign(dx) || (dy < 0 ? -1 : 1);
-    const downward = dy > .78;
-    const pass = downward && power > .57;
-    const route = pass ? 'return' : downward ? 'direct' : 'bounce';
+    const route = forced ?? (dy > .78 ? (power > .57 ? 'return' : 'direct') : 'bounce');
+    const pass = route === 'return';
     const origin = [start.x, start.y, 0], rest = [0, 0, 0];
     let first, last, hit = 0, duration;
 
