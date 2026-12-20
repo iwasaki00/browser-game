@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const root = "results/v091/regression/",
+const root = "results/v092/regression/",
   dir = root + "screenshots/";
 fs.mkdirSync(dir, { recursive: true });
 const server = await preview({ preview: { host: "127.0.0.1", port: 4212 } }),
@@ -164,8 +164,8 @@ try {
         await click("zoom");
         for (const q of a.parts[1]) await tap(q);
         await click("confirm");
-        await wait("saveArt");
-        await click("skipFx");
+        await wait("skip");
+        assert.equal(await p.locator("#rating,#saveArt,#skipFx").count(), 0);
         await snap("clear");
         await click("home");
         await click("gallery");
@@ -173,14 +173,8 @@ try {
         await click("art0");
         await snap("gallery");
         await select("previewTheme", 1);
-        if (w === 390) {
-          const [dl] = await Promise.all([
-            p.waitForEvent("download"),
-            click("png"),
-          ]);
-          const png = fs.readFileSync(await dl.path());
-          assert.equal(png.readUInt32BE(16), 1440);
-        }
+        assert.equal(await p.locator("#png,#sheet").count(), 0);
+        assert(await p.locator("#master").isVisible());
         await click("home");
         await click("collectionLink");
         await wait("size3");

@@ -197,7 +197,7 @@ internal sealed partial class EditorForm
                 source.Items.AddRange(loadedStems);
                 source.SelectedIndex = Math.Max(0, index);
                 filling = false;
-                if (refreshOptions) RestoreSourceOptions();
+                if (refreshOptions) { RestoreSourceOptions(); if (BySource) ClearSourceSelection(); }
                 draft = null;
             }
             Reload(focusedId);
@@ -226,6 +226,7 @@ internal sealed partial class EditorForm
             layout.ColumnStyles[1].Width = tabs.Visible ? LogicalToDeviceUnits(280) : 0;
             rows.Visible = !VerticalMode;
             verticalPane.Visible = VerticalMode;
+            animateSources.Visible = BySource;
             foreach (var column in new[] { 3, 4 }) rows.Columns[column].Visible = !editor.Simple;
             compareDraft.Visible = !editor.Simple;
             applyGrid.Visible = editor.CurrentLesson?.Id == "grid";
@@ -258,6 +259,7 @@ internal sealed partial class EditorForm
         private void Reload(int? keep = null)
         {
             if (source.SelectedItem is not LoadedStem stem) return;
+            SyncRegisteredStem();
             var focused = keep ?? focusedId;
             selection.IntersectWith(editor.assist.Candidates.Select(item => item.Id));
             filling = true;
@@ -269,9 +271,12 @@ internal sealed partial class EditorForm
                 var noteIds = AdoptedFocus ? editor.notes.Select(note => note.Id).ToHashSet() : null;
                 var offsets = loadedStems.ToDictionary(item => item.Spec.Id, item => item.Aligned?.OffsetFrames);
                 foreach (var item in editor.assist.Candidates.Where(item => noteIds is not null
-                    ? item.Status == CandidateStatus.Adopted && item.ChartNoteId is int id && noteIds.Contains(id)
+                    ? (!BySource || item.SourceId == stem.Spec.Id) && item.Status == CandidateStatus.Adopted && item.ChartNoteId is int id && noteIds.Contains(id)
                     : item.SourceId == stem.Spec.Id && (currentFilter is null || item.Status == currentFilter)))
                 {
+                    visibleCandidates[item.Id] = item;
+                    // The multi-source canvas tracks focus by ID and never shows the grid.
+                    if (BySource) continue;
                     var state = item.Status switch
                     {
                         CandidateStatus.Adopted => $"採用 #{item.ChartNoteId}",
@@ -290,9 +295,15 @@ internal sealed partial class EditorForm
                         CandidateStatus.Excluded => Color.Gainsboro,
                         _ => Color.LightGoldenrodYellow,
                     };
-                    visibleCandidates[item.Id] = item;
                 }
                 if (sortColumn is not null && rows.RowCount != 0) rows.Sort(sortColumn, sortDirection);
+                if (BySource)
+                {
+                    columnFocus = focused;
+                    selection.IntersectWith(visibleCandidates.Keys);
+                    if (standaloneNote is int solo && !editor.notes.Any(n => n.Id == solo && n.SourceId == stem.Spec.Id))
+                        standaloneNote = null;
+                }
                 var match = rows.Rows.Cast<DataGridViewRow>().FirstOrDefault(row => (int)row.Tag! == focused);
                 rows.CurrentCell = match?.Cells[1];
             }
@@ -389,6 +400,15 @@ internal sealed partial class EditorForm
         {
             if (AdoptedFocus && !visibleCandidates.ContainsKey(id)) return;
             if (!visibleCandidates.ContainsKey(id) && currentFilter is not null) filter.SelectedIndex = 0;
+            if (BySource)
+            {
+                if (!visibleCandidates.ContainsKey(id)) return;
+                SelectBox([id], false);
+                var target = marks.FirstOrDefault(mark => mark.CandidateId == id);
+                if (target != null && (target.Frame < verticalStart || target.Frame >= verticalStart + verticalSpan))
+                    SetVerticalWindow(target.Frame - verticalSpan / 3);
+                return;
+            }
             var row = rows.Rows.Cast<DataGridViewRow>().FirstOrDefault(row => row.Tag is int value && value == id);
             if (row is null) return;
             SelectRow(row.Index, false, Keys.None);
@@ -412,7 +432,7 @@ internal sealed partial class EditorForm
                 if (editor.status.Text is SelectFirst or ChooseFirst) editor.SetStatus("F11で選択した音を試聴できます。");
             }
             editor.selectedCount.Text = editor.assistOpen ? $"選択：{count + (HasStandalone ? 1 : 0)}件" : "";
-            var items = AdoptedFocus ? editor.assist.Candidates : SelectedSourceCandidates();
+            var items = AdoptedFocus && !BySource ? editor.assist.Candidates : SelectedSourceCandidates();
             filter.Enabled = !AdoptedFocus && !occupied;
             audition.Enabled = !denseAwaitingChoice && count > 0;
             adopt.Enabled = !denseAwaitingChoice && selected.Any(id => visibleCandidates[id].Status != CandidateStatus.Adopted);
@@ -422,7 +442,7 @@ internal sealed partial class EditorForm
             redo.Enabled = editor.assistRedo.Count > 0;
             editor.UpdateNavigation();
             var hidden = selection.Count - count;
-            var shown = AdoptedFocus ? $"採用{editor.notes.Length}件を表示中（候補{items.Length - visibleCandidates.Count}件を非表示）"
+            var shown = AdoptedFocus ? $"採用{(BySource ? visibleCandidates.Count : editor.notes.Length)}件を表示中（候補{items.Length - visibleCandidates.Count}件を非表示）"
                 : $"{visibleCandidates.Count}件表示";
             counts.Text = $"{items.Length}件検出 / {shown} / {count}件選択 / "
                 + $"採用 {items.Count(item => item.Status == CandidateStatus.Adopted)} / 保留 {items.Count(item => item.Status == CandidateStatus.Pending)} / 除外 {items.Count(item => item.Status == CandidateStatus.Excluded)}"

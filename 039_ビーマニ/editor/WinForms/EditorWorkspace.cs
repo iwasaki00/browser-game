@@ -98,10 +98,14 @@ internal sealed partial class EditorForm
             workspaceGroups.Select((group, index) => group.Switch.Checked ? 1 << index : 0).Sum(), (int)secondsView.Value,
             (TimelineFollow)followMode.SelectedIndex, adoptedFocus.Checked, filter.SelectedIndex, chartMode.SelectedIndex, (int)chartVolume.Value,
             editor.WorkspaceProject, (source.SelectedItem as LoadedStem)?.Spec.Id, verticalStart, markedFrame, ShowHorizontalWave,
-            editor.FocusedStem?.Spec.Id, displayToggle.Checked, suggestionToggle.Checked, hideInspector.Checked, -leftScroll.AutoScrollPosition.Y);
+            editor.FocusedStem?.Spec.Id, displayToggle.Checked, suggestionToggle.Checked, hideInspector.Checked, -leftScroll.AutoScrollPosition.Y,
+            sourceView.SelectedIndex == 1, animateSources.Checked, sourceOrder);
 
         internal void ApplyWorkspace(ChartWorkspaceSettings settings, bool restorePosition)
         {
+            sourceOrder = settings.SourceOrder ?? [];
+            animateSources.Checked = settings.AnimateSources;
+            sourceView.SelectedIndex = settings.SourceView ? 1 : 0;
             leftWidth = Math.Clamp(settings.LeftWidth, 280, 800);
             for (var i = 0; i < workspaceGroups.Count; i++) workspaceGroups[i].Switch.Checked = (settings.Groups & (1 << i)) != 0;
             displayToggle.Checked = settings.DisplayOpen;
@@ -130,7 +134,7 @@ internal sealed partial class EditorForm
             var selected = Array.FindIndex(loadedStems, item => item.Spec.Id == settings.SourceId);
             if (selected >= 0) source.SelectedIndex = selected;
             var playbackStem = Array.FindIndex(editor.stems, item => item.Spec.Id == settings.PlaybackStemId);
-            if (playbackStem >= 0) editor.stemPicker.SelectedIndex = playbackStem;
+            if (!BySource && playbackStem >= 0) editor.stemPicker.SelectedIndex = playbackStem;
             MarkStart(settings.Marker is int frame ? Math.Clamp(frame, 0, raw.Frames - 1) : null);
             SetVerticalWindow(settings.First);
             leftScroll.AutoScrollPosition=new(0,Math.Clamp(settings.PanelScroll,0,leftScroll.VerticalScroll.Maximum));

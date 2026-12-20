@@ -44,7 +44,10 @@ const rows = groups.flatMap((g, c) =>
     effort: effort(a),
   })),
 );
-fs.writeFileSync("results/v091/regression/journey.json", JSON.stringify(rows, null, 2));
+fs.writeFileSync(
+  "results/v092/regression/journey.json",
+  JSON.stringify(rows, null, 2),
+);
 for (let m = 0; m < 7; m++) {
   const a = challenge(bank, m, []);
   assert.equal(new Set(a.map((x) => x.id)).size, m === 1 ? 10 : 5);
@@ -71,6 +74,15 @@ const invalid = ["auto", "debug", "answer"].map((k) => ({ ...s, [k]: true }));
 assert.equal(validLogs(bank, invalid).length, 0);
 const h = Array.from({ length: 10 }, (_, i) => ({ ...s, start: i, fun: 5 }));
 for (let type = 0; type < 8; type++) {
+  const neutral = h.map(
+    ({ fun, difficulty, reward, usability, again, comment, ...r }) => r,
+  );
+  const rec = recommend(bank, neutral, type);
+  assert(
+    rec.personal &&
+      rec.picks.length &&
+      rec.picks.every((x) => Number.isFinite(x.score)),
+  );
   assert.equal(recommend(bank, h.slice(0, 9), type).personal, false);
   assert.equal(recommend(bank, h, type).personal, true);
   assert.equal(recommend(bank, h, type, 11).personal, false);

@@ -2,8 +2,8 @@ import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const before = process.argv.includes("--before"),
-  root = "results/v091/" + (before ? "before" : "after") + "/";
+const before = false,
+  root = "results/v092/" + (before ? "before" : "after") + "/";
 fs.mkdirSync(root, { recursive: true });
 const server = await preview({ preview: { host: "127.0.0.1", port: 4291 } });
 let rows = [];
@@ -138,16 +138,16 @@ try {
       await wait("hint");
       await snap("play");
       for (let i = 0; i < 4; i++) {
-        if (!before) await click("modeMenu");
+        await click("modeMenu");
         await click("mode" + i);
         await snap("mode" + i);
       }
-      if (!before) await click("modeMenu");
+      await click("modeMenu");
       await click("mode1");
       for (let i = 0; i < 4; i++) {
-        if (!before) await click("options");
+        await click("options");
         await p.selectOption("#liveTheme", { index: i });
-        if (!before) await click("closeOptions");
+        await click("closeOptions");
         await snap("theme" + i);
       }
       await click("hint");
@@ -162,11 +162,11 @@ try {
           await p.locator('.board [data-q="' + q + '"]').tap();
         await click("confirm");
       }
-      await wait("saveArt");
+      await wait("skip");
       await snap("clear");
-      if (!before) await click("rating");
-      await snap("rating");
-      if (!before) await click("closeRating");
+      await click("options");
+      await snap("completedOptions");
+      await click("closeOptions");
       await click("home");
       for (const [id, marker] of Object.entries({
         list: "p0",
@@ -194,16 +194,6 @@ try {
           await click("backHome");
           continue;
         }
-        if (id === "gallery") {
-          await p.click("#sheet summary");
-          await snap("sheet");
-          if (!before) {
-            await click("sheetOptions");
-            await snap("sheetOptions");
-            await click("sheetDone");
-          }
-          await p.click("#sheet summary");
-        }
         if (id === "collectionLink") {
           await p.locator("#collection button").first().click();
           await wait("produce");
@@ -211,7 +201,7 @@ try {
         }
         if (id === "settings")
           for (let i = 0; i < 4; i++) {
-            if (!before) await click("cat" + i);
+            await click("cat" + i);
             await snap("settings" + i);
           }
         await click("home");
@@ -224,3 +214,16 @@ try {
 } finally {
   server.httpServer.close();
 }
+
+assert.deepEqual(
+  rows.filter(
+    (r) =>
+      r.x ||
+      r.y ||
+      r.small.length ||
+      r.off.length ||
+      r.overlap.length ||
+      r.clip.length,
+  ),
+  [],
+);

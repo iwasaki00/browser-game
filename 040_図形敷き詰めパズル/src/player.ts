@@ -1,12 +1,19 @@
-import { getTrial, trialSlot, trialKey, route, pool } from "./routes.ts";
+import {
+  getTrial,
+  trialSlot,
+  trialKey,
+  route,
+  pool,
+  nextRecommendation,
+} from "./routes.ts";
 import { advance, journey, modes7 } from "./journey.ts";
 import { stopForge, discover } from "./workshop.ts";
 import "./routes.css";
 import { verify } from "./solver.ts";
 import "./player.css";
 import "./studio.css";
-import { glyph, emblem, png } from "./art.ts";
-import { gallery, collect, today, settings, themeControl } from "./museum.ts";
+import { glyph, emblem } from "./art.ts";
+import { gallery, collect, today, settings } from "./museum.ts";
 import { completed, themes, dayJST } from "./progress.ts";
 import { style, sound, sync } from "./sound.ts";
 import {
@@ -29,7 +36,7 @@ import {
   type Result,
   type Move,
 } from "./guide.ts";
-import { modes, summary, extras } from "./analytics.ts";
+import { modes, extras } from "./analytics.ts";
 import { illustrate, drawLines, nearest, candidates, mark } from "./visual.ts";
 import { lessons } from "./tutorial.ts";
 const prefs = read("sb5-settings", { errors: 1, basic: true, record: true });
@@ -37,14 +44,7 @@ let dispose = () => {};
 
 import { norm, variants, x, y, rotate, flip, type Cells } from "./geometry.ts";
 import { session, tick, save, read } from "./metrics.ts";
-import {
-  desk,
-  resultPanel,
-  preferences,
-  capacity,
-  onResize,
-  paginate,
-} from "./screen.ts";
+import { desk, preferences, capacity, onResize, paginate } from "./screen.ts";
 import "./screen.css";
 const $ = (id: string) => document.getElementById(id)!;
 document.title = "SHAPE BANK | 図形敷き詰めパズル";
@@ -249,7 +249,7 @@ function home() {
         "お気に入り",
     ) +
     button("records", icon("M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l4 2") + "記録") +
-    '</div><footer>v0.9.1　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
+    '</div><footer>v0.9.2.1　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
   $("settings").setAttribute("aria-label", "設定");
   $("resume").hidden = !last;
   scrollTo(0, 0);
@@ -390,7 +390,7 @@ function home() {
   on("records", () => {
     app.innerHTML =
       head("プレイ記録") +
-      '<details><summary>プレイ評価分析</summary><pre id="analysis"></pre></details>' +
+      '<details><summary>プレイ集計</summary><pre id="analysis"></pre></details>' +
       '<div id="logs"></div><small>直近200件・端末内のみ</small>';
     const logs = records();
     paginate("history", $("logs"), logs.length, "rows", (first, size) => {
@@ -417,7 +417,12 @@ function home() {
           )
           .join("") || "<p>まだ記録がありません</p>";
     });
-    $("analysis").textContent = summary(records());
+    $("analysis").textContent =
+      logs.length +
+      " 件 ・ クリア " +
+      logs.filter((r) => r.clear).length +
+      " 件 ・ 実操作 " +
+      time(logs.reduce((sum, r) => sum + r.active, 0));
     on("home", home);
   });
 }
@@ -741,13 +746,18 @@ function play() {
     );
     paint(okGhost ? "✓ 離して配置" : "× ここには置けません");
   }
+  let lastSample = "";
   function paint(msg = "") {
     const settled = regions(a, g),
       parts = preview ?? (show ? a.parts : settled),
       n = settled.length * a.shape.length;
     meter.value = n;
     $("regions").textContent = settled.length + " / " + a.count + " 領域";
-    $("sample").innerHTML = tiles(piece, true);
+    const sample = tiles(piece, true);
+    if (sample !== lastSample) {
+      $("sample").innerHTML = sample;
+      lastSample = sample;
+    }
     $("progress").textContent =
       n +
       " / " +
@@ -869,6 +879,7 @@ function play() {
     auto = 0;
     preview = undefined;
     box.innerHTML = "";
+    if (box.parentElement?.id === "dock") $("tip").before(box);
   }
   dispose = () => {
     clearTimeout(warm);
@@ -1078,6 +1089,7 @@ function play() {
     paint();
     illustrate(board, m, k);
     const v = stage(m, k);
+    if (v.apply) $("dock").append(box);
     box.innerHTML =
       "<b>ヒント " +
       k +
@@ -1481,6 +1493,7 @@ function play() {
   on("star", async () => {
     a.favorite = !a.favorite;
     await update(a, { favorite: a.favorite });
+    $("star").setAttribute("aria-pressed", String(!!a.favorite));
     $("star").textContent = a.favorite ? "★" : "☆";
   });
   on("pause", () => {
@@ -1594,7 +1607,22 @@ function play() {
     );
   }
   let saving = Promise.resolve();
+  let advancing = false;
   async function next() {
+    if (advancing || !board.isConnected) return;
+    advancing = true;
+    const trigger = $("skip") as HTMLButtonElement | null;
+    if (trigger) trigger.disabled = true;
+    try {
+      await advanceGame();
+    } finally {
+      if (board.isConnected) {
+        advancing = false;
+        if (trigger) trigger.disabled = false;
+      }
+    }
+  }
+  async function advanceGame() {
     if (g.trial && !s.end) return home();
     if (s.source === "JOURNEY" && !s.end) {
       home();
@@ -1602,9 +1630,13 @@ function play() {
       return;
     }
     await saving;
+    if (!board.isConnected) return;
     dispose();
     if (g.trial) return continueTrial();
     if (s.source === "RECOMMEND" && s.end) {
+      const candidate = await nextRecommendation(a);
+      if (!board.isConnected) return;
+      if (candidate) return begin(candidate, false, "RECOMMEND");
       home();
       $("recommend").click();
       return;
@@ -1615,6 +1647,7 @@ function play() {
       const next = [...stages.slice(idx + 1), ...stages.slice(0, idx)].find(
         (b) => !b.clears,
       );
+      if (!board.isConnected) return;
       if (next) return begin(next, false, "JOURNEY");
       home();
       $("journey").click();
@@ -1629,6 +1662,7 @@ function play() {
     if (g.day) return home();
     if (g.infinite) return endless(a.grade);
     const items = await library();
+    if (!board.isConnected) return;
     if (items.length)
       await begin(
         items[(items.findIndex((p) => p.key === a.key) + 1) % items.length],
@@ -1689,104 +1723,35 @@ function play() {
       });
     sound("clear");
     board.classList.add("finished");
-    $("surface").classList.remove("expanded");
-    board.classList.remove("large", "panning");
-    $("pan")?.remove();
-    $("center")?.remove();
-    $("picker").innerHTML = "";
-    $("extra").innerHTML = "";
-    $("tip").textContent = "";
-    document
-      .querySelectorAll<HTMLElement>(".tools")
-      .forEach((v) => (v.hidden = true));
-    $("pause").hidden = true;
-    const banner =
-      '<div class="result"><small>' +
-      (a.clears ? "再クリア" : "初回クリア") +
-      "</small><h2>作品が完成しました</h2><p>" +
-      time(s.active) +
-      "　・　" +
-      (s.answer ? "正解参照　" : "") +
-      (hints ? "ヒント " + hints + "回" : s.answer ? "" : "ヒントなし") +
-      "　・　" +
-      a.count +
-      '個</p><p id="writeState" role="status">保存中…</p>' +
-      button("saveArt", "PNGを保存") +
-      button("skipFx", "演出スキップ") +
-      "</div>";
-    $("learn").insertAdjacentHTML("beforebegin", banner);
-    on("saveArt", () => png(a, style.theme, parts));
-    const skipFx = () => {
-      board.classList.add("quiet");
-      $("skipFx")?.setAttribute("hidden", "");
-    };
-    on("skipFx", skipFx);
-    if (!style.motion || matchMedia("(prefers-reduced-motion: reduce)").matches)
-      skipFx();
-    else
-      setTimeout(() => {
-        if (board.isConnected) skipFx();
-      }, 1100);
-    $("surface").scrollTo(0, 0);
-    const keys = ["difficulty", "fun", "reward", "usability", "again"] as const;
+    board.classList.remove("panning");
+    board.inert = true;
+    $("optionsPanel").append($("star"), $("learn"));
+    $("star").setAttribute("aria-pressed", String(!!a.favorite));
+    for (const id of [
+      "commands",
+      "modeRow",
+      "zoomBar",
+      "pause",
+      "zoom",
+      "normalPlay",
+      "reset",
+      "answer",
+      "next",
+    ])
+      if ($(id)) $(id).inert = true;
     $("finish").innerHTML =
+      '<strong role="status">クリア！</strong>' +
       button(
         "skip",
         g.day
-          ? "ホームへ"
+          ? "ホームに戻る"
           : trial && trial.results.length + 1 === trial.ids.length
             ? "結果へ"
-            : s.source === "RECOMMEND"
-              ? "おすすめへ"
-              : "次の問題へ",
+            : "次の問題へ",
         true,
       ) +
-      "<p>任意の評価　1 低い → 5 高い</p>" +
-      keys
-        .map(
-          (k, i) =>
-            "<label>" +
-            ["難易度", "面白さ", "達成感", "操作性", "また遊びたい"][i] +
-            '<select id="' +
-            k +
-            '"><option value="0">―</option>' +
-            [1, 2, 3, 4, 5].map((n) => "<option>" + n + "</option>").join("") +
-            "</select></label>",
-        )
-        .join("") +
-      '<input id="comment" maxlength="300" placeholder="コメント">' +
-      button("rate", "評価を保存");
+      '<span id="writeState" role="status">保存中…</span>';
     on("skip", next);
-    if (!prefs.record) {
-      $("finish").innerHTML = button(
-        "skip",
-        g.day
-          ? "ホームへ"
-          : trial && trial.results.length + 1 === trial.ids.length
-            ? "結果へ"
-            : s.source === "RECOMMEND"
-              ? "おすすめへ"
-              : "次の問題へ",
-        true,
-      );
-      on("skip", next);
-      resultPanel();
-      return;
-    }
-    resultPanel();
-    on("rate", async () => {
-      for (const k of keys) s[k] = Number(($(k) as HTMLSelectElement).value);
-      s.comment = ($("comment") as HTMLInputElement).value;
-      if (!record()) return;
-      if (!s.auto && !s.debug && !s.answer && prefs.record)
-        await change(
-          a.key,
-          (b) => b && { ...b, human: [...b.human, { ...s }].slice(-100) },
-        );
-      if (!board.isConnected) return;
-      $("rate").textContent = "保存しました";
-      ($("rate") as HTMLButtonElement).disabled = true;
-    });
   }
   paint();
 }

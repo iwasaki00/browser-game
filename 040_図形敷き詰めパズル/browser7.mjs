@@ -42,7 +42,7 @@ try {
             if (process.env.FULL_SHOTS)
               await p.screenshot({
                 path:
-                  "results/v091/regression/screenshots/" +
+                  "results/v092/regression/screenshots/" +
                   width +
                   "-" +
                   name +
@@ -117,7 +117,7 @@ try {
                 }),
               );
             }, a.parts);
-            await p.waitForSelector("#saveArt");
+            await p.waitForSelector("#skip");
 
             await click("skip");
           }
@@ -125,19 +125,7 @@ try {
           assert.equal((await state("sb7-trial")).results.length, 5);
           await click("home");
           await click("gallery");
-          await p.click("#sheet summary");
-          await click("art0");
-          await click("art1");
-          await shot("board", "#montage");
-          const [file] = await Promise.all([
-            p.waitForEvent("download"),
-            click("saveSheet"),
-          ]);
-          assert.equal(
-            fs.readFileSync(await file.path()).readUInt32BE(16),
-            1800,
-          );
-          await p.click("#sheet summary");
+          assert.equal(await p.locator("#png,#sheet").count(), 0);
           await click("art0");
           await click("compare");
           await click("home");

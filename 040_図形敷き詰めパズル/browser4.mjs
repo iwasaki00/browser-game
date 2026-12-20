@@ -99,20 +99,15 @@ try {
         for (const q of b) await tap(q);
         await click("confirm");
       }
-      await click("rating");
-      await wait("rate");
-      await page.selectOption("#fun", "4");
-      await click("rate");
-      await page.waitForSelector("#rate:disabled");
+      await wait("skip");
+      assert.equal(await page.locator("#rating,#rate,#comment").count(), 0);
       assert(
         await page.evaluate(() => {
           const s = JSON.parse(localStorage.getItem("sb4-history"))[0];
-          return (
-            s.clear && s.fun === 4 && !s.debug && !s.answer && s.first >= 0
-          );
+          return s.clear && !s.fun && !s.debug && !s.answer && s.first >= 0;
         }),
       );
-      await click("closeRating");
+
       await click("skip");
       await page.waitForFunction(
         (key) =>
@@ -229,7 +224,7 @@ try {
       await page.close();
     }
     fs.writeFileSync(
-      "results/v091/regression/regression.json",
+      "results/v092/regression/regression.json",
       JSON.stringify(results, null, 2),
     );
   } finally {

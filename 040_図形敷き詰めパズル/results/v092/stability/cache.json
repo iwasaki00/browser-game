@@ -1,0 +1,194 @@
+[
+  {
+    "mode": "disabled",
+    "cacheActive": false,
+    "results": [
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 129.813,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 93.01570000000004,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 82.92939999999999,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 67.8238,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 72.0816000000001,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 70.46439999999984,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      }
+    ]
+  },
+  {
+    "mode": "empty",
+    "cacheActive": true,
+    "results": [
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 88.9785,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 76.81740000000002,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 73.75940000000003,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 65.344,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 57.88210000000004,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 57.35050000000001,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      }
+    ]
+  },
+  {
+    "mode": "primed",
+    "cacheActive": true,
+    "results": [
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 75.2705,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 69.57,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 58.961900000000014,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 52.33489999999995,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 59.13589999999999,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 55.75600000000003,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      }
+    ]
+  },
+  {
+    "mode": "disabled",
+    "cacheActive": false,
+    "results": [
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 66.06570000000002,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 4,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 60.10630000000003,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 63.31779999999998,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 56,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 55.545500000000004,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 47.45600000000002,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      },
+      {
+        "seed": 79,
+        "n": 53,
+        "status": "STALLED",
+        "ms": 53.038599999999974,
+        "digest": "06e141d17ff03839bde1d85378155bf73b0a88fd9c854b55ace03a8dbf0a6ee0"
+      }
+    ]
+  }
+]

@@ -18,7 +18,7 @@ try {
   const errors = [];
   p.on("pageerror", (e) => errors.push(String(e)));
 
-  const root = "results/v091/regression/",
+  const root = "results/v092/regression/",
     path = root + "soak.json";
   const prev =
     process.env.RESUME && fs.existsSync(path)
@@ -196,8 +196,8 @@ try {
           }),
         );
       }, a.parts);
-      await p.locator("#saveArt").waitFor();
-      assert(await p.isHidden("#skipFx"));
+      await p.locator("#skip").waitFor();
+      assert.equal(await p.locator("#rating,#saveArt,#skipFx").count(),0);
 
       await p.getByText("作品を保存しました", { exact: true }).waitFor();
       keys.add(digest);
@@ -227,7 +227,7 @@ try {
       await p.locator("#art0").waitFor();
       await p.click("#art0");
       if (samples.length % 5 === 0) {
-        await Promise.all([p.waitForEvent("download"), p.click("#png")]);
+        assert.equal(await p.locator("#png,#sheet").count(),0);
       }
       await p.click("#home");
       await p.click("#journey");

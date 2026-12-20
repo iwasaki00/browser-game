@@ -6,7 +6,7 @@ const server = await preview({ preview: { host: "127.0.0.1", port: 4199 } });
 const url = server.resolvedUrls.local[0];
 const logs = [],
   lessons = JSON.parse(fs.readFileSync("public/lessons.json"));
-const out = "results/v091/regression/legacy/";
+const out = "results/v092/regression/legacy/";
 fs.mkdirSync(out, { recursive: true });
 try {
   for (const engine of [chromium, webkit]) {
@@ -138,7 +138,8 @@ try {
           [1026, 1027],
         ])
           await line(a, b);
-        await wait("rating");
+        await wait("skip");
+        await click("options");
         await click("study");
         await wait("nextMove");
         await click("nextMove");

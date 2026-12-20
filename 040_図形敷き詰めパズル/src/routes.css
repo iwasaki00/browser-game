@@ -68,23 +68,6 @@
 #hall .specimen small {
   white-space: normal;
 }
-#montage {
-  width: 100%;
-  height: auto;
-}
-#sheet label {
-  flex-wrap: wrap;
-}
-#sheet input {
-  max-width: 55%;
-}
-#sheet select {
-  max-width: 65%;
-}
-#sheet summary {
-  padding: 14px 0;
-  cursor: pointer;
-}
 .welcome .hero > svg {
   max-height: 18svh;
 }

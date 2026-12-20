@@ -1,6 +1,6 @@
 {
   "name": "rhythm-audio-lab",
-  "version": "0.9.4+patch.3",
+  "version": "0.9.4+patch.4",
   "private": true,
   "type": "module",
   "engines": { "node": ">=22" },

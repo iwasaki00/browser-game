@@ -1,3 +1,5 @@
+import { watch, result } from "./measure92.mjs";
+const geometry = [];
 import { chromium, webkit } from "playwright-core";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -98,7 +100,7 @@ try {
           } else await p.goto(origin + base + "index.html");
           await p.locator("#start").waitFor();
           assert.equal(decodeURI(p.url()), origin + base + "index.html");
-          assert.match(await p.innerText("footer"), /0\.9\.1/);
+          assert.match(await p.innerText("footer"), /0\.9\.2\.1/);
           assert.equal(
             await p.locator("#bench:visible,#solver:visible").count(),
             0,
@@ -117,7 +119,7 @@ try {
           const click = (id) => p.click("#" + id);
           await click("settings");
           await p.click("#cat1");
-          await p.selectOption("#motion", "0");
+          await p.selectOption("#motion", theme % 2 ? "0" : "2");
           await click("home");
           await click("start");
           await click("modeMenu");
@@ -139,6 +141,7 @@ try {
               await p.mouse.move(...(await center(a)));
               await p.mouse.down();
               await p.mouse.move(...(await center(b)));
+              if (a === 2) await watch(p);
               await p.mouse.move(...(await center(c)));
               await p.mouse.up();
             }
@@ -148,20 +151,30 @@ try {
               [2, 1026, 1027],
             ]) {
               for (const q of row) await tile(q).tap();
+              if (row[0] === 2) await watch(p);
               await click("confirm");
             }
           } else if (mode === 2) {
             await tile(0).tap();
             for (let i = 0; i < 3; i++) await click("rotate");
+            await watch(p);
             await tile(2).tap();
           } else {
             await click("pen0");
             await p.locator(".board").scrollIntoViewIfNeeded();
             const [x, y] = await center(1),
               [z] = await center(2);
+            await watch(p);
             await p.touchscreen.tap((x + z) / 2, y);
           }
           await p.getByText("作品を保存しました", { exact: true }).waitFor();
+          geometry.push({
+            engine: engine.name(),
+            mode,
+            theme,
+            ...(await result(p)),
+          });
+          fs.writeFileSync("results/v092/modes.json", JSON.stringify(geometry));
           await click("home");
           await click("dashboard");
           await p.locator("#badges").waitFor();
@@ -172,7 +185,7 @@ try {
           assert.deepEqual(errors, []);
           runs.push([engine.name(), mode, theme]);
           fs.writeFileSync(
-            "results/v091/regression/release.json",
+            "results/v092/regression/release.json",
             JSON.stringify({ runs, files }, null, 2),
           );
           console.log(runs.at(-1));

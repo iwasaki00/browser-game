@@ -1,0 +1,3 @@
+{ cases: 700, uses: [ 1938, 7259, 147, 805 ], multi: 410 }
+IRREGULAR 1000 verified
+quality & mutation OK

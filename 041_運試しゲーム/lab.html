@@ -10,9 +10,25 @@
 <p>実際にプレイした版を選び、1（低い）〜5（高い）で評価してください。自動試験の結果は集計に含みません。</p>
 <label>次のテストプレイ
 <select id="mode"><option>BALANCED</option><option>SURPRISE</option><option>QUICK</option></select></label>
-<a id="play" href="index.html" target="_blank" rel="noopener">v1.4.0 を別タブで遊ぶ ↗</a></header>
+<a id="play" href="index.html" target="_blank" rel="noopener">v1.5.0 を別タブで遊ぶ ↗</a></header>
+<section><details id="longLab">
+<summary>11 実験ラボ：超ロングショット</summary>
+<h3>自動記録</h3>
+<p>通常プレイは完走分のみを集計し、発射から演出終了までの平均秒数を表示します。リプレイは開始と完走を別々に数えます。旧記録の開始数には完走分のみを含みます。</p>
+<div id="longStats"></div>
+<h3>人手評価</h3>
+<p>実際に遊んだ方式を選び、1（弱い）〜5（強い）で記録します。不自然さは高いほど違和感が強い評価です。</p>
+<form id="longRating">
+<label>方式<select id="longRoute"><option value="A">A 長い空中飛行</option><option value="B">B 奇跡の反射連鎖</option><option value="C">C ギリギリ減速</option></select></label>
+<div id="longFields"></div>
+<button>比較評価を保存</button>
+</form>
+<p role="status" id="longStatus"></p>
+<h3>方式別の平均</h3><div id="longMeans"></div>
+<p>このブラウザに保存します。通常の評価・実機記録とそのJSONには含まれません。</p>
+</details></section>
 <section><details id="iphone">
-<summary>iPhone Safari 実機記録 · v1.4.0</summary>
+<summary>iPhone Safari 実機記録 · v1.5.0</summary>
 <p>実機で試した項目だけ入力してください。未確認のまま途中保存できます。通常評価・ランキングとは別に保存します。</p>
 <form id="deviceForm">
 <label>機種とiOS版<textarea id="deviceName" rows="1" maxlength="100" required placeholder="例　iPhone 15 / iOS 18.5"></textarea></label>
@@ -31,7 +47,7 @@
 <h2>プレイ評価</h2>
 <form id="rating">
 <label>ゲーム<select id="game"></select></label>
-<label>プレイした版<select id="version"><option>v1.4.0</option><option>v1.3.0</option><option>v1.2.0</option><option>v1.1.0</option><option>v1.0.0</option></select></label>
+<label>プレイした版<select id="version"><option>v1.5.0</option><option>v1.4.0</option><option>v1.3.0</option><option>v1.2.0</option><option>v1.1.0</option><option>v1.0.0</option></select></label>
 <label id="linkLabel">評価するプレイ（任意）<select id="link"></select></label>
 <div id="scores"></div>
 <label>コメント<textarea id="comment" rows="3" maxlength="1500" placeholder="どの瞬間がどう感じられましたか？"></textarea></label>

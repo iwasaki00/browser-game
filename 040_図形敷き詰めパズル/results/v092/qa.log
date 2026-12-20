@@ -1,0 +1,78 @@
+
+> shape-bank-lab@0.9.2 qa
+> node integrity8.mjs && node mobile8.mjs && node offline8.mjs && node interrupt8.mjs && node offline8.mjs --v8 && node offline8.mjs --v9 && node offline8.mjs --v91
+
+chromium keyboard, reload, IDB abort, close and journal retry, dedup
+chromium atomic corrupt restore, bad art, quota, bad JSON preserved
+chromium leader reload still exclusive
+chromium tab conflict and takeover
+webkit keyboard, reload, IDB abort, close and journal retry, dedup
+webkit atomic corrupt restore, bad art, quota, bad JSON preserved
+webkit leader reload still exclusive
+webkit tab conflict and takeover
+chromium 22 1 {
+  engine: 'chromium',
+  width: 844,
+  overflow: 0,
+  reduced: true,
+  dvh: true,
+  min: 44,
+  below44: [],
+  touchAction: 'none'
+}
+webkit 22 1 {
+  engine: 'webkit',
+  width: 844,
+  overflow: 0,
+  reduced: true,
+  dvh: true,
+  min: 44,
+  below44: [],
+  touchAction: 'none'
+}
+v0.7.0 to v0.9.2 with played board
+ready and scope
+second tab blocked before settings, workers, restore or play
+offline navigation, resume and hint
+offline journey, tutorial, daily, A7, collection, targeted generation, gallery
+interrupted install keeps active game
+update notification, no forced reload, apply after close, new cache, saved board
+offline restart after update
+[
+  'freeze and resume',
+  'closed mid-save offline, recovered once',
+  'incomplete cache reported, art retained',
+  'repaired resource after reconnect',
+  'corrupt content rejected offline, repaired online',
+  'test renderer crash, takeover, one completion'
+]
+initial interrupted install, no partial release
+v8 cached -> v092 daily and unrelated cache/storage preserved
+v0.8.0 to v0.9.2 with played board
+ready and scope
+second tab blocked before settings, workers, restore or play
+offline navigation, resume and hint
+offline journey, tutorial, daily, A7, collection, targeted generation, gallery
+interrupted install keeps active game
+update notification, no forced reload, apply after close, new cache, saved board
+offline restart after update
+initial interrupted install, no partial release
+v9 cached -> v092 daily and unrelated cache/storage preserved
+v0.9.0 to v0.9.2 with played board
+ready and scope
+second tab blocked before settings, workers, restore or play
+offline navigation, resume and hint
+offline journey, tutorial, daily, A7, collection, targeted generation, gallery
+interrupted install keeps active game
+update notification, no forced reload, apply after close, new cache, saved board
+offline restart after update
+initial interrupted install, no partial release
+v91 cached -> v092 daily and unrelated cache/storage preserved
+v0.9.1 to v0.9.2 with played board
+ready and scope
+second tab blocked before settings, workers, restore or play
+offline navigation, resume and hint
+offline journey, tutorial, daily, A7, collection, targeted generation, gallery
+interrupted install keeps active game
+update notification, no forced reload, apply after close, new cache, saved board
+offline restart after update

@@ -1,0 +1,707 @@
+{
+  "runs": [
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 251.19010000000003,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 214.22810000000004,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 179.3434000000002,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 164.7420000000002,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 164.13960000000043,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 152.21320000000014,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 135.98000000000002,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 119.86149999999998,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 122.32420000000002,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 141.3361,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 133.63520000000017,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 110.76019999999971,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 134.26040000000012,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 108.8122000000003,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 113.26979999999958,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 110.97000000000025,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 125.53800000000047,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 158.59979999999996,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 137.16149999999925,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 157.07729999999992,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 125.85850000000028,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 104.15909999999985,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 107.35669999999936,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 103.28409999999985,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 127.92090000000007,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 127.6899000000003,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 147.73460000000068,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 164.54910000000018,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 182.18009999999958,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 223.09040000000005,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 163.34310000000005,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 145.34029999999984,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 122.59989999999925,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 106.57229999999981,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 126.53549999999996,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 108.3081000000002,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 115.11229999999978,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 112.76359999999931,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 108.15529999999944,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 104.45309999999972,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 100.2501000000002,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 108.48769999999968,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 122.01130000000012,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 123.40149999999994,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 117.9323000000004,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 121.1850999999997,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 124.21569999999883,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 128.6893999999993,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 128.70720000000074,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 140.16480000000047,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 109.05739999999969,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 114.13659999999982,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 111.3132999999998,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 116.96759999999995,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 18,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 115.28180000000066,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 114.01710000000094,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 66,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 116.12790000000132,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 109.5619000000006,
+        "nodes": 35606
+      }
+    },
+    {
+      "seed": 96,
+      "expected": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 118.7510999999995,
+        "nodes": 35606
+      },
+      "actual": {
+        "n": 36,
+        "status": "STALLED",
+        "ms": 128.5710999999992,
+        "nodes": 35606
+      }
+    }
+  ],
+  "input": {
+    "cells": [
+      0,
+      1,
+      2,
+      3,
+      1024,
+      1025,
+      1026,
+      1027,
+      2048,
+      2049,
+      2050,
+      2051,
+      3072,
+      3073,
+      3074,
+      3075,
+      4096,
+      4097,
+      4098,
+      4099,
+      5120,
+      5121,
+      5122,
+      5123
+    ],
+    "shape": [
+      0,
+      1,
+      1024,
+      2048
+    ],
+    "r": true,
+    "f": true
+  },
+  "solutions": 42,
+  "full": true,
+  "partial": true,
+  "last": {
+    "level": 4,
+    "id": 85,
+    "cell": 4099,
+    "conflict": [
+      4099
+    ],
+    "proof": [
+      {
+        "level": 1,
+        "id": 64,
+        "cell": 4098,
+        "reason": "(3, 5) を覆えるのは候補 #65 だけです",
+        "conflict": []
+      },
+      {
+        "level": 0,
+        "id": -1,
+        "cell": 4099,
+        "reason": "(4, 5) を覆う候補がありません",
+        "conflict": [
+          4099
+        ]
+      }
+    ],
+    "assumption": 1,
+    "reason": "仮置き後 2 手目で矛盾。(4, 5) を覆う候補がありません",
+    "before": {
+      "left": [
+        0,
+        1,
+        2,
+        3,
+        1024,
+        1025,
+        1026,
+        1027,
+        2048,
+        2049,
+        2050,
+        2051,
+        3072,
+        3073,
+        3074,
+        3075,
+        4096,
+        4097,
+        4098,
+        4099,
+        5120,
+        5121,
+        5122,
+        5123
+      ],
+      "active": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        21,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        38,
+        39,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        55,
+        57,
+        60,
+        61,
+        64,
+        65,
+        66,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        82,
+        83,
+        85,
+        86
+      ],
+      "fixed": []
+    },
+    "after": {
+      "left": [
+        0,
+        1,
+        2,
+        3,
+        1024,
+        1025,
+        1026,
+        1027,
+        2048,
+        2049,
+        2050,
+        2051,
+        3072,
+        3073,
+        3074,
+        3075,
+        4096,
+        4097,
+        4098,
+        4099,
+        5120,
+        5121,
+        5122,
+        5123
+      ],
+      "active": [
+        0,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13,
+        16,
+        17,
+        21,
+        24,
+        25,
+        27,
+        28,
+        29,
+        30,
+        31,
+        33,
+        34,
+        38,
+        39,
+        42,
+        43,
+        44,
+        46,
+        47,
+        48,
+        49,
+        50,
+        52,
+        55,
+        57,
+        60,
+        61,
+        64,
+        65,
+        66,
+        69,
+        71,
+        72,
+        73,
+        74,
+        75,
+        77,
+        78,
+        79,
+        82,
+        83,
+        86
+      ],
+      "fixed": []
+    },
+    "step": 36,
+    "depth": 1,
+    "placed": [],
+    "removed": [
+      85
+    ]
+  },
+  "delayed": {
+    "n": 35,
+    "status": "TIMEOUT",
+    "ms": 668.0061,
+    "nodes": 31125
+  },
+  "guards": "both timeout directions recovered; wrong prefix and unequal complete traces rejected",
+  "fullResult": {
+    "n": 36,
+    "status": "STALLED",
+    "ms": 170.16379999999998,
+    "nodes": 35606
+  }
+}

@@ -317,6 +317,7 @@ internal sealed partial class EditorForm
             content.RowStyles.Add(new(SizeType.AutoSize));
             var toolbar = Stack();
             AddRow(toolbar, Buttons(toggleFocus, hideInspector, positionLabel, Info("表示秒"), secondsView, followMode));
+            BuildSourceToolbar(toolbar);
             AddRow(toolbar, compactKeys);
             content.Controls.Add(toolbar, 0, 0);
             toggleFocus.Click += (_, _) => SetChartFocus(!ChartFocused);
@@ -402,7 +403,7 @@ internal sealed partial class EditorForm
 
         private void SizeChartSurface()
         {
-            var width = Math.Min(chartHost.ClientSize.Width, LogicalToDeviceUnits(ChartFocused ? 1100 : 940));
+            var width = BySource ? chartHost.ClientSize.Width : Math.Min(chartHost.ClientSize.Width, LogicalToDeviceUnits(ChartFocused ? 1100 : 940));
             chartSurface.Bounds = new((chartHost.ClientSize.Width - width) / 2, 0, width, chartHost.ClientSize.Height);
         }
 
@@ -541,16 +542,18 @@ internal sealed partial class EditorForm
             var linkedNotes = new HashSet<int>();
             var allLinked = editor.assist.Candidates.Where(item => item.ChartNoteId.HasValue).Select(item => item.ChartNoteId!.Value).ToHashSet();
             var placed = new List<VerticalChartView.Item>(visibleCandidates.Count + editor.notes.Length);
-            foreach (var item in visibleCandidates.Values)
+            foreach (var item in DisplayCandidates())
             {
                 var note = item.ChartNoteId is int id ? noteById.GetValueOrDefault(id) : null;
                 if (note is not null) linkedNotes.Add(note.Id);
-                placed.Add(new(note?.Start ?? item.Judge, note?.Lane ?? item.Lane, item.Id, note?.Id, item.Status));
+                placed.Add(new(note?.Start ?? item.Judge, note?.Lane ?? item.Lane, item.Id, note?.Id, item.Status, item.SourceId));
             }
             foreach (var note in editor.notes.Where(note => !linkedNotes.Contains(note.Id)
                 && (AdoptedFocus || !allLinked.Contains(note.Id) || currentFilter is null or CandidateStatus.Adopted)))
-                placed.Add(new(note.Start, note.Lane, null, note.Id, CandidateStatus.Adopted));
+                placed.Add(new(note.Start, note.Lane, null, note.Id, CandidateStatus.Adopted, note.SourceId));
             marks = placed.OrderBy(item => item.Frame).ThenBy(item => item.CandidateId).ToArray();
+            columns = BySource ? SourceColumn.Build(loadedStems.Select(s => s.Spec), editor.assist, editor.notes, sourceOrder) : [];
+            vertical.SetSources(columns, (source.SelectedItem as LoadedStem)?.Spec.Id, animateSources.Checked);
             vertical.SetChart(marks, waveform.PeaksFor((source.SelectedItem as LoadedStem)?.Spec.Id), raw.Rate, raw.Frames,
                 editor.assist.Grid, editor.bpm.Value);
             SetVerticalWindow(verticalStart);
@@ -657,6 +660,12 @@ internal sealed partial class EditorForm
 
         private void FocusVertical(int id)
         {
+            if (BySource)
+            {
+                columnFocus = id;
+                ShowSelection();
+                return;
+            }
             filling = true;
             rows.CurrentCell = rows.Rows.Cast<DataGridViewRow>().FirstOrDefault(row => row.Tag is int value && value == id)?.Cells[1];
             filling = false;
@@ -672,7 +681,7 @@ internal sealed partial class EditorForm
 
         private bool SelectVertical(VerticalChartView.Item item, Keys keys)
         {
-            if (occupied || editor.busy) return false;
+            if (occupied || editor.busy || !InActiveColumn(item)) return false;
             if (item.CandidateId is not int id)
             {
                 if (standaloneNote != item.NoteId) { StopTrial(); if (editor.verticalListening && editor.timelinePreview?.ChartTransport != true) editor.StopPlayback(); }
@@ -688,7 +697,7 @@ internal sealed partial class EditorForm
             if (keys.HasFlag(Keys.Shift) && anchor is int start && marks.FirstOrDefault(mark => mark.CandidateId == start) is { } first)
             {
                 if (!keys.HasFlag(Keys.Control)) selection.Clear();
-                selection.UnionWith(marks.Where(mark => mark.CandidateId.HasValue && mark.Frame >= Math.Min(first.Frame, item.Frame)
+                selection.UnionWith(marks.Where(mark => InActiveColumn(mark) && mark.CandidateId.HasValue && mark.Frame >= Math.Min(first.Frame, item.Frame)
                     && mark.Frame <= Math.Max(first.Frame, item.Frame)).Select(mark => mark.CandidateId!.Value));
             }
             else
@@ -703,6 +712,7 @@ internal sealed partial class EditorForm
 
         private Task MoveVerticalAsync(VerticalChartView.Item item, int lane, int judge) => GuardAsync(async () =>
         {
+            if (!InActiveColumn(item)) return;
             var originalNote = editor.notes.FirstOrDefault(note => note.Id == item.NoteId);
             if (originalNote is null || (originalNote.Lane == lane && originalNote.Start == judge)) return;
             if (editor.notes.Any(note => note.Id != originalNote.Id && note.Start == judge && note.Lane == lane))

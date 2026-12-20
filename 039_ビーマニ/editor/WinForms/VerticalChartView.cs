@@ -1,8 +1,8 @@
 namespace RhythmAudioLab.Editor;
 
-internal sealed class VerticalChartView : Control
+internal sealed partial class VerticalChartView : Control
 {
-    internal sealed record Item(int Frame, int Lane, int? CandidateId, int? NoteId, CandidateStatus State);
+    internal sealed record Item(int Frame, int Lane, int? CandidateId, int? NoteId, CandidateStatus State, string? SourceId = null);
     private static readonly Color Background = Color.FromArgb(16, 25, 35);
     private static readonly Color[] LaneColors = [Color.FromArgb(16, 25, 35), Color.FromArgb(23, 33, 48), Color.FromArgb(40, 36, 33)];
     private static readonly Color Adopted = Color.FromArgb(142, 220, 255);
@@ -46,11 +46,10 @@ internal sealed class VerticalChartView : Control
     internal event Action<Item, int>? LaneMoved;
     internal event Action<Item, int>? JudgeMoved;
     internal int LastDrawn { get; private set; }
-    internal int Gutter => LogicalToDeviceUnits(102);
-    internal int Header => LogicalToDeviceUnits(29);
+    internal int Gutter => LogicalToDeviceUnits(SplitSources && Width < LogicalToDeviceUnits(680) ? 76 : 102);
+    internal int Header => LogicalToDeviceUnits(29) + SourceHeader;
     private int RowHeight => LogicalToDeviceUnits(12);
     private int BodyHeight => Math.Max(1, Height - Header);
-    private double LaneWidth => Math.Max(1, Width - Gutter) / 6d;
 
     internal VerticalChartView()
     {
@@ -155,11 +154,16 @@ internal sealed class VerticalChartView : Control
 
     private int Y(int frame) => Header + (int)Math.Round((frame - (double)start) * BodyHeight / Math.Max(1, span));
     private int At(int y) => start + (int)Math.Round((y - Header) * (double)span / BodyHeight);
-    private int Lane(Point p) => p.X < Gutter ? 0 : Math.Clamp(1 + (int)((p.X - Gutter) / LaneWidth), 1, 6);
-    private Rectangle Column(int lane) => Rectangle.FromLTRB(Gutter + (int)((lane - 1) * LaneWidth), Header, Gutter + (int)(lane * LaneWidth), Height);
+    private int Lane(Point p)
+    {
+        for (int i = 1; i <= 6; i++) if (Column(i).Contains(p)) return i;
+        return 0;
+    }
     private Rectangle BoundsOf(Item item)
     {
-        var column = item.Lane == 0 ? new Rectangle(Gutter / 2, Header, Gutter / 2, BodyHeight) : Column(item.Lane);
+        if (SplitSources && !Editable(item)) return SummaryBounds(item);
+        var column = item.Lane == 0 && SplitSources ? Column(1) : item.Lane == 0 ? new Rectangle(Gutter / 2, Header, Gutter / 2, BodyHeight) : Column(item.Lane);
+        if (item.Lane == 0 && SplitSources) column.Width = Math.Max(4, column.Width / 3);
         var inset = Math.Max(2, column.Width * 9 / 100);
         return new(column.X + inset, Y(item.Frame) - RowHeight / 2, Math.Max(1, column.Width - 2 * inset), RowHeight);
     }
@@ -183,7 +187,7 @@ internal sealed class VerticalChartView : Control
         return new(area.Left + area.Width / 2, Y(item.Frame));
     }
 
-    protected override void OnResize(EventArgs e) { base.OnResize(e); RefreshDenseGroups(); }
+    protected override void OnResize(EventArgs e) { base.OnResize(e); ResizeSources(); RefreshDenseGroups(); }
 
     private void RefreshDenseGroups()
     {
@@ -191,7 +195,7 @@ internal sealed class VerticalChartView : Control
         if (span > 0 && Width > Gutter && Height > Header)
         {
             var displayed = Displayed(At(Header - RowHeight), At(Height + RowHeight));
-            foreach (var lane in displayed.GroupBy(item => item.Lane))
+            foreach (var lane in displayed.Where(Editable).GroupBy(item => item.Lane))
             {
                 var members = new List<Item>();
                 foreach (var item in lane)
@@ -221,7 +225,7 @@ internal sealed class VerticalChartView : Control
     internal Item[] HitItems(Point point)
     {
         var badge = denseGroups.FirstOrDefault(group => group.Badge.Contains(point));
-        var nearby = Displayed(At(point.Y - RowHeight), At(point.Y + RowHeight)).Where(item => BoundsOf(item).Contains(point));
+        var nearby = Displayed(At(point.Y - RowHeight), At(point.Y + RowHeight)).Where(item => Editable(item) && BoundsOf(item).Contains(point));
         return (badge is null ? nearby : nearby.Concat(badge.Items)).Distinct().OrderBy(item => item.Frame)
             .ThenBy(item => item.CandidateId).ThenBy(item => item.NoteId).ToArray();
     }
@@ -292,7 +296,7 @@ internal sealed class VerticalChartView : Control
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) scene?.Dispose();
+        if (disposing) { scene?.Dispose(); sourceTimer.Dispose(); columnTips.Dispose(); }
         base.Dispose(disposing);
     }
 
@@ -311,16 +315,22 @@ internal sealed class VerticalChartView : Control
                 g.FillRectangle(flash, column);
             }
             g.DrawLine(divider, column.Left, Header, column.Left, Height);
-            var label = $"{(lane == 6 ? "SCR" : $"KEY{lane}")} · {keys[lane - 1]}";
-            TextRenderer.DrawText(g, label, Font, new Rectangle(column.X, 0, column.Width, Header), lane == 6 ? Scratch : Adopted,
+            var label = column.Width < LogicalToDeviceUnits(64) ? lane == 6 ? "SCR" : $"K{lane}" : $"{(lane == 6 ? "SCR" : $"KEY{lane}")} · {keys[lane - 1]}";
+            TextRenderer.DrawText(g, label, Font, new Rectangle(column.X, SourceHeader, column.Width, Header - SourceHeader), lane == 6 ? Scratch : Adopted,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
+        if (SplitSources) DrawSources(g);
         TextRenderer.DrawText(g, "時刻 / 小節", Font, new Point(4, Header / 4), Excluded);
         g.DrawLine(divider, 0, Header - 1, Width, Header - 1);
         if (frames == 0 || span == 0) return;
 
         g.SetClip(new Rectangle(0, Header, Width, BodyHeight));
         DrawAxis(g, divider);
+        if (SplitSources && candidate != null)
+        {
+            using var guide = new Pen(Color.FromArgb(152, 130, 235, 250)) { DashStyle = System.Drawing.Drawing2D.DashStyle.Dot };
+            g.DrawLine(guide, Gutter, Y(candidate.Judge), Width, Y(candidate.Judge));
+        }
         Item? focused = null;
         foreach (var item in Displayed(At(Header - RowHeight), At(Height + RowHeight)))
         {
@@ -357,6 +367,11 @@ internal sealed class VerticalChartView : Control
             var bounds = BoundsOf(item);
             var color = item.State == CandidateStatus.Adopted ? item.Lane == 6 ? Scratch : Adopted
                 : item.State == CandidateStatus.Excluded ? Color.FromArgb(140, Excluded) : Pending;
+            if (!Editable(item))
+            {
+                DrawSummary(g, bounds, color, item.State);
+                return;
+            }
             if (item.State == CandidateStatus.Adopted)
             {
                 using var fill = new SolidBrush(color);
@@ -437,6 +452,7 @@ internal sealed class VerticalChartView : Control
 
     internal void BeginGesture(Point location, MouseButtons button, Keys keys)
     {
+        if (SplitSources && SourceGesture(location, button)) return;
         if (button is not (MouseButtons.Left or MouseButtons.Right) || location.Y < Header || span == 0 || dragStart.HasValue) return;
         contextGesture = button == MouseButtons.Right;
         Focus();
@@ -448,7 +464,11 @@ internal sealed class VerticalChartView : Control
         dragItem = hitItems.Length == 1 ? hitItems[0] : null;
     }
 
-    protected override void OnMouseMove(MouseEventArgs e) => MoveGesture(e.Location);
+    protected override void OnMouseMove(MouseEventArgs e)
+    {
+        SourceHint(e.Location);
+        MoveGesture(e.Location);
+    }
 
     internal void MoveGesture(Point location)
     {
@@ -458,7 +478,7 @@ internal sealed class VerticalChartView : Control
         dragEnd = location;
         edgeScroll.Enabled = hitItems.Length == 0 && (location.Y < 0 || location.Y >= Height);
         dropLane = dragItem?.NoteId is not null && modifiers == Keys.None && ClientRectangle.Contains(location) ? Lane(location) : null;
-        dropFrame = dragItem?.NoteId is not null && modifiers == Keys.Alt && ClientRectangle.Contains(location)
+        dropFrame = dragItem?.NoteId is not null && modifiers == Keys.Alt && ClientRectangle.Contains(location) && (!SplitSources || Lane(location) > 0)
             ? Math.Clamp(At(location.Y), 0, frames - 1) : null;
         InvalidateScene();
     }
@@ -506,7 +526,7 @@ internal sealed class VerticalChartView : Control
         {
             var region = Box(origin, location);
             BoxSelected?.Invoke(Displayed(At(region.Top - RowHeight), At(region.Bottom + RowHeight))
-                .Where(mark => mark.CandidateId.HasValue && region.IntersectsWith(BoundsOf(mark))).Select(mark => mark.CandidateId!.Value).ToArray(),
+                .Where(mark => Editable(mark) && mark.CandidateId.HasValue && region.IntersectsWith(BoundsOf(mark))).Select(mark => mark.CandidateId!.Value).ToArray(),
                 modifiers.HasFlag(Keys.Control));
         }
     }

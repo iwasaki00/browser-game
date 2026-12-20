@@ -173,8 +173,8 @@ try {
           }),
         );
       }, a.parts);
-      await p.waitForSelector("#saveArt");
-      assert(await p.isHidden("#skipFx"));
+      await p.waitForSelector("#skip");
+      assert.equal(await p.locator("#rating,#saveArt,#skipFx").count(),0);
 
       await p.waitForFunction(
         () =>

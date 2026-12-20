@@ -1,14 +1,16 @@
-# SHAPE BANK LAB v0.9.1
+# SHAPE BANK LAB v0.9.2.1
+
+[最終安定性確認](docs/STABILITY_v0.9.2.1.md) ・ npm 表記は 0.9.2+1。ゲームの操作方法は v0.9.2 と共通。
 
 HTTPでbrowser-gameのindex.htmlを開き、040「図形敷き詰めパズル」を選択する。配信先はこのフォルダの dist/index.html。開発時はこのフォルダで npm.cmd ci、npm.cmd run dev の順に実行し、表示されたURLを開く。配信用ファイルは npm.cmd run build で更新する。
 
-## v0.9.1 の操作
+## v0.9.2 の操作
 
-画面下の方式名を押すとA〜Dを変更できる。右上の「•••」にテーマ、最初から、正解、次へをまとめた。クリア後はそのまま次へ進める。任意評価は記録を有効にして「評価する」を開く。バックアップと復元は設定の「データ管理」にある。
+画面下の方式名でA〜Dを変更できる。クリア後はそのまま「次の問題へ」を押す。右上の「•••」からお気に入りと解法を開ける。完成作品は自動でギャラリーに登録される。バックアップと復元は設定の「データ管理」にある。
 
-[変更点](docs/UI_UX_POLISH_v0.9.1.md) ・ [画面比較と実測](docs/ONE_SCREEN_LAYOUT_REPORT.md) ・ [検証結果](docs/TEST_REPORT_v0.9.1.md)
+[変更点](docs/UI_SIMPLIFICATION_v0.9.2.md) ・ [画面比較と検証結果](docs/TEST_REPORT_v0.9.2.md)
 
-npm.cmd run ui で現行ビルドの寸法・座標・比較を検証する。基準の results/v091/before は旧版の実測なので上書きしない。npm.cmd run rc は研究タブ、親メニューと4操作×4テーマの試験。旧版からの更新確認には退避済みdistを使う。v0.9.0は一時ディレクトリの sb040-v9-original-qa に退避し、node offline8.mjs --v9 で確認できる。
+npm.cmd run ui で現行ビルドの画面寸法とクリア前後の位置を検証する。npm.cmd run rc は研究タブ、親メニューと4操作×4テーマの試験。v0.9.1の退避済みdistは一時ディレクトリの sb040-v91-original-qa に置き、node offline8.mjs --v91 で更新を確認する。
 
 ## v0.9.0 から継続する利用条件
 
@@ -31,7 +33,7 @@ npm.cmd run ui で現行ビルドの寸法・座標・比較を検証する。�
 - 「おすすめ」で選び方と個人化の開始件数を変更する。「達成状況」で章ごとの進捗、図形、作品と体感難易度を確認する。
 - 「チャレンジ」では7種類から選ぶ。ホームに戻ると中断し、同じメニューから再開できる。
 - 「図形収集」で図形をタップし、既存問題を選ぶか、条件を指定して生成する。
-- 「ギャラリー」でコレクションボードを開き、作品を選択してまとめてPNG保存する。閉じると個別表示に戻る。
+- ギャラリーでは作品の詳細や同じ図形の作品を比較できる。
 
 [出題・保存の設計](docs/JOURNEY_v0.7.0.md) ・ [検証結果](docs/TEST_REPORT_v0.7.0.md) ・ [画面例](results/v7/screenshots/)
 
@@ -69,7 +71,7 @@ npm.cmd test、npm.cmd run build、npm.cmd run browser の順で検証。node le
 - EVOLUTION LAB は GENERATOR の親候補条件・変異を使い、系統ごとに子を選ぶ。最新の一意解も指定可能。
 - LOGIC LAB はL1〜8と仮定深度を設定できる。手動推理と標準順の段階比較は別に実行。QUALITY LAB は操作量と推理根拠を表示する。
 - SHAPE RANKING の並べ替えで難易度別の旧実績、充填率、速度、非重複生成率を確認し、難易度指定へ転送できる。GENERATOR の詳細設定には自動探索した重みも用意した。
-- PLAY の記録は任意。端末内で保存・再開・評価・出力が可能。自動判定へのフィードバックは行わない。
+- PLAY の記録は任意。端末内で保存・再開・出力が可能。自動判定へのフィードバックは行わない。
 
 検証は npm.cmd test、npm.cmd run build、npm.cmd run browser の順。研究用CLI は npm.cmd run audit:legacy、npm.cmd run study、node extended.mjs、node review.mjs。旧実績 results/screen.json を保持する。results/v3 に各条件の途中結果がある場合は再利用する。全件を再測定する場合はあらかじめ results/v3 を別名で保管し、各コマンドを順番に実行する。review.mjs は実験Bの追加検証を再実行する。新しい結果の画面反映には再ビルドが必要。
 

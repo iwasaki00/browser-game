@@ -54,6 +54,15 @@ const num = (id: string) => Number(($(id) as HTMLSelectElement).value);
 import { paginate } from "./screen.ts";
 let chapter = -1,
   pick = 0;
+export async function nextRecommendation(current: Entry) {
+  const history = read<Log[]>("sb4-history", []);
+  const { picks } = recommend(await pool(), history, pick, read("sb7-min", 10));
+  const busy = [trialSlot, "sb6-daily"].map(
+    (key) => read<{ a: Entry } | null>(key, null)?.a.id,
+  );
+  return picks.find(({ a }) => a.key !== current.key && !busy.includes(a.id))
+    ?.a;
+}
 export async function route(
   name: string,
   open: (a: Entry, source: string) => Promise<void>,
@@ -110,7 +119,6 @@ export async function route(
     const dashboard = name === "dashboard";
     const n = groups.flat().filter((a) => state(a) >= 2).length;
     const values = [...states.values()];
-    const rating = human.filter((r) => r.difficulty);
     root.innerHTML =
       '<div class="figures"><strong>' +
       n +
@@ -126,15 +134,7 @@ export async function route(
           human.length +
           " 件 ・ 実操作 " +
           Math.round(human.reduce((s, r) => s + r.active, 0) / 60000) +
-          " 分<br>体感難易度 " +
-          (rating.length
-            ? (
-                rating.reduce((s, r) => s + r.difficulty, 0) / rating.length
-              ).toFixed(1) +
-              " / 5（" +
-              rating.length +
-              "件）"
-            : "未評価") +
+          " 分" +
           " ・ おすすめ " +
           ["入門", "初級", "中級"][
             recommend(bank, history, 0, read("sb7-min", 10)).target

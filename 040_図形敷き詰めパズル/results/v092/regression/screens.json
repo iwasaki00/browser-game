@@ -1,0 +1,57 @@
+[
+  {
+    "engine": "chromium",
+    "w": 390,
+    "audio": true,
+    "heap": 14424373
+  },
+  {
+    "engine": "chromium",
+    "w": 1280,
+    "audio": true,
+    "heap": 12598197
+  },
+  {
+    "engine": "chromium",
+    "w": 320,
+    "audio": true,
+    "heap": 9278771
+  },
+  {
+    "engine": "chromium",
+    "w": 375,
+    "audio": true,
+    "heap": 9303493
+  },
+  {
+    "engine": "chromium",
+    "w": 430,
+    "audio": true,
+    "heap": 9309834
+  },
+  {
+    "engine": "webkit",
+    "w": 390,
+    "audio": false
+  },
+  {
+    "engine": "webkit",
+    "w": 1280,
+    "audio": false
+  },
+  {
+    "engine": "webkit",
+    "w": 320,
+    "audio": false
+  },
+  {
+    "engine": "webkit",
+    "w": 375,
+    "audio": false
+  },
+  {
+    "engine": "webkit",
+    "w": 430,
+    "audio": false
+  }
+]

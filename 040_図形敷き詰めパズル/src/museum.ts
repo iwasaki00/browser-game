@@ -1,12 +1,11 @@
 import { workshop, type Open, options as opts } from "./workshop.ts";
 import { shapeId } from "./journey.ts";
-import { boardEditor } from "./sheet.ts";
 import { scan, update, backup, restore, type Entry } from "./bank.ts";
 import { playable } from "./asset.ts";
 import { enumerate, key } from "./geometry.ts";
 import { levels } from "./quality.ts";
 import { themes, dayJST, streak, daily, collection } from "./progress.ts";
-import { artwork, download, glyph, png } from "./art.ts";
+import { artwork, download, glyph } from "./art.ts";
 import { style, sync, audition, defaults6 } from "./sound.ts";
 import { read } from "./metrics.ts";
 import { $, btn } from "./visual.ts";
@@ -141,8 +140,7 @@ export async function gallery() {
     opts(["全図形", ...shapes.map((n) => "図形 #" + n)]) +
     '</select><select id="wallTheme" aria-label="一覧のテーマ">' +
     opts(["完成時", ...themes]) +
-    '</select></div><details id="sheet"><summary>▦　コレクションボード</summary><div id="editor"></div></details><div id="exhibit"></div><div class="cards" id="walls"></div><div id="pages"></div>';
-  const sheet = boardEditor();
+    '</select></div><div id="exhibit"></div><div class="cards" id="walls"></div><div id="pages"></div>';
   for (const [id, value] of filters) {
     const select = $(id) as HTMLSelectElement;
     if (Array.from(select.options).some((o) => o.value === value))
@@ -195,11 +193,7 @@ export async function gallery() {
             a,
             idx("wallTheme") ? idx("wallTheme") - 1 : a.art!.last.theme,
           );
-          b.onclick = () => {
-            if (($("sheet") as HTMLDetailsElement).open) sheet(a, b);
-            else detail(a);
-          };
-          sheet(a, b, true);
+          b.onclick = () => detail(a);
         });
       },
     );
@@ -226,7 +220,6 @@ export async function gallery() {
       btn("compare", "同じ図形を比較") +
       themeSelect("previewTheme") +
       btn("artFav", a.favorite ? "★" : "☆") +
-      btn("png", "PNG保存") +
       btn("closeArt", "閉じる") +
       "<details><summary>クリア履歴</summary>" +
       [...art.runs]
@@ -256,7 +249,6 @@ export async function gallery() {
       artwork($("master") as HTMLCanvasElement, a, select.selectedIndex, 900);
     select.onchange = render;
     render();
-    $("png").onclick = safe(() => png(a, select.selectedIndex));
     $("artFav").onclick = safe(async () => {
       await update(a, { favorite: !a.favorite });
       a.favorite = !a.favorite;

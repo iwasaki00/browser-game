@@ -1,6 +1,6 @@
 {
   "name": "shape-bank-lab",
-  "version": "0.9.1",
+  "version": "0.9.2+1",
   "type": "module",
   "private": true,
   "scripts": {
@@ -13,8 +13,8 @@
     "experiment": "node experiment.mjs",
     "preview": "vite preview",
     "browser": "node browser.mjs && node browser4.mjs && node browser5.mjs && node browser6.mjs && node browser7.mjs && node recover7.mjs && node drag6.mjs",
-    "qa": "node integrity8.mjs && node mobile8.mjs && node offline8.mjs && node interrupt8.mjs && node offline8.mjs --v8",
-    "ui": "node layout91.mjs && node touch91.mjs && node compare91.mjs && node boards91.mjs",
+    "qa": "node integrity8.mjs && node mobile8.mjs && node offline8.mjs && node interrupt8.mjs && node offline8.mjs --v8 && node offline8.mjs --v9 && node offline8.mjs --v91",
+    "ui": "node layout91.mjs && node touch91.mjs && node boards91.mjs && node smooth92.mjs && node flow92.mjs",
     "rc": "node audit9.mjs && node release9.mjs",
     "endurance": "node soak9.mjs"
   },

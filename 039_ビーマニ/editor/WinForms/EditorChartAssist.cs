@@ -312,7 +312,7 @@ internal sealed partial class EditorForm
             BuildVertical();
             editor.StyleTree(this);
             ResetViewMode();
-            source.SelectedIndexChanged += (_, _) => { if (!filling) { StopTrial(); RestoreSourceOptions(); Reload(); } };
+            source.SelectedIndexChanged += (_, _) => SourceChanged();
             filter.SelectedIndexChanged += (_, _) => { if (!filling) Reload(); };
             rows.RowPressed += SelectRow;
             rows.SelectionChanged += (_, _) => { if (!filling) SyncKeyboardSelection(); };
@@ -331,7 +331,9 @@ internal sealed partial class EditorForm
         private LoadedStem SelectedSource => (LoadedStem)source.SelectedItem!;
         private int Frame(NumericUpDown field) => raw.FramesFromMs((double)field.Value);
         private string Ms(int frames) => raw.MsFromFrames(frames).ToString("F2");
-        private NoteCandidate? Selected => rows.CurrentRow?.Tag is int id ? visibleCandidates.GetValueOrDefault(id) : null;
+        private int? columnFocus;
+        private NoteCandidate? Selected => (BySource ? columnFocus : rows.CurrentRow?.Tag as int?) is int id
+            ? visibleCandidates.GetValueOrDefault(id) : null;
 
         private void AddTabs()
         {
@@ -396,7 +398,7 @@ internal sealed partial class EditorForm
             StopTrial();
             editor.StopPlayback();
             actions.Enabled = tabs.Enabled = source.Enabled = filter.Enabled = analyze.Enabled = applyGrid.Enabled = rows.Enabled = false;
-            viewMode.Enabled = false;
+            sourceView.Enabled = viewMode.Enabled = false;
             editor.candidateSplit.Panel1.Enabled = false;
             editor.trackPane.Enabled = false;
             cancel.Visible = cancellable;
@@ -416,10 +418,11 @@ internal sealed partial class EditorForm
                 processing = null;
                 cancel.Visible = false;
                 actions.Enabled = tabs.Enabled = source.Enabled = filter.Enabled = analyze.Enabled = applyGrid.Enabled = rows.Enabled = true;
-                viewMode.Enabled = true;
+                sourceView.Enabled = viewMode.Enabled = true;
                 editor.candidateSplit.Panel1.Enabled = true;
                 editor.trackPane.Enabled = true;
                 editor.busy = occupied = false;
+                if (BySource && loadedStems != editor.stems) RefreshProject();
                 UpdateAdoption();
                 editor.SynchronizeButtons();
                 editor.UpdateTutorial();

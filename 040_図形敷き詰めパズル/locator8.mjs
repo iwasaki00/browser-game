@@ -173,8 +173,8 @@ try {
           }),
         );
       }, a.parts);
-      await p.locator("#saveArt").waitFor();
-      assert(await p.isHidden("#skipFx"));
+      await p.locator("#skip").waitFor();
+      assert.equal(await p.locator("#rating,#saveArt,#skipFx").count(),0);
 
       await p.getByText("作品を保存しました", { exact: true }).waitFor();
       keys.add(digest);

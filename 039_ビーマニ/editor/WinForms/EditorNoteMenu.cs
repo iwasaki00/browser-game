@@ -18,7 +18,7 @@ internal sealed partial class EditorForm
         private const string ChooseFirst = "右の「重なった音」から試聴する音を選んでください。";
         private readonly ContextMenuStrip noteMenu = new() { ShowImageMargin = false };
         private bool HasStandalone => VerticalMode && standaloneNote is int noteId &&
-            marks.Any(m => m.CandidateId == null && m.NoteId == noteId);
+            marks.Any(m => InActiveColumn(m) && m.CandidateId == null && m.NoteId == noteId);
 
         private void SelectBox(int[] ids, bool extend)
         {

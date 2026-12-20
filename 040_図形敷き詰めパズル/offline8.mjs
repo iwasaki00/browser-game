@@ -4,15 +4,18 @@ import http from "node:http";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const v9 = process.argv.includes("--v9");
+const v91 = process.argv.includes("--v91");
+const v9 = v91 || process.argv.includes("--v9");
 const v8 = v9 || process.argv.includes("--v8");
 const old = path.join(
   process.env.TEMP,
-  v9
-    ? "sb040-v9-original-qa"
-    : v8
-      ? "sb040-v8-original-qa"
-      : "sb040-v7-original-qa",
+  v91
+    ? "sb040-v91-original-qa"
+    : v9
+      ? "sb040-v9-original-qa"
+      : v8
+        ? "sb040-v8-original-qa"
+        : "sb040-v7-original-qa",
 );
 const canUpgrade = fs.existsSync(path.join(old, "index.html"));
 let phase = canUpgrade ? "legacy" : "current",
@@ -67,11 +70,13 @@ function pass(s) {
   log.push(s);
   console.log(s);
   fs.writeFileSync(
-    v9
-      ? "results/v091/regression/upgrade90.json"
-      : v8
-        ? "results/v091/regression/upgrade.json"
-        : "results/v091/regression/offline.json",
+    v91
+      ? "results/v092/regression/upgrade91.json"
+      : v9
+        ? "results/v092/regression/upgrade90.json"
+        : v8
+          ? "results/v092/regression/upgrade.json"
+          : "results/v092/regression/offline.json",
     JSON.stringify(log, null, 2),
   );
 }
@@ -152,7 +157,10 @@ try {
   await p.goto(url);
   if (v8) {
     await ready();
-    assert.match(await p.innerText("footer"), v9 ? /0\.9\.0/ : /0\.8\.0/);
+    assert.match(
+      await p.innerText("footer"),
+      v91 ? /0\.9\.1/ : v9 ? /0\.9\.0/ : /0\.8\.0/,
+    );
     await p.evaluate(async () => {
       await caches.open("other-game");
       localStorage.setItem("other-game", "kept");
@@ -163,7 +171,7 @@ try {
     await click("home");
   }
   await click("start");
-  if (!canUpgrade) await click("modeMenu");
+  if (v91 || !canUpgrade) await click("modeMenu");
   await click("mode1");
   await p.locator('.board [data-q="0"]').first().tap();
   await p.locator('.board [data-q="1"]').tap();
@@ -183,7 +191,7 @@ try {
     assert.equal((await state()).s.start, g.s.start);
     await reopen();
     await ready();
-    assert.match(await p.innerText("footer"), /0\.9\.1/);
+    assert.match(await p.innerText("footer"), /0\.9\.2\.1/);
     assert.equal(
       await p.evaluate(() => localStorage.getItem("sb6-daily")),
       before,
@@ -194,8 +202,8 @@ try {
     );
     assert((await p.evaluate(() => caches.keys())).includes("other-game"));
     pass(
-      (v9 ? "v9" : "v8") +
-        " cached -> v091 daily and unrelated cache/storage preserved",
+      (v91 ? "v91" : v9 ? "v9" : "v8") +
+        " cached -> v092 daily and unrelated cache/storage preserved",
     );
   }
   await p.reload();
@@ -204,8 +212,8 @@ try {
   assert.deepEqual((await state()).parts, g.parts);
   if (canUpgrade)
     pass(
-      (v9 ? "v0.9.0" : v8 ? "v0.8.0" : "v0.7.0") +
-        " to v0.9.1 with played board",
+      (v91 ? "v0.9.1" : v9 ? "v0.9.0" : v8 ? "v0.8.0" : "v0.7.0") +
+        " to v0.9.2.1 with played board",
     );
   assert.equal(
     await p.evaluate(

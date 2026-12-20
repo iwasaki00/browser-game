@@ -233,12 +233,3 @@ export function download(blob: Blob, name: string) {
   a.remove();
   setTimeout(() => URL.revokeObjectURL(a.href), 60000);
 }
-export async function png(a: Entry, theme: number, parts?: Cells[]) {
-  const c = document.createElement("canvas");
-  artwork(c, a, theme, 1440, parts);
-  const file = await new Promise<Blob | null>((ok) =>
-    c.toBlob(ok, "image/png"),
-  );
-  if (!file) throw Error("PNGの作成に失敗しました");
-  download(file, "shape-bank-" + (a.number ?? a.seed) + ".png");
-}

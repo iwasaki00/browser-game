@@ -63,6 +63,7 @@ if (args is ["--player-demo", var output])
     .. TailTests.Cases,
     .. ProjectFileTests.Cases,
     .. PracticeTests.Cases,
+    .. SourceColumnTests.Cases,
     .. FreeKeyTests.Cases,
 ];
 var failures = 0;

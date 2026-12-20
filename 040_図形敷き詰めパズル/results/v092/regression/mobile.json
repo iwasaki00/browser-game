@@ -1,0 +1,122 @@
+[
+  {
+    "engine": "chromium",
+    "width": 320,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "chromium",
+    "width": 375,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "chromium",
+    "width": 1280,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "chromium",
+    "width": 844,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "webkit",
+    "width": 320,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "webkit",
+    "width": 375,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "webkit",
+    "width": 390,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "webkit",
+    "width": 430,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "webkit",
+    "width": 1280,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  },
+  {
+    "engine": "webkit",
+    "width": 844,
+    "overflow": 0,
+    "reduced": true,
+    "dvh": true,
+    "min": 44,
+    "below44": [],
+    "touchAction": "none"
+  }
+]

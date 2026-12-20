@@ -4,7 +4,7 @@
   const names=['ピタッとブロック','ゴミ箱シュート','コイン投入口','ボトルフリップ','奇跡のバスケット',
     '奇跡のビリヤード','ピタッとパズル','USB一発挿し','奇跡のダーツ','スルスルほどけるケーブル'];
   const labels=['操作感','動きの自然さ','成功した瞬間の爽快感','もう一度遊びたい度'];
-  const versions=['v1.0.0','v1.1.0','v1.2.0','v1.3.0','v1.4.0'];
+  const versions=['v1.0.0','v1.1.0','v1.2.0','v1.3.0','v1.4.0','v1.5.0'];
   const supportsPlay=version=>versions.indexOf(version)>=2;
   const modes=['BALANCED','SURPRISE','QUICK'];
   const mode=el('mode'),link=el('link');
@@ -253,7 +253,7 @@
     const seen=new Set();
     return data.records.map(({id,game,version,time,model,notes,checks})=>{
       if(typeof id!=='string'||!id||id.length>100||seen.has(id)||!ids.includes(game)||
-        version!=='v1.4.0'||typeof time!=='string'||!Number.isFinite(Date.parse(time))||
+        !['v1.4.0','v1.5.0'].includes(version)||typeof time!=='string'||!Number.isFinite(Date.parse(time))||
         typeof model!=='string'||!model.trim()||model.length>100||typeof notes!=='string'||notes.length>1500||
         Object.keys(checks).length!==keys.length||
         !keys.every(k=>Array.from(controls[k].options).some(o=>o.value===checks[k])))throw Error();
@@ -271,7 +271,7 @@
     for(const r of rows.slice().sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))){
       const item=node(history,'details');
       item.style.overflowWrap='anywhere';
-      node(item,'summary',r.game+' '+names[ids.indexOf(r.game)]+' · '+r.model+' · '+
+      node(item,'summary',r.game+' '+names[ids.indexOf(r.game)]+' · '+r.version+' · '+r.model+' · '+
         new Date(r.time).toLocaleString('ja-JP')+' · 未確認 '+keys.filter(k=>!r.checks[k]).length+'件');
       for(const k of keys)node(item,'div',fields[k]+'　'+(r.checks[k]||'未確認'));
       node(item,'p',r.notes);
@@ -299,7 +299,7 @@
     e.preventDefault();
     try{
       appendDevice(pack([{id:Date.now()+'-'+crypto.getRandomValues(new Uint32Array(2)).join('-'),
-        game:target.value,version:'v1.4.0',time:new Date().toISOString(),model:device.value.trim(),
+        game:target.value,version:'v1.5.0',time:new Date().toISOString(),model:device.value.trim(),
         notes:memo.value,checks:Object.fromEntries(keys.map(k=>[k,controls[k].value]))}]));
       resetChecks();
     }catch{status.textContent=failure;}
@@ -314,10 +314,72 @@
     try{
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([pack(readDevice())],{type:'application/json'}));
-      a.download='iphone-1.4.0-'+Date.now()+'.json';
+      a.download='iphone-1.5.0-'+Date.now()+'.json';
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);
     }catch{status.textContent=failure;}
   };
   try{showDevice(readDevice());}catch{status.textContent=failure;}
+
+  const axes=['爽快感','驚き','余韻','不自然さ','もう一度遊びたい度'];
+  const routes=['A','B','C'],longKey='luck.long.ratings.v1',message=el('longStatus');
+  const inputs=axes.map(name=>{
+    const input=node(node(el('longFields'),'label',name),'select');
+    input.required=true;
+    input.add(new Option('未評価',''));
+    for(let i=1;i<=5;i++)input.add(new Option(i,i));
+    return input;
+  });
+  const drafts=new Map(),routeSelect=el('longRoute');
+  let draftRoute=routeSelect.value;
+  routeSelect.onchange=()=>{
+    drafts.set(draftRoute,inputs.map(input=>input.value));
+    draftRoute=routeSelect.value;
+    inputs.forEach((input,i)=>input.value=drafts.get(draftRoute)?.[i]??'');
+    message.textContent='';
+  };
+  function longRows(){
+    const list=JSON.parse(localStorage.getItem(longKey)??'[]');
+    if(!Array.isArray(list)||!list.every(r=>routes.includes(r.route)&&Array.isArray(r.scores)&&
+      r.scores.length===5&&r.scores.every(n=>Number.isInteger(n)&&n>=1&&n<=5)))throw Error();
+    return list;
+  }
+  function matrix(id,labels,columns){
+    el(id).replaceChildren();
+    const table=node(el(id),'table');
+    ['項目',...labels].forEach((label,i)=>{
+      const row=node(table,'tr');
+      node(row,'th',label);
+      columns.forEach((values,j)=>node(row,i?'td':'th',i?values[i-1]:routes[j]));
+    });
+  }
+  function refreshLong(){
+    try{
+      matrix('longStats',['プレイ','平均秒数','再生開始','再生完走'],routes.map(route=>{
+        const s=JSON.parse(localStorage.getItem('luck.long.'+route));
+        return [s?.plays||0,s?.plays?(s.seconds/s.plays).toFixed(2):'—',s?.starts??s?.replays??0,s?.replays||0];
+      }));
+      const all=longRows();
+      matrix('longMeans',['評価件数',...axes],routes.map(route=>{
+        const list=all.filter(r=>r.route===route);
+        return [list.length,...axes.map((_,i)=>list.length?
+          (list.reduce((sum,r)=>sum+r.scores[i],0)/list.length).toFixed(2):'—')];
+      }));
+    }catch{message.textContent='実験データを読み込めません。';}
+  }
+  el('longRating').onsubmit=e=>{
+    e.preventDefault();
+    try{
+      const list=longRows(),route=el('longRoute').value;
+      list.push({route,time:new Date().toISOString(),scores:inputs.map(input=>Number(input.value))});
+      localStorage.setItem(longKey,JSON.stringify(list));
+      drafts.delete(route);
+      inputs.forEach(input=>input.value='');
+      message.textContent=route+' の評価を保存しました。';
+      refreshLong();
+    }catch{message.textContent='実験評価を保存できません。';}
+  };
+  window.addEventListener('storage',refreshLong);
+  el('longLab').ontoggle=refreshLong;
+  refreshLong();
 })();

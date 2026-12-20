@@ -32,4 +32,5 @@ public sealed record WindowPlacement(int X, int Y, int Width, int Height, int Dp
 public sealed record ChartWorkspaceSettings(bool Open = false, bool Vertical = true, bool Focused = false, int LeftWidth = 402, int Groups = 31,
     int Seconds = 8, TimelineFollow Follow = TimelineFollow.Smooth, bool AdoptedOnly = false, int CandidateFilter = 0, int AudioMode = 0,
     int Volume = 50, string? Project = null, string? SourceId = null, int First = 0, int? Marker = null, bool ShowWave = false,
-    string? PlaybackStemId = null, bool DisplayOpen = true, bool SuggestionsOpen = true, bool InspectorHidden = false, int PanelScroll = 0);
+    string? PlaybackStemId = null, bool DisplayOpen = true, bool SuggestionsOpen = true, bool InspectorHidden = false, int PanelScroll = 0,
+    bool SourceView = false, bool AnimateSources = true, string[]? SourceOrder = null);

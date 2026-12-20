@@ -9,7 +9,7 @@ function passed(s) {
   log.push(s);
   console.log(s);
   fs.writeFileSync(
-    "results/v091/regression/integrity.json",
+    "results/v092/regression/integrity.json",
     JSON.stringify(log, null, 2),
   );
 }

@@ -69,7 +69,7 @@ try {
       assert.deepEqual(errors, []);
       log.push({ engine: engine.name(), recovered, tabs });
       fs.writeFileSync(
-        "results/v091/regression/lab.json",
+        "results/v092/regression/lab.json",
         JSON.stringify(log, null, 2),
       );
       console.log(engine.name(), tabs.length);

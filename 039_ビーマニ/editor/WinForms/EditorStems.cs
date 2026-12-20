@@ -14,7 +14,8 @@ internal sealed partial class EditorForm
         stemPicker.SelectedIndexChanged += (_, _) =>
         {
             var stem = FocusedStem;
-            if (timelinePreview is { Mode: PreviewMode.Stem }) StopPlayback();
+            if (assistOpen && assistPanel!.BySource && stem != null) assistPanel.ChooseColumn(stem.Spec.Id);
+            else if (timelinePreview is { Mode: PreviewMode.Stem }) StopPlayback();
             sourceInfo.Text = stem is null ? "未登録" : $"{stem.Spec.Group} / {stem.Spec.Method}\n{(stem.Spec.Active ? "採用中" : "比較候補")} · {TrackInfo(stem.Raw)}";
             alignmentResult.Text = "選択範囲から補正の候補を求めます。";
             alignmentInfo.Text = AlignmentText();

@@ -1,0 +1,26 @@
+
+> shape-bank-lab@0.9.2+1 build
+> tsc && vite build --base ./ && node pack8.mjs
+
+vite v7.3.8 building client environment for production...
+transforming...
+✓ 40 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                              1.70 kB │ gzip:   0.67 kB
+dist/assets/guideWorker-DPmRy_oS.js         12.30 kB
+dist/assets/structureWorker-DOJrrt3G.js     16.68 kB
+dist/assets/infinite-D2bLw0jd.js            23.11 kB
+dist/assets/forgeWorker-CtXksKKJ.js         23.62 kB
+dist/assets/worker-O1rGlEVO.js              24.13 kB
+dist/assets/study-DlN0Pz_o.json            215.99 kB │ gzip:  15.35 kB
+dist/assets/screen-BO6TQlJf.json         1,061.46 kB │ gzip: 112.56 kB
+dist/assets/index-Cb4AiMaz.css               1.10 kB │ gzip:   0.59 kB
+dist/assets/main-DYdG20W7.css                5.34 kB │ gzip:   2.04 kB
+dist/assets/player-B22BZrE2.css             31.70 kB │ gzip:   8.78 kB
+dist/assets/index-DCXN4Nw6.js                4.76 kB │ gzip:   2.41 kB
+dist/assets/visual-y2mDpCw6.js              29.72 kB │ gzip:  13.16 kB
+dist/assets/main-Dgor3PYw.js                45.00 kB │ gzip:  19.47 kB
+dist/assets/player-WxZaVl9C.js              68.25 kB │ gzip:  28.47 kB
+✓ built in 1.77s
+040 offline assets 22

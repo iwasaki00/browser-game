@@ -1,0 +1,802 @@
+{
+  "workers": [
+    {
+      "engine": "chromium",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "chromium",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": false,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    },
+    {
+      "engine": "webkit",
+      "reuse": true,
+      "status": "MOVE",
+      "row": [
+        1,
+        2,
+        1025,
+        2049
+      ],
+      "level": 2,
+      "opposite": "UNSOLVABLE"
+    }
+  ],
+  "checks": [
+    {
+      "engine": "chromium",
+      "screen": "home"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "play"
+    },
+    {
+      "engine": "chromium",
+      "screen": "complete"
+    },
+    {
+      "engine": "chromium",
+      "screen": "options"
+    },
+    {
+      "engine": "chromium",
+      "screen": "gallery"
+    },
+    {
+      "engine": "chromium",
+      "screen": "detail"
+    },
+    {
+      "engine": "chromium",
+      "screen": "settings"
+    },
+    {
+      "engine": "chromium",
+      "screen": "records"
+    },
+    {
+      "engine": "chromium",
+      "screen": "dashboard"
+    },
+    {
+      "engine": "webkit",
+      "screen": "home"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "play"
+    },
+    {
+      "engine": "webkit",
+      "screen": "complete"
+    },
+    {
+      "engine": "webkit",
+      "screen": "options"
+    },
+    {
+      "engine": "webkit",
+      "screen": "gallery"
+    },
+    {
+      "engine": "webkit",
+      "screen": "detail"
+    },
+    {
+      "engine": "webkit",
+      "screen": "settings"
+    },
+    {
+      "engine": "webkit",
+      "screen": "records"
+    },
+    {
+      "engine": "webkit",
+      "screen": "dashboard"
+    }
+  ]
+}

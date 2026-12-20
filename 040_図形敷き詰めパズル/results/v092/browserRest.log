@@ -1,0 +1,24 @@
+{ engine: 'chromium', w: 390, audio: true, heap: 14424373 }
+{ engine: 'chromium', w: 1280, audio: true, heap: 12598197 }
+{ engine: 'chromium', w: 320, audio: true, heap: 9278771 }
+{ engine: 'chromium', w: 375, audio: true, heap: 9303493 }
+{ engine: 'chromium', w: 430, audio: true, heap: 9309834 }
+{ engine: 'webkit', w: 390, audio: false, heap: undefined }
+{ engine: 'webkit', w: 1280, audio: false, heap: undefined }
+{ engine: 'webkit', w: 320, audio: false, heap: undefined }
+{ engine: 'webkit', w: 375, audio: false, heap: undefined }
+{ engine: 'webkit', w: 430, audio: false, heap: undefined }
+chromium 390 OK
+chromium 320 OK
+chromium 375 OK
+chromium 430 OK
+chromium 1280 OK
+webkit 390 OK
+webkit 320 OK
+webkit 375 OK
+webkit 430 OK
+webkit 1280 OK
+chromium recovery, dedup, stale, retry OK
+webkit recovery, dedup, stale, retry OK
+chromium drag OK
+webkit drag OK

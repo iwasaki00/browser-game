@@ -60,7 +60,8 @@ export function desk(mode: number, shape: number, count: number) {
   el("star").setAttribute("aria-label", "お気に入り");
   menu.append("テーマ", el("liveTheme"), el("reset"), el("answer"), el("next"));
   menu.addEventListener("click", (e) => {
-    if ((e.target as HTMLElement).matches("#answer,#next,#reset")) menu.close();
+    if ((e.target as HTMLElement).matches("#answer,#next,#reset,#study"))
+      menu.close();
   });
   const info = app.querySelector(".info")!;
   el("progress").parentElement!.prepend(node("strong", "regions"));
@@ -86,27 +87,10 @@ export function desk(mode: number, shape: number, count: number) {
   el("cancel").hidden = mode >= 2;
   el("cancel").textContent = "解除";
   el("tip").after(dock);
+  dock.append(el("finish"));
   app.querySelectorAll(".tools").forEach((e) => e.remove());
   const zoom = node("div", "zoomBar");
   info.after(zoom);
-}
-export function resultPanel() {
-  const app = el("app"),
-    finish = el("finish"),
-    result = app.querySelector(".result")!;
-  const bar = node("div", "artActions", app);
-  bar.append(el("saveArt"), el("star"), el("learn"));
-  el("options").hidden = true;
-  el("study").textContent = "解法";
-  el("saveArt").textContent = "PNG保存";
-  el("star").setAttribute("aria-label", "お気に入り");
-  el("skipFx").textContent = "スキップ";
-  app.querySelector("header")!.append(el("skipFx"));
-  if (el("rate")) {
-    const form = panel("ratingPanel", "評価する", "rating", bar, "closeRating");
-    form.append(...Array.from(finish.childNodes).slice(1));
-  }
-  result.after(finish, bar);
 }
 export function preferences() {
   const box = el("preferences");

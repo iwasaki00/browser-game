@@ -342,14 +342,12 @@ body:has(#app) #availability {
 }
 #commands,
 #modeRow,
-#artActions,
 #zoomBar {
   display: flex;
   gap: 5px;
   justify-content: center;
 }
 #commands > *,
-#artActions > *,
 #modeRow > button,
 #extra button,
 #picker button {
@@ -358,7 +356,6 @@ body:has(#app) #availability {
   margin: 0;
 }
 #app #commands button,
-#app #artActions button,
 #app #modeRow button {
   padding-inline: 3px;
 }
@@ -438,46 +435,72 @@ body:has(#app) #availability {
   max-width: none;
   background: var(--raised);
 }
-#app:has(.result) :is(.info, #meter, #tip, #dock, .sessionTag) {
-  display: none;
-}
-#app:has(.result) .result {
-  padding: 0;
-}
-#app .result h2 {
-  font-size: 21px;
-  letter-spacing: 0.04em;
+
+#dock {
+  position: relative;
 }
 #app #finish:not(:empty) {
-  padding: 0;
-  border: 0;
-  margin: 0;
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-rows: 1fr 2fr;
+  align-items: stretch;
+  color: var(--accent);
+  font-size: 19px;
+}
+#finish strong {
+  align-self: center;
 }
 #app #skip {
-  font-size: 17px;
-  min-height: 52px;
+  font-size: 18px;
+  width: 100%;
+  margin: 0;
+  min-height: 44px;
 }
-#app #learn:not(:empty) {
+#writeState {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+#app:has(.finished)
+  :is(
+    #commands,
+    #modeRow,
+    #pause,
+    #zoom,
+    #zoomBar,
+    #tip,
+    #meter,
+    .sessionTag,
+    #progress,
+    #regions
+  ) {
+  visibility: hidden;
+}
+#app:has(.finished) :is(#reset, #answer, #next) {
+  display: none;
+}
+#app:has(.finished) #learn {
   display: contents;
 }
-#app #artActions #star {
-  flex: 0 0 48px;
-}
-#app #artActions #study {
-  margin: 0;
-}
-#app #artActions #saveArt {
-  flex: 1.2;
-}
-#app:has(.result) #guide:not(:empty) ~ :is(.result, #finish, #artActions) {
+#app:has(#study):not(:has(.finished)) #dock {
   display: none;
 }
-#app:has(.result) #guide:not(:empty) {
+#app:has(.finished) #guide:not(:empty) ~ #dock {
+  display: none;
+}
+#app:has(.finished) #guide:not(:empty) {
   max-height: 40dvh;
 }
-#app:has(#study):not(:has(.result)) #dock {
-  display: none;
+#app:has(.finished) #star {
+  width: 100%;
 }
+.finished:not(.quiet):after {
+  animation-delay: var(--duration);
+}
+
 @media (max-width: 370px) {
   #app #progress {
     font-size: 12px;
@@ -621,58 +644,6 @@ body:has(#app) #availability {
   margin: 4px auto;
   max-height: 45dvh;
   object-fit: contain;
-}
-#app #hall #montage {
-  width: min(28vw, 17dvh);
-  display: block;
-  grid-area: 1/1/4/2;
-  align-self: center;
-  margin: auto;
-}
-#app #hall:has(#sheet[open]) .filters {
-  display: none;
-}
-#app #sheet[open] #editor {
-  display: grid;
-  grid-template-columns: 1fr 2fr;
-  gap: 4px;
-  align-items: center;
-}
-#editor small,
-#editor #emptySheet {
-  grid-column: 1/-1;
-}
-#app #editor small {
-  grid-row: 4;
-}
-#app #editor #emptySheet {
-  grid-column: 2;
-}
-#app #editor #total {
-  grid-column: 1/-1;
-  grid-row: 5;
-}
-#app #editor #sheetOptions {
-  grid-column: 2;
-}
-#app #editor #saveSheet {
-  grid-column: 2;
-  grid-row: 2;
-}
-#app #editor dialog header {
-  color: var(--accent);
-}
-#app #editor dialog label {
-  display: flex;
-}
-#app #editor dialog input {
-  max-width: 50%;
-}
-#app #editor dialog input[type="color"] {
-  min-width: 60px;
-}
-#app #editor dialog select {
-  max-width: 70%;
 }
 #app .day {
   margin: 4px 0;
@@ -965,15 +936,6 @@ body:has(#app) #availability {
     padding: 3px;
   }
 }
-@media (max-height: 600px) {
-  #app #ratingPanel {
-    gap: 4px;
-    padding: 10px;
-  }
-  #app #ratingPanel label {
-    min-height: 44px;
-  }
-}
 
 #app #star {
   font-size: 20px;
@@ -989,27 +951,7 @@ body:has(#app) #availability {
 #app #optionsPanel #answer {
   border-style: dashed;
 }
-#app #ratingPanel select {
-  min-width: 78px;
-}
 @media (max-height: 510px) and (min-width: 640px) {
-  #app #ratingPanel[open],
-  #app #editor dialog[open] {
-    width: min(96%, 680px);
-    grid-template-columns: 1fr 1fr;
-    gap: 4px 14px;
-  }
-  #app dialog header,
-  #app #ratingPanel p {
-    grid-column: 1/-1;
-  }
-  #app #ratingPanel p {
-    margin: 0;
-  }
-  #app #ratingPanel label,
-  #app #editor dialog label {
-    min-height: 44px;
-  }
   #app #group3 small {
     display: flex;
     align-items: center;
@@ -1028,27 +970,6 @@ body:has(#app) #availability {
   }
   #app #preferences #group3 input[type="file"] {
     font-size: 13px;
-  }
-  #app #editor small {
-    display: none;
-  }
-  #app #sheet[open] #editor {
-    grid-template-columns: 70px repeat(3, 1fr);
-  }
-  #app #hall #montage {
-    grid-area: 1/1/3/2;
-  }
-  #app #editor #emptySheet,
-  #app #editor #saveSheet,
-  #app #editor #sheetOptions {
-    grid-row: 1;
-    grid-column: auto;
-  }
-  #app #editor #total {
-    grid-area: 2/2/3/-1;
-  }
-  #app #sheet summary {
-    padding: 7px;
   }
   #app:has(.school) > p {
     margin: 0;
@@ -1076,4 +997,36 @@ body:has(#app) #availability {
   #app .info #progress {
     white-space: normal;
   }
+}
+
+/* 結論の反映前も確定後と同じ操作領域を確保する */
+#app:has(#dock #guide #applyHint) #tip {
+  display: grid;
+  visibility: hidden;
+}
+#app:has(#dock #guide #applyHint) :is(#modeRow, #commands) {
+  display: flex;
+  visibility: hidden;
+}
+#app #dock #guide:not(:empty) {
+  position: absolute;
+  inset: auto 0 0;
+  max-height: calc(100% + 36px);
+  z-index: 2;
+  background: var(--panel);
+  font-size: 14px;
+  line-height: 1.2;
+}
+#app #dock #guide p {
+  margin: 2px 0;
+}
+#app:has(#dock #guide #applyHint) .info {
+  height: clamp(62px, 10dvh, 84px);
+}
+#app:has(.finished) #star::after {
+  content: " お気に入り";
+  font-size: 15px;
+}
+#finish strong {
+  text-align: center;
 }

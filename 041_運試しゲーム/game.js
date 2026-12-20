@@ -63,10 +63,12 @@ function reset() {
 }
 function run(slow) {
   main.dataset.state = slow ? 'slow' : 'playing';
+  if(slow)current.replayStarted?.(tape);
   sound.unlock();
   stop = Replay.play(tape, slow ? .5 : 1, current.draw, current.effect, () => {
     main.dataset.state = 'done';
-    if(!slow)Variety.complete(current.id,mode,tape);
+    if(current.complete)current.complete(tape,slow);
+    else if(!slow)Variety.complete(current.id,mode,tape);
   }, current.rim);
 }
 function select(game) {

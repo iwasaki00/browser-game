@@ -1,3 +1,4 @@
+import { compareTraces } from "./trace92.mjs";
 import assert from "node:assert/strict";
 import { enumerate, variants, flip, rotate, norm, S } from "./src/geometry.ts";
 import { generate, defaults, expose, mutations } from "./src/generator.ts";
@@ -74,10 +75,10 @@ for (let seed = 1; seed <= 100; seed++)
     }).problem;
     const pub = expose(a),
       answers = reference(pub),
-      l = analyse(a);
+      expected = analyse(a);
     assert.equal(answers.length === 1, a.unique);
     if (answers.length > 1) multi++;
-    assert.deepEqual(logical(pub).steps, l.steps);
+    const l = compareTraces(pub, seed, expected, logical(pub));
     for (const s of l.steps.slice().reverse()) {
       assert.deepEqual(replay(l, s.step), s.after);
       assert.deepEqual(replay(l, s.step - 1), s.before);

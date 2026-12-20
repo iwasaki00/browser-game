@@ -188,12 +188,6 @@ i {
   padding: 12px;
   z-index: 5;
 }
-#finish:not(:empty) {
-  padding: 1em;
-  background: #e3ebda;
-  margin-top: 20px;
-  border-radius: 16px;
-}
 input {
   display: block;
   width: 100%;

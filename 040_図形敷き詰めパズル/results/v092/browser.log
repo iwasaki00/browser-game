@@ -1,0 +1,133 @@
+390 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 969 ms 10916104
+390 OK
+1280 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 984 ms 11482145
+1280 OK
+390 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 390,
+  search: '132 件　1 ページ　113.2 ms',
+  source: 'A7',
+  storage: 585728,
+  bytes: 250177,
+  exportMs: 119,
+  added: 133,
+  duplicates: 133
+}
+1280 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 1280,
+  search: '132 件　1 ページ　194.3 ms',
+  source: 'A7',
+  storage: 585728,
+  bytes: 250570,
+  exportMs: 306,
+  added: 133,
+  duplicates: 133
+}
+320 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 320,
+  search: '132 件　1 ページ　124.8 ms',
+  source: 'A7',
+  storage: 589824,
+  bytes: 250343,
+  exportMs: 184,
+  added: 133,
+  duplicates: 133
+}
+chromium 390
+{
+  engine: 'chromium',
+  width: 390,
+  times: [ 78.40000000596046, 5.799999997019768, 32.70000000298023 ],
+  heap: 10145126
+}
+chromium 320
+{
+  engine: 'chromium',
+  width: 320,
+  times: [ 55.900000005960464, 12.399999991059303, 14.299999997019768 ],
+  heap: 16343148
+}
+chromium 375
+{
+  engine: 'chromium',
+  width: 375,
+  times: [ 45.79999999701977, 10.099999994039536, 18.099999994039536 ],
+  heap: 15063159
+}
+chromium 430
+{
+  engine: 'chromium',
+  width: 430,
+  times: [ 38.79999999701977, 16.299999997019768, 10.299999997019768 ],
+  heap: 14948679
+}
+chromium 1280
+{
+  engine: 'chromium',
+  width: 1280,
+  times: [ 47.29999999701977, 8.299999997019768, 11.5 ],
+  heap: 14834395
+}
+webkit 390
+{
+  engine: 'webkit',
+  width: 390,
+  times: [ 82, 25, 18 ],
+  heap: undefined
+}
+webkit 320
+{
+  engine: 'webkit',
+  width: 320,
+  times: [ 67, 29, 30 ],
+  heap: undefined
+}
+webkit 375
+{
+  engine: 'webkit',
+  width: 375,
+  times: [ 39, 23, 24 ],
+  heap: undefined
+}
+webkit 430
+{
+  engine: 'webkit',
+  width: 430,
+  times: [ 47, 32, 23 ],
+  heap: undefined
+}
+webkit 1280
+{
+  engine: 'webkit',
+  width: 1280,
+  times: [ 56, 33, 16 ],
+  heap: undefined
+}
