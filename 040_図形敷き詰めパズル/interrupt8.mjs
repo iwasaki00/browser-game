@@ -122,7 +122,7 @@ try {
   console.log(result);
 } finally {
   fs.writeFileSync(
-    "results/v092/regression/interruption.json",
+    "results/v094/regression/interruption.json",
     JSON.stringify(result, null, 2),
   );
   await browser.close();

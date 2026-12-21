@@ -88,7 +88,7 @@ const check = (id: string, label: string) =>
   '">' +
   label +
   "</label>";
-const sizes = [3, 4, 5, 6, 7, 8],
+const sizes = [2, 3, 4, 5, 6, 7, 8],
   lib = enumerate();
 const targets = levels.slice(0, 5);
 const pages = [
@@ -106,6 +106,7 @@ const pages = [
   "structure",
   "hintLab",
   "analytics",
+  "dualLab",
 ];
 const nav = document.querySelector("nav")!;
 nav.innerHTML = [
@@ -123,6 +124,7 @@ nav.innerHTML = [
   "STRUCTURE LAB",
   "HINT LAB",
   "PLAYER ANALYTICS",
+  "DUAL SHAPE LAB",
 ]
   .map((t, i) => btn("tab" + i, t))
   .join("");
@@ -138,7 +140,8 @@ function tab(n: number) {
     if (recording && !recording.end) recording.debug = true;
   }
   leave(n !== 0 || document.hidden);
-  if (n >= 12) lab5(n, problem, grid, download);
+  if(n===14) void import("./dualLab.ts").then(m=>m.openDual($("dualLab")));
+  else if (n >= 12) lab5(n, problem, grid, download);
   else if (n >= 10) void lab4(n, grid, () => problem, sendCandidate, say);
   if (n === 7) void ranking();
   if (n === 0) play();
@@ -689,8 +692,8 @@ put(
   '<h2>一括生成テスト</h2><div class="fields">' +
     select("methods", "生成方式", ["ALL", "A1〜A6", ...allModes], "ALL") +
     select("bank", "使用図形", ["選択中", "範囲内を巡回"], "選択中") +
-    number("lo", "最小サイズ", 3, 3, 8) +
-    number("hi", "最大サイズ", 8, 3, 8) +
+    number("lo", "最小サイズ", 2, 2, 8) +
+    number("hi", "最大サイズ", 8, 2, 8) +
     number("few", "最小個数", 8, 2, 40) +
     number("many", "最大個数", 8, 2, 40) +
     number("amount", "件数 / 方式", 100, 1, 10000) +
@@ -837,7 +840,7 @@ function runBatch(resume?: Awaited<ReturnType<typeof restore>>) {
           : [input("methods").value as Mode];
   const total = amount * methods.length;
   const config = {
-    version: "0.9.2.1",
+    version: "0.9.4",
     c,
     methods,
     range,
@@ -911,7 +914,7 @@ function runBatch(resume?: Awaited<ReturnType<typeof restore>>) {
 }
 put(
   "library",
-  '<div class="panel"><h2>図形ライブラリ　<small>全 531 種類</small></h2>' +
+  '<div class="panel"><h2>図形ライブラリ　<small>全 532 種類</small></h2>' +
     select("group", "マス数", sizes, 6) +
     '<div id="detail"></div><div id="list"></div></div>',
 );
@@ -923,7 +926,9 @@ function library(i = 0) {
     rot = variants(a, true, false);
   put(
     "detail",
-    "<h3>#" +
+    "<h3>" +
+      (n === 2 ? "ID 532 ・ " : "") +
+      "#" +
       (i + 1) +
       " / " +
       list.length +
@@ -1039,7 +1044,7 @@ let logic: Logic | undefined,
   step = 0,
   timer = 0;
 const historyLab: { p: Problem; l: Logic }[] = [];
-const corpus = lib.slice(3).flat();
+const corpus = [...lib.slice(3).flat(), ...lib[2]];
 function pause() {
   playing = false;
   window.clearInterval(timer);
@@ -1498,7 +1503,7 @@ async function ranking() {
 }
 put(
   "ranking",
-  '<div class="panel"><h2>図形適性 ・ 暫定ランキング</h2><div class="fields">' +
+  '<details class="panel" id="miniStudy"><summary>v0.9.3　小型20図形の実測</summary><pre id="miniTable"></pre></details><div class="panel"><h2>図形適性 ・ 暫定ランキング</h2><div class="fields">' +
     select("stage", "実験", [1, 2, 3], 1) +
     select("rankSize", "マス数", ["ALL", ...sizes], "ALL") +
     select("rankMode", "方式", ["BEST", ...allModes], "BEST") +
@@ -1520,6 +1525,41 @@ put(
     ) +
     '</div><p>v0.2 実測・暫定。BEST は選択指標の最良方式。率の分母は全試行。各行を開くと詳細を表示します。</p><div id="rank"></div></div>',
 );
+$("miniStudy").ontoggle = async () => {
+  if ($("miniTable").textContent) return;
+  try {
+    const data = await (await fetch("./mini-study.json")).json();
+    type Row = {
+      id?: number;
+      mode?: string;
+      n: number;
+      gen: number;
+      u: number;
+      d: number;
+      modes?: Row[];
+    };
+    const line = (r: Row) =>
+      [
+        r.mode ?? "#" + r.id,
+        r.n,
+        r.gen,
+        r.u,
+        r.d,
+        ((100 * r.u) / r.n).toFixed(1) + "%",
+      ].join("  ");
+    $("miniTable").textContent = [
+      "A1～A4 ・ 一意率の分母は全試行",
+      "方式 / 図形  試行  生成  一意  非重複一意  一意率",
+      ...data.byMode.map(line),
+      ...data.shapes.flatMap((r: Row) => [
+        line(r),
+        ...(r.modes ?? []).map((m) => "  " + line(m)),
+      ]),
+    ].join("\n");
+  } catch {
+    $("miniTable").textContent = "小型実験の読み込みに失敗";
+  }
+};
 for (const id of ["stage", "rankSize", "rankMode", "sortBy"])
   input(id).onchange = () => {
     page = 0;
@@ -1844,9 +1884,9 @@ put(
   '<form id="goalForm" class="panel"><h2>A7 ・ 難易度指定生成</h2><p>回転・反転、最大幅と高さ、HYBRID重みは GENERATOR と共通。上限40個は研究用です。</p><div class="fields">' +
     select("goal", "目標", targets, "NORMAL") +
     select("strategy", "方式選択", ["適応型", "ランダム"], "適応型") +
-    number("shapeID", "図形ID（0は自動）", 0, 0, 531) +
-    number("minSize", "最小サイズ", 3, 3, 8) +
-    number("maxSize", "最大サイズ", 8, 3, 8) +
+    number("shapeID", "図形ID（0は自動）", 0, 0, 532) +
+    number("minSize", "最小サイズ", 2, 2, 8) +
+    number("maxSize", "最大サイズ", 8, 2, 8) +
     number("minPieces", "最小個数", 6, 2, 40) +
     number("maxPieces", "最大個数", 8, 2, 40) +
     number("fill", "最低充填率 %", 0, 0, 100) +

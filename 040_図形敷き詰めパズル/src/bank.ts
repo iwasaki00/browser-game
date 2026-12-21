@@ -22,23 +22,42 @@ async function open() {
     req.onsuccess = () => ok(req.result);
     req.onerror = () => no(req.error);
   });
-  const ready = await new Promise((ok, no) => {
-    const r = db.transaction("meta").objectStore("meta").get("set4");
-    r.onsuccess = () => ok(r.result);
-    r.onerror = () => no(r.error);
-  });
-  if (!ready) {
-    const data: Asset[] = await (await fetch("./set.json")).json();
+  for (const [marker, url, offset] of [
+    ["set4", "set.json", 0],
+    ["mini93", "mini.json", 130],
+  ] as const) {
+    const ready = await new Promise((ok, no) => {
+      const req = db.transaction("meta").objectStore("meta").get(marker);
+      req.onsuccess = () => ok(req.result);
+      req.onerror = () => no(req.error);
+    });
+    if (ready) continue;
+    const data: Entry[] = await (await fetch("./" + url)).json();
     await new Promise<void>((ok, no) => {
       const tx = db.transaction(["bank", "meta"], "readwrite"),
         s = tx.objectStore("bank");
-      data.forEach((a, i) => {
-        const r = s.getKey(a.key);
-        r.onsuccess = () => {
-          if (!r.result) s.add({ ...a, number: i + 1 });
-        };
-      });
-      tx.objectStore("meta").put(true, "set4");
+      const keys = s.getAllKeys();
+      keys.onsuccess = () => {
+        const existing = new Set(keys.result);
+        data.forEach((a, i) => {
+          if (!existing.has(a.key)) {
+            s.add({ ...a, number: offset + i + 1 });
+            return;
+          }
+          if (!offset) return;
+          const r = s.get(a.key);
+          r.onsuccess = () => {
+            const old: Entry | undefined = r.result;
+            if (old && !old.number)
+              s.put({
+                ...old,
+                number: offset + i + 1,
+                sets: [...new Set([...old.sets, ...a.sets])],
+              });
+          };
+        });
+        tx.objectStore("meta").put(true, marker);
+      };
       tx.oncomplete = () => ok();
       tx.onabort = () => no(tx.error);
     });

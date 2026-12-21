@@ -10,7 +10,7 @@ internal sealed partial class EditorForm
 
     private Action SuspendWorkspace()
     {
-        var document = (projectFile, savedVersion, exportedVersion);
+        var document = (projectFile, savedVersion, exportedVersion, gameLength);
         var audio = (original, stems, mix, notes, applied, originalPath, originalDemo, sectionProject, sectionCache, sectionCompute, sectionReadMs);
         var editing = (assist, workflow, beforeEdit, lastExport, lastComparison, lastPcm16, measurementRange, manualRange, manualReached, nextNoteId,
             settingsDirty, simpleStep, title: song.Text, focus: FocusedStem?.Spec.Id, note: selectedNote?.Id, source: (noteSource.SelectedItem as StemChoice)?.Id,
@@ -24,7 +24,7 @@ internal sealed partial class EditorForm
         var labels = (metrics.Text, alignmentResult.Text, manualFeedback.Text);
         return () =>
         {
-            (projectFile, savedVersion, exportedVersion) = document;
+            (projectFile, savedVersion, exportedVersion, gameLength) = document;
             (original, stems, mix, notes, applied, originalPath, originalDemo, sectionProject, sectionCache, sectionCompute, sectionReadMs) = audio;
             (assist, workflow, beforeEdit, lastExport, lastComparison, lastPcm16, measurementRange, manualRange, manualReached, nextNoteId) =
                 (editing.assist, editing.workflow, editing.beforeEdit, editing.lastExport, editing.lastComparison, editing.lastPcm16,
@@ -64,7 +64,7 @@ internal sealed partial class EditorForm
         projectFile = null; savedVersion = exportedVersion = null;
         original = null; originalPath = null; originalDemo = false;
         stems = []; notes = []; mix = null;
-        sectionProject = null; sectionCache = new();
+        gameLength = null; sectionProject = null; sectionCache = new();
         sectionCompute = default; sectionReadMs = 0;
         applied = new(false, new());
         assist = AssistState.Empty; workflow = StemWorkflowState.Empty;

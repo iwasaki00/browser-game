@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>11 軌道比較 | 運試しゲーム v1.6.1</title>
+<link rel="stylesheet" href="review.css">
+<script defer src="long-shot.js"></script>
+<script defer src="shot-physics.js"></script>
+<script defer src="replay.js"></script>
+<script defer src="review-data.js"></script>
+<script defer src="review.js"></script>
+<main>
+<header><div><small>11　/　PHYSICS VISUAL REVIEW　1.6.1</small><h1>超ロングショット</h1></div>
+<a href="lab.html#visual">評価 LAB ↗</a></header>
+<div class="row">
+<select id="route" aria-label="ルート"><option value="A">A　放物線</option><option value="B">B　反射連鎖</option><option value="C">C　減速</option></select>
+<select id="camera" aria-label="カメラ"><option value="lead">先読み追従</option><option value="center">中央追従</option><option value="fixed">固定・全景</option></select>
+</div>
+<details><summary id="inputTitle">入力条件</summary>
+<form id="settings" class="row"><label>右＋ X<input type="number" id="dx" min="-500" max="500" value="-48" required></label>
+<label>下＋ Y<input type="number" id="dy" min="-500" max="500" value="32" required></label>
+<button>適用</button></form></details>
+<div id="error" role="status"></div>
+<div id="views">
+<section><div class="label"><b>OLD</b><output></output><time></time></div><canvas width="1280" height="576"></canvas></section>
+<section><div class="label"><b>NEW</b><output></output><time></time></div><canvas width="1280" height="576"></canvas></section>
+</div>
+<div id="transport">
+<input id="seek" type="range" min="0" step="any" value="0" aria-label="再生位置">
+<div class="row"><select id="target" aria-label="再生対象"><option value="both">同時</option><option>OLD</option><option>NEW</option></select>
+<select id="rate" aria-label="再生速度"><option value="1">1.0倍</option><option value="0.5">0.5倍</option></select>
+<button id="play">再生</button></div>
+<div class="row"><button id="zero">先頭</button><button id="back">−1 コマ</button><button id="next">＋1 コマ</button></div>
+</div>
+<p>1コマは1/120秒。個別再生では片側を固定します。同時に戻すと選択中の時刻に同期します。</p>
+<h2>速度と加速度</h2>
+<p><b>● OLD</b>　<b class="new">● NEW</b>　破線は衝突、縦線は現在時刻。グラフを押して移動できます。</p>
+<canvas id="plots" width="1280" height="580" aria-label="速さ・加速度の大きさと時間"></canvas>
+<p>加速度は速度差から計算。衝突を含む区間は線を切り、前後の速度を下表に表示します。</p>
+<h2>現在の計測値</h2><div id="live"></div>
+<h2>衝突の記録</h2><div id="events"></div>
+<h2>飛行と移動の指標</h2><div id="metrics"></div>
+<h2>検査結果</h2><div id="flags"></div>
+<p>NEW の運動・接触に関する差は物理検査の対象です。OLD の曲線と物理モデルとの差、カメラの急変は人が見直すための候補です。数値は満足度を示しません。</p>
+<details><summary>測定条件と判定方法</summary>
+<p>同じ引き量を両方式に渡します。OLD の発射後の速度は曲線の数値微分で、初速の事前探索はありません。NEW では元の条件と採用条件の差を表示。両方式で床の高さと球の半径は同じです。カップの幅、反射台や配置は元の各モデルに従います。</p>
+<p>計測はワールド単位と秒。Y は下向き、角度は rad。エネルギーは両方式に同じ質量・慣性・重力を仮定し、カップ底の球中心を基準とします。OLD の損失内訳は算出不可。NEW の空気抵抗損失は各ステップで抵抗だけを作用させた推定値です。</p>
+<p>総移動・速度・停滞は最初の底への到達まで。高度は床に静止した中心からの高さ。停滞は速さ10未満、滞空は持続接触を除く時間です。NEW は法線力積1超の接触を衝突として数え、到達後の接触も含めます。カメラ移動量はワールド単位、画面移動量は幅640の論理画素で比較します。</p>
+<p>非接触時に速度差5、角速度差0.35を超えたコマ、重力・線形抵抗からの加速度差（OLD 5、NEW 0.0001超）を抽出。終盤は到達前0.3秒。追従速度差12超をカメラの急変候補とします。OLD は補間モデルなので、物理モデルとの差は演出上の参考値です。</p></details>
+</main></html>

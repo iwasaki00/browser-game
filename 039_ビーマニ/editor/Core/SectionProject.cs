@@ -19,7 +19,7 @@ public sealed record SectionMetadata(Guid Id, string Name, long StartSample, lon
 }
 
 public sealed record SectionProject(int SchemaVersion, string Title, string? OriginalPath, WaveFiles.Header Original,
-    bool DemoOriginal, SharedStem[] Media, EditSection[] Sections, Guid Active)
+    bool DemoOriginal, SharedStem[] Media, EditSection[] Sections, Guid Active, GameLength? GameLength = null)
 {
     public const int Version = 3;
     public const int MaxSections = 32;
@@ -40,7 +40,7 @@ public sealed record SectionProject(int SchemaVersion, string Title, string? Ori
         var id = Guid.NewGuid();
         var entry = new EditSection(id, "区間1", 0, state.Frames, Detach(state));
         return new(Version, state.Title, state.OriginalPath, new(state.Rate, state.Channels, state.Frames), state.DemoOriginal,
-            state.Stems!.Select(stem => new SharedStem(stem.Id, stem.Path, stem.Demo)).ToArray(), [entry], id);
+            state.Stems!.Select(stem => new SharedStem(stem.Id, stem.Path, stem.Demo)).ToArray(), [entry], id, state.GameLength);
     }
 
     public SectionProject Add(string name, long start, long end)
@@ -88,11 +88,11 @@ public sealed record SectionProject(int SchemaVersion, string Title, string? Ori
     public SectionProject Capture(StudyProject state) => Update(Find(Active) with { State = Detach(state) });
 
     private static StudyProject Detach(StudyProject state) => state with
-    { OriginalPath = null, SourcePath = null, Stems = state.Stems!.Select(stem => stem with { Path = null }).ToArray() };
+    { GameLength = null, OriginalPath = null, SourcePath = null, Stems = state.Stems!.Select(stem => stem with { Path = null }).ToArray() };
 
     public StudyProject Bind(EditSection entry) => entry.State with
     {
-        OriginalPath = OriginalPath,
+        OriginalPath = OriginalPath, GameLength = GameLength,
         Stems = entry.State.Stems!.Select(spec =>
         {
             var shared = Media.Single(stem => stem.Id == spec.Id);
@@ -211,6 +211,7 @@ public sealed record SectionProject(int SchemaVersion, string Title, string? Ori
             || Media.Select(stem => stem.Id).Distinct().Count() != Media.Length || Sections is null || Sections.Length is < 1 or > MaxSections
             || Sections.Any(section => section is null || section.Id == Guid.Empty) || Sections.Select(section => section.Id).Distinct().Count() != Sections.Length
             || Sections.All(section => section.Id != Active)) throw new InvalidDataException("区間プロジェクトの形式、参照、区間数を確認してください。");
+        GameLength?.Checked(Original.Frames);
         foreach (var section in Sections)
         {
             CheckRange(section.Name, section.Start, section.End);

@@ -11,7 +11,7 @@ import { solve, verify, type Public } from "./solver.ts";
 import { defaults, expose, type Problem, type Config } from "./generator.ts";
 import { canonical, evaluate, policy } from "./quality.ts";
 import { profile } from "./difficulty.ts";
-export const version = "0.9.2.1";
+export const version = "0.9.4";
 export type Board = Public & { generatedParts?: Cells[] };
 export function validate(p: Public) {
   for (const a of [p.shape, p.cells])
@@ -24,7 +24,7 @@ export function validate(p: Public) {
     )
       throw Error("盤面不正");
   if (
-    p.shape.length < 3 ||
+    p.shape.length < 2 ||
     p.shape.length > 8 ||
     p.cells.length % p.shape.length ||
     p.cells.length > 40 * p.shape.length ||

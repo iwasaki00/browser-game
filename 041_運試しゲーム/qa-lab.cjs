@@ -34,14 +34,14 @@ async function inspect(b){
     }
     assert.equal(await p.locator('article').count(),2);
     assert.equal(await p.locator('#linked p').count(),2);
-    assert.equal(await p.locator('#comparison table').count(),5);
+    assert.equal(await p.locator('#comparison table').count(),6);
     assert((await p.innerText('#comparison')).includes('0.00'));
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   }
   const before=await records();
   assert.equal(before.length,20);
   assert.equal(new Set(before.map(r=>r.game)).size,10);
-  assert.equal(await p.locator('#ranking p').count(),24);
+  assert.equal(await p.locator('#ranking p').count(),25);
   await p.evaluate(()=>{
     const put=Storage.prototype.setItem;
     Storage.prototype.setItem=function(k,v) {

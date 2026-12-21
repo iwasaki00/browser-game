@@ -1,0 +1,36 @@
+
+> shape-bank-lab@0.9.4 test
+> node tests.mjs && node extra.mjs && node verify3.mjs && node verify4.mjs && node verify5.mjs && node verify6.mjs && node verify7.mjs && node verify8.mjs && node verify93.mjs
+
+shapes [ 2, 5, 12, 35, 108, 369 ]
+reference 676
+generation 40 + replay OK
+{ cases: 700, uses: [ 1938, 7259, 147, 805 ], multi: 410 }
+IRREGULAR 1000 verified
+quality & mutation OK
+{
+  cases: 210,
+  use: [
+    2175, 1011,   6,
+       0,  633, 523,
+      45,  772
+  ],
+  deep: 3
+}
+v3 verified
+v4 PASS: 130 independent, 1040 parity, A8–10, migration
+{
+  n: 1890,
+  fixed: 742,
+  banned: 1018,
+  bad: 119,
+  mean: 0.47872169312169416,
+  median: 0.3967999999999847,
+  p95: 1.22199999999998,
+  max: 2.1724999999999,
+  rss: 85803008
+}
+v6 OK: 366 daily, 85 shapes, 520 themed records, restore and dedup
+v7 OK: journey 130, recommendation 8, challenges 7, forge 4 flags, prior 51880
+v8 checks OK: 130 unique, 1461 dates, achievements, timeout, additional independent 16
+v093 200 exact + independent + hint clears 2418 moves

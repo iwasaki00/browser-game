@@ -1,0 +1,118 @@
+
+> shape-bank-lab@0.9.3 browser
+> node browser.mjs && node browser4.mjs && node browser5.mjs && node browser6.mjs && node browser7.mjs && node recover7.mjs && node drag6.mjs
+
+390 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 259 ms 11672374
+390 OK
+1280 {
+  w: 9,
+  h: 9,
+  area: 81,
+  density: 0.5925925925925926,
+  ratio: 1,
+  holes: 0,
+  perimeter: 38,
+  tips: 3,
+  connected: true
+}
+logic quality resume OK
+diff OK
+40 pieces 286 ms 12792444
+1280 OK
+390 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 390,
+  search: '202 件　1 ページ　44.5 ms',
+  source: 'A7',
+  storage: 757760,
+  bytes: 356274,
+  exportMs: 73,
+  added: 203,
+  duplicates: 203
+}
+1280 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 1280,
+  search: '202 件　1 ページ　48.0 ms',
+  source: 'A7',
+  storage: 761856,
+  bytes: 356659,
+  exportMs: 94,
+  added: 203,
+  duplicates: 203
+}
+320 [ [ 0, 1, 1024 ], [ 2, 1026, 1027 ] ]
+{
+  width: 320,
+  search: '202 件　1 ページ　56.6 ms',
+  source: 'A7',
+  storage: 757760,
+  bytes: 356045,
+  exportMs: 103,
+  added: 203,
+  duplicates: 203
+}
+chromium 390
+{
+  engine: 'chromium',
+  width: 390,
+  times: [ 31, 8.599999994039536, 15.700000017881393 ],
+  heap: 8652883
+}
+chromium 320
+{
+  engine: 'chromium',
+  width: 320,
+  times: [ 44.30000001192093, 5.4000000059604645, 5.5999999940395355 ],
+  heap: 15562789
+}
+chromium 375
+{
+  engine: 'chromium',
+  width: 375,
+  times: [ 26.19999998807907, 7.800000011920929, 8.099999994039536 ],
+  heap: 16264173
+}
+chromium 430
+{
+  engine: 'chromium',
+  width: 430,
+  times: [ 28.30000001192093, 5.199999988079071, 5.4000000059604645 ],
+  heap: 16025869
+}
+chromium 1280
+{
+  engine: 'chromium',
+  width: 1280,
+  times: [ 36.89999997615814, 8.700000017881393, 5.300000011920929 ],
+  heap: 16032209
+}
+webkit 390
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 6500ms exceeded.
+Call log:
+[2m  - waiting for locator('#start') to be visible[22m
+
+    at wait (C:\_wk\github\browser-game\040_図形敷き詰めパズル\browser5.mjs:34:35)
+    at C:\_wk\github\browser-game\040_図形敷き詰めパズル\browser5.mjs:65:15 {
+  log: [ "  - waiting for locator('#start') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v25.9.0

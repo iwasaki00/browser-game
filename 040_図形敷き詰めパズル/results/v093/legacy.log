@@ -1,0 +1,51 @@
+chromium 390
+{
+  engine: 'chromium',
+  width: 390,
+  times: [ 21.899999976158142, 6.5999999940395355, 5.300000011920929 ],
+  heap: 8106531
+}
+chromium 320
+{
+  engine: 'chromium',
+  width: 320,
+  times: [ 26, 7.199999988079071, 4.299999982118607 ],
+  heap: 15998831
+}
+chromium 375
+{
+  engine: 'chromium',
+  width: 375,
+  times: [ 24.099999994039536, 9.900000005960464, 7.9000000059604645 ],
+  heap: 16294243
+}
+chromium 430
+{
+  engine: 'chromium',
+  width: 430,
+  times: [ 21.600000023841858, 5.700000017881393, 9.900000005960464 ],
+  heap: 16014097
+}
+chromium 1280
+{
+  engine: 'chromium',
+  width: 1280,
+  times: [ 22.19999998807907, 12.300000011920929, 9.900000005960464 ],
+  heap: 15324453
+}
+webkit 390
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 6500ms exceeded.
+Call log:
+[2m  - waiting for locator('#start') to be visible[22m
+
+    at wait (C:\_wk\github\browser-game\040_図形敷き詰めパズル\browser5.mjs:34:35)
+    at C:\_wk\github\browser-game\040_図形敷き詰めパズル\browser5.mjs:65:15 {
+  log: [ "  - waiting for locator('#start') to be visible" ],
+  name: 'TimeoutError'
+}
+
+Node.js v25.9.0

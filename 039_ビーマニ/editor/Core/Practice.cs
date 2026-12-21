@@ -24,6 +24,8 @@ public sealed class Practice : ISampleProvider
     private readonly Action<float[],int,FrameRange>? readSong;
     private readonly int duration;
     private readonly float volume;
+    private readonly GameLength? envelope;
+    private readonly int origin;
     private readonly object gate = new();
     private readonly List<(NoteClip clip,int at)> voices = [];
     private readonly List<(NoteClip Clip,int At,float Gain)> extras = [];
@@ -84,8 +86,10 @@ public sealed class Practice : ISampleProvider
     public Practice(Reconstruction snapshot, FrameRange range, bool auto, float gain, bool freeKeys=false)
     {
         mix = snapshot;
+        envelope=snapshot.GameLength;
+        origin=snapshot.GameOrigin;
         FreeKeys=freeKeys && !auto;
-        lanes=Index(snapshot.Clips);
+        lanes=Index(snapshot.InitialKeys.Concat(snapshot.Clips));
         duration=mix.Original.Frames;
         Range = range;
         range.Validate(mix.Original.Frames);
@@ -101,20 +105,26 @@ public sealed class Practice : ISampleProvider
             foreach (var c in mix.Clips.Where(c => !InRange(c) && c.Playback.Intersect(range).Length > 0))
                 voices.Add((c,c.Note.PlaybackStart));
     }
-    public Practice(PracticeSong song,bool auto,float gain,bool freeKeys=false)
+    public Practice(PracticeSong song,bool auto,float gain,bool freeKeys=false, FrameRange? range=null)
     {
         FreeKeys=freeKeys && !auto;
-        lanes=Index(song.Clips);
+        envelope=song.Length;
+        origin=envelope?.Start??0;
+        lanes=Index(song.InitialKeys.Concat(song.Clips));
         duration=song.Frames;
-        Range=new(0,duration);
+        Range=range??new(0,duration);
+        Range.Validate(duration);
         Rate=song.Rate;
         Auto=auto;
         volume=Math.Clamp(gain,0,1);
         WaveFormat=WaveFormat.CreateIeeeFloatWaveFormat(Rate,song.Channels);
-        Notes=song.Clips.ToArray();
-        First=next=-2*Rate;
-        End=duration+Rate/2;
-        readSong=song.Reader(auto);
+        Notes=song.Clips.Where(InRange).ToArray();
+        First=next=Range.Start-2*Rate;
+        End=Range.End+Rate/2;
+        readSong=song.Reader(auto,Range.Start);
+        if(!auto)
+            foreach(var c in song.Clips.Where(c=>!InRange(c) && c.Playback.Intersect(Range).Length>0))
+                voices.Add((c,c.Note.PlaybackStart));
     }
 
     private bool InRange(NoteClip c) => c.Note.Start >= Range.Start && c.Note.Start < Range.End;
@@ -212,8 +222,14 @@ public sealed class Practice : ISampleProvider
             {
                 var from = Math.Max(Math.Max(low,next),at);
                 var to = Math.Min(Math.Min(high,end),at+clip.Audio.Frames);
-                for(int i=0;i<(to-from)*ch;i++)
-                    buffer[offset+(from-next)*ch+i] += clip.Audio.Samples[(from-at)*ch+i]*gain;
+                if(envelope!=null)to=Math.Min(to,duration);
+                for(int frame=from;frame<to;frame++)
+                {
+                    float level=gain;
+                    if(envelope!=null && at!=clip.Note.PlaybackStart)
+                        level*=envelope.VoiceGain(origin+frame,clip.Note.Start<0?null:origin+clip.Note.PlaybackStart+frame-at);
+                    for(int c=0;c<ch;c++)buffer[offset+(frame-next)*ch+c]+=clip.Audio.Samples[(frame-at)*ch+c]*level;
+                }
             }
             for (int i=0;i<length;i++)
             {

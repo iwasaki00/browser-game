@@ -107,10 +107,10 @@ try {
       await p.locator("#badges").waitFor();
       assert.equal(await p.locator("#badges span").count(), 7);
       if (engine === chromium)
-        await p.screenshot({ path: "results/v092/regression/dashboard.png" });
+        await p.screenshot({ path: "results/v094/regression/dashboard.png" });
       assert.deepEqual(errors, []);
       fs.writeFileSync(
-        "results/v092/regression/mobile.json",
+        "results/v094/regression/mobile.json",
         JSON.stringify(logs, null, 2),
       );
       console.log(engine.name(), first.a.number, next.a.number, logs.at(-1));

@@ -59,7 +59,15 @@ internal sealed partial class VerticalChartView
         var f = SourceColumn.Ease(transition.Elapsed.TotalMilliseconds);
         for (var i = 0; i < weights.Length; i++) weights[i] = initial[i] + (target[i] - initial[i]) * f;
         if (f >= 1) { LastTransitionMs = transition.Elapsed.TotalMilliseconds; sourceTimer.Stop(); }
-        RefreshDenseGroups();
+        // Animation changes x only. Group membership depends on time, zoom and active source.
+        for(int i=0;i<denseGroups.Length;i++)
+        {
+            var group=denseGroups[i];
+            var first=BoundsOf(group.Items[0]);
+            int width=Math.Min(first.Width,LogicalToDeviceUnits(37));
+            denseGroups[i]=group with {Badge=new(first.Right-width,group.Badge.Y,width,RowHeight)};
+        }
+        InvalidateScene();
     }
 
     private bool Editable(Item mark) => !SplitSources || Index(mark) == active;

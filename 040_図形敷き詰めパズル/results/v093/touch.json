@@ -1,0 +1,36 @@
+[
+  {
+    "engine": "chromium",
+    "original": {
+      "x": 13,
+      "y": 332,
+      "width": 364,
+      "height": 182
+    },
+    "zoom": {
+      "x": 10,
+      "y": 202,
+      "width": 440,
+      "height": 220
+    },
+    "prior": "入門 #10\n未プレイ",
+    "shape": "#169\n未発見・未検証"
+  },
+  {
+    "engine": "webkit",
+    "original": {
+      "x": 13,
+      "y": 332,
+      "width": 364,
+      "height": 182
+    },
+    "zoom": {
+      "x": 10,
+      "y": 202,
+      "width": 440,
+      "height": 220
+    },
+    "prior": "入門 #10\n未プレイ",
+    "shape": "#169\n未発見・未検証"
+  }
+]

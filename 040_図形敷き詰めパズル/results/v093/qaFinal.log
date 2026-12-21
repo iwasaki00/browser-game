@@ -1,0 +1,53 @@
+
+> shape-bank-lab@0.9.3 qa
+> node integrity8.mjs && node mobile8.mjs && node offline8.mjs && node interrupt8.mjs && node offline8.mjs --v8 && node offline8.mjs --v9 && node offline8.mjs --v91 && node offline8.mjs --v921
+
+chromium keyboard, reload, IDB abort, close and journal retry, dedup
+chromium atomic corrupt restore, bad art, quota, bad JSON preserved
+chromium leader reload still exclusive
+chromium tab conflict and takeover
+webkit keyboard, reload, IDB abort, close and journal retry, dedup
+webkit atomic corrupt restore, bad art, quota, bad JSON preserved
+webkit leader reload still exclusive
+webkit tab conflict and takeover
+chromium 22 1 {
+  engine: 'chromium',
+  width: 844,
+  overflow: 0,
+  reduced: true,
+  dvh: true,
+  min: 44,
+  below44: [],
+  touchAction: 'none'
+}
+webkit 22 1 {
+  engine: 'webkit',
+  width: 844,
+  overflow: 0,
+  reduced: true,
+  dvh: true,
+  min: 44,
+  below44: [],
+  touchAction: 'none'
+}
+v0.7.0 to v0.9.3 with played board
+ready and scope
+second tab blocked before settings, workers, restore or play
+offline navigation, resume and hint
+offline journey, tutorial, daily, A7, collection, targeted generation, gallery
+interrupted install keeps active game
+update notification, no forced reload, apply after close, new cache, saved board
+offline restart after update
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: TypeError: Failed to fetch
+    at eval (eval at evaluate (:370:30), <anonymous>:1:7)
+    at UtilityScript.evaluate (<anonymous>:372:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at C:\_wk\github\browser-game\040_図形敷き詰めパズル\interrupt8.mjs:78:11 {
+  log: []
+}
+
+Node.js v25.9.0

@@ -13,7 +13,7 @@ public static class ChartExport
         var final = Path.Combine(parentDirectory, folderName);
         var pending = final + ".writing";
         var tracks = new[] { mix.Original, mix.Background, mix.Auto };
-        var peak = tracks.Concat(mix.Clips.Select(clip => clip.Audio)).Max(Reconstructor.Peak);
+        var peak = tracks.Concat(mix.Clips.Concat(mix.InitialKeys).Select(clip => clip.Audio)).Max(Reconstructor.Peak);
         var scale = peak > 0.999f ? 0.999 / peak : 1;
         var chartNotes = new List<object>();
         var writtenClips = new List<(string Path, FrameRange Span)>();
@@ -63,7 +63,7 @@ public static class ChartExport
             };
             File.WriteAllText(Path.Combine(pending, "chart.json"), JsonSerializer.Serialize(chart, new JsonSerializerOptions { WriteIndented = true }) + "\n");
             var verification = Verify(pending, mix, writtenClips);
-            if (forPlayer) PlayerPackage.WriteAndVerify(pending, title, bpm, mix, section);
+            if (forPlayer) PlayerPackage.WriteAndVerify(pending, title, bpm, mix, section, scale);
             token.ThrowIfCancellationRequested();
             Directory.Move(pending, final);
             return new(final, scale, chartNotes.Count, omitted, verification);

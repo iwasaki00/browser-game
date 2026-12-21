@@ -165,7 +165,11 @@ export async function workshop(
   const prior = $("prior");
   void ranks()
     .then((rows) => {
-      const r = rows.find((a) => a.id === id)!;
+      const r = rows.find((a) => a.id === id);
+      if (!r) {
+        prior.textContent = "旧実験の対象外";
+        return;
+      }
       prior.textContent =
         "旧実験 " +
         r.n +

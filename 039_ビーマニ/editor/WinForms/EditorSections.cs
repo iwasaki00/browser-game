@@ -60,6 +60,7 @@ internal sealed partial class EditorForm
         sectionReadMs = System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds;
         await RestoreSectionStateAsync(data, raw, tracks, true, token, progress);
         sectionProject = next;
+        RefreshAssist();
         sectionCache.RetainMedia(next);
         ShowActiveSection();
     }

@@ -47,13 +47,37 @@ export function makeBuffers(context, song) {
   return buffers;
 }
 
+// Manual hits already carry a fade at their chart time. Only attenuate
+// the difference when they move into a quieter part of the song.
+export function voiceGain(game, frame, bakedFrame) {
+  function level(position) {
+    const left = position + game.origin - game.start;
+    const right = game.end - 1 - position - game.origin;
+    if (left < 0 || right < 0) return 0;
+    if (left >= game.fadeIn && right >= game.fadeOut) return 1;
+    const x = left < game.fadeIn ? left / Math.max(1, game.fadeIn - 1) : right / Math.max(1, game.fadeOut - 1);
+    return game.curve === 1 ? x*x*(3-2*x) : game.curve === 2 ? x*x : x;
+  }
+  const wanted = level(frame), baked = bakedFrame == null ? 1 : level(bakedFrame);
+  return wanted >= baked ? 1 : wanted / baked;
+}
+
 function schedule(context, output, buffers, rate, event, clip, when, nodes) {
   const node = context.createBufferSource();
   node.buffer = buffers.get(event.file);
-  if (event.gain === 1) node.connect(output);
+  if (event.gain === 1 && !event.envelope) node.connect(output);
   else {
     const gain = context.createGain();
     gain.gain.value = event.gain;
+    if (event.envelope) {
+      const steps = Math.min(256, clip.length);
+      const levels = Float32Array.from({ length: steps }, (_, i) => {
+        const frame = clip.frame + Math.round((clip.length - 1) * i / Math.max(1, steps - 1));
+        return event.gain * voiceGain(event.envelope, frame, event.initial ? null : event.baked + frame - event.frame);
+      });
+      if (steps === 1) gain.gain.value = levels[0];
+      else gain.gain.setValueCurveAtTime(levels, when, (clip.length - 1) / rate);
+    }
     node.connect(gain);
     gain.connect(output);
     node.onended = () => gain.disconnect();
@@ -245,6 +269,11 @@ export class AudioTransport {
     const events = [];
     for (const note of notes) {
       const event = keyEvent(note, requested);
+      if (this.song.gameLength) {
+        event.envelope = this.song.gameLength;
+        event.initial = note.initial;
+        event.baked = note.playback;
+      }
       if (free) { event.free = true; event.gain *= scale; }
       const clip = segment(event, requested, this.song.duration);
       if (clip) {

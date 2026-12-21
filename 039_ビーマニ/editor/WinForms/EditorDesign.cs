@@ -10,11 +10,11 @@ internal sealed partial class EditorForm
     private readonly System.Windows.Forms.Timer hoverClock = new() { Interval = 160 };
     private Control? hover;
     private int currentStage = -1;
-    private record Revision(object? Track, object Notes, object Candidates, StemSpec[] Sources, string Title, decimal Tempo, BeatGrid Grid, object Runs, object? Sections, int Ratings, AppliedSettings Levels, decimal Offset, decimal Volume, bool Mute, bool Solo, bool MuteStem, bool SoloStem);
+    private record Revision(object? Track, object Notes, object Candidates, StemSpec[] Sources, string Title, decimal Tempo, BeatGrid Grid, object Runs, object? Sections, int Ratings, AppliedSettings Levels, decimal Offset, decimal Volume, bool Mute, bool Solo, bool MuteStem, bool SoloStem, GameLength? Length);
     private Revision? savedVersion, exportedVersion;
     private Revision CurrentVersion => new(original, notes, assist.Candidates, StemVersion(), song.Text, bpm.Value,
         assist.Grid, assist.Runs, sectionProject, evaluations.Count, ReadSettings(), manualOffset.Value, previewGain.Value,
-        originalMute.Checked,originalSolo.Checked,sourceMute.Checked,sourceSolo.Checked);
+        originalMute.Checked,originalSolo.Checked,sourceMute.Checked,sourceSolo.Checked,gameLength);
     private StemSpec[] currentSources = [];
     private StemSpec[] StemVersion()
     {

@@ -96,7 +96,7 @@ public sealed record StudyProject(int SchemaVersion, string Title, decimal Bpm, 
     string SeparationMethod = "", bool OriginalMute = false, bool OriginalSolo = false, bool SourceMute = false, bool SourceSolo = false,
     StemSpec[]? Stems = null, string? FocusStemId = null, JsonElement[]? Evaluations = null,
     Comparison? LastComparison = null, FrameRange? MeasurementRange = null, PcmVerification? LastPcm16 = null,
-    AssistState? ChartAssist = null, StemWorkflowState? Workflow = null);
+    AssistState? ChartAssist = null, StemWorkflowState? Workflow = null, GameLength? GameLength = null);
 
 public sealed record EvaluationLocation(int Sample, int? NoteId)
 {
@@ -150,6 +150,7 @@ public static class StudyJson
             || project.Levels.Original is < 0 or > 2 || project.Levels.Target is < 0 or > 2 || project.Levels.Removal is < 0 or > 1)
             throw new InvalidDataException("対応する編集プロジェクトJSONを選んでください。");
         project.Range.Validate(project.Frames);
+        project.GameLength?.Checked(project.Frames);
         if (project.SchemaVersion == 2) StemLibrary.Validate(project.Stems ?? throw new InvalidDataException("音源一覧がありません。"));
         if (project.ChartAssist is { } assistance) ChartAssist.Validate(assistance, project.Frames, project.Rate);
         if (project.Workflow is { } workflow && (workflow.Details is null || workflow.Events is null || workflow.Conversions is null

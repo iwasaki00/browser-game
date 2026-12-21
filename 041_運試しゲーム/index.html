@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fff8e9">
-  <title>運試しゲーム v1.5.0</title>
+  <title>運試しゲーム v1.6.1</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="input.js"></script>
   <script defer src="sound.js"></script>
@@ -31,6 +31,8 @@
   <script defer src="game.js"></script>
   <script defer src="long-shot.js"></script>
   <script defer src="long-view.js"></script>
+  <script defer src="shot-physics.js"></script>
+  <script defer src="shot-debug.js"></script>
   <script defer src="experiment.js"></script>
 </head>
 <body>
@@ -50,6 +52,12 @@
     <div id="board">
       <div id="field">
         <canvas id="launch" width="680" height="1000" aria-label="引っ張って離すボール"></canvas>
+        <div id="engines" role="group" aria-label="軌道方式">
+          <button data-engine="OLD">OLD</button>
+          <button data-engine="NEW">NEW</button>
+          <button id="samePull" disabled>同じ入力</button>
+        </div>
+        <button hidden id="inspectShot">物理 LAB</button>
         <div id="variants" role="group" aria-label="実験方式">
           <button data-route="A" aria-pressed="true">A 飛行</button>
           <button data-route="B" aria-pressed="false">B 反射</button>
@@ -102,5 +110,14 @@
       </div>
     </footer>
   </main>
+  <dialog id="physicsLab">
+    <form method="dialog"><button>閉じる</button></form>
+    <h2>物理 DEBUG LAB</h2>
+    <label><input type="checkbox" id="vectors" checked> 軌道・速度・接触を表示</label>
+    <p id="shotInfo"></p>
+    <label>計算フレーム<input id="scrub" type="range" min="0" max="0"></label>
+    <pre id="bodyInfo"></pre>
+    <button id="saveShot">計算記録をJSONで保存</button>
+  </dialog>
 </body>
 </html>

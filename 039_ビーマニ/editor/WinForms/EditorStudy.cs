@@ -62,7 +62,7 @@ internal sealed partial class EditorForm
         applied.UseFullMix, 0, applied.Levels, AuditionRange, notes, (double)manualOffset.Value,
         Gain(previewGain), "", originalMute.Checked, originalSolo.Checked, sourceMute.Checked, sourceSolo.Checked,
         stems.Select(stem => stem.Spec).ToArray(), FocusedStem?.Spec.Id, includeResults ? evaluations.ToArray() : null,
-        includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null, assist, workflow);
+        includeResults ? lastComparison : null, includeResults ? measurementRange : null, includeResults ? lastPcm16 : null, assist, workflow, gameLength);
 
     private async Task RestoreProjectAsync(string path, ProjectFile? file = null)
     {
@@ -107,6 +107,7 @@ internal sealed partial class EditorForm
     {
         await InstallProjectAsync(raw, loaded, data.Notes, new(data.UseFullMix, data.Levels), true, focusId: data.FocusStemId,
             prealigned: partial, token: token, progress: progress);
+        gameLength = data.GameLength;
         originalPath = data.OriginalPath;
         originalDemo = data.DemoOriginal;
         song.Text = data.Title;

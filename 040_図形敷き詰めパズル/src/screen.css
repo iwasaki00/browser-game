@@ -1030,3 +1030,28 @@ body:has(#app) #availability {
 #finish strong {
   text-align: center;
 }
+
+#app #baseSize {
+  width: min(38vw, 160px);
+  min-width: 0;
+  margin: 0;
+  padding-inline: 4px;
+  font-size: 14px;
+}
+#app #hall .sizes {
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+}
+#app #hall .sizes button {
+  font-size: 12px;
+  letter-spacing: 0;
+  white-space: normal;
+}
+@media (max-width: 355px) {
+  #app #hall .sizes {
+    grid-template-columns: repeat(4, 1fr);
+  }
+  #app header:has(#baseSize) {
+    font-size: 12px;
+  }
+}

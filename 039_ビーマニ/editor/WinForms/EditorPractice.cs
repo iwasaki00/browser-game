@@ -12,7 +12,7 @@ internal sealed partial class EditorForm
         internal void RevealMiss(int frame) => SetVerticalWindow(frame-verticalSpan/3);
     }
 
-    private void OpenPractice()
+    private async void OpenPractice()
     {
         if (practice != null || busy || assistPanel?.Busy == true) return;
         if(tutorial!=null) { SetStatus("チュートリアルを終了して通常編集に戻ると、テストプレイができます。");return; }
@@ -23,7 +23,18 @@ internal sealed partial class EditorForm
         var workspace = workArea.Parent!;
         while (workspace.Parent != this) workspace=workspace.Parent!;
         var chart = assistOpen && assistPanel!.VerticalMode ? assistPanel : null;
-        var screen = new PlayPanel(this,mix,chart?.ViewRange,chart?.PracticeMarker);
+        var snapshot=mix;
+        PracticeSong? prepared=null;
+        if(gameLength is {} game)
+        {
+            var project=sectionProject?.Capture(CaptureProject());
+            await WorkAsync("ゲーム使用範囲を準備しています。",async ()=>{
+                if(project!=null) prepared=await Task.Run(()=>new PracticeSong(project));
+                else snapshot=await Task.Run(()=>game.Render(snapshot));
+            });
+            if(project!=null ? prepared==null : ReferenceEquals(snapshot,mix))return;
+        }
+        var screen = new PlayPanel(this,snapshot,chart?.ViewRange,chart?.PracticeMarker,prepared);
         practice=screen;
         screen.Back += miss =>
         {
@@ -66,7 +77,8 @@ internal sealed partial class EditorForm
         private readonly Reconstruction snapshot;
         private PracticeSong? full;
         private CancellationTokenSource? loading;
-        private bool Whole => area.SelectedIndex==ranges.Count;
+        private bool Whole => boundedFull || area.SelectedIndex==ranges.Count;
+        private readonly bool boundedFull;
         private readonly List<FrameRange> ranges=[];
         internal Practice game=null!;
         internal string Status=>info.Text;
@@ -74,7 +86,7 @@ internal sealed partial class EditorForm
         internal bool Finished {get;private set;}
         internal event Action<int?>? Back;
         private int revision;
-        internal PlayPanel(EditorForm editor,Reconstruction snapshot,FrameRange? view,int? marker)
+        internal PlayPanel(EditorForm editor,Reconstruction snapshot,FrameRange? view,int? marker,PracticeSong? prepared=null)
         {
             this.editor=editor;
             this.snapshot=snapshot;
@@ -89,7 +101,7 @@ internal sealed partial class EditorForm
             layout.ColumnStyles.Add(new(SizeType.Absolute,310));
             Controls.Add(layout);
             freeKeys.Checked=editor.workspaceSettings.FreeKeys;
-            editor.hints.SetToolTip(freeKeys,"ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。\n最初のノートより前は無音です。FREEは採点されません。");
+            editor.hints.SetToolTip(freeKeys,"ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。\n途中開始では直前の割り当てを引き継ぎます。FREEは採点されません。");
             freeKeys.CheckedChanged+=(_,_)=>{
                 editor.workspaceSettings=editor.workspaceSettings with {FreeKeys=freeKeys.Checked};
                 ResetRound();
@@ -119,6 +131,22 @@ internal sealed partial class EditorForm
             layout.Controls.Add(stats,1,1);
             layout.Controls.Add(info,0,2); layout.SetColumnSpan(info,2);
             board.KeysText=editor.laneKeys.Select(KeyLabel).ToArray();
+            full=prepared;
+            boundedFull=prepared!=null;
+            if(editor.gameLength is {} length)
+            {
+                int offset=editor.SectionOffset-length.Start;
+                var all=new FrameRange(0,prepared?.Frames??snapshot.Original.Frames);
+                ranges.Add(all);
+                area.Items.Add("ゲーム使用範囲全体");
+                if(view is {} shown && new FrameRange(shown.Start+offset,shown.End+offset).Intersect(all) is {Length:>0} visible)
+                { ranges.Add(visible); area.Items.Add("現在の表示範囲"); }
+                if(marker is int at && at+offset<all.End)
+                { ranges.Add(new(Math.Max(0,at+offset),all.End)); area.Items.Add("指定位置から"); }
+                area.SelectedIndex=0;
+            }
+            else
+            {
             area.Items.Add(editor.sectionProject==null ? "曲全体" : "編集中の区間全体");
             ranges.Add(snapshot.Original.Extent);
             if(view is { Length: >0 } v) { area.Items.Add($"表示中の範囲（{v.Length/(double)snapshot.Original.Rate:F1}秒）"); ranges.Add(v); }
@@ -126,6 +154,7 @@ internal sealed partial class EditorForm
             { area.Items.Add($"指定位置 {m/(double)snapshot.Original.Rate:F2}秒から"); ranges.Add(new(m,snapshot.Original.Frames)); }
             if(editor.sectionProject is {DemoOriginal:false})area.Items.Add("曲全体（全区間）");
             area.SelectedIndex=view is { Length: >0 } ? 1 : 0;
+            }
             area.SelectedIndexChanged+=async (_,_)=>{
                 if(Whole && full==null)
                 {
@@ -190,7 +219,7 @@ internal sealed partial class EditorForm
             timer.Stop(); audio.Stop();
             Finished=false;
             float gain=(float)editor.previewGain.Value/100;
-            game=Whole?new Practice(full!,automatic.Checked,gain,freeKeys.Checked):new Practice(snapshot,ranges[area.SelectedIndex],automatic.Checked,gain,freeKeys.Checked);
+            game=Whole?new Practice(full!,automatic.Checked,gain,freeKeys.Checked,boundedFull?ranges[area.SelectedIndex]:null):new Practice(snapshot,ranges[area.SelectedIndex],automatic.Checked,gain,freeKeys.Checked);
             board.Game=game;
             board.ShowResults=false;
             board.Frame=game.First;
@@ -265,7 +294,7 @@ internal sealed partial class EditorForm
             stop.Enabled=!idle;
             retry.Enabled=state!="準備中" && game.CanPlay;
             info.Text=!game.CanPlay ? "この範囲に採用ノートがありません。範囲を変更してください。" :
-                game.FreeKeys ? "2秒後に開始。ノートがない場所でもKEYを押すと直前の音が鳴ります。最初の音より前は無音、FREEは採点対象外です。" :
+                game.FreeKeys ? "2秒後に開始。ノートがない場所でもKEYを押すと直前の音が鳴ります。途中開始では直前の音を引き継ぎ、FREEは採点対象外です。" :
                 "開始前に2秒カウントします。指定位置は縦譜面の時刻目盛りで設定できます。判定幅はWebと共通です。出力・入力の遅れは環境で異なります。";
             UpdateStats(state);
             board.Invalidate();

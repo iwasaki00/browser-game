@@ -554,6 +554,8 @@ internal sealed partial class EditorForm
             marks = placed.OrderBy(item => item.Frame).ThenBy(item => item.CandidateId).ToArray();
             columns = BySource ? SourceColumn.Build(loadedStems.Select(s => s.Spec), editor.assist, editor.notes, sourceOrder) : [];
             vertical.SetSources(columns, (source.SelectedItem as LoadedStem)?.Spec.Id, animateSources.Checked);
+            vertical.GameWindow=editor.gameLength is {} window
+                ? new FrameRange(window.Start-editor.SectionOffset,window.End-editor.SectionOffset) : null;
             vertical.SetChart(marks, waveform.PeaksFor((source.SelectedItem as LoadedStem)?.Spec.Id), raw.Rate, raw.Frames,
                 editor.assist.Grid, editor.bpm.Value);
             SetVerticalWindow(verticalStart);

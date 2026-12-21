@@ -1,0 +1,190 @@
+{
+  "runs": [
+    [
+      "chromium",
+      0,
+      0
+    ],
+    [
+      "chromium",
+      0,
+      1
+    ],
+    [
+      "chromium",
+      0,
+      2
+    ],
+    [
+      "chromium",
+      0,
+      3
+    ],
+    [
+      "chromium",
+      1,
+      0
+    ],
+    [
+      "chromium",
+      1,
+      1
+    ],
+    [
+      "chromium",
+      1,
+      2
+    ],
+    [
+      "chromium",
+      1,
+      3
+    ],
+    [
+      "chromium",
+      2,
+      0
+    ],
+    [
+      "chromium",
+      2,
+      1
+    ],
+    [
+      "chromium",
+      2,
+      2
+    ],
+    [
+      "chromium",
+      2,
+      3
+    ],
+    [
+      "chromium",
+      3,
+      0
+    ],
+    [
+      "chromium",
+      3,
+      1
+    ],
+    [
+      "chromium",
+      3,
+      2
+    ],
+    [
+      "chromium",
+      3,
+      3
+    ],
+    [
+      "webkit",
+      0,
+      0
+    ],
+    [
+      "webkit",
+      0,
+      1
+    ],
+    [
+      "webkit",
+      0,
+      2
+    ],
+    [
+      "webkit",
+      0,
+      3
+    ],
+    [
+      "webkit",
+      1,
+      0
+    ],
+    [
+      "webkit",
+      1,
+      1
+    ],
+    [
+      "webkit",
+      1,
+      2
+    ],
+    [
+      "webkit",
+      1,
+      3
+    ],
+    [
+      "webkit",
+      2,
+      0
+    ],
+    [
+      "webkit",
+      2,
+      1
+    ],
+    [
+      "webkit",
+      2,
+      2
+    ],
+    [
+      "webkit",
+      2,
+      3
+    ],
+    [
+      "webkit",
+      3,
+      0
+    ],
+    [
+      "webkit",
+      3,
+      1
+    ],
+    [
+      "webkit",
+      3,
+      2
+    ],
+    [
+      "webkit",
+      3,
+      3
+    ]
+  ],
+  "files": {
+    "assets/forgeWorker-LTc8nAgf.js": "9f1946235f69065ff1aa0f712dae52374212124b32763257752c5889470543db",
+    "assets/guideWorker-DPmRy_oS.js": "4d2245ea1aeebf72c301aed50d8958cec245156b83221baa4c4ade8dee7f9246",
+    "assets/index-CWu69w0v.js": "3b7809ded81421a18c31dd4d8b67eaa8852ea94e1abfbcc9141e48fbbea9f694",
+    "assets/index-Cb4AiMaz.css": "d8629fa28af50e136b04b3247f5f56f58ab8273a738a74e9a8d37b0e6a92efc1",
+    "assets/infinite-vq8JgJSo.js": "3790d8165db9c3a55a209d8fedb9c8a28eebbda690f251bc113ea4b694a0f4c6",
+    "assets/main-CCmcnqr3.js": "744afd2c5eaef9e75bcaccc9ae6d27ea9dfaf2cc90c3c17e84208c9e689aee5b",
+    "assets/main-DYdG20W7.css": "df15ff63b2d0a4590456c789e8303430bce2df8ded7fabc9edecbc9ef94bdf0b",
+    "assets/player-BHeIJilE.css": "6d08dcfeda3c71d5101cc40435cc13afbb70c445e31fcfd087dd0184d1735371",
+    "assets/player-pgdg16Vn.js": "67c2175717fa628b5f35fb58ced086679e1e38afcd2ff742a5728bff65d110ed",
+    "assets/screen-BO6TQlJf.json": "8a5e417d3f876d47c049566c5b59786fdccff1be93055f5656df1e455f8bf793",
+    "assets/structureWorker-Dth2U9a9.js": "914ffbf8a372d7874af4e31bbe387879336c50b352829ebb46d794da92e1d3c9",
+    "assets/study-DlN0Pz_o.json": "c67816bc58d92d61f583c6284b2c8d973bd8571710d775e0a1b2b47ec88e02d5",
+    "assets/visual-vZFuhn9M.js": "2d2f4d47db111b51c0eac45bf2e7f39f4963301af1bd40a6e5f3705971dc8876",
+    "assets/worker-BSYb7Sc0.js": "788ce71b559523dd92e67562b2c82ce07c2d4006ec14af594d6b1ac378450ed9",
+    "glass-180.png": "d4817339d5fdb88fbd2bc6614d762738822812c019a609d4afa0bb99bcc6809b",
+    "glass-192.png": "b75bccb24f33e52b03fcce7d486b1bd53251d162672c804871cda980697d28cd",
+    "glass-512.png": "6377dd46fe75339fdb9014dfe65dc1cf9266da0504bf20a5320fbfbd15524fc9",
+    "index.html": "0a9769d2b6a6d2fe6e23009a22f2b9b67fc70e41025c84edee1bd9d885c72356",
+    "lessons.json": "503f0c7b1757dd5e7e125de4142d93d1de4d2b4f5d4e251ff8e4dd64a722d7fd",
+    "manifest.webmanifest": "f56797bb40141ef0684021e8a03a235925eb70610721912a642a300843726049",
+    "mini-study.json": "e8cf58a9930c8e7395d3e62534ac6ce8a8cddc5b8df644f3c40a9beb85abaa75",
+    "mini.json": "b2467eab4460c7b372be252184142dce38308f37258ceddbfe7da84ad4ba1f48",
+    "ranks.json": "e266c31631fdb5eda07ce5372b9d0e05a5e2eaa14c62ed9bf014c963082d346e",
+    "set.json": "87c102a7b49663b61d729e7a93e81191e0650eff96af9cee6662c401f4fdd17a"
+  }
+}

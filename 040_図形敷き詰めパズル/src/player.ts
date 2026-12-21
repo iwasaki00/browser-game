@@ -113,6 +113,8 @@ function fresh(a: Entry, infinite = false, source = "BANK") {
   return {
     a,
     infinite,
+    sizeChoice: 0,
+    candidateSize: 0,
     ...blank(),
     format: 6,
     trial: "",
@@ -249,7 +251,7 @@ function home() {
         "お気に入り",
     ) +
     button("records", icon("M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l4 2") + "記録") +
-    '</div><footer>v0.9.2.1　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
+    '</div><footer>v0.9.4　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
   $("settings").setAttribute("aria-label", "設定");
   $("resume").hidden = !last;
   scrollTo(0, 0);
@@ -440,8 +442,16 @@ async function library() {
 }
 const shelfState = { grade: 0, page: 0, y: 0 };
 const favState = { grade: -1, page: 0 };
-async function list(fav = false, infinite = false) {
-  const items = (await library()).filter((a) => !fav || a.favorite),
+function fitsSize(a: Entry, size: number) {
+  if (size === -1) return a.sets.some((s) => s.startsWith("MINI "));
+  if (size === 1) return a.shape.length <= 5;
+  if (size === 9) return a.shape.length >= 6;
+  return !size || a.shape.length === size;
+}
+async function list(fav = false, infinite = false, choice = 0) {
+  const items = (await library()).filter(
+      (a) => (!fav || a.favorite) && fitsSize(a, choice),
+    ),
     old = read<Game | null>(slot, null);
   app.innerHTML =
     head(infinite ? "無限パズル" : fav ? "お気に入り" : "問題を選ぶ") +
@@ -453,19 +463,39 @@ async function list(fav = false, infinite = false) {
           '<button id="g' +
           i +
           '" ' +
-          (i >= 3 || !pool.length ? "disabled" : "") +
+          (i >= 3 || (!infinite && !pool.length) ? "disabled" : "") +
           ">" +
           name +
           "<small>" +
           (i >= 3
             ? "研究中"
-            : pool.filter((a) => a.clears).length + " / " + pool.length) +
+            : infinite
+              ? "生成"
+              : pool.filter((a) => a.clears).length + " / " + pool.length) +
           "</small></button>"
         );
       })
       .join("") +
     '</div><div id="choices" class="cards"></div><div id="turn"></div>';
   on("home", home);
+  if (!fav) {
+    const filter = document.createElement("select");
+    filter.id = "baseSize";
+    filter.setAttribute("aria-label", "ベース図形のサイズ");
+    const names = [
+      "おまかせ",
+      "小型 2～5マス",
+      ...Array.from({ length: 7 }, (_, i) => i + 2 + "マス"),
+    ];
+    names.forEach((name, i) => filter.add(new Option(name, String(i))));
+    if (!infinite) filter.add(new Option("MINI 70問", "-1"));
+    filter.value = String(choice);
+    filter.onchange = () => {
+      shelfState.page = 0;
+      void list(false, infinite, Number(filter.value));
+    };
+    app.querySelector("header")!.append(filter);
+  }
   const history = records();
   const shelf = fav ? favState : shelfState;
   if (!infinite) onResize($("choices"), () => draw(shelf.grade, shelf.page));
@@ -502,7 +532,9 @@ async function list(fav = false, infinite = false) {
           return button(
             "p" + j,
             "<span>" +
-              label(a.grade) +
+              (a.sets.some((s) => s.startsWith("MINI "))
+                ? "MINI"
+                : label(a.grade)) +
               " #" +
               (a.number ?? page * size + j + 1) +
               (a.favorite ? " ★" : "") +
@@ -519,11 +551,15 @@ async function list(fav = false, infinite = false) {
       on("p" + j, () => {
         if (!fav) Object.assign(shelfState, { grade: i, page, y: scrollY });
         if (old?.a.key === a.key) {
+          if (!fav && old.s.source === "BANK") {
+            old.sizeChoice = choice;
+            store(slot, old);
+          }
           $("home").click();
           queueMicrotask(() => $("resume").click());
           return;
         }
-        return begin(a);
+        return begin(a, false, "BANK", "", choice);
       }),
     );
     $("turn").innerHTML =
@@ -546,11 +582,11 @@ async function list(fav = false, infinite = false) {
       });
   }
   names.forEach((_, i) =>
-    on("g" + i, () => (infinite ? endless(levels[i]) : draw(i, 0))),
+    on("g" + i, () => (infinite ? endless(levels[i], choice) : draw(i, 0))),
   );
   if (!infinite) {
     draw(
-      shelf.grade < 0
+      shelf.grade < 0 || !items.some((a) => a.grade === levels[shelf.grade])
         ? Math.max(0, levels.indexOf(items[0]?.grade))
         : shelf.grade,
       shelf.page,
@@ -560,7 +596,10 @@ async function list(fav = false, infinite = false) {
     $("choices").innerHTML =
       '<p class="wide">遊びたい難易度を選んでください。</p>';
 }
-async function endless(grade: string) {
+async function endless(grade: string, choice = 0) {
+  const candidate = choice || (Math.random() < 0.7 ? 1 : 9);
+  const low = candidate === 1 ? 2 : candidate === 9 ? 6 : candidate;
+  const high = candidate === 1 ? 5 : candidate === 9 ? 8 : candidate;
   const token = ++run;
   app.innerHTML = head(label(grade)) + "<h2>新しい盤面を作っています…</h2>";
   on("home", home);
@@ -579,42 +618,53 @@ async function endless(grade: string) {
     const timer = setTimeout(() => finish(null), 2500);
     w.onmessage = (e) => finish(e.data);
     w.onerror = () => finish(null);
-    w.postMessage({ grade, last, seen });
+    w.postMessage({ grade, last, seen, low, high });
   });
   if (token !== run) return;
   if (
     result &&
     result.grade === grade &&
+    fitsSize(result, candidate) &&
     result.key !== last &&
     playable(result) &&
     (await insert(result))
   ) {
-    if (token === run) await begin(result, true, "A7");
+    if (token === run) await begin(result, true, "A7", "", choice, candidate);
   } else {
     let fallback: Entry | undefined;
     await scan((a) => {
       if (
-        !fallback &&
+        (!fallback || (!a.plays && fallback.plays)) &&
+        fitsSize(a, candidate) &&
         a.count <= 20 &&
         a.key !== last &&
-        !a.plays &&
         a.grade === grade &&
         playable(a)
       )
         fallback = a;
     });
     if (token !== run) return;
-    if (fallback) await begin(fallback, true, "FALLBACK");
+    if (fallback)
+      await begin(fallback, true, "FALLBACK", "", choice, candidate);
     else
       app.innerHTML =
-        head(label(grade)) + button("retry", "同じ難易度で再試行");
+        head(label(grade)) +
+        "<p>指定条件に合う問題が見つかりませんでした。</p>" +
+        button("retry", "同じ条件で再試行");
     if ($("retry")) {
       on("home", home);
-      on("retry", () => endless(grade));
+      on("retry", () => endless(grade, choice));
     }
   }
 }
-async function begin(a: Entry, infinite = false, source = "BANK", day = "") {
+async function begin(
+  a: Entry,
+  infinite = false,
+  source = "BANK",
+  day = "",
+  choice = 0,
+  candidate = 0,
+) {
   safeBoard(a);
   await change(
     a.key,
@@ -623,6 +673,8 @@ async function begin(a: Entry, infinite = false, source = "BANK", day = "") {
   );
   game = fresh(a, infinite, source);
   game.day = day;
+  game.sizeChoice = choice;
+  game.candidateSize = candidate;
   discover(a);
   if (source === "TRIAL") game.trial = getTrial()!.id;
   scrollTo(0, 0);
@@ -1660,12 +1712,16 @@ function play() {
       store(slotOf(g), null);
     }
     if (g.day) return home();
-    if (g.infinite) return endless(a.grade);
-    const items = await library();
+    if (g.infinite) return endless(a.grade, g.sizeChoice);
+    const items = (await library()).filter((b) => fitsSize(b, g.sizeChoice));
     if (!board.isConnected) return;
     if (items.length)
       await begin(
         items[(items.findIndex((p) => p.key === a.key) + 1) % items.length],
+        false,
+        "BANK",
+        "",
+        g.sizeChoice,
       );
     else home();
   }

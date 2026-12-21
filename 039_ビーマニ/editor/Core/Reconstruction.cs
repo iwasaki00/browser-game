@@ -19,6 +19,9 @@ public sealed record Comparison(double MaxAbsoluteError, double RmsError, float 
 public sealed record Reconstruction(AudioTrack Original, AudioTrack Background, AudioTrack Auto,
     IReadOnlyList<NoteClip> Clips, int MissingTargetFrames, float ClipEdgePeak, int CrossStemOverlapFrames = 0, int IdenticalStemsMerged = 0)
 {
+    public GameLength? GameLength { get; init; }
+    public int GameOrigin { get; init; }
+    public NoteClip[] InitialKeys { get; init; } = [];
     public Comparison Compare(FrameRange range)
     {
         range.Validate(Original.Frames);

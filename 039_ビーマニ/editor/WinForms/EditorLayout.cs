@@ -114,6 +114,9 @@ internal sealed partial class EditorForm
         };
         AddRow(pane, Heading("トラック"));
         AddRow(pane, Buttons(loadDemo, loadOriginal));
+        lengthButton.Click+=(_,_)=>OpenLength();
+        hints.SetToolTip(lengthButton,"原曲基準でゲームの開始・終了とフェードを設定します。元のWAVや譜面は変更しません。");
+        AddRow(pane, lengthButton);
         AddRow(pane, originalInfo);
         AddRow(pane, Detailed(Field("原曲 音量 (%)", originalGain)));
         AddRow(pane, Detailed(Buttons(originalMute, originalSolo)));

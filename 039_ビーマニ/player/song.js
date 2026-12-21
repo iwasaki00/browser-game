@@ -44,6 +44,16 @@ export function parseSong(doc) {
   const channels = integer(doc.channels, 'チャンネル数', 1, 2);
   const full = doc.version === 3;
   const duration = integer(doc.durationSamples, '曲の長さ', 1, full ? rate * 300 : Math.min(rate * 180, Math.floor(18_000_000 / channels)));
+  const game = doc.gameLength;
+  if (game != null) {
+    const start = integer(game.start, '使用開始', 0, 2147483646);
+    const end = integer(game.end, '使用終了', start + 1, 2147483647);
+    integer(game.curve, 'フェード方式', 0, 2);
+    integer(game.fadeIn, 'フェードイン', 0, end - start);
+    integer(game.fadeOut, 'フェードアウト', 0, end - start - game.fadeIn);
+    integer(doc.section?.startSample ?? start, '使用位置', start, end - duration);
+    requireValue(doc.section != null || start + duration === end, '曲尺が一致しません。');
+  }
   const shift = integer(doc.chartOffsetSamples, '譜面開始オフセット', -duration, duration);
   requireValue(Array.isArray(doc.keySounds) && doc.keySounds.length <= MAX_NOTES && Array.isArray(doc.notes)
     && doc.notes.length <= MAX_NOTES && (doc.version === 1 || doc.notes.length > 0), 'ノートまたはキー音の件数が範囲外です。');
@@ -77,7 +87,10 @@ export function parseSong(doc) {
     keys.set(key.id, { id: key.id, file: register(key.file, frames), frames });
   }
   const ids = new Set();
-  const notes = doc.notes.map(note => {
+  const initial = doc.initialKeys ?? [];
+  requireValue(Array.isArray(initial) && initial.length + doc.notes.length <= MAX_NOTES &&
+    initial.every(n => n?.judgeSample === 0 && n.playbackSample === 0), '開始時のアドリブ設定が不正です。');
+  const parseNote = note => {
     requireValue(note && typeof note === 'object', '不正なノートです。');
     const id = integer(note.id, 'ノートID', 1, 2147483647);
     requireValue(!ids.has(id), `ノートID #${id} が重複しています。`);
@@ -95,9 +108,11 @@ export function parseSong(doc) {
     const sourceCutLengthSamples = integer(note.sourceCutLengthSamples ?? length, '元音の切り抜き長さ', 1, duration - sourceCutStartSample);
     requireValue(Number.isFinite(note.gain) && note.gain >= 0 && note.gain <= 2, `ノート #${id} の音量が不正です。`);
     return { id, lane, judgeSample, playbackSample, judge, playback, key, start, length, gain: note.gain, sourceCutStartSample, sourceCutLengthSamples };
-  }).sort((a, b) => a.judge - b.judge || a.id - b.id);
+  };
+  const initialKeys = initial.map(note => ({ ...parseNote(note), initial: true }));
+  const notes = doc.notes.map(parseNote).sort((a, b) => a.judge - b.judge || a.id - b.id);
   requireValue([...files.values()].reduce((total, frames) => total + frames * channels * 2, 0) <= MAX_TOTAL_BYTES, 'PCM16の合計サイズが上限を超えています。');
-  return { version: doc.version, title: doc.title, bpm: doc.bpm, rate, channels, duration, shift, background, backgroundChunks, autoReference, original, notes, files,
+  return { version: doc.version, title: doc.title, bpm: doc.bpm, rate, channels, duration, shift, background, backgroundChunks, autoReference, original, notes, files, initialKeys, gameLength: game && { ...game, origin: doc.section?.startSample ?? game.start },
     omittedNotes: integer(doc.omittedNotes ?? 0, '省略ノート件数', 0, MAX_NOTES) };
 }
 

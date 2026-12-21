@@ -1,6 +1,6 @@
 import { target, targetDefaults } from "./adaptive.ts";
 import { asset } from "./asset.ts";
-self.onmessage = ({ data: { grade, last, seen = [] } }) => {
+self.onmessage = ({ data: { grade, last, seen = [], low = 2, high = 8 } }) => {
   const small = grade === "BEGINNER";
   const result = target(
     {
@@ -8,7 +8,8 @@ self.onmessage = ({ data: { grade, last, seen = [] } }) => {
       target: grade,
       few: small ? 2 : 5,
       many: small ? 4 : 7,
-      high: grade === "NORMAL" ? 5 : 7,
+      low,
+      high,
       max: 3,
       config: {
         ...targetDefaults.config,

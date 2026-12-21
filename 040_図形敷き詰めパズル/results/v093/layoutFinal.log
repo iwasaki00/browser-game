@@ -1,0 +1,96 @@
+chromium home 0
+chromium play 0
+chromium mode0 0
+chromium mode1 0
+chromium mode2 0
+chromium mode3 0
+chromium theme0 0
+chromium theme1 0
+chromium theme2 0
+chromium theme3 0
+chromium hint 0
+chromium clear 0
+chromium completedOptions 0
+chromium list 0
+chromium infinite 0
+chromium favorites 0
+chromium journey 0
+chromium recommend 0
+chromium challenge 0
+chromium dashboard 0
+chromium daily 0
+chromium records 0
+chromium school 0
+chromium lesson 0
+chromium gallery 0
+chromium collectionLink 0
+chromium forge 0
+chromium settings 0
+chromium settings0 0
+chromium settings1 0
+chromium settings2 0
+chromium settings3 0
+webkit home 0
+webkit play 0
+webkit mode0 0
+webkit mode1 0
+webkit mode2 0
+webkit mode3 0
+webkit theme0 0
+webkit theme1 0
+webkit theme2 0
+webkit theme3 0
+webkit hint 0
+webkit clear 0
+webkit completedOptions 0
+webkit list 0
+webkit infinite 0
+webkit favorites 0
+webkit journey 0
+webkit recommend 0
+webkit challenge 0
+webkit dashboard 0
+webkit daily 0
+webkit records 0
+webkit school 0
+webkit lesson 0
+webkit gallery 0
+webkit collectionLink 0
+webkit forge 0
+webkit settings 0
+webkit settings0 0
+webkit settings1 0
+webkit settings2 0
+webkit settings3 0
+{
+  engine: 'chromium',
+  original: { x: 13, y: 332, width: 364, height: 182 },
+  zoom: { x: 10, y: 202, width: 440, height: 220 },
+  prior: '入門 #10\n未プレイ',
+  shape: '#169\n未発見・未検証'
+}
+{
+  engine: 'webkit',
+  original: { x: 13, y: 332, width: 364, height: 182 },
+  zoom: { x: 10, y: 202, width: 440, height: 220 },
+  prior: '入門 #10\n未プレイ',
+  shape: '#169\n未発見・未検証'
+}
+chromium 390 844 130 max overflow 0 sample 0 min cell 33.078125
+chromium 320 568 130 max overflow 0 sample 0 min cell 20
+chromium 375 667 130 max overflow 0 sample 0 min cell 26.734375
+chromium 375 812 130 max overflow 0 sample 0 min cell 31.71875
+chromium 430 932 130 max overflow 0 sample 0 min cell 36.71875
+chromium 844 390 130 max overflow 0 sample 0 min cell 23.203125
+chromium 1280 720 130 max overflow 0 sample 0 min cell 30.140625
+chromium 1280 900 130 max overflow 0 sample 0 min cell 42.140625
+chromium 390 650 130 max overflow 0 sample 0 min cell 25.640625
+webkit 390 844 130 max overflow 0 sample 0 min cell 33.078125
+webkit 320 568 130 max overflow 0 sample 0 min cell 20
+webkit 375 667 130 max overflow 0 sample 0 min cell 26.734375
+webkit 375 812 130 max overflow 0 sample 0 min cell 31.71875
+webkit 430 932 130 max overflow 0 sample 0 min cell 36.71875
+webkit 844 390 130 max overflow 0 sample 0 min cell 23.203125
+webkit 1280 720 130 max overflow 0 sample 0 min cell 30.140625
+webkit 1280 900 130 max overflow 0 sample 0 min cell 42.140625
+webkit 390 650 130 max overflow 0 sample 0 min cell 25.640625

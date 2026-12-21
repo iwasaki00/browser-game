@@ -100,7 +100,7 @@ try {
           } else await p.goto(origin + base + "index.html");
           await p.locator("#start").waitFor();
           assert.equal(decodeURI(p.url()), origin + base + "index.html");
-          assert.match(await p.innerText("footer"), /0\.9\.2\.1/);
+          assert.match(await p.innerText("footer"), /0\.9\.4/);
           assert.equal(
             await p.locator("#bench:visible,#solver:visible").count(),
             0,
@@ -174,7 +174,7 @@ try {
             theme,
             ...(await result(p)),
           });
-          fs.writeFileSync("results/v092/modes.json", JSON.stringify(geometry));
+          fs.writeFileSync("results/v094/modes.json", JSON.stringify(geometry));
           await click("home");
           await click("dashboard");
           await p.locator("#badges").waitFor();
@@ -185,7 +185,7 @@ try {
           assert.deepEqual(errors, []);
           runs.push([engine.name(), mode, theme]);
           fs.writeFileSync(
-            "results/v092/regression/release.json",
+            "results/v094/regression/release.json",
             JSON.stringify({ runs, files }, null, 2),
           );
           console.log(runs.at(-1));

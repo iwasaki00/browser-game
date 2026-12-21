@@ -1,0 +1,29 @@
+{
+  tested: 4130,
+  unfinished: 0,
+  verified: 2213,
+  uses: { M5: 20475, M1: 10130, M2: 3623, M6: 2141, M4: 37, M3: 560 },
+  checks: 1298,
+  partial: 800,
+  counts: { UNIQUE: 2213, MULTIPLE: 1917 },
+  limits: 22
+} 50 31 {
+  n: 4130,
+  generated: 4130,
+  unique: 2213,
+  multiple: 1917,
+  timeout: 0,
+  fresh: 2070,
+  qualityPass: 3416,
+  solved: 2182,
+  eligible: 1654,
+  ms: 0.5645592736077474,
+  p95: 1.2558999999996558,
+  nodes: 14.339951573849879,
+  exact: 0.5839661985472144,
+  logic: 1.1427676005422511,
+  quality: 74.91767554479419,
+  area: 20.361501210653753,
+  w: 6.038740920096853,
+  h: 6.023002421307506
+}

@@ -3,7 +3,7 @@ import fs from "node:fs";
 import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const root = "results/v092/regression/",
+const root = "results/v094/regression/",
   dir = root + "screenshots/";
 fs.mkdirSync(dir, { recursive: true });
 const server = await preview({ preview: { host: "127.0.0.1", port: 4212 } }),

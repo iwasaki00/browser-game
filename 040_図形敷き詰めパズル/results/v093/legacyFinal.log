@@ -1,0 +1,84 @@
+chromium 390
+{
+  engine: 'chromium',
+  width: 390,
+  times: [ 32, 9.599999994039536, 5 ],
+  heap: 8471116
+}
+chromium 320
+{
+  engine: 'chromium',
+  width: 320,
+  times: [ 26.5, 9.699999988079071, 5.200000017881393 ],
+  heap: 16167684
+}
+chromium 375
+{
+  engine: 'chromium',
+  width: 375,
+  times: [ 24.400000005960464, 4.700000017881393, 9.099999994039536 ],
+  heap: 15674522
+}
+chromium 430
+{
+  engine: 'chromium',
+  width: 430,
+  times: [ 31.400000005960464, 9.5, 6.4000000059604645 ],
+  heap: 15910581
+}
+chromium 1280
+{
+  engine: 'chromium',
+  width: 1280,
+  times: [ 28.80000001192093, 4.299999982118607, 7.799999982118607 ],
+  heap: 16056244
+}
+webkit 390
+{ engine: 'webkit', width: 390, times: [ 39, 7, 15 ], heap: undefined }
+webkit 320
+{
+  engine: 'webkit',
+  width: 320,
+  times: [ 441, 100, 613 ],
+  heap: undefined
+}
+webkit 375
+{
+  engine: 'webkit',
+  width: 375,
+  times: [ 23, 20, 11 ],
+  heap: undefined
+}
+webkit 430
+{ engine: 'webkit', width: 430, times: [ 23, 7, 19 ], heap: undefined }
+webkit 1280
+{
+  engine: 'webkit',
+  width: 1280,
+  times: [ 32, 23, 14 ],
+  heap: undefined
+}
+{ engine: 'chromium', w: 390, audio: true, heap: 12248587 }
+{ engine: 'chromium', w: 1280, audio: true, heap: 11729493 }
+{ engine: 'chromium', w: 320, audio: true, heap: 10060934 }
+{ engine: 'chromium', w: 375, audio: true, heap: 9529627 }
+{ engine: 'chromium', w: 430, audio: true, heap: 10165709 }
+{ engine: 'webkit', w: 390, audio: false, heap: undefined }
+{ engine: 'webkit', w: 1280, audio: false, heap: undefined }
+{ engine: 'webkit', w: 320, audio: false, heap: undefined }
+{ engine: 'webkit', w: 375, audio: false, heap: undefined }
+{ engine: 'webkit', w: 430, audio: false, heap: undefined }
+chromium 390 OK
+chromium 320 OK
+chromium 375 OK
+chromium 430 OK
+chromium 1280 OK
+webkit 390 OK
+webkit 320 OK
+webkit 375 OK
+webkit 430 OK
+webkit 1280 OK
+chromium recovery, dedup, stale, retry OK
+webkit recovery, dedup, stale, retry OK
+chromium drag OK
+webkit drag OK

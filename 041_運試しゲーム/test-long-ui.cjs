@@ -6,6 +6,7 @@ async function test(b,size){
   p.setDefaultTimeout(6000);
   await p.tap('#sound');
   await p.tap('#experiment');
+  await p.tap('[data-engine=OLD]');
   const state=()=>p.getAttribute('main','data-state');
   assert.equal(await state(),'ready');
   assert.equal(await p.getAttribute('#sound','aria-pressed'),'false');
@@ -84,6 +85,7 @@ async function test(b,size){
   assert.equal(await state(),'home');
   await p.goto(url+'lab.html');
   await p.tap('#longLab summary');
+  await p.selectOption('#longEngine','OLD');
   const first=p.locator('#longFields select').first();
   await first.selectOption('5');
   await p.selectOption('#longRoute','B');
@@ -99,9 +101,11 @@ async function test(b,size){
     await p.tap('#longRating button');
   }
   await p.reload();await p.locator('#longLab > summary').tap();
+  await p.selectOption('#longEngine','OLD');
   assert.deepEqual(await p.locator('#longMeans tr:last-child td').allTextContents(),['2.00','3.00','4.00']);
   await p.evaluate(()=>localStorage.setItem('luck.long.A',JSON.stringify({plays:3,seconds:24,replays:2})));
   await p.reload();await p.locator('#longLab > summary').tap();
+  await p.selectOption('#longEngine','OLD');
   assert.deepEqual(await p.locator('#longStats tr td:nth-child(2)').allTextContents(),['3','8.00','2','2']);
   assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
   assert.deepEqual(p.failures,[]);

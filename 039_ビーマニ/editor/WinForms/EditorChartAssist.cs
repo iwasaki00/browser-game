@@ -13,7 +13,7 @@ internal sealed partial class EditorForm
     private int assistPanelHeight;
     private bool fittingAssistSplit;
     private bool assistOpen => assistPanel is not null && !candidateSplit.Panel2Collapsed;
-    private sealed record AssistEdit(AssistState State, ChartNote[] Notes, decimal Bpm, int[]? Selected = null, int? Focus = null, int? Standalone = null);
+    private sealed record AssistEdit(AssistState State, ChartNote[] Notes, decimal Bpm, int[]? Selected = null, int? Focus = null, int? Standalone = null, GameLength? Length = null);
 
     private void BindAssistActions()
     {
@@ -138,7 +138,7 @@ internal sealed partial class EditorForm
         redoAssist.Enabled = !busy && assistRedo.Count > 0;
     }
 
-    private AssistEdit AssistSnapshot() => assistOpen ? assistPanel!.Snapshot() : new(assist, notes, bpm.Value);
+    private AssistEdit AssistSnapshot() => (assistOpen ? assistPanel!.Snapshot() : new AssistEdit(assist, notes, bpm.Value)) with { Length=gameLength };
 
     private static void PushEdit(List<AssistEdit> stack, AssistEdit snapshot)
     {
@@ -181,6 +181,7 @@ internal sealed partial class EditorForm
         from.RemoveAt(from.Count - 1);
         PushEdit(backwards ? assistRedo : assistUndo, previous);
         assist = ChartAssist.Record(target.State with { History = previous.State.History }, backwards ? "元に戻す" : "やり直す", []);
+        SetLength(target.Length);
         SetAssistTempo(target.Bpm);
         RefreshAssist();
         assistPanel?.RestoreSelection(target);

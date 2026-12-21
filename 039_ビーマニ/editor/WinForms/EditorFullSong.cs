@@ -24,12 +24,12 @@ internal sealed partial class EditorForm
             ClientSize = new(930, 595);
             MinimumSize = new(760, 440);
             StartPosition = FormStartPosition.CenterParent;
-            var seconds = project.Original.Frames / (decimal)project.Original.Rate;
+            var seconds = (project.GameLength?.Frames??project.Original.Frames) / (decimal)project.Original.Rate;
             position = Number(0, seconds, 0, 3);
             encoding.Items.AddRange(["単一PCM16 WAV（40 MiBまで）", "30秒チャンク（長時間曲）"]);
-            encoding.SelectedIndex = seconds > AudioTrack.MaxSeconds || project.Original.Frames * project.Original.Channels * 2 + 1024 > 40 * 1024 * 1024 ? 1 : 0;
+            encoding.SelectedIndex = seconds > AudioTrack.MaxSeconds || seconds * project.Original.Rate * project.Original.Channels * 2 + 1024 > 40 * 1024 * 1024 ? 1 : 0;
             foreach (var frame in project.Sections.Where(section => section.State.Notes.Length > 0)
-                .SelectMany(section => new[] { section.Start, section.End }).Distinct().Order()) boundaries.Items.Add(frame / (decimal)project.Original.Rate);
+                .SelectMany(section => new[] { section.Start, section.End }).Select(f=>f-(project.GameLength?.Start??0)).Where(f=>f>=0 && f<=seconds*project.Original.Rate).Distinct().Order()) boundaries.Items.Add(frame / (decimal)project.Original.Rate);
             boundaries.SelectedIndexChanged += (_, _) => { if (boundaries.SelectedItem is decimal value) position.Value = value; };
             if (boundaries.Items.Count > 1) boundaries.SelectedIndex = 1;
             var root = new TableLayoutPanel { Dock = DockStyle.Fill, Padding = new(12), ColumnCount = 1, RowCount = 7 };
@@ -44,9 +44,9 @@ internal sealed partial class EditorForm
             root.Controls.Add(Buttons(encoding, Action("全曲プレイ用に書き出し", Export), Action("出力済みの曲を開く", OpenPackage)), 0, 1);
             root.Controls.Add(status, 0, 2);
             root.Controls.Add(summary, 0, 3);
-            root.Controls.Add(Buttons(Field("境界（原曲秒）", boundaries), Field("試聴中心（秒）", position), Field("ループ長（秒）", length)), 0, 4);
+            root.Controls.Add(Buttons(Field("境界（ゲーム秒）", boundaries), Field("試聴中心（秒）", position), Field("ループ長（秒）", length)), 0, 4);
             root.Controls.Add(Buttons(Action("手動ログを選ぶ", ChooseLog), Action("原曲・背景・オート・手動を比較", Compare)), 0, 5);
-            root.Controls.Add(Info("試聴は原曲時間で指定します。手動はWebで保存した演奏ログの収録範囲で比較できます。", 805), 0, 6);
+            root.Controls.Add(Info("試聴はゲーム使用範囲の先頭を0秒として指定します。手動はWebで保存した演奏ログの収録範囲で比較できます。", 805), 0, 6);
             Controls.Add(root);
             summary.Text = string.Join(Environment.NewLine, project.Sections.OrderBy(section => section.Start).Select(section =>
                 $"{section.Name}   {section.Start / (double)project.Original.Rate:F3}～{section.End / (double)project.Original.Rate:F3}秒   {section.State.Notes.Length}ノート"));
@@ -109,9 +109,9 @@ internal sealed partial class EditorForm
         private void VerifyGrid(PlayerPackage.Manifest song)
         {
             if (song.Version != 3 || project.DemoOriginal || project.OriginalPath is null || song.SampleRate != project.Original.Rate
-                || song.Channels != project.Original.Channels || song.DurationSamples != project.Original.Frames
+                || song.Channels != project.Original.Channels || song.GameLength!=project.GameLength || song.DurationSamples != (project.GameLength?.Frames??project.Original.Frames)
                 || song.SourceFingerprint is { } fingerprint && WebReplay.Fingerprint(project.OriginalPath) != fingerprint
-                || !song.Sections!.Select(item => item.Id).ToHashSet().SetEquals(project.Sections.Where(item => item.State.Notes.Length > 0).Select(item => item.Id)))
+                || !song.Sections!.Select(item => item.Id).ToHashSet().SetEquals(project.Sections.Where(item => item.State.Notes.Length > 0 && (project.GameLength is not {} game || item.Start<game.End && item.End>game.Start)).Select(item => item.Id)))
                 throw new InvalidDataException("このプロジェクトから書き出した全曲パッケージを選んでください。");
         }
 
@@ -122,7 +122,7 @@ internal sealed partial class EditorForm
             var center = (long)Math.Round(position.Value * rate);
             var half = (int)Math.Round(length.Value * rate / 2);
             var first = Math.Max(0, center - half);
-            var frames = (int)(Math.Min(project.Original.Frames, center + half) - first);
+            var frames = (int)(Math.Min(project.GameLength?.Frames??project.Original.Frames, center + half) - first);
             var take = logPath;
             var window = await Task.Run(() =>
             {
@@ -146,7 +146,7 @@ internal sealed partial class EditorForm
             var data = project.Bind(project.Find(project.Active)) with { Frames = frames, Range = raw.Extent, Notes = [], ChartAssist = null };
             var stats = new Reconstruction(raw, window.Background, window.Auto, [], 0, 0).Compare(raw.Extent);
             using var dialog = new CompareDialog(choices, data, stats, null, null, [], default, "全曲パッケージ", raw.Name,
-                variantCaption: $"原曲 {first / (double)rate:F3}～{(first + frames) / (double)rate:F3} 秒。再生時刻はこの抜粋の相対位置です。");
+                variantCaption: $"ゲーム {first / (double)rate:F3}～{(first + frames) / (double)rate:F3} 秒。再生時刻はこの抜粋の相対位置です。");
             dialog.ShowDialog(this);
         }
     }

@@ -85,3 +85,8 @@ export function metrics(a: Cells) {
     connected: valid(a, a.length),
   };
 }
+
+// Permanent IDs 1–531 precede the domino.
+export function indexedShapes(lib = enumerate()) {
+  return [...lib.slice(3).flat(), ...lib[2]];
+}

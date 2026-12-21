@@ -1,6 +1,8 @@
-# SHAPE BANK LAB v0.9.2.1
+# SHAPE BANK LAB v0.9.3
 
-[最終安定性確認](docs/STABILITY_v0.9.2.1.md) ・ npm 表記は 0.9.2+1。ゲームの操作方法は v0.9.2 と共通。
+問題選択の MINI から小型70問を遊べます。無限パズルも2～8マスのサイズ指定に対応。
+
+[追加内容](docs/SMALL_SHAPE_EXPANSION_v0.9.3.md) ・ [試験結果](docs/TEST_REPORT_v0.9.3.md) ・ [次版の設計](docs/DUAL_SHAPE_ENGINE_DESIGN.md)
 
 HTTPでbrowser-gameのindex.htmlを開き、040「図形敷き詰めパズル」を選択する。配信先はこのフォルダの dist/index.html。開発時はこのフォルダで npm.cmd ci、npm.cmd run dev の順に実行し、表示されたURLを開く。配信用ファイルは npm.cmd run build で更新する。
 

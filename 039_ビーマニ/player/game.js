@@ -68,7 +68,7 @@ export class Game {
   assigned(lane, clockFrame) {
     const notes = this.lanes[lane];
     const end = lowerBound(notes, clockFrame + 1);
-    if (!end) return [];
+    if (!end) return clockFrame < 0 ? [] : (this.song.initialKeys ?? []).filter(note => note.lane === lane);
     return notes.slice(lowerBound(notes, notes[end - 1].judge), end);
   }
 

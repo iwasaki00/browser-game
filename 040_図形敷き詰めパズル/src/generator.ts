@@ -211,7 +211,7 @@ export function generate(c: Config, source?: Problem, research = false) {
     rng = random(c.seed);
   if (
     !valid(c.shape, c.shape.length) ||
-    c.shape.length < 3 ||
+    c.shape.length < 2 ||
     c.shape.length > (research ? 10 : 8) ||
     !Number.isInteger(c.count) ||
     c.count < 2 ||

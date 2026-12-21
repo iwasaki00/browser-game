@@ -1,4 +1,4 @@
-import { enumerate } from "./geometry.ts";
+import { indexedShapes } from "./geometry.ts";
 import {
   generate,
   defaults,
@@ -11,7 +11,7 @@ import {
 } from "./generator.ts";
 import { assess, type Candidate } from "./difficulty.ts";
 import { levels } from "./quality.ts";
-export const catalog = enumerate().slice(3).flat();
+export const catalog = indexedShapes();
 export const tuned = { ...hybrid, noise: 8, density: 2, tips: 0, holes: 0 };
 export const targetDefaults = {
   target: "NORMAL",

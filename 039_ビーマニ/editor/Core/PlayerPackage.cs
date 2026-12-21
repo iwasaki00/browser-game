@@ -17,7 +17,11 @@ public static class PlayerPackage
     public sealed record Manifest(string Format, int Version, string Title, decimal Bpm, int SampleRate, int Channels,
         int DurationSamples, int ChartOffsetSamples, string Background, string AutoReference, KeySound[] KeySounds, PlayNote[] Notes,
         string? Original = null, SectionMetadata? Section = null, BackgroundChunk[]? BackgroundChunks = null, SectionMetadata[]? Sections = null,
-        string? SourceFingerprint = null);
+        string? SourceFingerprint = null,
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        PlayNote[]? InitialKeys = null,
+        [property: System.Text.Json.Serialization.JsonIgnore(Condition=System.Text.Json.Serialization.JsonIgnoreCondition.WhenWritingNull)]
+        GameLength? GameLength = null);
     private sealed record LegacyTrack(int SampleRate, int OriginSample, int DurationSamples);
     private sealed record LegacyFiles(string Original, string Background, string Auto);
     private sealed record LegacyNote(int Id, int Lane, int StartSample, int? NoteStartSample, string AudioFile, int Frames,
@@ -51,7 +55,19 @@ public static class PlayerPackage
             throw new InvalidDataException("Web曲データの音声容量を超えます。15～30秒の実験区間を作るか、ノート数・切り抜き長さを減らしてから書き出してください。");
     }
 
-    internal static void WriteAndVerify(string directory, string title, decimal bpm, Reconstruction mix, SectionMetadata? section = null)
+    internal static PlayNote[]? WriteInitial(string directory, NoteClip[] initial, List<KeySound> assets,double scale)
+    {
+        if(initial.Length==0) return null;
+        return initial.Select(c=>{
+            string id=$"key-{c.Note.Id:D4}", file=$"free-{c.Note.Id:D4}.wav";
+            if(Reconstructor.Peak(c.Audio)*scale>1) throw new InvalidDataException("アドリブ用キー音のピークを下げてください。");
+            WaveFiles.WritePcm16(Path.Combine(directory,file),c.Audio,scale);
+            assets.Add(new(id,file,c.Audio.Frames));
+            return new PlayNote(c.Note.Id,c.Note.Lane,0,0,id,0,c.Audio.Frames,1,0,c.Audio.Frames,c.Note.SourceId,c.ResolvedSourceId);
+        }).ToArray();
+    }
+
+    internal static void WriteAndVerify(string directory, string title, decimal bpm, Reconstruction mix, SectionMetadata? section, double scale)
     {
         var assets = new List<KeySound>();
         var notes = new List<PlayNote>();
@@ -64,8 +80,9 @@ public static class PlayerPackage
             notes.Add(new(note.Id, note.Lane, note.Start, span.Start, id, 0, span.Length, 1,
                 note.Cut.Start, note.Length, note.SourceId, clip.ResolvedSourceId));
         }
+        var initial=WriteInitial(directory,mix.InitialKeys,assets,scale);
         var manifest = new Manifest("rhythm-audio-lab-song", 2, title, bpm, mix.Original.Rate, mix.Original.Channels,
-            mix.Original.Frames, 0, "background.wav", "auto.wav", assets.ToArray(), notes.ToArray(), "original.wav", section);
+            mix.Original.Frames, 0, "background.wav", "auto.wav", assets.ToArray(), notes.ToArray(), "original.wav", section,InitialKeys:initial,GameLength:mix.GameLength);
         WriteManifest(directory, manifest);
     }
 
@@ -158,7 +175,11 @@ public static class PlayerPackage
             CheckWave(key.File, key.Frames);
         }
         var ids = new HashSet<int>();
-        foreach (var note in song.Notes)
+        if(song.GameLength is { } game && (game.Checked(int.MaxValue)==null || (song.Section is {} part ? part.StartSample<game.Start || part.EndSample>game.End : game.Frames!=song.DurationSamples)))
+            throw new InvalidDataException("ゲーム使用時間と曲の長さが一致しません。");
+        if(song.InitialKeys is { } initial && (initial.Length+song.Notes.Length>MaxNotes || initial.Any(n=>n==null || n.JudgeSample!=0 || n.PlaybackSample!=0)))
+            throw new InvalidDataException("開始時のアドリブ設定を確認してください。");
+        foreach (var note in song.Notes.Concat(song.InitialKeys??[]))
         {
             if (note is null || note.Id <= 0 || !ids.Add(note.Id) || note.Lane is < 1 or > 6 || note.KeySoundId is null || !keys.TryGetValue(note.KeySoundId, out var key)
                 || note.SliceStartSample < 0 || note.SliceLengthSamples < 1 || (long)note.SliceStartSample + note.SliceLengthSamples > key.Frames

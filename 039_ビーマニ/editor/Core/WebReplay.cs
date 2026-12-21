@@ -100,6 +100,7 @@ public static class WebReplay
         var limit = take.CapturedThroughFrame ?? lastStop?.Frame ?? song.DurationSamples;
         if (take.StartFrame < 0 || limit < take.StartFrame || limit > song.DurationSamples) throw new InvalidDataException("ログの記録範囲が不正です。");
         var hits = new Dictionary<int, Row>();
+        var freeKeys=song.Notes.Concat(song.InitialKeys??[]).ToDictionary(n=>n.Id);
         long freeFrames=0;
         foreach (var input in take.Inputs)
         {
@@ -115,7 +116,7 @@ public static class WebReplay
                     throw new InvalidDataException("アドリブ入力の時刻または判定が不正です。");
                 foreach(var s in free)
                 {
-                    if(s==null || !notes.TryGetValue(s.NoteId,out var n) || input.Lane!=Lanes[n.Lane-1] ||
+                    if(s==null || !freeKeys.TryGetValue(s.NoteId,out var n) || input.Lane!=Lanes[n.Lane-1] ||
                         n.KeySoundId!=s.KeySoundId || n.JudgeSample+song.ChartOffsetSamples>clock ||
                         s.ScheduledFrame<clock || s.ScheduledFrame>=song.DurationSamples || !float.IsFinite(s.Gain) ||
                         s.Gain is <=0 or >1 || (freeFrames+=n.SliceLengthSamples)>Practice.MaxFreeVoices*(long)song.DurationSamples)
@@ -175,13 +176,19 @@ public static class WebReplay
         var auto = background with { Name = "C オート再構成", Samples = (float[])background.Samples.Clone() };
         var keys = song.KeySounds.ToDictionary(key => key.Id);
         var notes = song.Notes.ToDictionary(note => note.Id);
+        var origin=(int)(song.Section?.StartSample??song.GameLength?.Start??0);
+        var initialIds=(song.InitialKeys??[]).Select(n=>n.Id).ToHashSet();
         var samples = keys.Values.Select(key => key.File).Distinct(StringComparer.Ordinal).ToDictionary(path => path, ReadWave);
         void Add(AudioTrack output, PlayerPackage.PlayNote note, int at, int end)
         {
             var clip = samples[keys[note.KeySoundId].File];
             var count = Math.Clamp(end - at, 0, note.SliceLengthSamples) * output.Channels;
             for (var i = 0; i < count; i++)
-                output.Samples[at * output.Channels + i] += clip.Samples[note.SliceStartSample * output.Channels + i] * note.Gain;
+            {
+                int step=origin+i/output.Channels;
+                float factor=song.GameLength?.VoiceGain(step+at,initialIds.Contains(note.Id)?null:step+note.PlaybackSample)??1;
+                output.Samples[at * output.Channels + i] += clip.Samples[note.SliceStartSample * output.Channels + i] * note.Gain*factor;
+            }
         }
         foreach (var note in song.Notes.OrderBy(note => note.JudgeSample).ThenBy(note => note.Id))
             Add(auto, note, note.PlaybackSample + song.ChartOffsetSamples, song.DurationSamples);
@@ -196,7 +203,7 @@ public static class WebReplay
         foreach(var sound in take.Inputs.SelectMany(input=>input.FreeSounds??[]))
         {
             if(sound.ScheduledFrame>=limit)continue;
-            var note=notes[sound.NoteId];
+            var note=notes.GetValueOrDefault(sound.NoteId) ?? song.InitialKeys!.Single(n=>n.Id==sound.NoteId);
             var extra=note with {Gain=note.Gain*sound.Gain};
             Add(recorded,extra,sound.ScheduledFrame,limit);
             Add(corrected,extra,sound.ScheduledFrame,limit);

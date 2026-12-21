@@ -63,7 +63,7 @@ public static class WaveFiles
         return new(format.SampleRate, format.Channels, reader.Length / format.BlockAlign);
     }
 
-    internal static AudioTrack ReadFrames(string path, long first, int frames, CancellationToken token)
+    public static AudioTrack ReadFrames(string path, long first, int frames, CancellationToken token)
     {
         using var reader = Open(path);
         var format = ValidateFormat(reader);

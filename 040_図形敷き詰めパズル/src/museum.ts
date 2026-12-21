@@ -132,7 +132,7 @@ export async function gallery() {
     '</select><select id="area">' +
     options([
       "全サイズ",
-      ...Array.from({ length: 6 }, (_, i) => i + 3 + "マス"),
+      ...Array.from({ length: 7 }, (_, i) => i + 2 + "マス"),
     ]) +
     '</select><select id="rank">' +
     options(["全難易度", "入門", "初級", "中級"]) +
@@ -156,7 +156,7 @@ export async function gallery() {
         (a) =>
           (!idx("shapeFilter") ||
             shapes[idx("shapeFilter") - 1] === shapeId(a)) &&
-          (!n || n + 2 === a.shape.length) &&
+          (!n || n + 1 === a.shape.length) &&
           (!rank || a.grade === levels[rank - 1]) &&
           (order !== 2 || a.favorite),
       )
@@ -273,18 +273,18 @@ export async function collect(open: Open) {
   }
   const found = [...states.values()].filter((n) => n > 0).length,
     done = [...states.values()].filter((n) => n >= 2).length;
-  const sizes = [3, 4, 5, 6, 7, 8];
+  const sizes = [2, 3, 4, 5, 6, 7, 8];
   $("hall").innerHTML =
     '<div class="figures"><strong>' +
     done +
     " <small>/ " +
     states.size +
-    "</small></strong> 検証済みのうちクリア<br>全531種　・　発見 " +
+    "</small></strong> 検証済みのうちクリア<br>全532種　・　発見 " +
     found +
     "種<br>ヒントなし " +
     [...states.values()].filter((v) => v === 3).length +
     "種 ・ 未検証 " +
-    (531 - states.size) +
+    (532 - states.size) +
     "種</div><p>最近の発見　" +
     read<number[]>("sb7-recent", [])
       .map((v) => "#" + v)

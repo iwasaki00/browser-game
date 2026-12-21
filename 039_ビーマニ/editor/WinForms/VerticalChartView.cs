@@ -32,6 +32,7 @@ internal sealed partial class VerticalChartView : Control
     private bool dragging, contextGesture;
     private readonly System.Windows.Forms.Timer edgeScroll = new() { Interval = 45 };
     internal event Action<Item[], Point>? MenuRequested;
+    internal FrameRange? GameWindow;
     private Bitmap? scene;
     private bool sceneDirty = true;
     internal int ScenePaints { get; private set; }
@@ -237,7 +238,7 @@ internal sealed partial class VerticalChartView : Control
         if (scene?.Size != ClientSize)
         {
             scene?.Dispose();
-            scene = new Bitmap(Width, Height);
+            scene = new Bitmap(Width, Height,System.Drawing.Imaging.PixelFormat.Format32bppPArgb);
             sceneDirty = true;
         }
         if (sceneDirty)
@@ -249,7 +250,13 @@ internal sealed partial class VerticalChartView : Control
             ScenePaints++;
         }
         var area = Rectangle.Intersect(e.ClipRectangle, ClientRectangle);
-        if (area.Width > 0 && area.Height > 0) e.Graphics.DrawImage(scene!, area, area, GraphicsUnit.Pixel);
+        if (area.Width > 0 && area.Height > 0)
+        {
+            var mode=e.Graphics.CompositingMode;
+            e.Graphics.CompositingMode=System.Drawing.Drawing2D.CompositingMode.SourceCopy;
+            e.Graphics.DrawImageUnscaled(scene!,0,0); // The paint DC clips the update region.
+            e.Graphics.CompositingMode=mode;
+        }
         var now = Environment.TickCount64;
         for (var i = 0; i < flashUntil.Length; i++)
             if (flashUntil[i] > now)
@@ -346,6 +353,23 @@ internal sealed partial class VerticalChartView : Control
             TextRenderer.DrawText(g, $"×{group.Items.Length}", Font, group.Badge, Color.White,
                 TextFormatFlags.HorizontalCenter | TextFormatFlags.VerticalCenter | TextFormatFlags.EndEllipsis);
         }
+        if(GameWindow is {} game)
+        {
+            using var shade=new SolidBrush(Color.FromArgb(142,6,12,22));
+            int first=Y(Math.Clamp(game.Start,start,start+span)),last=Y(Math.Clamp(game.End,start,start+span));
+            g.FillRectangle(shade,0,Header,Width,Math.Max(0,first-Header));
+            g.FillRectangle(shade,0,last,Width,Math.Max(0,Height-last));
+            MarkEdge(game.Start,"開始",Color.Aquamarine);
+            MarkEdge(game.End,"終了",Color.LightSalmon);
+            void MarkEdge(int at,string label, Color color)
+            {
+                if(at<start || at>start+span) return;
+                int y=Math.Min(Height-2,Y(at));
+                using var pen=new Pen(color,2);
+                g.DrawLine(pen,Gutter,y,Width,y);
+                TextRenderer.DrawText(g,label,Font,new Point(2,Math.Clamp(y,Header,Math.Max(Header,Height-Font.Height))),color,Background);
+            }
+        }
         if (candidate is { } focus)
         {
             Mark(focus.Onset, Adopted, Gutter - 41);
@@ -411,6 +435,8 @@ internal sealed partial class VerticalChartView : Control
         }
     }
 
+    private (int Start,int Span,int Height,int Header,int Frames,WaveTimeline.WavePeaks? Peaks) waveKey;
+    private (int Left,int Right)[] waveRows=[];
     private void DrawAxis(Graphics graphics, Pen divider)
     {
         var beat = 60d * rate / (double)bpm * grid.Meter.Pulse();
@@ -432,12 +458,24 @@ internal sealed partial class VerticalChartView : Control
         if (peaks is null) return;
         using var waveform = new Pen(Color.FromArgb(89, 159, 185));
         var middle = Gutter - LogicalToDeviceUnits(13);
-        for (var y = Header; y < Height; y += 3)
+        var key=(start,span,Height,Header,frames,peaks);
+        if(waveKey!=key)
         {
-            var from = Math.Clamp(At(y), 0, frames);
-            var end = Math.Clamp(At(y + 3), from, frames);
-            var (low, high) = peaks.Get(from, end);
-            graphics.DrawLine(waveform, middle + Math.Clamp(low, -1, 1) * 11, y, middle + Math.Clamp(high, -1, 1) * 11, y);
+            int rows=(BodyHeight+2)/3;
+            if(waveRows.Length!=rows) waveRows=new (int,int)[rows];
+            for(int i=0;i<rows;i++)
+            {
+                int y=Header+i*3;
+                var from=Math.Clamp(At(y),0,frames);
+                var (low,high)=peaks.Get(from,Math.Clamp(At(y+3),from,frames));
+                waveRows[i]=((int)Math.Round(Math.Clamp(low,-1,1)*11),(int)Math.Round(Math.Clamp(high,-1,1)*11));
+            }
+            waveKey=key;
+        }
+        for(int i=0;i<waveRows.Length;i++)
+        {
+            var row=waveRows[i];
+            graphics.DrawLine(waveform,middle+row.Left,Header+i*3,middle+row.Right,Header+i*3);
         }
     }
 

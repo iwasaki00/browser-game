@@ -1,4 +1,4 @@
-import { enumerate, key, flip } from "./geometry.ts";
+import { indexedShapes, key, flip } from "./geometry.ts";
 import type { Entry } from "./bank.ts";
 import type { Session } from "./metrics.ts";
 import { collection } from "./progress.ts";
@@ -33,12 +33,7 @@ export const modes7 = [
   "BEAUTIFUL BOARD",
   "NO HINT",
 ];
-const ids = new Map(
-  enumerate()
-    .slice(3)
-    .flat()
-    .map((c, i) => [key(c), i + 1]),
-);
+const ids = new Map(indexedShapes().map((c, i) => [key(c), i + 1]));
 export const shapeId = (a: Pick<Entry, "shape">) => ids.get(key(a.shape))!;
 export const tier = (a: Entry) =>
   ["BEGINNER", "EASY", "NORMAL"].indexOf(a.grade);

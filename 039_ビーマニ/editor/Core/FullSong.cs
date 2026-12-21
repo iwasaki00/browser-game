@@ -16,11 +16,16 @@ public static class FullSong
         if (project.DemoOriginal || project.OriginalPath is null || original.Frames > original.Rate * (long)MaxSeconds
             || project.Original != WaveFiles.Inspect(project.OriginalPath))
             throw new InvalidDataException("保存時と同じ300秒以内の原曲WAVを指定してください。");
-        var duration = (int)original.Frames;
+        var game=project.GameLength?.Checked(original.Frames);
+        var origin=game?.Start??0;
+        var duration=game?.Frames??(int)original.Frames;
         var sections = project.Sections.Where(section => section.State.Notes.Length > 0).OrderBy(section => section.Start).ToArray();
         var ordered = sections.SelectMany(section => section.State.Notes.Select(note => (Section: section, Note: note))).ToArray();
         if (ordered.Length is < 1 or > PlayerPackage.MaxNotes) throw new InvalidDataException("全曲に1～2,000ノートを配置してください。");
-        var duplicate = ordered.GroupBy(item => (item.Section.ToOriginal(item.Note.Start), item.Note.Lane)).FirstOrDefault(group => group.Count() > 1);
+        // v2 plays simultaneous keys on one lane as a single input. Keep that
+        // behavior within a trimmed section, but never merge two sections.
+        var duplicate = ordered.GroupBy(item => (item.Section.ToOriginal(item.Note.Start), item.Note.Lane))
+            .FirstOrDefault(group => group.Count() > 1 && (game==null || group.Select(t=>t.Section.Id).Distinct().Count()>1));
         if (duplicate is not null) throw new InvalidDataException($"原曲サンプル {duplicate.Key.Item1}、レーン {duplicate.Key.Lane} に重複ノートがあります。");
         for (var i = 1; i < sections.Length; i++)
             if (sections[i].Start < sections[i - 1].End)
@@ -31,7 +36,7 @@ public static class FullSong
         if (!split && duration > original.Rate * AudioTrack.MaxSeconds)
             throw new InvalidDataException("180秒を超える曲はチャンク分割で出力してください。");
         if ((long)chunkFrames * original.Channels * 2 + 1024 > 40 * 1024 * 1024
-            || original.Frames + ordered.Sum(item => (long)item.Note.Length) > PlayerPackage.MaxPcmBytes / (original.Channels * 2))
+            || duration + ordered.Sum(item => (long)item.Note.Length) > PlayerPackage.MaxPcmBytes / (original.Channels * 2))
             throw new InvalidDataException("単一WAV 40 MiBまたはPCM16合計160 MiBを超えます。チャンク分割を選ぶかキー音を短くしてください。");
 
         var final = Path.Combine(parent, $"rhythm-full-{Guid.NewGuid():N}");
@@ -41,7 +46,25 @@ public static class FullSong
         {
             var assets = new List<PlayerPackage.KeySound>();
             var notes = new List<PlayerPackage.PlayNote>();
-            foreach (var section in sections)
+            PlayerPackage.PlayNote[]? initial=null;
+            if(game!=null)
+            {
+                var prepared=new PracticeSong(project,token);
+                if(prepared.Clips.Count==0) throw new InvalidDataException("ゲーム使用範囲に採用ノートがありません。");
+                initial=PlayerPackage.WriteInitial(pending,prepared.InitialKeys,assets,1);
+                foreach(var c in prepared.Clips)
+                {
+                    token.ThrowIfCancellationRequested();
+                    if(Reconstructor.Peak(c.Audio)>32767f/32768) throw new InvalidDataException("キー音の音量を下げてください。");
+                    var n=c.Note;
+                    var key=$"key-{n.Id:D4}";
+                    var file=$"keys/note-{n.Id:D4}.wav";
+                    WaveFiles.WritePcm16(Path.Combine(pending,file),c.Audio,1);
+                    assets.Add(new(key,file,c.Audio.Frames));
+                    notes.Add(new(n.Id,n.Lane,n.Start,n.PlaybackStart,key,0,n.Length,1,n.Cut.Start,n.Length,n.SourceId,c.ResolvedSourceId));
+                }
+            }
+            else foreach (var section in sections)
             {
                 token.ThrowIfCancellationRequested();
                 progress?.Report($"キー音を準備しています。{section.Name}");
@@ -82,9 +105,10 @@ public static class FullSong
                 {
                     token.ThrowIfCancellationRequested();
                     var frames = Math.Min(block, start + count - from);
-                    var raw = WaveFiles.ReadFrames(project.OriginalPath, from, frames, token);
+                    var raw = WaveFiles.ReadFrames(project.OriginalPath, from+origin, frames, token);
+                    game?.Envelope(raw,from+origin);
                     var bed = raw with { Samples = (float[])raw.Samples.Clone() };
-                    MixKeys(pending, bed, from, notes, keyFiles, note => note.SourceCutStartSample, -1, token);
+                    MixKeys(pending, bed, from, notes, keyFiles, note => game==null?note.SourceCutStartSample:note.PlaybackSample, -1, token);
                     if (bed.Samples.Any(value => value < -1 || value > 32767f / 32768))
                         throw new InvalidDataException($"{from / original.Rate}秒付近で背景がクリッピングします。区間の除去量を下げてください。");
                     WaveFiles.WritePcm16(writer, bed, 1);
@@ -102,10 +126,13 @@ public static class FullSong
             }
             var manifest = new PlayerPackage.Manifest("rhythm-audio-lab-song", 3, project.Title[..Math.Min(project.Title.Length, 200)],
                 sections[0].State.Bpm, original.Rate, original.Channels, duration, 0, null!, null!, assets.ToArray(), notes.ToArray(),
-                BackgroundChunks: chunks.ToArray(), Sections: sections.Select(project.Metadata).ToArray(),
+                BackgroundChunks: chunks.ToArray(), Sections: sections.Select(project.Metadata)
+                    .Where(s=>s.StartSample<origin+duration && s.EndSample>origin)
+                    .Select(s=>s with {StartSample=Math.Max(0,s.StartSample-origin),EndSample=Math.Min(duration,s.EndSample-origin)}).ToArray(),
+                InitialKeys:initial, GameLength:game,
                 SourceFingerprint: WebReplay.Fingerprint(project.OriginalPath));
             PlayerPackage.WriteManifest(pending, manifest);
-            var boundaries = sections.SelectMany(section => new[] { section.Start, section.End }).Distinct().Order()
+            var boundaries = sections.SelectMany(section => new[] { section.Start-origin, section.End-origin }).Distinct().Order()
                 .Where(frame => frame > 0 && frame < duration).Select(frame =>
                 {
                     var offset = Math.Max(0, frame - original.Rate / 20);
@@ -138,7 +165,9 @@ public static class FullSong
     public static Window ReadWindow(string folder, PlayerPackage.Manifest song, string original, long start, int frames,
         IReadOnlyDictionary<int, int>? manual = null, IEnumerable<WebReplay.FreeSound>? extras = null)
     {
-        var raw = WaveFiles.ReadFrames(original, start, frames, default);
+        var absolute=checked((int)start+(song.GameLength?.Start??0));
+        var raw = WaveFiles.ReadFrames(original, absolute, frames, default);
+        song.GameLength?.Envelope(raw,absolute);
         var bed = raw with { Name = "背景", Samples = new float[raw.Samples.Length] };
         foreach (var chunk in song.BackgroundChunks!)
         {
@@ -153,15 +182,18 @@ public static class FullSong
         MixKeys(folder, auto, (int)start, song.Notes, keys, note => note.PlaybackSample, 1, default);
         if (manual is null) return new(start, raw, bed, auto, null);
         var played = bed with { Name = "手動", Samples = (float[])bed.Samples.Clone() };
-        MixKeys(folder, played, (int)start, song.Notes, keys, note => manual.TryGetValue(note.Id, out var frame) ? frame : null, 1, default);
+        var baked=song.Notes.ToDictionary(n=>n.Id,n=>n.PlaybackSample);
+        float Voice(int id,int at,int frame)=>song.GameLength is {} window
+            ? window.VoiceGain(window.Start+frame,baked.TryGetValue(id,out int b)?window.Start+b+frame-at:null) : 1;
+        MixKeys(folder, played, (int)start, song.Notes, keys, note => manual.TryGetValue(note.Id, out var frame) ? frame : null, 1, default,Voice);
         if(extras!=null)
         {
-            var lookup=song.Notes.ToDictionary(n=>n.Id);
+            var lookup=song.Notes.Concat(song.InitialKeys??[]).ToDictionary(n=>n.Id);
             var free=extras.Select(hit=>{
                 var n=lookup[hit.NoteId];
                 return n with {PlaybackSample=hit.ScheduledFrame,Gain=n.Gain*hit.Gain};
             });
-            MixKeys(folder,played,(int)start,free,keys,n=>n.PlaybackSample,1,default);
+            MixKeys(folder,played,(int)start,free,keys,n=>n.PlaybackSample,1,default,Voice);
         }
         return new(start, raw, bed, auto, played);
     }
@@ -187,7 +219,7 @@ public static class FullSong
     }
 
     private static void MixKeys(string folder, AudioTrack destination, int start, IEnumerable<PlayerPackage.PlayNote> notes,
-        IReadOnlyDictionary<string, PlayerPackage.KeySound> keys, Func<PlayerPackage.PlayNote, int?> position, int sign, CancellationToken token)
+        IReadOnlyDictionary<string, PlayerPackage.KeySound> keys, Func<PlayerPackage.PlayNote, int?> position, int sign, CancellationToken token, Func<int,int,int,float>? level=null)
     {
         foreach (var note in notes)
         {
@@ -197,7 +229,7 @@ public static class FullSong
             if (first >= end) continue;
             var key = WaveFiles.ReadFrames(Path.Combine(folder, keys[note.KeySoundId].File), note.SliceStartSample + first - at, end - first, token);
             var offset = (first - start) * destination.Channels;
-            for (var i = 0; i < key.Samples.Length; i++) destination.Samples[offset + i] += sign * note.Gain * key.Samples[i];
+            for (var i = 0; i < key.Samples.Length; i++) destination.Samples[offset + i] += sign * note.Gain * key.Samples[i] * (level?.Invoke(note.Id,at,(int)first+i/destination.Channels)??1);
         }
     }
 }

@@ -314,6 +314,7 @@ internal sealed partial class EditorForm : Form
         beforeEdit = !reset && mix is not null && sameGrid ? new(mix.Background, mix.Auto, CaptureProject(false)) : null;
         if (reset)
         {
+            gameLength = null;
             assist = AssistState.Empty;
             workflow = StemWorkflowState.Empty.Advance(WorkflowStep.Original);
             assistUndo.Clear();
@@ -528,7 +529,13 @@ internal sealed partial class EditorForm : Form
         var section = sectionProject is { } sections ? sections.Metadata(sections.Find(sections.Active)) : null;
         if (section is not null) title = $"{title} / {section.Name}";
         title = title[..Math.Min(200, title.Length)];
-        return Task.Run(() => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo, mix!, stems.Select(stem => stem.Spec).ToArray(), forPlayer, section));
+        var length=forPlayer?gameLength:null;
+        var offset=SectionOffset;
+        var snapshot=mix!;
+        var sources=stems.Select(stem=>stem.Spec).ToArray();
+        return Task.Run(() => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo,
+            length?.Render(snapshot,offset)??snapshot, sources, forPlayer,
+            length!=null && section!=null ? length.Trim(section) : section));
     }
 
     private async Task PlayAsync(PreviewMode mode)
@@ -684,6 +691,7 @@ internal sealed partial class EditorForm : Form
         previewBed.Enabled = previewAuto.Enabled = previewManual.Enabled = reconstruct && !output.Preparing;
         compare.Enabled = export.Enabled = reconstruct;
         exportPlayer.Enabled = reconstruct;
+        lengthButton.Enabled = ready;
         add.Enabled = reconstruct && notes.Length < Reconstructor.MaxNotes && wave.Selection.Length > 0;
         update.Enabled = reconstruct && selectedNote is not null;
         delete.Enabled = ready && selectedNote is not null;

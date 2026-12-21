@@ -3,7 +3,7 @@ import { chromium, webkit } from "playwright-core";
 import fs from "node:fs";
 import assert from "node:assert/strict";
 const before = false,
-  root = "results/v092/" + (before ? "before" : "after") + "/";
+  root = "results/v094/" + (before ? "before" : "after") + "/";
 fs.mkdirSync(root, { recursive: true });
 const server = await preview({ preview: { host: "127.0.0.1", port: 4291 } });
 let rows = [];
