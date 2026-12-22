@@ -1,3 +1,4 @@
+import { readFreeKeys, feedbackAlpha } from './feedback.js';
 import { AudioTransport, estimateInput, measureOffline } from './audio.js';
 import { demoSong, practiceComplete, practiceLessons, practiceSong, qualityDemo, qualityZip } from './demo.js';
 import { drawWindow, Game, laneForKey, noteY, scratchDistance } from './game.js';
@@ -18,11 +19,15 @@ const laneFlashMs = 140;
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const mode = () => $('mode').value;
 const freeBox = $('free-keys');
-try { freeBox.checked = localStorage.getItem('ral.freeKeys') === 'on'; } catch { /* Local settings unavailable. */ }
-const freeEnabled = () => mode() === 'manual' && freeBox.checked;
+let freePreference = readFreeKeys({ getItem: key => localStorage.getItem(key) });
+const freeEnabled = () => mode() === 'manual' && freePreference;
+const laneGrades = Array(6).fill(null);
+function markGrade(lane, grade) { laneGrades[lane] = { grade, at: performance.now() }; }
 let freeFlashTimer;
-freeBox.addEventListener('change', () => {
-  try { localStorage.setItem('ral.freeKeys', freeBox.checked ? 'on' : 'off'); }
+freeBox.addEventListener('click', () => {
+  if (freeBox.disabled) return;
+  freePreference = !freePreference;
+  try { localStorage.setItem('ral.freeKeys', freePreference ? 'on' : 'off'); }
   catch { $('feedback').textContent = 'アドリブ設定はこの画面だけで使用します。'; }
   refresh();
 });
@@ -72,7 +77,11 @@ function refresh() {
   const active = state === 'playing' && mode() === 'manual';
   $('repeat').disabled = song?.practiceStage != null;
   freeBox.disabled = mode() !== 'manual' || ['playing', 'starting', 'paused', 'interrupted'].includes(state);
-  $('free-state').textContent = mode() !== 'manual' ? '対象外' : freeBox.checked ? 'ON' : 'OFF';
+  freeBox.setAttribute('aria-pressed', String(freeEnabled()));
+  $('free-state').textContent = mode() !== 'manual' ? '対象外' : freePreference ? 'ON' : 'OFF';
+  $('free-help').textContent = mode() !== 'manual' ? '手動演奏で使えます' :
+    freePreference ? 'ノート以外でもキー音を鳴らせます' : 'ノートの判定時のみ発音します';
+  if (state !== 'playing') laneGrades.fill(null);
   if (!active) {
     clearInputs();
     $('free-flash').hidden = true;
@@ -83,6 +92,7 @@ function refresh() {
 
 function stateChanged(state, reason) {
   if (state === 'ready') refreshPosition(0);
+  if (state === 'playing' && song.practiceStage == null) document.querySelector('.panel').scrollTop = 0;
   const labels = {
     ready: '開始ボタンで演奏できます。', starting: '音声を準備しています。', playing: '再生中', paused: '一時停止しました。',
     interrupted: '画面切り替えまたは音声中断で停止しました。再開を押してください。', ended: '曲が終了しました。',
@@ -107,6 +117,7 @@ function install(next) {
   if (next.practiceStage != null) $('mode').value = 'manual';
   refreshPractice();
   game = new Game(song);
+  refreshNumbers();
   log = null;
   refreshPosition(0);
   drawSample = lastFeedback = observedOutput = null;
@@ -214,6 +225,7 @@ function stop() {
   if (log && transport) log.transitions.push({ state: 'stopped', frame: transport.frame, performanceMs: performance.now() });
   transport?.reset();
   if (song) { if (log) log.summary = summary(); game = new Game(song); }
+  refreshNumbers();
   $('judgment').textContent = '';
 }
 
@@ -238,7 +250,9 @@ function hit(lane, timestamp, kind) {
   const { result, free } = game.press(lane, correctedFrame, clockFrame, log.freeKeys);
   const sounds = result ? transport.hit(result.notes) : [];
   const freeSounds = free.length ? transport.hit(free, true) : [];
+  if (result) markGrade(lane, result.grade);
   if (freeSounds.length) {
+    markGrade(lane, 'FREE');
     $('feedback').textContent = LANES[lane] + ' · FREE（採点対象外）';
     const tag = $('free-flash');
     tag.textContent = '♪ FREE  ·  ' + LANES[lane];
@@ -273,6 +287,7 @@ function hit(lane, timestamp, kind) {
 
 function refreshNumbers() {
   $('score').textContent = String(game?.score ?? 0);
+  $('max-combo').textContent = String(game?.maxCombo ?? 0);
   $('combo').textContent = String(game?.combo ?? 0);
   $('gauge').value = game?.gauge ?? 50;
   $('gauge-label').textContent = `${Math.round(game?.gauge ?? 50)}%`;
@@ -352,6 +367,26 @@ function draw(frame, rafMs) {
     const inset = Math.max(2, step * 0.09);
     paint.fillRect(note.lane * step + inset, y - 4 * ratio, step - inset * 2, 8 * ratio);
   }
+  // The strip below the judgment line is outside the incoming notes.
+  for (let lane = 0; lane < 6; lane++) {
+    const mark = laneGrades[lane];
+    if (!mark) continue;
+    const alpha = feedbackAlpha(performance.now() - mark.at);
+    if (!alpha) { laneGrades[lane] = null; continue; }
+    const h = Math.min(height - line - 3 * ratio, 26 * ratio);
+    if (h < 5 * ratio) continue;
+    const cx = step * (lane + .5), y = line + 3 * ratio;
+    paint.save();
+    paint.globalAlpha = alpha;
+    paint.fillStyle = mark.grade === 'FREE' ? '#6846a6' : ['MISS', 'BAD'].includes(mark.grade) ? '#973541' : '#0c646d';
+    paint.fillRect(lane * step + 1, y, step - 2, h);
+    paint.fillStyle = 'white';
+    paint.font = 'bold ' + Math.round(h * .63) + 'px system-ui';
+    paint.textAlign = 'center';
+    paint.textBaseline = 'middle';
+    paint.fillText(mark.grade === 'FREE' ? '♪ FREE' : mark.grade, cx, y + h / 2, Math.max(1, step - 5 * ratio));
+    paint.restore();
+  }
 }
 
 function animate(rafMs) {
@@ -370,7 +405,11 @@ function animate(rafMs) {
     const finished = frame >= song.duration;
     const modeAtFrame = mode();
     const checkFrame = modeAtFrame === 'manual' ? judgmentFrame(frame, timing().inputMs + MISS_DELIVERY_GRACE_MS, song.rate) : frame;
+    const previous = game.cursor;
     const misses = game.advance(checkFrame, modeAtFrame, finished);
+    if (modeAtFrame === 'auto') {
+      for (let i = previous; i < game.cursor; i++) markGrade(song.notes[i].lane, 'PERFECT');
+    } else for (const note of misses) markGrade(note.lane, 'MISS');
     log.misses.push(...misses.map(note => ({ noteId: note.id, judgeSample: note.judge, recordedFrame: frame })));
     refreshNumbers();
     if (finished) {

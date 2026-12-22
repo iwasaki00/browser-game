@@ -449,4 +449,56 @@
   el('visual').ontoggle=visualMeans;
   window.addEventListener('storage',visualMeans);
   visualMeans();
+  function setupFeel(){
+    const key='luck.feel.v1',query=new URLSearchParams(location.search);
+    const selectors=['route','preset','camera'].map((name,i)=>{
+      const input=el(['feelRoute','feelPreset','feelCamera'][i]);
+      if([...input.options].some(o=>o.value===query.get(name)))input.value=query.get(name);
+      return input;
+    });
+    const [route,preset,camera]=selectors,status=el('feelStatus');
+    const names=['動きの自然さ','飛距離感','反射の気持ちよさ','成功時の爽快感','もう一度見たい度'];
+    const fields=names.map(name=>{
+      const label=document.createElement('label'),select=document.createElement('select');
+      select.required=true;select.add(new Option('未評価',''));
+      for(let i=1;i<=5;i++)select.add(new Option(String(i)));
+      label.append(name,select);el('feelFields').append(label);return select;
+    });
+    function read(){
+      const rows=JSON.parse(localStorage.getItem(key)??'[]');
+      if(!Array.isArray(rows)||!rows.every(r=>r&&Array.isArray(r.scores)&&r.scores.length===5&&
+        r.scores.every(n=>Number.isInteger(n)&&n>=1&&n<=5)))throw Error();
+      return rows;
+    }
+    function means(){
+      const out=el('feelMeans');out.replaceChildren();
+      try{
+        const rows=read().filter(r=>r.route===route.value&&r.camera===camera.value);
+        for(const opt of preset.options){
+          const group=rows.filter(r=>r.preset===opt.value),p=document.createElement('p');
+          p.textContent=opt.text+'　'+group.length+'件';
+          if(group.length)p.append('　'+names.map((name,i)=>name+' '+(group.reduce((a,r)=>a+r.scores[i],0)/group.length).toFixed(2)).join(' / '));
+          out.append(p);
+        }
+      }catch{status.textContent='保存データを読み込めません。既存記録は保持しています。';}
+    }
+    const drafts=new Map(),identity=()=>selectors.map(s=>s.value).join('/');
+    let selected=identity();
+    for(const input of selectors)input.onchange=()=>{
+      drafts.set(selected,fields.map(f=>f.value));selected=identity();
+      fields.forEach((f,i)=>f.value=drafts.get(selected)?.[i]??'');status.textContent='';means();
+    };
+    el('feelForm').onsubmit=e=>{
+      e.preventDefault();
+      try{
+        const rows=read();
+        rows.push({route:route.value,preset:preset.value,camera:camera.value,at:Date.now(),scores:fields.map(f=>Number(f.value))});
+        localStorage.setItem(key,JSON.stringify(rows));
+        fields.forEach(f=>f.value='');drafts.delete(selected);status.textContent='評価を保存しました。';means();
+      }catch{status.textContent='保存できません。入力と既存記録を保持しています。';}
+    };
+    if(location.hash==='#feel')el('feel').open=true;
+    window.addEventListener('storage',means);means();
+  }
+  setupFeel();
 })();

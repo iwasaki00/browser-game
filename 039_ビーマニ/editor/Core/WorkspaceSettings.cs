@@ -3,14 +3,20 @@ using System.Text.Json;
 
 namespace RhythmAudioLab;
 
-public sealed record WorkspaceSettings(int Version = 1, WindowPlacement? Window = null, ChartWorkspaceSettings? Chart = null, bool FreeKeys = false)
+public sealed record WorkspaceSettings(int Version = 2, WindowPlacement? Window = null, ChartWorkspaceSettings? Chart = null, bool FreeKeys = true)
 {
     public static WorkspaceSettings Read(string path)
     {
         try
         {
             var settings = JsonSerializer.Deserialize<WorkspaceSettings>(File.ReadAllText(path));
-            return settings is { Version: 1 } ? settings : new();
+            // v1 saved false even when the player had never changed the option.
+            return settings switch
+            {
+                { Version: 1 } => settings with { Version = 2, FreeKeys = true },
+                { Version: 2 } => settings,
+                _ => new()
+            };
         }
         catch (Exception error) when (error is IOException or UnauthorizedAccessException or JsonException) { return new(); }
     }

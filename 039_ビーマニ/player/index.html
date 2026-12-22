@@ -12,7 +12,7 @@
   <main class="shell">
     <header>
       <div><h1>RHYTHM AUDIO LAB</h1><p class="song" id="song">曲を選択してください</p></div>
-      <div class="links"><span>PLAYER v0.9.4.5</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
+      <div class="links"><span>PLAYER v0.9.4.6</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
     </header>
     <section class="key-strip" aria-label="現在の操作キー">
       <strong>現在のキー設定</strong>
@@ -31,9 +31,15 @@
           <details><summary>判定・ゲージ・やり直し</summary>近いほど良い判定です。連続成功がコンボ、成功やミスで増減するのがグルーブゲージです。止めたいときは「一時停止」、もう一度試したいときは「リトライ」を押します。</details>
         </section>
         <section class="free-settings" title="ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。">
-          <label><input type="checkbox" id="free-keys" aria-describedby="free-help">アドリブ演奏 <strong id="free-state">OFF</strong></label>
-          <small id="free-help">手動専用。空打ちで直前の音を鳴らせます。最初の音より前は無音です。</small>
+          <button id="free-keys" type="button" aria-pressed="true" aria-describedby="free-help">♪ アドリブ演奏 <strong id="free-state">ON</strong></button>
+          <small id="free-help">ノート以外でもキー音を鳴らせます</small>
         </section>
+        <div class="hud">
+          <div><span>SCORE</span><strong id="score">0</strong></div>
+          <div><span>COMBO</span><strong id="combo">0</strong></div>
+          <div><span>最大COMBO</span><strong id="max-combo">0</strong></div>
+          <div class="groove"><label for="gauge">GROOVE <b id="gauge-label">50%</b></label><progress id="gauge" value="50" max="100"></progress></div>
+        </div>
         <details id="setup" open>
           <summary>曲・再生設定</summary>
           <div class="settings">
@@ -51,11 +57,6 @@
             <button id="keys-open" type="button">キー設定</button>
           </div>
         </details>
-        <div class="hud">
-          <div><span>SCORE</span><strong id="score">0</strong></div>
-          <div><span>COMBO</span><strong id="combo">0</strong></div>
-          <div class="groove"><label for="gauge">GROOVE <b id="gauge-label">50%</b></label><progress id="gauge" value="50" max="100"></progress></div>
-        </div>
         <p class="feedback" id="feedback">原曲・譜面は曲フォルダから読み込みます。</p>
         <p class="timing" id="timing"></p>
       </aside>

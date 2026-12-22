@@ -1,4 +1,10 @@
-# SHAPE BANK LAB v0.9.3
+# SHAPE BANK LAB v0.9.4
+
+DEBUG LAB の右端にある DUAL SHAPE LAB で2種類の図形を試遊できます。マスを選んで「確定」を押すと種類を自動判定します。研究候補50問は通常の200問と別管理です。
+
+[生成研究](docs/DUAL_GENERATION_RESEARCH_v0.9.4.md) ・ [検証報告](docs/TEST_REPORT_v0.9.4.md) ・ [エンジン設計](docs/DUAL_SHAPE_ENGINE_DESIGN.md)
+
+## v0.9.3 の小型問題
 
 問題選択の MINI から小型70問を遊べます。無限パズルも2～8マスのサイズ指定に対応。
 

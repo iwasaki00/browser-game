@@ -28,9 +28,10 @@ h1 { font-size: clamp(1.15rem, 3vw, 1.8rem); letter-spacing: -.023em; margin: 0;
 .panel { background: var(--panel); border: 1px solid var(--line); border-radius: .5rem; padding: .65rem; min-width: 0; max-height: clamp(290px, 62vh, 580px); overflow: auto; }
 summary { cursor: pointer; }
 .free-settings { padding: .5rem .65rem; border: 1px solid var(--line); border-radius: .42rem; margin-bottom: .55rem; background: #172a37; }
-.free-settings label { display: flex; align-items: center; gap: .45rem; cursor: pointer; }
-.free-settings input { width: 1.1rem; height: 1.1rem; accent-color: var(--mint); }
-.free-settings strong { margin-left: auto; color: var(--mint); font-size: .85rem; }
+#free-keys { display: flex; justify-content: space-between; align-items: center; gap: .35rem; width: 100%; font-weight: 700; background: #354354; color: #e2e9f0; }
+#free-keys[aria-pressed=true] { background: #12593f; border-color: #58cf9f; color: #edfff7; }
+#free-keys:disabled { opacity: .84; }
+#free-state { font-size: .88rem; }
 .free-settings small { display: block; font-size: .78rem; color: #c5d9e7; margin-top: .25rem; }
 #free-flash { position: absolute; right: .55rem; top: .55rem; padding: .25rem .55rem; border-radius: .35rem; color: white; background: #51468f; pointer-events: none; font-weight: bold; }
 .settings { margin-top: .55rem; display: grid; gap: .5rem; }
@@ -40,7 +41,10 @@ summary { cursor: pointer; }
 .file input { position: absolute; inset: 0; width: 100%; opacity: 0; cursor: pointer; }
 .hud { display: grid; grid-template-columns: 1fr 1fr; gap: .35rem; margin-top: .55rem; font-variant-numeric: tabular-nums; }
 .hud span { display: block; color: var(--muted); font-size: .82rem; }
-.hud strong { font-size: 1.32rem; }
+.hud { margin-bottom: .65rem; }
+.hud > :first-child { grid-column: 1/-1; }
+.hud strong { font-size: 1.55rem; line-height: 1.12; }
+#score { font-size: 1.95rem; color: var(--mint); }
 .groove { grid-column: 1/-1; }
 .groove label { display: flex; justify-content: space-between; font-size: .83rem; }
 progress { width: 100%; accent-color: var(--mint); }
@@ -84,6 +88,9 @@ output { margin-left: auto; white-space: nowrap; font-variant-numeric: tabular-n
   .stage { grid-template-columns: minmax(154px, 24%) minmax(0, 1fr); margin: .25rem 0; gap: .4rem; }
   .playfield { height: clamp(160px, calc(100dvh - 146px), 374px); }
   .panel { padding: .35rem; max-height: clamp(160px, calc(100dvh - 146px), 374px); overflow: auto; }
+  .hud { margin-block: .3rem; gap: .2rem; }
+  .hud strong, #score { font-size: 1.2rem; }
+  .hud span { font-size: .72rem; }
   .pad { min-height: 3rem; }
   .transport button { min-height: 2.05rem; }
 }

@@ -138,6 +138,12 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
   };
   if (process.env.LAB_CHECK_FREE === '1') {
     await value('#mode','manual');
+    const freeOn = 'document.querySelector("#free-keys").getAttribute("aria-pressed") === "true"';
+    assert.equal(await evaluate(freeOn), true);
+    await click('#free-keys');
+    assert.equal(await evaluate(freeOn), false);
+    assert.equal(await evaluate('localStorage.getItem("ral.freeKeys")'), 'off');
+    await screenshot('free-off');
     await click('#free-keys');
     assert.equal(await evaluate('localStorage.getItem("ral.freeKeys")'), 'on');
     await screenshot('free-settings');
@@ -161,6 +167,8 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
     await delay(66);
     await pressKey5();
     assert.equal(await evaluate('document.querySelector("#free-flash").hidden'),false);
+    assert.equal(await evaluate('document.querySelector("#free-keys").disabled'),true);
+    assert.equal(await evaluate('document.querySelector("#max-combo").textContent'), '1');
     await screenshot('free');
     await click('#pause');
     await play();
@@ -398,7 +406,12 @@ export async function runPlayerScenario({ send, evaluate, wait, click, value, ur
     assert.equal(nextRound.inputs[0].freeSounds.length,0);
     assert.equal(nextRound.summary.score,0);
     await click('#stop');
-    console.log(browser+' · swipe FREE #4 and silent before first note on repeat OK');
+    await click('#free-keys');
+    assert.equal(await evaluate('localStorage.getItem("ral.freeKeys")'), 'off');
+    await send('Page.reload');
+    await wait('document.querySelectorAll(".pad").length === 6 && document.querySelector("#free-keys").getAttribute("aria-pressed") === "false"', '明示OFFの復元');
+    assert.equal(await evaluate('document.querySelector("#free-help").textContent'), 'ノートの判定時のみ発音します');
+    console.log(browser+' · swipe FREE #4, silent before first note on repeat, saved OFF after reload OK');
   }
   if (foregroundResumes) console.log(`${browser} · 非表示から再表示して再開 ${foregroundResumes} 回`);
   console.log(`${browser} · WinForms曲フォルダ、v1、3モード、停止／再開／リトライ、中断、同時押し、スワイプ、入力ログ OK`);

@@ -10,7 +10,17 @@
 <p>実際にプレイした版を選び、1（低い）〜5（高い）で評価してください。自動試験の結果は集計に含みません。</p>
 <label>次のテストプレイ
 <select id="mode"><option>BALANCED</option><option>SURPRISE</option><option>QUICK</option></select></label>
-<a id="play" href="index.html" target="_blank" rel="noopener">v1.6.1 を別タブで遊ぶ ↗</a></header>
+<a id="play" href="index.html" target="_blank" rel="noopener">v1.6.2 を別タブで遊ぶ ↗</a></header>
+<section><details id="feel"><summary>11　物理候補の人手評価　v1.6.2</summary>
+<a href="review.html?feel=1" target="_blank" rel="noopener">基準と候補を比較する ↗</a>
+<p>実際に見た映像を選び、1〜5で評価してください。このブラウザだけに保存され、従来の評価やJSON、自動計測には含まれません。</p>
+<form id="feelForm">
+<label>ルート<select id="feelRoute"><option>A</option><option>B</option><option>C</option></select></label>
+<label>物理条件<select id="feelPreset"><option value="0">BASELINE</option><option value="1">候補1</option><option value="2">候補2</option><option value="3">候補3</option></select></label>
+<label>カメラ<select id="feelCamera"><option value="lead">先読み追従</option><option value="quick">短い先読み</option><option value="soft">緩い追従</option><option value="zoom">終盤ズーム</option><option value="center">中央追従</option><option value="fixed">固定・全景</option></select></label>
+<div id="feelFields"></div><button>候補評価を保存</button></form>
+<p id="feelStatus" role="status"></p><h3>同じルート・カメラでの人手評価平均</h3>
+<div id="feelMeans"></div></details></section>
 <section><details id="visual"><summary>11　映像比較・人手評価　v1.6.1</summary>
 <a href="review.html" target="_blank" rel="noopener">OLD / NEW 比較画面を開く ↗</a>
 <p>実際に見た映像を1（低い）〜5（高い）で評価してください。旧評価や自動計測値はこの集計に含みません。</p>

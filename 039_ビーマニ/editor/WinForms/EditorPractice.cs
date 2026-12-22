@@ -57,19 +57,18 @@ internal sealed partial class EditorForm
         screen.Focus();
     }
 
-    private sealed class PlayPanel : UserControl
+    private sealed partial class PlayPanel : UserControl
     {
         internal readonly ComboBox area=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=169};
         internal readonly CheckBox repeat=new(){Text="ループ",AutoSize=true,Margin=new(4,9,8,0)};
-        internal readonly CheckBox freeKeys=new(){Text="アドリブ演奏 OFF",AutoSize=true,Margin=new(6,9,10,0)};
+        internal readonly CheckBox freeKeys=new FreeSwitch();
         internal readonly CheckBox automatic=new(){Text="オート演奏",AutoSize=true,Margin=new(10,9,10,0)};
         internal readonly Button start=ButtonFor("▶ スタート"), pause=ButtonFor("一時停止"), stop=ButtonFor("■ 停止"),
             retry=ButtonFor("↻ リトライ"), back=ButtonFor("譜面編集に戻る");
         private readonly Label info=Info("",1100);
-        private readonly ListBox misses=new(){Dock=DockStyle.Fill,IntegralHeight=false};
-        private readonly Label score=new(){Dock=DockStyle.Fill,Padding=new(10),ForeColor=Color.FromArgb(23,48,82)};
+        internal readonly ListBox misses=new(){Dock=DockStyle.Fill,IntegralHeight=false};
         private readonly Button log=ButtonFor("手動ログを保存");
-        private readonly Button jump=ButtonFor("選んだMISSへ戻る");
+        internal readonly Button jump=ButtonFor("選んだMISSへ戻る");
         internal readonly GameBoard board=new(){Dock=DockStyle.Fill};
         private readonly System.Windows.Forms.Timer timer=new(){Interval=16};
         private readonly AudioOutput audio=new();
@@ -90,6 +89,8 @@ internal sealed partial class EditorForm
         {
             this.editor=editor;
             this.snapshot=snapshot;
+            AutoScaleDimensions=new SizeF(96,96);
+            AutoScaleMode=AutoScaleMode.Dpi;
             Dock=DockStyle.Fill;
             BackColor=Color.FromArgb(241,245,251);
             ForeColor=Color.FromArgb(23,48,82);
@@ -101,22 +102,16 @@ internal sealed partial class EditorForm
             layout.ColumnStyles.Add(new(SizeType.Absolute,310));
             Controls.Add(layout);
             freeKeys.Checked=editor.workspaceSettings.FreeKeys;
-            editor.hints.SetToolTip(freeKeys,"ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。\n途中開始では直前の割り当てを引き継ぎます。FREEは採点されません。");
             freeKeys.CheckedChanged+=(_,_)=>{
                 editor.workspaceSettings=editor.workspaceSettings with {FreeKeys=freeKeys.Checked};
+                if(editor.useLocalViewPreferences) editor.SaveWorkspace();
                 ResetRound();
             };
             editor.hints.SetToolTip(repeat,"同じ範囲を2秒のカウントから繰り返します。結果とログは周回ごとにリセットします。");
             var bar=Buttons(back,Info("テストプレイ"),area,automatic,freeKeys,start,pause,stop,retry,repeat);
             layout.Controls.Add(bar,0,0); layout.SetColumnSpan(bar,2);
             layout.Controls.Add(board,0,1);
-            var stats=new TableLayoutPanel{RowCount=4,ColumnCount=1,Dock=DockStyle.Fill,BackColor=Color.White,Padding=new(10)};
-            stats.RowStyles.Add(new(SizeType.Absolute,342));
-            stats.RowStyles.Add(new(SizeType.AutoSize));
-            stats.RowStyles.Add(new(SizeType.Percent,100));
-            stats.RowStyles.Add(new(SizeType.AutoSize));
-            stats.Controls.Add(score,0,0); stats.Controls.Add(Info("MISSしたノート"),0,1);
-            stats.Controls.Add(misses,0,2); stats.Controls.Add(Buttons(jump,log),0,3);
+            var stats=BuildStats();
             log.Click+=(_,_)=>{
                 using var picker=new SaveFileDialog{FileName="practice-input.json",Filter="演奏ログ (*.json)|*.json",OverwritePrompt=true};
                 if(picker.ShowDialog(editor)!=DialogResult.OK)return;
@@ -186,8 +181,8 @@ internal sealed partial class EditorForm
             jump.Click+=(_,_)=>{ if(misses.SelectedItem is MissRow row) Back?.Invoke(Whole?full!.LocalIds[row.Id]:row.Id); };
             misses.SelectedIndexChanged+=(_,_)=>{
                 var selected=misses.SelectedItem as MissRow;
-                jump.Enabled=selected!=null && (!Whole || full!.LocalIds.ContainsKey(selected.Id));
-                if(selected!=null && !jump.Enabled)info.Text="別の区間のMISSです。区間一覧から該当区間を開いてください。";
+                jump.Enabled=Finished && selected!=null && (!Whole || full!.LocalIds.ContainsKey(selected.Id));
+                if(Finished && selected!=null && !jump.Enabled)info.Text="別の区間のMISSです。区間一覧から該当区間を開いてください。";
             };
             timer.Tick+=(_,_)=>Step();
             audio.Ended+=async (error,_)=>{
@@ -202,8 +197,9 @@ internal sealed partial class EditorForm
                 Finished=true;
                 board.Frame=game.Range.End;
                 board.ShowResults=true;
-                foreach(var hit in game.Results.Where(r=>r.Grade=="MISS"))
-                    misses.Items.Add(new MissRow(hit.NoteId,$"{hit.JudgeFrame/(double)game.Rate:F3} 秒　{LaneName(hit.Lane-1)}　#{hit.NoteId}"));
+                misses.ClearSelected();
+                AppendMisses();
+                ShowMisses(misses.Items.Count>0);
                 UpdateState("結果");
             };
             editor.Deactivate+=Lost;
@@ -224,7 +220,9 @@ internal sealed partial class EditorForm
             board.ShowResults=false;
             board.Frame=game.First;
             Array.Clear(board.Flash);
-            Array.Clear(board.FreeFlash);
+            board.ClearJudgments();
+            ShowMisses(false);
+            listed=0;
             misses.Items.Clear();
             jump.Enabled=false;
             UpdateState("待機中");
@@ -257,24 +255,25 @@ internal sealed partial class EditorForm
             {
                 if(audio.Frame is not int frame || !audio.Started) return;
                 var count=game.Results.Count;
+                var priorFree=game.FreeCount;
                 game.Advance(frame);
                 if(lane.HasValue && !game.Auto)
                 {
                     board.Flash[lane.Value-1]=frame+game.Rate/8;
-                    var previous=game.FreeCount;
                     game.Hit(lane.Value,frame);
-                    if(game.FreeCount!=previous)
-                    {
-                        board.FreeFlash[lane.Value-1]=frame+game.Rate/3;
-                        UpdateStats("演奏中");
-                    }
-                    else board.FreeFlash[lane.Value-1]=0;
                 }
                 if(count!=game.Results.Count)
                 {
-                    if(game.Auto) for(int i=count;i<game.Results.Count;i++) board.Flash[game.Results[i].Lane-1]=frame+game.Rate/8;
-                    UpdateStats("演奏中");
+                    for(int i=count;i<game.Results.Count;i++)
+                    {
+                        var hit=game.Results[i];
+                        board.Judgment(hit.Lane,hit.Grade);
+                        if(game.Auto) board.Flash[hit.Lane-1]=frame+game.Rate/8;
+                    }
+                    if(expanded) AppendMisses();
                 }
+                if(lane is int key && game.FreeCount!=priorFree) board.Judgment(key,"FREE");
+                if(count!=game.Results.Count || game.FreeCount!=priorFree) UpdateStats("演奏中");
                 board.Frame=frame;
                 board.Invalidate();
             }
@@ -287,27 +286,21 @@ internal sealed partial class EditorForm
             log.Enabled=Finished && !game.Auto && editor.sectionProject==null;
             start.Enabled=idle && game.CanPlay;
             freeKeys.Enabled=idle && !game.Auto;
-            freeKeys.Text=game.Auto ? "アドリブ演奏 対象外" : game.FreeKeys ? "アドリブ演奏 ON" : "アドリブ演奏 OFF";
+            freeKeys.Text=game.Auto ? "♪ アドリブ演奏 対象外" : game.FreeKeys ? "♪ アドリブ演奏 ON" : "♪ アドリブ演奏 OFF";
+            freeKeys.BackColor=game.FreeKeys ? Color.FromArgb(14,119,81) : Color.FromArgb(222,228,235);
+            freeKeys.ForeColor=game.FreeKeys ? Color.White : Color.FromArgb(54,68,86);
+            freeKeys.AccessibleDescription=game.Auto ? "手動演奏で使えます" : game.FreeKeys ? "ノート以外でもキー音を鳴らせます" : "ノートの判定時のみ発音します";
+            editor.hints.SetToolTip(freeKeys,freeKeys.AccessibleDescription+"。手動演奏の停止中に変更できます。");
             area.Enabled=automatic.Enabled=idle;
             pause.Enabled=audio.Active;
             pause.Text=audio.Paused?"再開":"一時停止";
             stop.Enabled=!idle;
             retry.Enabled=state!="準備中" && game.CanPlay;
             info.Text=!game.CanPlay ? "この範囲に採用ノートがありません。範囲を変更してください。" :
-                game.FreeKeys ? "2秒後に開始。ノートがない場所でもKEYを押すと直前の音が鳴ります。途中開始では直前の音を引き継ぎ、FREEは採点対象外です。" :
+                !game.Auto ? freeKeys.AccessibleDescription+"。"+(state=="待機中"?"開始前に2秒カウントします。":"")+(game.FreeKeys?"FREEは各レーンの直前の音を鳴らします。採点には影響しません。":"停止中にアドリブ演奏を変更できます。") :
                 "開始前に2秒カウントします。指定位置は縦譜面の時刻目盛りで設定できます。判定幅はWebと共通です。出力・入力の遅れは環境で異なります。";
             UpdateStats(state);
             board.Invalidate();
-        }
-        private void UpdateStats(string state)
-        {
-            string lanes=string.Join("\n",Enumerable.Range(1,6).Select(i=>
-                $"{LaneName(i-1),-10}　{game.Results.Count(h=>h.Lane==i && h.Grade!="MISS")} / {game.Notes.Count(n=>n.Note.Lane==i)}"));
-            var c=game.Counts;
-            score.Text=$"{(game.Auto?"オート":"手動")}   /   {state}　　{game.Notes.Length} ノート\n\n"+
-                $"スコア　{game.Score:N0}\nコンボ　{game.Combo}　 最大 {game.MaxCombo}\n\n"+
-                $"PERFECT   {c["PERFECT"]}　 GREAT   {c["GREAT"]}\nGOOD   {c["GOOD"]}　 BAD   {c["BAD"]}　 MISS   {c["MISS"]}\n"+
-                $"早押し {game.Results.Count(h=>h.DeltaMs<0)}　 遅押し {game.Results.Count(h=>h.DeltaMs>0)}\n\n発音 / 対象\n"+lanes+(game.FreeKeys?$"\n\nFREE　{game.FreeCount} 回（採点対象外）":"");
         }
         protected override void Dispose(bool disposing)
         {
@@ -316,13 +309,13 @@ internal sealed partial class EditorForm
         }
     }
 
-    internal sealed class GameBoard : Control
+    internal sealed partial class GameBoard : Control
     {
         internal Practice Game=null!;
         internal string[] KeysText=[];
         internal bool ShowResults;
         internal int Frame;
-        internal readonly int[] Flash=new int[6], FreeFlash=new int[6];
+        internal readonly int[] Flash=new int[6];
         public GameBoard(){DoubleBuffered=true;BackColor=Color.FromArgb(10,20,34);TabStop=true;}
         protected override void OnPaint(PaintEventArgs e)
         {
@@ -363,7 +356,7 @@ internal sealed partial class EditorForm
                 bool flash=Flash[i]!=0 && Flash[i]>Frame;
                 g.FillRectangle(flash?glow:i==5?warm:i%2==0?odd:even,x,top,w,line-top);
                 g.DrawLine(Pens.SlateGray,x,top,x,line);
-                Center($"{(i==5?"SCR":"KEY"+(i+1))}\n{KeysText[i]}",new(x,line+3,w,Height-line-3),i==5?Color.Orange:Color.White);
+                Center($"{(i==5?"SCR":"KEY"+(i+1))}\n{KeysText[i]}",new(x,line+Font.Height+5,w,Height-line-Font.Height-5),i==5?Color.Orange:Color.White);
             }
             foreach(var c in Game.Notes)
             {
@@ -373,13 +366,7 @@ internal sealed partial class EditorForm
                 int y=line-(int)Math.Round((n.Start-Frame)*(line-top)/(1.7*Game.Rate));
                 g.FillRectangle(n.Lane==6?Brushes.Orange:Brushes.Turquoise,left+(n.Lane-1)*w+4,Math.Min(line,y)-6,w-8,10);
             }
-            for(int i=0;i<6;i++)
-                if(FreeFlash[i]!=0 && FreeFlash[i]>Frame)
-                {
-                    var tag=new Rectangle(left+i*w+3,line+4,w-6,Height-line-6);
-                    g.FillRectangle(Brushes.DarkSlateBlue,tag);
-                    Center($"FREE\n{KeysText[i]}",tag,Color.White);
-                }
+            DrawJudgments(g,left,w,line);
             g.FillRectangle(Brushes.LightCyan,left,line,6*w,3);
             int now=Math.Clamp(Frame,Game.Range.Start,Game.Range.End);
             Center($"{(Game.Auto?"AUTO":"MANUAL")}     {now/(double)Game.Rate:F2} 秒      残り {(Game.Range.End-now)/(double)Game.Rate:F2} 秒      /      {Game.Score:N0} pts",new(0,0,Width,top),Color.White);

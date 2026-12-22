@@ -2,6 +2,21 @@ using System.Text.Json;
 using NAudio.Wave;
 using RhythmAudioLab;
 
+static void TestPreference(string json,bool enabled,int? seconds=null)
+{
+    var path=Path.GetTempFileName();
+    try
+    {
+        File.WriteAllText(path,json);
+        var settings=WorkspaceSettings.Read(path);
+        if(settings.Version!=2 || settings.FreeKeys!=enabled || settings.Chart?.Seconds!=seconds)
+            throw new Exception("preference migration");
+        StudyJson.Save(path,settings with {FreeKeys=false});
+        if(WorkspaceSettings.Read(path).FreeKeys) throw new Exception("explicit OFF lost");
+    }
+    finally {File.Delete(path);}
+}
+
 if (args is ["--input", var input, "--output", var cliOutput, "--model", var model]) return StemWorkflowTests.CliFixture(input, cliOutput, model);
 if (args.Length == 0 && Environment.GetEnvironmentVariable("RHYTHM_TEST_GUI_MARKER") is { } guiMarker)
 {
@@ -66,6 +81,9 @@ if (args is ["--player-demo", var output])
     .. SourceColumnTests.Cases,
     .. GameLengthTests.Cases,
     .. FreeKeyTests.Cases,
+    ("new practice defaults to free play", () => TestPreference("{}",true)),
+    ("implicit v1 OFF upgrades to ON", () => TestPreference("""{"Version":1,"FreeKeys":false,"Chart":{"Seconds":17}}""",true,17)),
+    ("explicit v2 OFF is retained", () => TestPreference("""{"Version":2,"FreeKeys":false}""",false)),
 ];
 var failures = 0;
 foreach (var (name, test) in testCases)

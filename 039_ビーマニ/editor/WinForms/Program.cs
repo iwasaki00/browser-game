@@ -10,7 +10,7 @@ internal static class Program
             return TestQuality(args[1], args[2], args[3..]);
         if (args is ["--web-replay-test", var replayDirectory, var package, var log])
             return TestWebReplay(replayDirectory, package, log);
-        if (args is [var taskName and ("--length-test" or "--sources-test" or "--sources-restore-test" or "--free-test" or "--practice-test" or "--practice-long" or "--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
+        if (args is [var taskName and ("--free-restore-test" or "--length-test" or "--sources-test" or "--sources-restore-test" or "--free-test" or "--practice-test" or "--practice-long" or "--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
         {
             Directory.CreateDirectory(folder);
             using var qa = new EditorForm(true, Path.Combine(folder, "ui-settings.json"));
@@ -19,7 +19,8 @@ internal static class Program
             {
                 try
                 {
-                    if(taskName=="--length-test") await qa.LengthTestAsync(folder);
+                    if(taskName=="--free-restore-test") await qa.FreeRestoreAsync(folder);
+                    else if(taskName=="--length-test") await qa.LengthTestAsync(folder);
                     else if(taskName.StartsWith("--sources-")) await qa.SourcesTestAsync(folder,taskName=="--sources-restore-test");
                     else if(taskName=="--free-test") await qa.FreeTestAsync(folder);
                     else if(taskName.StartsWith("--practice-")) await qa.PracticeTestAsync(folder,taskName=="--practice-long");

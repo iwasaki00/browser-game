@@ -4,6 +4,33 @@ namespace RhythmAudioLab.Editor;
 
 internal sealed partial class EditorForm
 {
+    internal async Task FreeRestoreAsync(string folder)
+    {
+        testProjectPicker=_=>null;
+        await OpenProjectFileAsync(Path.Combine(folder,"copy.json"));
+        practiceButton.PerformClick();
+        var p=practice!;
+        if(p.freeKeys.Checked || p.game.FreeKeys || notes.Length!=144) throw new InvalidOperationException("OFF on restart");
+        p.area.SelectedIndex=0;
+        await p.StartAsync();
+        var time=Stopwatch.StartNew();
+        while(p.Running && p.board.Frame<105840 && time.ElapsedMilliseconds<8000) await Task.Delay(8);
+        p.Step(5);
+        if(!p.Running || p.board.Frame<105840 || p.game.FreeCount!=0 || p.game.Score!=0) throw new InvalidOperationException("OFF input");
+        p.stop.PerformClick();
+        p.freeKeys.Checked=true;
+        Size=new Size(1650,1000);
+        p.Scale(new SizeF(1.5f,1.5f));
+        p.PerformLayout();
+        p.Refresh();
+        if(!p.freeKeys.Visible || p.freeKeys.Width < TextRenderer.MeasureText(p.freeKeys.Text,p.freeKeys.Font).Width ||
+            !p.ClientRectangle.Contains(p.RectangleToClient(p.freeKeys.RectangleToScreen(p.freeKeys.ClientRectangle))))
+            throw new Exception("scaled switch layout");
+        CaptureControl(this,Path.Combine(folder,"scale-150.png"));
+        StudyJson.Save(Path.Combine(folder,"restored.json"),new{RestoredOff=true,FreeSounds=0,Scale=1.5,p.DeviceDpi});
+        p.back.PerformClick();
+    }
+
     internal async Task FreeTestAsync(string folder)
     {
         Size=new(1440,900);
@@ -27,7 +54,11 @@ internal sealed partial class EditorForm
         CaptureControl(this,Here("workflow.png"));
         practiceButton.PerformClick();
         var p=practice!;
-        Check(!p.freeKeys.Checked && !p.game.FreeKeys,"default off");
+        Check(p.freeKeys.Checked && p.game.FreeKeys && p.freeKeys.Text.EndsWith("ON"),"new or upgraded ON");
+        Check(!p.misses.Visible,"miss list collapsed");
+        p.freeKeys.Checked=false;
+        Check(!p.game.FreeKeys && !WorkspaceSettings.Read(UiSettingsFile).FreeKeys,"explicit OFF saved");
+        CaptureControl(this,Here("off.png"));
         p.freeKeys.Checked=true;
         Check(p.game.FreeKeys && p.game.Range.Length==8*44100,"8 s free keys");
         CaptureControl(this,Here("free-on.png"));
@@ -48,16 +79,24 @@ internal sealed partial class EditorForm
         Press();
         int points=p.game.Score;
         Check(points>0 && p.game.FreeCount==0,"normal #1");
+        Check(p.board.VisibleGrade(5)==p.game.Used[1].Grade && p.combo.Text=="1" && p.best.Text=="1" &&
+            p.points.Text==points.ToString("N0") && !p.freeKeys.Enabled,"judgment + stats + locked");
+        CaptureControl(this,Here("judgment.png"));
         await At(105840);
         Press();
         await Task.Delay(66);
         Press();
         Check(p.game.FreeCount==2 && p.game.Used[3].Grade=="MISS","repeated #3 after MISS");
+        Check(p.board.VisibleGrade(5)=="FREE" && p.game.Score==points && p.Running,"FREE display while playing, unchanged points");
         CaptureControl(this,Here("free-playing.png"));
         p.pause.PerformClick();
         var saved=p.board.Frame;
         await Task.Delay(80);
-        Check(saved==p.board.Frame,"pause");
+        Check(saved==p.board.Frame && !p.freeKeys.Enabled,"pause");
+        p.missToggle.PerformClick();
+        Check(p.misses.Visible && p.misses.Items.Count==p.game.Counts["MISS"],"open misses");
+        p.missToggle.PerformClick();
+        Check(!p.misses.Visible,"close misses");
         p.pause.PerformClick();
         await At(231525);
         Press();
@@ -65,7 +104,17 @@ internal sealed partial class EditorForm
         while(!p.Finished && sw.Elapsed.TotalSeconds<18)await Task.Delay(20);
         Check(p.Finished && points==p.game.Score && p.game.Counts["MISS"]==15,"no added points");
         Check(p.game.FreeInputs.SelectMany(x=>x.FreeSounds!).Select(s=>s.NoteId).SequenceEqual(new[]{3,3,9}),"assigned 3 3 9");
+        Check(p.misses.Visible && p.misses.Items.Count==15,"automatic results list");
+        p.misses.SelectedIndex=0;
+        Check(p.jump.Enabled,"miss jump enabled");
+        CaptureControl(this,Here("misses.png"));
         using(var file=File.Create(Here("free-win.json")))p.WriteTake(file);
+        p.jump.PerformClick();
+        Check(practice==null && CurrentVersion==version,"jump to chart");
+        assistPanel.PracticeView();
+        practiceButton.PerformClick();
+        p=practice!;
+        p.area.SelectedIndex=1;
         p.retry.PerformClick();
         await Task.Delay(500);
         Check(p.Running && p.game.FreeCount==0,"retry");
@@ -93,6 +142,11 @@ internal sealed partial class EditorForm
         StudyJson.Save(Here("export.json"),new{package.Path,package.Notes,package.Verification});
         var replay=await Task.Run(()=>WebReplay.Read(Here("free-win.json"),package.Path));
         Check(replay.Rows.Count(r=>r.ScheduledFrame!=null)==1,"free hits excluded from scored rows");
+        practiceButton.PerformClick();
+        practice!.freeKeys.Checked=false;
+        practice.back.PerformClick();
+        SaveWorkspace();
+        Check(!WorkspaceSettings.Read(UiSettingsFile).FreeKeys,"explicit OFF on close");
     }
 
     private sealed partial class ChartAssistPanel

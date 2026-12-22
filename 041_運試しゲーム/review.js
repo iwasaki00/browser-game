@@ -126,6 +126,8 @@ const Review=(()=>{
     graphs();
   }
   function changeCamera(){
+    if($('preset').value!=='0')
+      $('rateLink').href='lab.html?route='+$('route').value+'&preset='+$('preset').value+'&camera='+$('camera').value+'#feel';
     views=tracks.map(s=>FeelView.camera(s,$('camera').value));
     if(tracks[1].id){
       grid('extra',['反射回数','反射間隔 s','最大加速度¹','発射時 運動E','到達前 運動E','計算 ms','平均追従速度','平均ずれ距離','遅れ設定 s','終盤倍率','初動0.4秒 移動'],
@@ -171,7 +173,7 @@ const Review=(()=>{
     $('fps').textContent='FPS 未計測　¹ 衝突を除く';
     $('rateLink').href=id?'lab.html?route='+route+'&preset='+id+'#feel':'lab.html#visual';
     for(const [i,config] of Feel.presets[route].entries())
-      $('preset').options[i+1].textContent='基準 / CANDIDATE '+(i+1)+'　'+config.title;
+      $('preset').options[i+1].textContent='BASELINE / CANDIDATE '+(i+1)+'　'+config.title;
     try{tracks=id?FeelView.compare(route,dx,dy,id):ReviewData.pair(route,dx,dy);}
     catch(e){
       $('error').textContent=e.message;
