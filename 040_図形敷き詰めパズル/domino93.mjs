@@ -3,7 +3,7 @@ import { chromium, webkit } from "playwright-core";
 import fs from "node:fs";
 import { preview } from "vite";
 import { watch, result } from "./measure92.mjs";
-const root = "results/v094/",
+const root = "results/v095/",
   rows = [];
 const server = await preview({ preview: { host: "127.0.0.1", port: 4296 } });
 try {

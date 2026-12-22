@@ -85,6 +85,11 @@ export async function hunt(
   return found;
 }
 export function discover(a: Entry) {
+  if (a.dual) {
+    for (const t of a.dual.pieces)
+      discover({ ...a, dual: undefined, shape: t.shape });
+    return;
+  }
   const id = shapeId(a),
     recent = read<number[]>("sb7-recent", []);
   const seen = read<number[]>("sb7-seen", []);
@@ -106,7 +111,9 @@ export async function workshop(
   const id = shapeId({ shape }),
     host = $("hall");
   const matches = items
-    .filter((a) => shapeId(a) === id)
+    .filter(
+      (a) => shapeId(a) === id || a.dual?.pieces.some((t) => t.shapeId === id),
+    )
     .sort((a, b) => Number(!a.number) - Number(!b.number));
   const modes = [
     "指定なし",

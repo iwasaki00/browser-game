@@ -1,0 +1,40 @@
+chromium boot 833
+chromium 0 DS94-94300086
+chromium 1 DS94-94300086
+chromium 2 DS94-94300086
+chromium 3 DS94-94300086
+‹ ホーム
+#201 DUAL D-A
+0:00
+•••
+A 0/2
+B 0/2
+4
+●
+●
+1
+●
+●
+2
+●
+3
+●
+クリア！
+次の問題へ
+作品を保存しました
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: {"before":{"board":[13,241,363.984375,363.984375],"cell":[73,73,72.7969],"sample":[58.953125,79,19,19],"header":[10,5,370,44],"footer":[10,743,370,94],"zoom":[0,1,0],"scroll":[0,0,0,0]},"shift":0,"max":0,"frames":1,"after":{"board":[13,241,363.984375,363.984375],"cell":[73,73,72.7969],"sample":[58.953125,79,19,19],"header":[10,5,370,44],"footer":[10,743,370,94],"zoom":[0,1,0],"scroll":[0,0,0,0]},"retained":false}
+    at result (file:///C:/_wk/github/browser-game/040_%E5%9B%B3%E5%BD%A2%E6%95%B7%E3%81%8D%E8%A9%B0%E3%82%81%E3%83%91%E3%82%BA%E3%83%AB/measure92.mjs:90:3)
+    at async file:///C:/_wk/github/browser-game/040_%E5%9B%B3%E5%BD%A2%E6%95%B7%E3%81%8D%E8%A9%B0%E3%82%81%E3%83%91%E3%82%BA%E3%83%AB/browser95.mjs:123:10 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v25.9.0

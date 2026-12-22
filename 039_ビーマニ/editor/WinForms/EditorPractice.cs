@@ -59,7 +59,7 @@ internal sealed partial class EditorForm
 
     private sealed partial class PlayPanel : UserControl
     {
-        internal readonly ComboBox area=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=169};
+        internal readonly ComboBox area=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=210};
         internal readonly CheckBox repeat=new(){Text="ループ",AutoSize=true,Margin=new(4,9,8,0)};
         internal readonly CheckBox freeKeys=new FreeSwitch();
         internal readonly CheckBox automatic=new(){Text="オート演奏",AutoSize=true,Margin=new(10,9,10,0)};
@@ -128,12 +128,13 @@ internal sealed partial class EditorForm
             board.KeysText=editor.laneKeys.Select(KeyLabel).ToArray();
             full=prepared;
             boundedFull=prepared!=null;
+            string WholeLabel(long frames) => $"曲全体（{frames/(double)snapshot.Original.Rate:F3}秒）";
             if(editor.gameLength is {} length)
             {
                 int offset=editor.SectionOffset-length.Start;
                 var all=new FrameRange(0,prepared?.Frames??snapshot.Original.Frames);
                 ranges.Add(all);
-                area.Items.Add("ゲーム使用範囲全体");
+                area.Items.Add(WholeLabel(all.Length));
                 if(view is {} shown && new FrameRange(shown.Start+offset,shown.End+offset).Intersect(all) is {Length:>0} visible)
                 { ranges.Add(visible); area.Items.Add("現在の表示範囲"); }
                 if(marker is int at && at+offset<all.End)
@@ -142,13 +143,15 @@ internal sealed partial class EditorForm
             }
             else
             {
-            area.Items.Add(editor.sectionProject==null ? "曲全体" : "編集中の区間全体");
-            ranges.Add(snapshot.Original.Extent);
-            if(view is { Length: >0 } v) { area.Items.Add($"表示中の範囲（{v.Length/(double)snapshot.Original.Rate:F1}秒）"); ranges.Add(v); }
-            if(marker is int m && m<snapshot.Original.Frames)
-            { area.Items.Add($"指定位置 {m/(double)snapshot.Original.Rate:F2}秒から"); ranges.Add(new(m,snapshot.Original.Frames)); }
-            if(editor.sectionProject is {DemoOriginal:false})area.Items.Add("曲全体（全区間）");
-            area.SelectedIndex=view is { Length: >0 } ? 1 : 0;
+                var project=editor.sectionProject;
+                area.Items.Add(project==null ? WholeLabel(snapshot.Original.Frames) : "編集中の区間全体");
+                ranges.Add(snapshot.Original.Extent);
+                if(view is { Length: >0 } v)
+                { area.Items.Add($"現在の表示範囲（{v.Length/(double)snapshot.Original.Rate:F1}秒）"); ranges.Add(v); }
+                if(marker is int m && m<snapshot.Original.Frames)
+                { area.Items.Add($"指定位置 {m/(double)snapshot.Original.Rate:F2}秒から"); ranges.Add(new(m,snapshot.Original.Frames)); }
+                if(project!=null) area.Items.Add(WholeLabel(project.Original.Frames)+" 全区間");
+                area.SelectedIndex=0;
             }
             area.SelectedIndexChanged+=async (_,_)=>{
                 if(Whole && full==null)
@@ -164,7 +167,7 @@ internal sealed partial class EditorForm
                     }
                     catch(Exception ex)
                     {
-                        if(!IsDisposed) {area.SelectedIndex=0;info.Text=ex.Message;}
+                        if(!IsDisposed) {area.SelectedIndex=0;info.Text="全曲を準備できないため編集中の区間を表示しています。"+ex.Message;}
                         return;
                     }
                     finally { loading=null; }
@@ -204,6 +207,9 @@ internal sealed partial class EditorForm
             };
             editor.Deactivate+=Lost;
             ResetRound();
+            // Only choose a default when entering this panel. For an untrimmed
+            // multi-section project the last entry prepares the streaming song.
+            if(editor.sectionProject!=null && !boundedFull) area.SelectedIndex=ranges.Count;
         }
         internal void WriteTake(Stream file)=>System.Text.Json.JsonSerializer.Serialize(file,game.ManualTake(editor.song.Text.Trim()),
             new System.Text.Json.JsonSerializerOptions{PropertyNamingPolicy=System.Text.Json.JsonNamingPolicy.CamelCase,WriteIndented=true});

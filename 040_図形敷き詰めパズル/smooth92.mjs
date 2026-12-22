@@ -3,7 +3,7 @@ import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import fs from "node:fs";
 import assert from "node:assert/strict";
-const root = "results/v094/",
+const root = "results/v095/",
   rows = [];
 const bank = JSON.parse(fs.readFileSync("dist/set.json"))
   .map((a, i) => ({ ...a, number: i + 1 }))

@@ -3,7 +3,7 @@ import { preview } from "vite";
 import { chromium, webkit } from "playwright-core";
 import assert from "node:assert/strict";
 const server = await preview({ preview: { host: "127.0.0.1", port: 4297 } });
-const root = "results/v094/";
+const root = "results/v095/";
 const sizes = [
   [390, 844],
   [320, 568],

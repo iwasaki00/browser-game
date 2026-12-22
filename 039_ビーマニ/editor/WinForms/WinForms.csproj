@@ -2,6 +2,7 @@
   <PropertyGroup>
     <TargetFramework>net10.0-windows</TargetFramework>
     <OutputType>WinExe</OutputType>
+    <ApplicationIcon>Assets\RhythmAudioLab.ico</ApplicationIcon>
     <UseWindowsForms>true</UseWindowsForms>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
     <ApplicationDefaultFont>Yu Gothic UI, 9pt</ApplicationDefaultFont>
@@ -9,6 +10,7 @@
     <RootNamespace>RhythmAudioLab.Editor</RootNamespace>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="$(ApplicationIcon)" LogicalName="RhythmAudioLab.ico" />
     <ProjectReference Include="../Core/Core.csproj" />
     <PackageReference Include="NAudio.WinMM" Version="2.3.0" />
     <PackageReference Include="NAudio.Wasapi" Version="2.3.0" />

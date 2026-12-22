@@ -11,7 +11,7 @@ const candidates=Object.entries(os.networkInterfaces()).flatMap(([name,entries])
   entries.filter(a=>!a.internal&&privateIP(a.address)).map(a=>({...a,name})));
 const mime={html:'text/html; charset=utf-8',js:'text/javascript; charset=utf-8',css:'text/css',svg:'image/svg+xml'};
 const assets=new Map();
-for(const file of ['index.html','lab.html','review.html','style.css','game.js','experiment.js']){
+for(const file of ['index.html','lab.html','review.html','cinema.html','style.css','game.js','experiment.js']){
   const source=fs.readFileSync(path.join(__dirname,file),'utf8');
   for(const name of [file,...source.match(/\b[a-z-]+\.(?:js|css|svg)\b/g)||[]]){
     assets.set('/'+name,fs.readFileSync(path.join(__dirname,name)));

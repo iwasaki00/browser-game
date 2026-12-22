@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="1024" height="1024">
+  <title>Rhythm Audio Lab</title>
+  <defs>
+    <linearGradient id="case" x2=".4" y2="1">
+      <stop stop-color="#193455"/><stop offset=".54" stop-color="#0c1c36"/><stop offset="1" stop-color="#060e23"/>
+    </linearGradient>
+    <linearGradient id="rim" x2=".3" y2="1">
+      <stop stop-color="#497096"/><stop offset=".58" stop-color="#1e3859"/><stop offset="1" stop-color="#101c38"/>
+    </linearGradient>
+    <linearGradient id="ice" x2="0" y2="1">
+      <stop stop-color="#beffff"/><stop offset=".21" stop-color="#54faff"/><stop offset="1" stop-color="#00c6f9"/>
+    </linearGradient>
+    <linearGradient id="key" x2=".12" y2="1">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#bce4ff"/>
+    </linearGradient>
+    <linearGradient id="platter" x1=".1" y1="0" x2=".85" y2=".94">
+      <stop stop-color="#ffda83"/><stop offset=".45" stop-color="#ff9b35"/><stop offset="1" stop-color="#ff612d"/>
+    </linearGradient>
+    <linearGradient id="trail" x2="0" y2="1">
+      <stop stop-color="#02d8ff" stop-opacity="0"/><stop offset="1" stop-color="#02d8ff" stop-opacity=".43"/>
+    </linearGradient>
+    <g id="ivory">
+      <rect width="34" height="49" rx="7" fill="#5477a1"/>
+      <rect width="34" height="44" rx="7" fill="url(#key)"/>
+    </g>
+    <g id="pressed">
+      <rect width="34" height="49" rx="7" fill="#057dab"/>
+      <rect width="34" height="44" rx="7" fill="url(#ice)"/>
+    </g>
+    <rect id="note" width="34" height="17" rx="5" fill="url(#ice)"/>
+  </defs>
+  <rect x="3" y="3" width="250" height="250" rx="57" fill="#050c1b"/>
+  <rect x="5" y="5" width="246" height="241" rx="55" fill="url(#case)" stroke="url(#rim)" stroke-width="4"/>
+  <g id="tracks" stroke="#5fa2d8" stroke-opacity=".2" stroke-width="2">
+    <path d="M65 27v129 M107 24v132 M149 24v132 M191 27v129"/>
+  </g>
+  <g id="scratch" transform="translate(178 83)">
+    <circle r="62" fill="#09172c"/>
+    <circle r="55" stroke="url(#platter)" stroke-width="13" fill="none"/>
+    <circle r="41" fill="none" stroke="#436080" stroke-width="2"/>
+    <circle r="34" stroke="#264765" stroke-width="3" fill="none"/>
+    <path d="M-39 0A39 39 0 0 1 0-39 M0 39A39 39 0 0 0 39 0" fill="none" stroke="#7590ad" stroke-width="4"/>
+    <circle r="22" fill="url(#platter)"/>
+    <circle r="7" fill="#09172c"/>
+    <path d="M25-25L36-36" stroke="#fff9e6" stroke-width="8" stroke-linecap="round"/>
+  </g>
+  <g id="sequence">
+    <path d="M28 37h32v54H28zM70 64h32v72H70z" fill="url(#trail)"/>
+    <use href="#note" x="27" y="79"/>
+    <use href="#note" x="69" y="34"/>
+    <use href="#note" x="69" y="119"/>
+    <rect x="108" y="135" width="42" height="25" rx="8" fill="#0b1c33"/>
+    <use href="#note" x="111" y="139"/>
+  </g>
+  <g id="keyboard" transform="translate(27 172)">
+    <use href="#ivory"/><use href="#pressed" x="42"/><use href="#ivory" x="84"/>
+    <use href="#pressed" x="126"/><use href="#ivory" x="168"/>
+  </g>
+</svg>

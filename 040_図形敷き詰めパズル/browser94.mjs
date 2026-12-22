@@ -4,9 +4,9 @@ import {chromium,webkit} from 'playwright-core'
 import assert from 'node:assert/strict'
 import {grow} from './src/dualGenerate.ts'
 import {exact} from './src/dual.ts'
-const root='results/v094/',bank=JSON.parse(fs.readFileSync('dist/dual94.json')).bank
+const root='results/v095/lab/',bank=JSON.parse(fs.readFileSync('dist/dual94.json')).bank
 const server=await preview({preview:{host:'127.0.0.1',port:4274}})
-const results=[],reps=[0,1,10,11,12,18,30,34,40,41]
+fs.mkdirSync(root+'examples',{recursive:true});const results=[],reps=[0,1,10,11,12,18,30,34,40,41]
 try{
 for(const engine of [chromium,webkit]){
  const browser=await engine.launch(engine===chromium?{channel:'chrome'}:{})

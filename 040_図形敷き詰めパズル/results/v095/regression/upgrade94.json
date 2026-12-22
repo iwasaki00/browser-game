@@ -1,0 +1,12 @@
+[
+  "initial interrupted install, no partial release",
+  "v94 cached -> v095 daily and unrelated cache/storage preserved",
+  "v0.9.4 to v0.9.5 with played board",
+  "ready and scope",
+  "second tab blocked before settings, workers, restore or play",
+  "offline navigation, resume and hint",
+  "offline journey, tutorial, daily, A7, collection, targeted generation, gallery",
+  "interrupted install keeps active game",
+  "update notification, no forced reload, apply after close, new cache, saved board",
+  "offline restart after update"
+]

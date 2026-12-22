@@ -53,7 +53,7 @@ export function lab5(
   const input = $("raw5") as HTMLTextAreaElement;
   if (saved || p)
     input.value = JSON.stringify({
-      p: expose(saved?.a ?? p!),
+      p: { ...expose(saved?.a ?? p!), dual: saved?.a.dual },
       s: { parts: saved?.parts ?? [], edges: saved?.edges ?? {} },
     });
   let data: unknown = null;
@@ -92,7 +92,7 @@ export function lab5(
       };
       w.postMessage({
         task: "lab",
-        p: expose(p),
+        p: { ...expose(p), dual: p.dual },
         s: { ...blank(), parts: s.parts, edges: s.edges },
       });
     } catch {

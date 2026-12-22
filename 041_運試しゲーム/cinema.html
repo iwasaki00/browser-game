@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>演出比較 LAB | 11 超ロングショット v1.6.3</title>
+<link rel="stylesheet" href="cinema.css">
+<script defer src="long-shot.js"></script><script defer src="shot-physics.js"></script>
+<script defer src="replay.js"></script><script defer src="review-data.js"></script>
+<script defer src="feel-physics.js"></script><script defer src="feel-view.js"></script>
+<script defer src="cinema-view.js"></script><script defer src="cinema.js"></script>
+<main>
+<header>
+<select id="route" aria-label="軌道"><option value="A">A 放物線</option><option value="B">B 反射</option><option value="C">C 減速</option></select>
+<select id="preset" aria-label="物理条件"><option value="0">NEW 基準</option><option value="1">候補 1</option><option value="2">候補 2</option><option value="3">候補 3</option><option value="old">OLD</option></select>
+<button id="input">入力</button><button id="rate">評価</button>
+</header>
+<section><canvas aria-label="超ロングショットの比較映像"></canvas><p id="error" hidden></p></section>
+<div><output id="time"></output><input type="range" id="seek" aria-label="再生位置" min="0" value="0" step="any"></div>
+<nav aria-label="カメラ"><button data-mode="A" aria-pressed="true">A 先読み</button><button data-mode="B">B 広角発射</button><button data-mode="C">C ゴール</button></nav>
+<footer><button id="reset">先頭</button><button id="play">再生</button><button id="slow" aria-pressed="false">0.5×</button><button id="expand" aria-pressed="true">拡大</button></footer>
+</main>
+<dialog id="setup"><form method="dialog"><h2>発射入力</h2><p>引き量を指定します。カメラと表示サイズは再生中も切替可能です。</p>
+<label>横（右＋）<input name="dx" type="number" min="-500" max="500" value="-48" required></label>
+<label>縦（下＋）<input name="dy" type="number" min="-500" max="500" value="32" required></label>
+<button value="apply">適用</button><button value="cancel" formnovalidate>戻る</button></form></dialog>
+<dialog id="rating"><h2>人手評価</h2><strong id="condition"></strong>
+<form id="scores"></form><p id="message" role="status"></p><article></article>
+<button id="close">映像に戻る</button> <a href="lab.html">SATISFACTION LAB</a></dialog></html>

@@ -1,4 +1,12 @@
-# SHAPE BANK LAB v0.9.4
+# SHAPE BANK LAB v0.9.5
+
+メニュー040 → 「問題を選ぶ」から「DUAL 全組」または組み合わせを選べます。通常250問（SINGLE 200、DUAL 50）。直接配置では見本をタップして形を切り替えます。無限パズルでもDUALを指定できます。
+
+[操作設計](docs/DUAL_PLAY_DESIGN_v0.9.5.md) ・ [セット構成](docs/PUZZLE_SET_INTEGRATION_v0.9.5.md) ・ [検証報告](docs/TEST_REPORT_v0.9.5.md) ・ [実機受入](docs/IPHONE_ACCEPTANCE_CHECKLIST.md)
+
+npm.cmd test で問題データを照合してから npm.cmd run build で配信版を作成。node browser95.mjs は両ブラウザ、node browser95.mjs --long は連続出題、node integration95.mjs は条件・復元試験。
+
+## v0.9.4 時点の研究
 
 DEBUG LAB の右端にある DUAL SHAPE LAB で2種類の図形を試遊できます。マスを選んで「確定」を押すと種類を自動判定します。研究候補50問は通常の200問と別管理です。
 

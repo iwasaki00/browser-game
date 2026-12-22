@@ -1,0 +1,26 @@
+initial interrupted install, no partial release
+v94 cached -> v095 daily and unrelated cache/storage preserved
+v0.9.4 to v0.9.5 with played board
+ready and scope
+second tab blocked before settings, workers, restore or play
+offline navigation, resume and hint
+offline journey, tutorial, daily, A7, collection, targeted generation, gallery
+interrupted install keeps active game
+update notification, no forced reload, apply after close, new cache, saved board
+offline restart after update
+[
+  'freeze and resume',
+  'closed mid-save offline, recovered once',
+  'incomplete cache reported, art retained',
+  'repaired resource after reconnect',
+  'corrupt content rejected offline, repaired online',
+  'test renderer crash, takeover, one completion'
+]
+chromium keyboard, reload, IDB abort, close and journal retry, dedup
+chromium atomic corrupt restore, bad art, quota, bad JSON preserved
+chromium leader reload still exclusive
+chromium tab conflict and takeover
+webkit keyboard, reload, IDB abort, close and journal retry, dedup
+webkit atomic corrupt restore, bad art, quota, bad JSON preserved
+webkit leader reload still exclusive
+webkit tab conflict and takeover

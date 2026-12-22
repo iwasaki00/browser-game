@@ -38,6 +38,15 @@ import {
 } from "./guide.ts";
 import { modes, extras } from "./analytics.ts";
 import { illustrate, drawLines, nearest, candidates, mark } from "./visual.ts";
+import {
+  dualIntro,
+  verifyDual,
+  remaining,
+  identify,
+  safePosition,
+  category,
+  chooseBand,
+} from "./dualPlay.ts";
 import { lessons } from "./tutorial.ts";
 const prefs = read("sb5-settings", { errors: 1, basic: true, record: true });
 let dispose = () => {};
@@ -115,6 +124,13 @@ function fresh(a: Entry, infinite = false, source = "BANK") {
     infinite,
     sizeChoice: 0,
     candidateSize: 0,
+    view: {
+      zoom: false,
+      left: 0,
+      top: 0,
+      index: 0,
+      forms: a.dual?.pieces.map((t) => t.shape) ?? [],
+    },
     ...blank(),
     format: 6,
     trial: "",
@@ -123,6 +139,7 @@ function fresh(a: Entry, infinite = false, source = "BANK") {
     future: [] as Position[],
     s: {
       ...session(a, a.grade, false),
+      rule: a.dual ? "DUAL" : "SINGLE",
       ...extras(a.shape.length, a.count, navigator.webdriver),
       lessons: read("sb5-school", { done: [] as number[] }).done,
       source,
@@ -139,9 +156,28 @@ let game: Game | undefined,
 const records = () => read<Game["s"][]>(hist, []);
 const slotOf = (g: Game) => (g.trial ? trialSlot : g.day ? "sb6-daily" : slot);
 function safeBoard(a: Entry) {
+  if (a.dual || a.format === 5) {
+    verifyDual(a);
+    return;
+  }
   validate(a);
   if (!playable(a) || !verify(a, a.parts) || independent(a) !== 1)
     throw Error("一意解を検証できない盤面は開けません");
+}
+function validateSaved(g: Game) {
+  safeBoard(g.a);
+  if (g.a.dual) {
+    for (const s of [g, ...g.past, ...g.future]) safePosition(g.a.dual, s);
+    if (
+      g.s.id !== g.a.id ||
+      ![0, 1].includes(g.view.index) ||
+      typeof g.view.zoom !== "boolean" ||
+      ![g.view.left, g.view.top].every(Number.isFinite) ||
+      g.view.forms.length !== 2 ||
+      g.view.forms.some((c, i) => identify(g.a.dual!, c) !== i)
+    )
+      throw Error("保存された図形が不正です");
+  }
 }
 async function continueTrial() {
   const t = getTrial();
@@ -153,7 +189,7 @@ async function continueTrial() {
   const id = t.ids[t.results.length];
   const old = read<Game | null>(trialSlot, null);
   if (old?.trial === t.id && old.a.id === id && !old.s.end) {
-    safeBoard(old.a);
+    validateSaved(old);
     game = old;
     mode = Math.max(0, modes.indexOf(old.s.mode));
     old.s.last = Date.now();
@@ -209,7 +245,7 @@ function home() {
     ) +
     '</div><div class="hero">' +
     emblem() +
-    '<h1>SHAPE BANK</h1><p>ひとつの形で、すべてのマスを埋めよう。</p></div><div class="primary">' +
+    '<h1>SHAPE BANK</h1><p>見本の形で、すべてのマスを埋めよう。</p></div><div class="primary">' +
     button("resume", "続きから　→", true) +
     button("start", last ? "はじめから" : "はじめる　→", !last) +
     '</div><div class="ways">' +
@@ -251,7 +287,7 @@ function home() {
         "お気に入り",
     ) +
     button("records", icon("M3 5v5h5M3 10a9 9 0 1 1 2 8M12 7v6l4 2") + "記録") +
-    '</div><footer>v0.9.4　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
+    '</div><footer>v0.9.5　<a href="?lab">DEBUG LAB ↗</a></footer></div>';
   $("settings").setAttribute("aria-label", "設定");
   $("resume").hidden = !last;
   scrollTo(0, 0);
@@ -314,7 +350,7 @@ function home() {
   });
   on("school", () => lessons(app, tiles, home));
   function resume(old: Game) {
-    safeBoard(old.a);
+    validateSaved(old);
     game = old;
     mode = Math.max(0, modes.indexOf(old.s.mode));
     old.s.last = Date.now();
@@ -336,7 +372,7 @@ function home() {
   ($("resume") as HTMLButtonElement).disabled = !last;
   on("resume", () => {
     if (last) {
-      safeBoard(last.a);
+      validateSaved(last);
       game = last;
       mode = Math.max(0, modes.indexOf(last.s.mode));
       last.s.last = Date.now();
@@ -443,10 +479,7 @@ async function library() {
 const shelfState = { grade: 0, page: 0, y: 0 };
 const favState = { grade: -1, page: 0 };
 function fitsSize(a: Entry, size: number) {
-  if (size === -1) return a.sets.some((s) => s.startsWith("MINI "));
-  if (size === 1) return a.shape.length <= 5;
-  if (size === 9) return a.shape.length >= 6;
-  return !size || a.shape.length === size;
+  return category(a, size);
 }
 async function list(fav = false, infinite = false, choice = 0) {
   const items = (await library()).filter(
@@ -465,7 +498,7 @@ async function list(fav = false, infinite = false, choice = 0) {
           '" ' +
           (i >= 3 || (!infinite && !pool.length) ? "disabled" : "") +
           ">" +
-          name +
+          (choice >= 10 && i < 3 ? ["D-A", "D-B", "D-C"][i] : name) +
           "<small>" +
           (i >= 3
             ? "研究中"
@@ -483,11 +516,19 @@ async function list(fav = false, infinite = false, choice = 0) {
     filter.id = "baseSize";
     filter.setAttribute("aria-label", "ベース図形のサイズ");
     const names = [
-      "おまかせ",
-      "小型 2～5マス",
+      infinite ? "おまかせ" : "すべて",
+      "MINI 2～5マス",
       ...Array.from({ length: 7 }, (_, i) => i + 2 + "マス"),
     ];
-    names.forEach((name, i) => filter.add(new Option(name, String(i))));
+    filter.add(new Option(names[0], "0"));
+    filter.add(new Option("SINGLE", "-2"));
+    filter.add(new Option(names[1], "1"));
+    ["DUAL 全組", "DUAL 3＋3", "DUAL 3＋4", "DUAL 4＋4", "DUAL その他"].forEach(
+      (v, i) => filter.add(new Option(v, String(i + 10))),
+    );
+    names
+      .slice(2)
+      .forEach((name, i) => filter.add(new Option(name, String(i + 2))));
     if (!infinite) filter.add(new Option("MINI 70問", "-1"));
     filter.value = String(choice);
     filter.onchange = () => {
@@ -532,16 +573,20 @@ async function list(fav = false, infinite = false, choice = 0) {
           return button(
             "p" + j,
             "<span>" +
-              (a.sets.some((s) => s.startsWith("MINI "))
-                ? "MINI"
-                : label(a.grade)) +
+              (a.dual
+                ? "D-" + "ABC"[i]
+                : a.sets.some((s) => s.startsWith("MINI "))
+                  ? "MINI"
+                  : label(a.grade)) +
               " #" +
               (a.number ?? page * size + j + 1) +
               (a.favorite ? " ★" : "") +
               "</span>" +
               glyph(a.cells) +
               "<small>" +
-              glyph(a.shape) +
+              (a.dual
+                ? a.dual.pieces.map((t) => glyph(t.shape)).join("")
+                : glyph(a.shape)) +
               state +
               "</small>",
           );
@@ -594,10 +639,16 @@ async function list(fav = false, infinite = false, choice = 0) {
     scrollTo(0, fav ? 0 : shelfState.y);
   } else
     $("choices").innerHTML =
-      '<p class="wide">遊びたい難易度を選んでください。</p>';
+      '<p class="wide">' +
+      (choice >= 10
+        ? "D-A〜C はDUAL専用の暫定難易度です。"
+        : choice === 0
+          ? "難易度を選択。DUALは同じ順の暫定区分 D-A〜C で出題します。"
+          : "遊びたい難易度を選んでください。") +
+      "</p>";
 }
 async function endless(grade: string, choice = 0) {
-  const candidate = choice || (Math.random() < 0.7 ? 1 : 9);
+  const candidate = chooseBand(choice);
   const low = candidate === 1 ? 2 : candidate === 9 ? 6 : candidate;
   const high = candidate === 1 ? 5 : candidate === 9 ? 8 : candidate;
   const token = ++run;
@@ -618,7 +669,15 @@ async function endless(grade: string, choice = 0) {
     const timer = setTimeout(() => finish(null), 2500);
     w.onmessage = (e) => finish(e.data);
     w.onerror = () => finish(null);
-    w.postMessage({ grade, last, seen, low, high });
+    w.postMessage({
+      grade,
+      last,
+      seen,
+      low,
+      high,
+      band: candidate,
+      url: new URL("./dual94.json", location.href).href,
+    });
   });
   if (token !== run) return;
   if (
@@ -629,7 +688,15 @@ async function endless(grade: string, choice = 0) {
     playable(result) &&
     (await insert(result))
   ) {
-    if (token === run) await begin(result, true, "A7", "", choice, candidate);
+    if (token === run)
+      await begin(
+        result,
+        true,
+        result.dual ? result.mode : "A7",
+        "",
+        choice,
+        candidate,
+      );
   } else {
     let fallback: Entry | undefined;
     await scan((a) => {
@@ -687,19 +754,45 @@ function play() {
   dispose();
   const g = game!,
     { a, s } = g;
+  const dual = a.dual;
   let selected: Cells = [],
-    piece = a.shape,
+    piece = dual ? g.view.forms[g.view.index] : a.shape,
     drag = false,
     last: number | undefined,
     show = false;
-  const forms = variants(a.shape, a.r, a.f).map(String);
+  const forms = dual
+    ? dual.pieces.flatMap((t) =>
+        variants(t.shape, t.rotate, t.flip).map(String),
+      )
+    : variants(a.shape, a.r, a.f).map(String);
+  const maxCells = dual
+    ? Math.max(...dual.pieces.map((t) => t.shape.length))
+    : a.shape.length;
+  function allowed(c: Cells) {
+    if (!dual) return forms.includes(String(norm(c)));
+    const i = identify(dual, c);
+    return (
+      i >= 0 &&
+      remaining(dual, regions(a, g))[i] > 0 &&
+      c.every(
+        (q) => a.cells.includes(q) && !regions(a, g).flat().includes(q),
+      ) &&
+      Object.entries(g.edges).every(([k, v]) => {
+        const [l, r] = k.split(",").map(Number);
+        return v === "JOIN"
+          ? c.includes(l) === c.includes(r)
+          : !(c.includes(l) && c.includes(r));
+      })
+    );
+  }
   app.innerHTML =
     head(
       (g.day
         ? "今日の問題 "
         : g.infinite
           ? "∞ "
-          : "#" + (a.number ?? "–") + " ") + label(a.grade),
+          : "#" + (a.number ?? "–") + " ") +
+        (dual ? "DUAL D-" + "ABC"[levels.indexOf(a.grade)] : label(a.grade)),
     ) +
     '<select id="liveTheme" aria-label="テーマ">' +
     themes.map((t) => "<option>" + t + "</option>").join("") +
@@ -776,6 +869,27 @@ function play() {
     });
   const chooser = $("liveTheme") as HTMLSelectElement;
   desk(mode, a.shape.length, a.count);
+  if (dual) {
+    $("sample").classList.add("dualSamples");
+    if (!read("sb95-intro", false)) {
+      const dlg = document.createElement("dialog");
+      dlg.id = "dualIntro";
+      dlg.innerHTML =
+        "<h2>DUAL</h2><p>" +
+        dualIntro +
+        "</p>" +
+        button("introSkip", "スキップ") +
+        button("introOK", "はじめる", true);
+      app.append(dlg);
+      dlg.onclose = () => {
+        store("sb95-intro", true);
+        dlg.remove();
+      };
+      on("introSkip", () => dlg.close());
+      on("introOK", () => dlg.close());
+      dlg.showModal();
+    }
+  }
   chooser.selectedIndex = style.theme;
   chooser.onchange = () => {
     style.theme = chooser.selectedIndex;
@@ -793,22 +907,83 @@ function play() {
   }
   function showGhost(q: number) {
     ghost = piece.map((z) => z - piece[0] + q);
-    okGhost = ghost.every(
-      (z) => a.cells.includes(z) && !regions(a, g).flat().includes(z),
-    );
+    okGhost =
+      (!dual || allowed(ghost)) &&
+      ghost.every(
+        (z) => a.cells.includes(z) && !regions(a, g).flat().includes(z),
+      );
     paint(okGhost ? "✓ 離して配置" : "× ここには置けません");
   }
   let lastSample = "";
   function paint(msg = "") {
     const settled = regions(a, g),
       parts = preview ?? (show ? a.parts : settled),
-      n = settled.length * a.shape.length;
+      n = settled.flat().length;
     meter.value = n;
     $("regions").textContent = settled.length + " / " + a.count + " 領域";
-    const sample = tiles(piece, true);
+    if (dual) g.view.forms[g.view.index] = piece;
+    const sample = dual
+      ? dual.pieces
+          .map((t, i) => {
+            const n = remaining(dual, parts)[i],
+              chosen = mode === 2 && g.view.index === i;
+            return (
+              '<button id="piece' +
+              i +
+              '" aria-pressed="' +
+              chosen +
+              '" ' +
+              (mode !== 2 || !n || s.end ? "disabled" : "") +
+              ' class="' +
+              (chosen ? "accent " : "") +
+              (!n ? "used" : "") +
+              '">' +
+              tiles(g.view.forms[i], true) +
+              "<span>" +
+              "AB"[i] +
+              " " +
+              n +
+              "/" +
+              t.count +
+              "</span></button>"
+            );
+          })
+          .join("")
+      : tiles(piece, true);
     if (sample !== lastSample) {
-      $("sample").innerHTML = sample;
+      if (dual && lastSample) {
+        const temp = document.createElement("div");
+        temp.innerHTML = sample;
+        dual.pieces.forEach((_, i) => {
+          const b = $("piece" + i) as HTMLButtonElement,
+            next = temp.children[i] as HTMLButtonElement;
+          b.disabled = next.disabled;
+          b.className = next.className;
+          b.setAttribute(
+            "aria-pressed",
+            String(i === g.view.index && mode === 2),
+          );
+          if (
+            b.firstElementChild!.outerHTML !== next.firstElementChild!.outerHTML
+          )
+            b.firstElementChild!.replaceWith(
+              next.firstElementChild!.cloneNode(true),
+            );
+          b.lastElementChild!.textContent = next.lastElementChild!.textContent;
+        });
+      } else $("sample").innerHTML = sample;
       lastSample = sample;
+      if (dual)
+        dual.pieces.forEach((_, i) =>
+          on("piece" + i, () => {
+            if (!paused && !show && !s.end && mode === 2) {
+              g.view.index = i;
+              piece = g.view.forms[i];
+              clearGhost();
+              paint();
+            }
+          }),
+        );
     }
     $("progress").textContent =
       n +
@@ -828,16 +1003,18 @@ function play() {
             "形の最上段の左端をタップ",
             "辺をタップ ・ 太線は境界、●は結合",
           ][mode]);
-    const match = forms.includes(String(norm(selected)));
+    const match = allowed(selected);
     if (selected.length && !memo && !msg)
       $("tip").textContent =
         selected.length +
         " / " +
-        a.shape.length +
+        (dual
+          ? dual.pieces.map((t) => t.shape.length).join("・")
+          : a.shape.length) +
         " マス　" +
         (match
           ? "✓ 形が一致"
-          : selected.length >= a.shape.length
+          : selected.length >= maxCells
             ? "形を見直そう"
             : "選択中");
     if ($("confirm"))
@@ -1045,7 +1222,25 @@ function play() {
     }
     $("zoom").textContent = big ? "縮小" : "拡大";
     $("surface").classList.toggle("expanded", big);
+    if (dual) {
+      g.view.zoom = big;
+      persist();
+    }
   });
+  if (dual) {
+    const v = $("surface");
+    if (g.view.zoom) {
+      $("zoom").click();
+      requestAnimationFrame(() => v.scrollTo(g.view.left, g.view.top));
+    }
+    v.onscroll = () => {
+      if (g.view.zoom && !s.end) {
+        g.view.left = v.scrollLeft;
+        g.view.top = v.scrollTop;
+        persist();
+      }
+    };
+  }
   let previous: { clientX: number; clientY: number } | undefined;
   function line(e: PointerEvent) {
     const dx = e.clientX - (previous?.clientX ?? e.clientX),
@@ -1110,8 +1305,11 @@ function play() {
       else {
         if (selected.includes(q)) selected = selected.filter((p) => p !== q);
         else selected.push(q);
-        if (selected.length < a.shape.length) {
-          paint("仮候補　" + selected.length + " / " + a.shape.length);
+        if (
+          selected.length < maxCells &&
+          (!dual || identify(dual, selected) < 0)
+        ) {
+          paint("仮候補　" + selected.length + " / " + maxCells);
           return true;
         }
         if (!forms.includes(String(norm(selected)))) {
@@ -1356,7 +1554,7 @@ function play() {
     sent = performance.now();
     w.postMessage({
       task,
-      p: { cells: a.cells, shape: a.shape, r: a.r, f: a.f },
+      p: { cells: a.cells, shape: a.shape, r: a.r, f: a.f, dual },
       s: snapshot(),
       basic: prefs.basic,
     });
@@ -1380,7 +1578,7 @@ function play() {
   });
 
   function confirm() {
-    if (!forms.includes(String(norm(selected)))) {
+    if (!allowed(selected)) {
       s.invalid++;
       sound("invalid");
       s.errors[mode]++;
@@ -1432,7 +1630,7 @@ function play() {
       sound("select");
     }
     paint();
-    if (!mode && selected.length === a.shape.length) {
+    if (!dual && !mode && selected.length === a.shape.length) {
       drag = false;
       confirm();
     }
@@ -1529,6 +1727,14 @@ function play() {
         paint("配置を取り消しました");
       }
       return;
+    }
+    if (dual && drag && selected.length) {
+      if (board.contains(document.elementFromPoint(e.clientX, e.clientY)))
+        confirm();
+      else {
+        selected = [];
+        paint();
+      }
     }
     endStroke();
     drag = false;
@@ -1781,6 +1987,7 @@ function play() {
     board.classList.add("finished");
     board.classList.remove("panning");
     board.inert = true;
+    $("sample").inert = true;
     $("optionsPanel").append($("star"), $("learn"));
     $("star").setAttribute("aria-pressed", String(!!a.favorite));
     for (const id of [

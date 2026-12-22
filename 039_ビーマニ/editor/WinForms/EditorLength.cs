@@ -57,6 +57,7 @@ internal sealed partial class EditorForm
 
         internal LengthDialog(EditorForm editor)
         {
+            Icon=LabIcon.Current;
             Text="ゲーム用の曲尺を調整";
             StartPosition=FormStartPosition.CenterParent;
             AutoScaleMode=AutoScaleMode.Dpi;

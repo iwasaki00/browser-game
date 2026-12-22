@@ -14,7 +14,14 @@ export function badges(bank: Entry[], logs: Log[], done: number[]) {
   return [
     ...[1, 10, 50, 130].map((goal) => ({
       name: goal === 1 ? "初クリア" : goal + "問クリア",
-      value: n,
+      value:
+        goal === 130
+          ? new Set(
+              bank
+                .filter((a) => !a.dual && status(a, logs, []) >= 2)
+                .map((a) => a.id),
+            ).size
+          : n,
       goal,
     })),
     { name: "ヒントなし", value: shapes.includes(3) ? 1 : 0, goal: 1 },

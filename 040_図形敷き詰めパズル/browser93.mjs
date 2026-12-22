@@ -3,7 +3,7 @@ import { chromium, webkit } from "playwright-core";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { watch, result } from "./measure92.mjs";
-const root = "results/v094/",
+const root = "results/v095/",
   rows = [];
 const server = await preview({ preview: { host: "127.0.0.1", port: 4295 } });
 try {
@@ -33,13 +33,13 @@ try {
         assert.equal(await p.inputValue("#baseSize"), String(size));
       }
       async function finish(group, size, i, measure = false) {
-        await p.waitForSelector(".board:not(.finished)");
+        await p.waitForSelector(".board:not(.finished)");if(await p.locator("#introOK").count())await click("introOK");
         const g = await state(),
           a = g.a;
         assert.equal(g.sizeChoice, size);
         if (size > 1) assert.equal(a.shape.length, size);
         if (size === 1) assert(a.shape.length <= 5);
-        if (!size) assert.equal(a.shape.length <= 5, g.candidateSize === 1);
+        if (!size) assert.equal(a.dual?10:a.shape.length<=5?1:9,g.candidateSize);
         if (size === -1) assert(a.number >= 131);
         for (const [j, part] of a.parts.entries()) {
           if (group === "MINI") {

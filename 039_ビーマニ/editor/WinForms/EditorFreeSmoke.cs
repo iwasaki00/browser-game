@@ -55,6 +55,8 @@ internal sealed partial class EditorForm
         practiceButton.PerformClick();
         var p=practice!;
         Check(p.freeKeys.Checked && p.game.FreeKeys && p.freeKeys.Text.EndsWith("ON"),"new or upgraded ON");
+        Check(p.area.SelectedIndex==0 && p.game.Range==original!.Extent,"whole song before selecting a view");
+        p.area.SelectedIndex=1;
         Check(!p.misses.Visible,"miss list collapsed");
         p.freeKeys.Checked=false;
         Check(!p.game.FreeKeys && !WorkspaceSettings.Read(UiSettingsFile).FreeKeys,"explicit OFF saved");
@@ -114,10 +116,11 @@ internal sealed partial class EditorForm
         assistPanel.PracticeView();
         practiceButton.PerformClick();
         p=practice!;
+        Check(p.area.SelectedIndex==0 && p.game.Range==original!.Extent && p.game.FreeKeys,"whole on re-entry");
         p.area.SelectedIndex=1;
         p.retry.PerformClick();
         await Task.Delay(500);
-        Check(p.Running && p.game.FreeCount==0,"retry");
+        Check(p.Running && p.game.FreeCount==0 && p.area.SelectedIndex==1 && p.game.Range.Length==8*44100,"retry keeps view");
         p.stop.PerformClick();
         p.area.SelectedIndex=2;
         Check(p.game.Assigned(5,441000)[0].Note.Start<441000,"10 s marker");

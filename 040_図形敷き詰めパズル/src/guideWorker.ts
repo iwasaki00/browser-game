@@ -1,3 +1,6 @@
+import { constraints, typed } from "./dualPlay.ts";
+import { reference } from "./dualReference.ts";
+import { dualMove } from "./dualPlay.ts";
 import { guide, replayMoves, check, residual, compatible } from "./guide.ts";
 import { solve } from "./solver.ts";
 self.onmessage = ({ data: { p, s, basic, task } }) => {
@@ -6,6 +9,31 @@ self.onmessage = ({ data: { p, s, basic, task } }) => {
     return;
   }
   try {
+    if (p.dual) {
+      const startAt = performance.timeOrigin + performance.now();
+      const result = dualMove(p.dual, s, task);
+      const move = result.move;
+      if (task === "lab" && move) {
+        const b = constraints(p.dual, s),
+          field = move.level === 1 ? "excluded" : "fixed";
+        b[field].push(...typed(p.dual, [move.row]));
+        const opposite = reference(p.dual, b).status;
+        self.postMessage({
+          ...result,
+          opposite,
+          verified: opposite === "NO SOLUTION",
+        });
+        return;
+      }
+      const replyAt = performance.timeOrigin + performance.now();
+      self.postMessage({
+        ...result,
+        startAt,
+        replyAt,
+        logicMs: replyAt - startAt,
+      });
+      return;
+    }
     if (task === "replay") {
       self.postMessage(replayMoves(p));
       return;

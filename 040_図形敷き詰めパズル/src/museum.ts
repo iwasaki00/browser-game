@@ -125,7 +125,13 @@ const filters = new Map<string, string>();
 export async function gallery() {
   const items = (await all()).filter((a) => a.art);
   const panel = $("hall");
-  const shapes = [...new Set(items.map(shapeId))].sort((a, b) => a - b);
+  const shapes = [
+    ...new Set(
+      items.flatMap(
+        (a) => a.dual?.pieces.map((t) => t.shapeId) ?? [shapeId(a)],
+      ),
+    ),
+  ].sort((a, b) => a - b);
   panel.innerHTML =
     '<div class="filters"><select id="order">' +
     options(["新しい順", "古い順", "お気に入り"]) +
@@ -155,8 +161,12 @@ export async function gallery() {
       .filter(
         (a) =>
           (!idx("shapeFilter") ||
-            shapes[idx("shapeFilter") - 1] === shapeId(a)) &&
-          (!n || n + 1 === a.shape.length) &&
+            (a.dual?.pieces.map((t) => t.shapeId) ?? [shapeId(a)]).includes(
+              shapes[idx("shapeFilter") - 1],
+            )) &&
+          (!n ||
+            n + 1 === a.shape.length ||
+            a.dual?.pieces.some((t) => t.shape.length === n)) &&
           (!rank || a.grade === levels[rank - 1]) &&
           (order !== 2 || a.favorite),
       )
@@ -207,14 +217,16 @@ export async function gallery() {
       " #" +
       (a.number ?? "∞") +
       "　" +
-      a.shape.length +
+      (a.dual
+        ? a.dual.pieces.map((t) => t.shape.length).join("＋")
+        : a.shape.length) +
       "マス × " +
       a.count +
       "　" +
       a.clears +
       "回完成</p>" +
       "図形 #" +
-      shapeId(a) +
+      (a.dual ? a.dual.pieces.map((t) => t.shapeId).join("＋") : shapeId(a)) +
       " ・ " +
       dayJST(art.last.at) +
       btn("compare", "同じ図形を比較") +

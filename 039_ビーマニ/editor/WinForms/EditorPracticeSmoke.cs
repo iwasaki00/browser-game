@@ -68,10 +68,12 @@ internal sealed partial class EditorForm
         int undo=assistUndo.Count;
         practiceButton.PerformClick();
         var p=practice!;
-        Check(p!=null && p.game.Range.Length==original!.Rate*8,"visible 8 seconds");
+        Check(p.area.SelectedIndex==0 && p.game.Range==original!.Extent && p.game.Notes.Length==144,"whole song by default");
+        Check(p.area.Text.StartsWith("曲全体") && p.area.Text.Contains($"{original!.Frames/(double)original.Rate:F3}"),"duration label");
+        Check(p.freeKeys.Checked && p.game.FreeKeys && Icon!=null,"default free keys and form icon");
+        CaptureControl(this,Here("whole.png"));
         if(longRun)
         {
-            p!.area.SelectedIndex=0;
             p.automatic.Checked=true;
             sw.Restart();
             await p.StartAsync();
@@ -93,6 +95,9 @@ internal sealed partial class EditorForm
         }
         else
         {
+            p.area.SelectedIndex=1;
+            Check(p.game.Range.Length==original!.Rate*8,"visible 8 seconds");
+            CaptureControl(this,Here("view.png"));
             Check(p!.game.Notes.All(c=>notes.Contains(c.Note)),"fresh snapshot");
             await p.StartAsync();
             sw.Restart();
@@ -137,6 +142,7 @@ internal sealed partial class EditorForm
         await TravelAssistAsync(true);
         Check(notes.SequenceEqual(chart),"undo after test play");
         practiceButton.PerformClick();
+        Check(practice!.area.SelectedIndex==0 && practice.game.Range==original!.Extent,"reopen resets marker to whole");
         Check(practice!.game.Notes.All(c=>chart.Contains(c.Note)),"new lanes after undo");
         practice.back.PerformClick();
         await TravelAssistAsync(false);
@@ -156,9 +162,11 @@ internal sealed partial class EditorForm
         Check(sectionProject!=null,"v3 restored");
         practiceButton.PerformClick();
         var multi=practice!;
-        multi.area.SelectedIndex=multi.area.Items.Count-1;
+        Check(multi.area.SelectedIndex==multi.area.Items.Count-1,"v3 defaults to all sections");
         for(int i=0;i<300 && !multi.area.Enabled;i++)await Task.Delay(50);
         Check(multi.area.Text.Contains("全区間") && multi.game.Notes.Length==144,"whole v3");
+        Check(multi.game.Range.Start==0 && multi.game.Range.End==sectionProject!.Original.Frames,"v3 duration");
+        CaptureControl(this,Here("whole-v3.png"));
         multi.automatic.Checked=true;
         await multi.StartAsync();
         for(int i=0;i<120 && multi.game.Score==0;i++)await Task.Delay(60);

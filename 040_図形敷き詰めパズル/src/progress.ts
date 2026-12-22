@@ -1,6 +1,10 @@
 import { key, type Cells } from "./geometry.ts";
 import type { Entry } from "./bank.ts";
-import { verify } from "./solver.ts";
+import { typed } from "./dualPlay.ts";
+import { complete } from "./dual.ts";
+import { verify as singleVerify } from "./solver.ts";
+const verify = (a: Entry, parts: Cells[]) =>
+  a.dual ? complete(a.dual, typed(a.dual, parts)) : singleVerify(a, parts);
 export const themes = ["STAINED GLASS", "WOOD CRAFT", "PASTEL", "NEON"];
 export type Run = {
   at: number;
@@ -151,7 +155,8 @@ export function collection(items: Entry[], history: Legacy[]) {
         : a.plays || records.length
           ? 1
           : 0;
-    states.set(k, Math.max(state, states.get(k) ?? 0));
+    for (const id of a.dual?.pieces.map((t) => key(t.shape)) ?? [k])
+      states.set(id, Math.max(state, states.get(id) ?? 0));
   }
   return states;
 }

@@ -56,7 +56,12 @@ let chapter = -1,
   pick = 0;
 export async function nextRecommendation(current: Entry) {
   const history = read<Log[]>("sb4-history", []);
-  const { picks } = recommend(await pool(), history, pick, read("sb7-min", 10));
+  const { picks } = recommend(
+    (await pool()).filter((a) => !!a.dual === !!current.dual),
+    history,
+    pick === 8 ? 0 : pick,
+    read("sb7-min", 10),
+  );
   const busy = [trialSlot, "sb6-daily"].map(
     (key) => read<{ a: Entry } | null>(key, null)?.a.id,
   );
@@ -82,7 +87,11 @@ export async function route(
   const guard = (f: () => Promise<void>) => () =>
     f().catch((e) => alert(String(e)));
   const label = (a: Entry) =>
-    grade(a) + " #" + (a.number ?? "∞") + " ・ 図形 " + shapeId(a);
+    grade(a) +
+    " #" +
+    (a.number ?? "∞") +
+    " ・ 図形 " +
+    (a.dual ? a.dual.pieces.map((t) => t.shapeId).join("＋") : shapeId(a));
   root.className = "routes";
   function cards(list: Entry[], source: string, notes: string[]) {
     paginate(
@@ -137,7 +146,12 @@ export async function route(
           " 分" +
           " ・ おすすめ " +
           ["入門", "初級", "中級"][
-            recommend(bank, history, 0, read("sb7-min", 10)).target
+            recommend(
+              bank.filter((a) => !a.dual),
+              history,
+              0,
+              read("sb7-min", 10),
+            ).target
           ] +
           "</p>" +
           medals(bank, history, read("sb5-school", { done: [] }).done)
@@ -229,7 +243,7 @@ export async function route(
   } else if (name === "recommend") {
     root.innerHTML =
       '<label>選び方<select id="pick">' +
-      options(types) +
+      options([...types, "DUAL（暫定）"]) +
       '</select></label><label>個人向け推薦を始める件数<input id="minimum" type="number" min="1" max="200" value="10"></label><p id="why"></p><div id="stages"></div><div id="moreShapes"></div>';
     const input = $("minimum") as HTMLInputElement;
     ($("pick") as HTMLSelectElement).selectedIndex = pick;
@@ -243,19 +257,20 @@ export async function route(
       save("sb7-min", threshold);
       const type = (pick = num("pick")),
         { personal, n, picks, target } = recommend(
-          bank,
+          bank.filter((a) => !!a.dual === (type === 8)),
           history,
-          type,
+          type === 8 ? 0 : type,
           threshold,
         );
       $("why").textContent =
+        (type === 8 ? "DUAL 暫定 ・ " : "") +
         (personal ? "個人向け" : "一般推薦 ・ 個人化は限定的") +
         "（有効 " +
         n +
         "件 / 暫定目安 " +
         threshold +
         "件）　目安 " +
-        ["入門", "初級", "中級"][target];
+        (type === 8 ? ["D-A", "D-B", "D-C"] : ["入門", "初級", "中級"])[target];
       cards(
         picks.map((p) => p.a),
         "RECOMMEND",

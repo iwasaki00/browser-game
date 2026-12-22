@@ -4,7 +4,8 @@ import http from "node:http";
 import assert from "node:assert/strict";
 import { chromium } from "playwright-core";
 import { daily } from "./src/progress.ts";
-const v93 = process.argv.includes("--v93");
+const v94 = process.argv.includes("--v94");
+const v93 = v94 || process.argv.includes("--v93");
 const v921 = v93 || process.argv.includes("--v921");
 const v91 = v921 || process.argv.includes("--v91");
 const v9 = v91 || process.argv.includes("--v9");
@@ -14,7 +15,9 @@ const old = path.join(
   v91
     ? v921
       ? v93
-        ? "sb040-v93-original-qa"
+        ? v94
+          ? "sb040-v94-original-qa"
+          : "sb040-v93-original-qa"
         : "sb040-v921-original-qa"
       : "sb040-v91-original-qa"
     : v9
@@ -79,14 +82,16 @@ function pass(s) {
     v91
       ? v921
         ? v93
-          ? "results/v094/regression/upgrade93.json"
-          : "results/v094/regression/upgrade921.json"
-        : "results/v094/regression/upgrade91.json"
+          ? v94
+            ? "results/v095/regression/upgrade94.json"
+            : "results/v095/regression/upgrade93.json"
+          : "results/v095/regression/upgrade921.json"
+        : "results/v095/regression/upgrade91.json"
       : v9
-        ? "results/v094/regression/upgrade90.json"
+        ? "results/v095/regression/upgrade90.json"
         : v8
-          ? "results/v094/regression/upgrade.json"
-          : "results/v094/regression/offline.json",
+          ? "results/v095/regression/upgrade.json"
+          : "results/v095/regression/offline.json",
     JSON.stringify(log, null, 2),
   );
 }
@@ -170,7 +175,9 @@ try {
     assert.match(
       await p.innerText("footer"),
       v93
-        ? /0\.9\.3/
+        ? v94
+          ? /0\.9\.4/
+          : /0\.9\.3/
         : v921
           ? /0\.9\.2\.1/
           : v91
@@ -209,7 +216,7 @@ try {
     assert.equal((await state()).s.start, g.s.start);
     await reopen();
     await ready();
-    assert.match(await p.innerText("footer"), /0\.9\.4/);
+    assert.match(await p.innerText("footer"), /0\.9\.5/);
     assert.equal(
       await p.evaluate(() => localStorage.getItem("sb6-daily")),
       before,
@@ -220,8 +227,18 @@ try {
     );
     assert((await p.evaluate(() => caches.keys())).includes("other-game"));
     pass(
-      (v93 ? "v93" : v921 ? "v921" : v91 ? "v91" : v9 ? "v9" : "v8") +
-        " cached -> v094 daily and unrelated cache/storage preserved",
+      (v94
+        ? "v94"
+        : v93
+          ? "v93"
+          : v921
+            ? "v921"
+            : v91
+              ? "v91"
+              : v9
+                ? "v9"
+                : "v8") +
+        " cached -> v095 daily and unrelated cache/storage preserved",
     );
   }
   await p.reload();
@@ -231,7 +248,9 @@ try {
   if (canUpgrade)
     pass(
       (v93
-        ? "v0.9.3"
+        ? v94
+          ? "v0.9.4"
+          : "v0.9.3"
         : v921
           ? "v0.9.2.1"
           : v91
@@ -240,7 +259,7 @@ try {
               ? "v0.9.0"
               : v8
                 ? "v0.8.0"
-                : "v0.7.0") + " to v0.9.4 with played board",
+                : "v0.7.0") + " to v0.9.5 with played board",
     );
   assert.equal(
     await p.evaluate(

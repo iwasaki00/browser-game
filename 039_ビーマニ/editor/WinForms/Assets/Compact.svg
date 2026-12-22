@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <title>Rhythm Audio Lab · compact</title>
+  <rect width="16" height="16" rx="3.5" fill="#0c1d37"/>
+  <circle cx="11.4" cy="5" r="3.05" fill="none" stroke="#ff9d38" stroke-width="1.7"/>
+  <circle cx="11.4" cy="5" r="1.15" fill="#ffbb5c"/>
+  <path fill="#36f3ff" d="M1 5h2v1.55H1zM4 2h2v1.55H4zM4 8h2v1.55H4z"/>
+  <path fill="#f0faff" d="M1 11h2v3H1zM7 11h2v3H7zM13 11h2v3h-2z"/>
+  <path fill="#32edff" d="M4 11h2v3H4zM10 11h2v3h-2z"/>
+</svg>

@@ -39,6 +39,7 @@ internal sealed partial class EditorForm
     private void BuildLayout()
     {
         Text = $"RHYTHM AUDIO LAB v{typeof(EditorForm).Assembly.GetName().Version} | 音源・譜面編集";
+        Icon = LabIcon.Current;
         AccessibleName = "RHYTHM AUDIO LAB 音源・譜面編集";
         MinimumSize = new(1050, 690);
         ClientSize = new(1340, 850);

@@ -23,6 +23,25 @@ try {
         Write-Host "前回の配布物：$backup"
     } else { [IO.Directory]::Move($pending, $output) }
     Write-Host "自己完結型の配布先：$output"
+    # Keep the shortcut outside the portable directory. Its absolute path is local to this PC.
+    try {
+        $exe = Join-Path $output 'RhythmAudioLab.Editor.exe'
+        $link = (New-Object -ComObject WScript.Shell).CreateShortcut((Join-Path $folder "RHYTHM AUDIO LAB ($Runtime).lnk"))
+        $link.TargetPath = $exe
+        $link.WorkingDirectory = Split-Path $PSScriptRoot -Parent
+        $link.IconLocation = "$exe,0"
+        $link.Save()
+    } catch { Write-Warning "ショートカットを作成できませんでした。$($_.Exception.Message)" }
+    # Refresh only the published executable in Explorer (SHCNE_UPDATEITEM, SHCNF_PATHW).
+    try {
+        if (-not ('RhythmAudioLab.LabShell' -as [type])) {
+            Add-Type -Name LabShell -Namespace RhythmAudioLab -MemberDefinition @'
+[System.Runtime.InteropServices.DllImport("shell32.dll", CharSet = System.Runtime.InteropServices.CharSet.Unicode)]
+public static extern void SHChangeNotify(int change, int flags, string path, System.IntPtr extra);
+'@
+        }
+        [RhythmAudioLab.LabShell]::SHChangeNotify(0x2000, 0x1005, $exe, [IntPtr]::Zero)
+    } catch { Write-Warning "エクスプローラーにアイコンの更新を通知できませんでした。$($_.Exception.Message)" }
 } catch {
     Write-Host $_.Exception.Message -ForegroundColor Red
     exit 1

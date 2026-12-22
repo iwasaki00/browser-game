@@ -37,7 +37,8 @@ const ids = new Map(indexedShapes().map((c, i) => [key(c), i + 1]));
 export const shapeId = (a: Pick<Entry, "shape">) => ids.get(key(a.shape))!;
 export const tier = (a: Entry) =>
   ["BEGINNER", "EASY", "NORMAL"].indexOf(a.grade);
-export const grade = (a: Entry) => ["入門", "初級", "中級"][tier(a)];
+export const grade = (a: Entry) =>
+  a.dual ? "DUAL D-" + "ABC"[tier(a)] : ["入門", "初級", "中級"][tier(a)];
 export const steps = (a: Entry) => a.uses.reduce((n, v) => n + v, 0);
 export function effort(a: Entry) {
   const m = a.metrics;
@@ -224,7 +225,13 @@ function beauty(a: Entry) {
   );
 }
 export function challenge(bank: Entry[], mode: number, h: Log[], level = 2) {
-  const pool = [...new Map(bank.map((a) => [a.id, a])).values()].sort(
+  const pool = [
+    ...new Map(
+      bank
+        .filter((a) => !a.dual || [0, 1, 5, 6].includes(mode))
+        .map((a) => [a.id, a]),
+    ).values(),
+  ].sort(
     (a, b) =>
       Number(!!a.clears) - Number(!!b.clears) ||
       b.quality.score - a.quality.score,

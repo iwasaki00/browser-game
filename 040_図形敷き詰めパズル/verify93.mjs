@@ -119,7 +119,7 @@ for (const a of all) {
     cleared: true,
   });
 }
-fs.writeFileSync("results/v094/independent.json", JSON.stringify(checks));
+fs.writeFileSync("results/v095/independent.json", JSON.stringify(checks));
 console.log(
   "v093",
   checks.length,

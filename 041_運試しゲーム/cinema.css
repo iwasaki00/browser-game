@@ -1,0 +1,21 @@
+*{box-sizing:border-box}
+body{margin:0;background:#0c2734;color:white;font:14px system-ui,sans-serif}
+main{margin:auto;max-width:500px;height:100vh;height:100dvh;min-height:455px;display:grid;grid-template-rows:44px minmax(0,1fr) 27px 44px 44px;gap:3px;padding:max(3px,env(safe-area-inset-top)) 0 max(3px,env(safe-area-inset-bottom))}
+section{position:relative;display:grid;place-items:center;overflow:hidden}
+canvas{position:absolute;width:100%;height:100%;border-radius:14px}
+header,nav,footer,div{display:flex;align-items:center;gap:4px;padding:0 5px}
+select,button{border:0;border-radius:10px;padding:0 6px;height:44px;background:#254957;color:white;flex:1;min-width:0;font:bold 13px system-ui;touch-action:manipulation}
+header select{flex:1.8;background:#183b4a}
+button[aria-pressed=true],#rate{background:#ffda78;color:#102e39}
+#play{background:#99ebcf;color:#102e39;flex:1.35}
+#seek{flex:1;min-width:0;accent-color:#ffda78;height:25px}
+output{padding-left:6px;font:12px monospace}
+dialog{width:min(94vw,410px);max-height:92dvh;border:0;border-radius:16px;padding:18px;color:#102e39;background:#fff9ed}
+dialog::backdrop{background:#0d2439b8}
+h2{margin:0 0 8px;font-size:19px}
+label{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+dialog select,dialog input{max-width:86px;font-size:16px;height:40px}
+dialog button{padding:0 15px}
+article{font-size:12px}
+a{color:#16677c}
+#error{padding:25px}

@@ -112,7 +112,11 @@ export async function lab4(
     }
     function detail(a: Entry) {
       $("bDetail").innerHTML =
-        grid(a.shape, [], true) +
+        (a.dual
+          ? a.dual.pieces
+              .map((t) => grid(t.shape, [], true) + " ×" + t.count)
+              .join(" ")
+          : grid(a.shape, [], true)) +
         '<p id="bSummary" style="overflow-wrap:anywhere"></p>' +
         grid(a.cells) +
         "<details><summary>正解</summary>" +
@@ -121,7 +125,7 @@ export async function lab4(
         btn("bFav", a.favorite ? "★ 解除" : "☆ お気に入り") +
         select("bStatus", states) +
         btn("bSave", "状態変更") +
-        btn("bPlay", "PLAY");
+        (a.dual ? btn("bDual", "DUAL SHAPE LAB") : btn("bPlay", "PLAY"));
       $("bSummary").textContent = [
         a.mode,
         a.grade,
@@ -147,6 +151,10 @@ export async function lab4(
         await update(a, { state });
         await search();
       });
+      if (a.dual) {
+        on("bDual", () => $("tab14").click());
+        return;
+      }
       on("bPlay", () =>
         play(
           assess(

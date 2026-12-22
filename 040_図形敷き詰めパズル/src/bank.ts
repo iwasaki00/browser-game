@@ -1,3 +1,4 @@
+import { verifyDual } from "./dualPlay.ts";
 import { loadArt, merge, type Art } from "./progress.ts";
 import { asset, states, type Asset } from "./asset.ts";
 
@@ -25,6 +26,7 @@ async function open() {
   for (const [marker, url, offset] of [
     ["set4", "set.json", 0],
     ["mini93", "mini.json", 130],
+    ["dual95", "dual95.json", 200],
   ] as const) {
     const ready = await new Promise((ok, no) => {
       const req = db.transaction("meta").objectStore("meta").get(marker);
@@ -63,7 +65,11 @@ async function open() {
     });
   }
 }
-export type Entry = Asset & { number?: number; art?: Art };
+export type Entry = Asset & {
+  dual?: import("./dual.ts").Dual;
+  number?: number;
+  art?: Art;
+};
 export function change(
   key: string,
   edit: (a: Entry | undefined) => Entry | undefined,
@@ -134,13 +140,13 @@ export async function backup() {
 }
 export function migrate(raw: any) {
   const a = raw.problem ?? raw;
-  if (a.format != null && ![1, 2, 3, 4].includes(a.format))
+  if (a.format != null && ![1, 2, 3, 4, 5].includes(a.format))
     throw Error("未知形式");
-  validate(a);
+  if (a.format !== 5) validate(a);
   const mode = String(a.mode ?? a.config?.mode ?? "IMPORT").slice(0, 40),
     seed = Number(a.seed ?? a.config?.seed) || 0;
-  const b: Entry = asset(a, mode, seed);
-  if (a.format === 4 && a.key === b.key) {
+  const b: Entry = a.format === 5 ? verifyDual(a) : asset(a, mode, seed);
+  if ([4, 5].includes(a.format) && a.key === b.key) {
     for (const k of ["plays", "clears", "number"] as const)
       if (Number.isSafeInteger(a[k]) && a[k] >= 0) b[k] = a[k];
     if (Array.isArray(a.sets)) b.sets = a.sets.map(String);
@@ -255,7 +261,7 @@ async function atomicRestore(file: Blob, progress: (n: number) => boolean) {
       const a = ((entry as { problem?: Entry }).problem ?? entry) as Entry;
       const b = migrate(a);
       if (
-        a.format === 4 &&
+        [4, 5].includes(a.format) &&
         (a.key !== b.key ||
           a.id !== b.id ||
           !Array.isArray(a.human) ||

@@ -90,7 +90,18 @@ internal sealed partial class EditorForm
         for(int k=0;k<800 && practice==null;k++)await Task.Delay(25);
         var p=practice!;
         Check(p!=null && p.area.Items.Count==3 && p.game.Range.Length==65*rate,"practice options");
-        p!.freeKeys.Checked=true;
+        Check(p!.area.SelectedIndex==0 && p.game.Range.Start==0 && p.area.Text.StartsWith("曲全体") && p.area.Text.Contains($"{65:F3}"),"whole 65s by default");
+        Size=new(1366,768);
+        p.back.Focus();
+        await Task.Yield();
+        p.Refresh();
+        CaptureControl(this,Here("whole-trimmed.png"));
+        p.area.SelectedIndex=1;
+        Check(p.game.Range.Length<65*rate,"switch to trimmed view");
+        p.area.SelectedIndex=2;
+        Check(p.game.Range.End==65*rate,"marker respects trimmed end");
+        p.area.SelectedIndex=0;
+        p.freeKeys.Checked=true;
         p.game.Hit(5,0);
         Check(p.game.FreeCount==1,"carry free sound");
         p.area.SelectedIndex=1;
@@ -117,6 +128,10 @@ internal sealed partial class EditorForm
         p.stop.PerformClick();
         p.back.PerformClick();
         Check(practice==null && notes.SequenceEqual(savedNotes),"unchanged");
+        OpenPractice();
+        for(int k=0;k<800 && practice==null;k++)await Task.Delay(25);
+        Check(practice!.area.SelectedIndex==0 && practice.game.Range==new FrameRange(0,65*rate),"trimmed whole on re-entry");
+        practice.back.PerformClick();
     }
 
     private sealed partial class ChartAssistPanel

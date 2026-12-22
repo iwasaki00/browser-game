@@ -1,3 +1,5 @@
+import { dualRegions, typed } from "./dualPlay.ts";
+import { complete } from "./dual.ts";
 import { dirs, norm, variants, sort, type Cells, x, y } from "./geometry.ts";
 import { solve, verify, type Public, type Limits } from "./solver.ts";
 import { logical, type Logic } from "./logic.ts";
@@ -23,6 +25,7 @@ export function compatible(row: Cells, edges: Edges) {
 // Only explicit JOIN chains establish membership. Walls can enclose a
 // whole piece if the entire reachable space has exactly the required area.
 export function regions(p: Public, s: Position) {
+  if (p.dual) return dualRegions(p.dual, s);
   const parts = s.parts.slice(),
     forms = variants(p.shape, p.r, p.f).map(String);
   for (const joinsOnly of [true, false]) {
@@ -54,7 +57,10 @@ export function regions(p: Public, s: Position) {
 }
 export function cleared(p: Public, s: Position) {
   const parts = regions(p, s);
-  return parts.every((b) => compatible(b, s.edges)) && verify(p, parts);
+  return (
+    parts.every((b) => compatible(b, s.edges)) &&
+    (p.dual ? complete(p.dual, typed(p.dual, parts)) : verify(p, parts))
+  );
 }
 export function residual(p: Public, s: Position, parts = s.parts) {
   const occupied = parts.flat();

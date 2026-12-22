@@ -1,5 +1,11 @@
 import { variants, valid, sort, norm, type Cells } from "./geometry.ts";
-export type Public = { cells: Cells; shape: Cells; r: boolean; f: boolean };
+export type Public = {
+  dual?: import("./dual.ts").Dual;
+  cells: Cells;
+  shape: Cells;
+  r: boolean;
+  f: boolean;
+};
 export type Limits = { ms: number; nodes: number };
 export type Status =
   | "UNSOLVABLE"
