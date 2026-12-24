@@ -256,10 +256,10 @@ export function dualEntry(input: Dual, id?: string): Entry {
     parts: solution.map((r) => r.cells),
     unique: true,
     versions: {
-      exact: "0.9.5",
-      logical: "0.9.5",
+      exact: "1.0.0",
+      logical: "1.0.0",
       difficulty: 3,
-      quality: "0.9.5",
+      quality: "1.0.0",
     },
     min: 8 - [...uses].reverse().findIndex(Boolean),
     uses,

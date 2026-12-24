@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import assert from 'node:assert/strict'
 import {category,group,generateDual} from './src/dualPlay.ts'
 import {challenge,journey} from './src/journey.ts'
-const root='results/v095/', read=f=>JSON.parse(fs.readFileSync('dist/'+f+'.json'))
+const root='results/v100/', read=f=>JSON.parse(fs.readFileSync('dist/'+f+'.json'))
 const bank=[...read('set'),...read('mini'),...read('dual95')].map((a,i)=>({...a,number:i+1}))
 assert.equal(journey(bank).flat().length,130)
 for(const [n,size] of [[0,250],[-1,70],[-2,200],[1,115],[10,50],[11,10],[12,20],[13,10],[14,10]])assert.equal(bank.filter(a=>category(a,n)).length,size)

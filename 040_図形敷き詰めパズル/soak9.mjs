@@ -18,7 +18,7 @@ try {
   const errors = [];
   p.on("pageerror", (e) => errors.push(String(e)));
 
-  const root = "results/v095/regression/",
+  const root = "results/v100/regression/",
     path = root + "soak.json";
   const prev =
     process.env.RESUME && fs.existsSync(path)

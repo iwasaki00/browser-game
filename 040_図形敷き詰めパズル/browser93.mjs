@@ -3,7 +3,7 @@ import { chromium, webkit } from "playwright-core";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { watch, result } from "./measure92.mjs";
-const root = "results/v095/",
+const root = "results/v100/",
   rows = [];
 const server = await preview({ preview: { host: "127.0.0.1", port: 4295 } });
 try {

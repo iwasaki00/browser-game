@@ -43,7 +43,17 @@ for (const n of [180, 192, 512]) {
   assert.equal(png.readUInt32BE(16), n);
   assert.equal(png.readUInt32BE(20), n);
 }
-const old = path.join(process.env.TEMP, "sb040-v8-original-qa");
+const menuOnly = process.argv.includes("--menu-only");
+const old = path.join(process.env.TEMP, menuOnly ? "sb040-v95-original-qa" : "sb040-v8-original-qa");
+if (menuOnly) {
+  const previous = f => fs.readFileSync(path.join(old, f));
+  assert(read("mini.json").equals(previous("mini.json")));
+  const content = b => JSON.parse(b).map(({versions, ...p}) => p);
+  assert.deepEqual(content(read("dual95.json")), content(previous("dual95.json")));
+  const revision = b => b.toString().split(", files=")[0].slice(0, 37);
+  assert.notEqual(revision(sw), revision(previous("sw.js")));
+  console.log(Object.keys(files).length, "hashes verified", revision(previous("sw.js")), "->", revision(sw));
+}
 for (const f of ["set.json", "lessons.json", "ranks.json"])
   assert(read(f).equals(fs.readFileSync(path.join(old, f))));
 const server = http.createServer((req, res) => {
@@ -80,7 +90,7 @@ try {
       engine === chromium ? { channel: "chrome" } : {},
     );
     try {
-      for (let mode = 0; mode < 4; mode++)
+      modes: for (let mode = 0; mode < 4; mode++)
         for (let theme = 0; theme < 4; theme++) {
           const p = await b.newPage({
             viewport: { width: 390, height: 844 },
@@ -93,18 +103,27 @@ try {
             if (/^https?:/.test(r.url()) && !r.url().startsWith(origin))
               errors.push(r.url());
           });
-          p.setDefaultTimeout(8500);
+          p.setDefaultTimeout(menuOnly ? 25000 : 8500);
           if (!mode && !theme) {
             await p.goto(origin + "index.html");
             await p.locator('a[href*="040_"]').first().click();
           } else await p.goto(origin + base + "index.html");
           await p.locator("#start").waitFor();
           assert.equal(decodeURI(p.url()), origin + base + "index.html");
-          assert.match(await p.innerText("footer"), /0\.9\.5/);
+          assert.match(await p.innerText("footer"), /1\.0\.0/);
           assert.equal(
             await p.locator("#bench:visible,#solver:visible").count(),
             0,
           );
+          if (menuOnly) {
+            await p.screenshot({path: "results/v100/" + engine.name() + "-menu040.png"});
+            await p.click("#start");
+            await p.waitForSelector("#surface");
+            assert.deepEqual(errors, []);
+            console.log(engine.name(), "040 -> v1.0.0 -> board OK");
+            await p.close();
+            break modes;
+          }
           if (engine === chromium && !mode && !theme) {
             await p.getByText("オフライン利用可能", { exact: true }).waitFor();
             assert.equal(
@@ -174,7 +193,7 @@ try {
             theme,
             ...(await result(p)),
           });
-          fs.writeFileSync("results/v095/modes.json", JSON.stringify(geometry));
+          fs.writeFileSync("results/v100/modes.json", JSON.stringify(geometry));
           await click("home");
           await click("dashboard");
           await p.locator("#badges").waitFor();
@@ -185,7 +204,7 @@ try {
           assert.deepEqual(errors, []);
           runs.push([engine.name(), mode, theme]);
           fs.writeFileSync(
-            "results/v095/regression/release.json",
+            "results/v100/regression/release.json",
             JSON.stringify({ runs, files }, null, 2),
           );
           console.log(runs.at(-1));

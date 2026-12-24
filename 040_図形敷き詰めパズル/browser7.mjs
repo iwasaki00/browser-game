@@ -42,7 +42,7 @@ try {
             if (process.env.FULL_SHOTS)
               await p.screenshot({
                 path:
-                  "results/v095/regression/screenshots/" +
+                  "results/v100/regression/screenshots/" +
                   width +
                   "-" +
                   name +

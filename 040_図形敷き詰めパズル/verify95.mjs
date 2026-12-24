@@ -93,7 +93,7 @@ for (const k of ["id", "key"])
   assert.equal(new Set([...original, ...bank].map((a) => a[k])).size, 250);
 for (const a of bank) a.created = "2026-12-22T00:00:00.000Z";
 fs.writeFileSync("public/dual95.json", JSON.stringify(bank));
-fs.writeFileSync("results/v095/hints.json", JSON.stringify(rows));
+fs.writeFileSync("results/v100/hints.json", JSON.stringify(rows));
 console.log(
   "DUAL",
   rows.length,

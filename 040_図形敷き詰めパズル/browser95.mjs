@@ -5,7 +5,7 @@ import fs from "node:fs";
 import { watch, result } from "./measure92.mjs";
 import { norm, rotate, flip } from "./src/geometry.ts";
 import { identify, category } from "./src/dualPlay.ts";
-const root = "results/v095/",
+const root = "results/v100/",
   rows = [],
   long = process.argv.includes("--long"),
   server = await preview({

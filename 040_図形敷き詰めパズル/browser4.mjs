@@ -224,7 +224,7 @@ try {
       await page.close();
     }
     fs.writeFileSync(
-      "results/v095/regression/regression.json",
+      "results/v100/regression/regression.json",
       JSON.stringify(results, null, 2),
     );
   } finally {

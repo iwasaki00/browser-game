@@ -23,7 +23,7 @@ const ReviewData=(()=>{
     if(!result.shot)throw Error('NEW が探索に失敗しました。入力を変更してください。');
     return [read(route,old,null),read(route,result.shot,result)];
   }
-  function read(route,m,result){
+  function read(route,m,result,clearance){
     const physical=!!result,goal=m.goal??LongShot.goal,width=m.geometry?.width??(physical?30:18);
     const tape=physical?{frames:m.frames,channels:['x','y','angle']}:Replay.record(m);
     const hits=physical?m.hits.filter(h=>h.j>1):oldHits(m);
@@ -87,7 +87,7 @@ const ReviewData=(()=>{
         for(const d of decks)depth=Math.min(depth,Math.hypot(Math.max(d.a-f.x,0,f.x-d.b),
           Math.max(d.y-f.y,0,f.y-(d.bottom??400)))-R);
       }
-      if(m.geometry)depth=Feel.clearance(f,m.geometry);
+      if(m.geometry)depth=(clearance||Feel.clearance)(f,m.geometry);
       if(depth<-.001)warnings.penetration++;
       frames.push(f);
     }

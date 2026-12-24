@@ -80,8 +80,9 @@ const CinemaView=(()=>{
     c.save();c.translate(w/2,h/2);c.scale(z,z);c.translate(-x,-y);
     const run=geo?.run||0,grade=geo?.grade||0,joint=left-run,top=400-run*grade;
     const base=geo?.wedge?400:top;
-    const edge=[[-800,base],[joint,base],[joint,top],[left,400],[2800,400]];
-    path('#cb8153',[...edge,[2800,1600],[-800,1600]]);
+    const edge=geo?.terrain?[...geo.terrain,[left,400],[3600,400]]:
+      [[-800,base],[joint,base],[joint,top],[left,400],[2800,400]];
+    path('#cb8153',[...edge,[edge.at(-1)[0],1600],[-800,1600]]);
     for(let i=-5;i<32;i++){
       const a=i*90;
       const layer=502+13*Math.sin(i*1.7);
@@ -91,7 +92,7 @@ const CinemaView=(()=>{
     path('#a75e46',edge.map(([a,b])=>[a,b+20]),18);
     path('#88bb5c',edge.map(([a,b])=>[a,b+5]),10);
     path(ink,edge,2);
-    for(let i=-400;i<2400;i+=50){
+    for(let i=-400;i<(geo?.terrain?3500:2400);i+=50){
       const a=i+s.frames[0].x;
       box(a,445,2,i%200?6:13,sand);
       if(i%200===0)text(i,a,474,12,'#fff6cf','center');
@@ -114,9 +115,14 @@ const CinemaView=(()=>{
     path('#eb413a',[[pole,312],[pole-43,325],[pole,338]]);
     oval(pole+2,310,4,4,sand);
     const deck=decks.find(d=>f.x>=d.a&&f.x<=d.b);
-    const floor=deck?deck.y+(f.x-deck.a)*(deck.s||0):f.x<joint?base:top+(f.x-joint)*grade;
+    let floor=deck?deck.y+(f.x-deck.a)*(deck.s||0):f.x<joint?base:top+(f.x-joint)*grade;
+    if(geo?.terrain&&!deck){
+      const i=edge.findIndex(([a])=>a>f.x);
+      const [a,b]=edge[i-1],[d,e]=edge[i];
+      floor=b+(e-b)*(f.x-a)/(d-a);
+    }
     if(f.x<left)oval(f.x,floor+2,12,2.5,'#08293766');
-    if(s.route==='B'){
+    if(s.route==='B'||geo?.terrain){
       // Fade a short series of actual past poses around each bounce.
       const contact=s.events.find(e=>t>=e.t&&t-e.t<.4&&e.t<s.impact-.1);
       if(contact){

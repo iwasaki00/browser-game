@@ -11,7 +11,7 @@ import { solve, verify, type Public } from "./solver.ts";
 import { defaults, expose, type Problem, type Config } from "./generator.ts";
 import { canonical, evaluate, policy } from "./quality.ts";
 import { profile } from "./difficulty.ts";
-export const version = "0.9.5";
+export const version = "1.0.0";
 export type Board = Public & { generatedParts?: Cells[] };
 export function validate(p: Public) {
   for (const a of [p.shape, p.cells])
