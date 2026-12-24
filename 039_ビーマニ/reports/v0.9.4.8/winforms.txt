@@ -1,0 +1,12 @@
+free-test exit=0
+free-restore-test exit=0
+sources-test exit=0
+sources-restore-test exit=0
+length-test exit=0
+practice-test exit=0
+length-test exit=0
+free-test exit=0
+files-test exit=0
+files-restart-test exit=0
+free-test exit=0
+length-test exit=0

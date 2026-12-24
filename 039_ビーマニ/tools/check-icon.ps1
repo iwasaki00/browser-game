@@ -77,7 +77,7 @@ foreach($file in @($release,$exe)) {
     [LabIconTest]::Check($file,$ico)
     Write-Output "PASS native 16/24/32/48/64/128/256 RGBA32 matching ICO bytes in $file"
 }
-[LabIconTest]::Render($exe,(Join-Path $PWD 'reports/v0.9.4.7/dpi.png'))
+[LabIconTest]::Render($exe,(Join-Path $PWD 'reports/v0.9.4.8/dpi.png'))
 Write-Output 'PASS Windows icon extraction 16/20/24 and 32/40/48 px'
 $shortcut=(New-Object -ComObject WScript.Shell).CreateShortcut((Resolve-Path 'editor/publish/RHYTHM AUDIO LAB (win-x64).lnk').Path)
 if($shortcut.TargetPath -ne $exe -or $shortcut.IconLocation -notlike "$exe,*0") { throw 'Unexpected shortcut' }

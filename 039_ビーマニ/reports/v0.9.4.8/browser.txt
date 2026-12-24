@@ -1,0 +1,9 @@
+Chrome (Chrome/159.0.8154.113) · LazySong KEY5 #1, FREE #3 #3 #9 OK
+Chrome (Chrome/159.0.8154.113) · swipe FREE #4, silent before first note on repeat, saved OFF after reload OK
+Chrome (Chrome/159.0.8154.113) · WinForms曲フォルダ、v1、3モード、停止／再開／リトライ、中断、同時押し、スワイプ、入力ログ OK
+Chrome (Chrome/159.0.8154.113) · 判定/発音フレーム 76425/76072 · offline {"same":{"rate":44100,"maximum":0.000030517578125,"rms":0.000004743478388834252,"peak":0.248291015625,"clipped":0},"resampled":{"rate":44100,"maximum":0.000030517578125,"rms":0.000004743478388834252,"peak":0.248291015625,"clipped":0}} · 入力時の直近描画との差 最大 21.33 ms
+Edge (Edg/159.0.4402.78) · LazySong KEY5 #1, FREE #3 #3 #9 OK
+Edge (Edg/159.0.4402.78) · swipe FREE #4, silent before first note on repeat, saved OFF after reload OK
+Edge (Edg/159.0.4402.78) · 非表示から再表示して再開 2 回
+Edge (Edg/159.0.4402.78) · WinForms曲フォルダ、v1、3モード、停止／再開／リトライ、中断、同時押し、スワイプ、入力ログ OK
+Edge (Edg/159.0.4402.78) · 判定/発音フレーム 76425/76072 · offline {"same":{"rate":44100,"maximum":0.000030517578125,"rms":0.000004743478388834252,"peak":0.248291015625,"clipped":0},"resampled":{"rate":44100,"maximum":0.000030517578125,"rms":0.000004743478388834252,"peak":0.248291015625,"clipped":0}} · 入力時の直近描画との差 最大 21.33 ms

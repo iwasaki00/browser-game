@@ -1,0 +1,4 @@
+PASS native 16/24/32/48/64/128/256 RGBA32 matching ICO bytes in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\bin\Release\net10.0-windows\RhythmAudioLab.Editor.exe
+PASS native 16/24/32/48/64/128/256 RGBA32 matching ICO bytes in C:\_wk\github\browser-game\039_ビーマニ\editor\publish\win-x64\RhythmAudioLab.Editor.exe
+PASS Windows icon extraction 16/20/24 and 32/40/48 px
+PASS shortcut C:\_wk\github\browser-game\039_ビーマニ\editor\publish\win-x64\RhythmAudioLab.Editor.exe,0

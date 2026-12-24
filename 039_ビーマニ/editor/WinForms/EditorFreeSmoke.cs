@@ -46,6 +46,8 @@ internal sealed partial class EditorForm
         testProjectPicker=_=>null;
         await OpenProjectFileAsync(Here("copy.json"));
         Check(notes.Length==144 && assist.Candidates.Length==239,"239/144");
+        var auditMix=mix!;
+        await Task.Run(()=>AuditRounds(auditMix,folder));
         var version=CurrentVersion;
         ShowAssistPanel(vertical:true);
         assistPanel!.PracticeView();
@@ -127,12 +129,49 @@ internal sealed partial class EditorForm
         p.stop.PerformClick();
         p.area.SelectedIndex=1;
         p.repeat.Checked=true;
-        var prior=p.game;
         await p.StartAsync();
-        prior=p.game;
-        sw.Restart();
-        while(ReferenceEquals(prior,p.game) && sw.Elapsed.TotalSeconds<15)await Task.Delay(50);
-        Check(!ReferenceEquals(prior,p.game) && p.game.FreeCount==0 && p.game.Assigned(5,105840)[0].Note.Id==3,"repeat resets time and assignment");
+        using(var trace=new StreamWriter(Here("device.csv")){AutoFlush=true})
+        {
+            trace.WriteLine("lap,ms,frame,focus,running,finished,key,assignment,miss,free,changed");
+            for(int lap=1;lap<=3;lap++)
+            {
+                var prior=p.game;
+                bool triggered=false;
+                sw.Restart();
+                while(ReferenceEquals(prior,p.game) && sw.Elapsed.TotalSeconds<15)
+                {
+                    int frame=p.board.Frame;
+                    var ids=string.Join("+",prior.Assigned(5,frame).ToArray().Select(c=>c.Note.Id));
+                    trace.WriteLine($"{lap},{sw.ElapsedMilliseconds},{frame},{ContainsFocus},{p.Running},{p.Finished},5,{ids},{prior.Counts["MISS"]},{prior.FreeCount},false");
+                    if(p.Finished)break;
+                    if(!triggered && frame>=105840 && p.Running)
+                    {
+                        triggered=true;
+                        Press();
+                        Check(prior.FreeCount==1 && prior.FreeInputs.Last().FreeSounds!.Single().NoteId==3 &&
+                            prior.Used[3].Grade=="MISS" && prior.Score==0,$"loop {lap} actual FREE after MISS");
+                        if(lap==2)
+                        {
+                            p.pause.PerformClick();
+                            int paused=p.board.Frame;
+                            await Task.Delay(120);
+                            Check(!p.Running && paused==p.board.Frame,"pause inside loop");
+                            p.pause.PerformClick();
+                        }
+                    }
+                    await Task.Delay(50);
+                }
+                Check(!ReferenceEquals(prior,p.game),$"loop {lap} round changed, focus={ContainsFocus} running={p.Running} finished={p.Finished}");
+                Check(triggered && prior.Counts["MISS"]==prior.Notes.Length,"all notes missed before restart");
+                // A new game object precedes asynchronous device preparation.
+                for(int tick=0;tick<200 && !p.Running;tick++) await Task.Delay(10);
+                Check(p.Running && p.board.Frame<0,$"loop {lap} restarted in count-in");
+                var start=p.game.Assigned(5,0).Length;
+                var id=p.game.Assigned(5,105840).ToArray().Single().Note.Id;
+                trace.WriteLine($"{lap},{sw.ElapsedMilliseconds},{p.board.Frame},{ContainsFocus},{p.Running},{p.Finished},5,,{p.game.Counts["MISS"]},{p.game.FreeCount},true");
+                Check(start==0 && p.game.FreeCount==0 && p.game.Used.Count==0 && id==3,$"loop {lap} clean, #3 at 2.4s");
+            }
+        }
         p.repeat.Checked=false;
         p.stop.PerformClick();
         p.automatic.Checked=true;

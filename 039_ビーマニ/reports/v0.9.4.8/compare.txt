@@ -1,0 +1,2 @@
+{"notes":144,"rounds":120,"inputs":7470,"freeHits":1680}
+{"notes":13,"rounds":120,"inputs":3780,"freeHits":1368}

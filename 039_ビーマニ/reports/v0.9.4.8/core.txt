@@ -1,0 +1,156 @@
+PASS gain, subtraction and reconstruction
+PASS overlaps, fades and note gains
+PASS sample range, shifted notes and missing target coverage
+PASS resampling, positive / negative offsets and channel mapping
+PASS malformed WAV, PCM16 input/output and clipping
+PASS four preview modes, manual hit, clipping and end-of-range
+PASS package schema, WAV reload, gain and cropped notes
+  demo MaxAbsoluteError=2.980232E-008; RMS=1.453655E-009; peak=0.548762; above full scale=0/768000
+PASS eight-second stereo demo max/RMS comparison
+PASS comparison switches at the same frame, loop and seek map to the audio cursor
+PASS comparison RMS matching attenuates and keeps silence stable
+PASS independent note/cut frame, note removal, fade and range validation
+PASS manual input log, physical-position/queue distinction, calibrated render and bins
+PASS alignment estimates a known offset and keeps the sign
+PASS project settings restore positions, source identity and independent note parameters
+  float max=2.980232E-008 rms=1.453655E-009 peak=0.548762; PCM16 vs original max=3.051758E-005 rms=1.008282E-005; vs auto max=3.051758E-005 rms=1.008258E-005; peak=0.548767 clipped=0
+PASS demo PCM16 WAVs are re-read and separately measured against raw and auto
+PASS multi-stem same-source overlap, independent overlap and exact duplicate guard
+PASS exclusive variant selection keeps note IDs and changes background and keysounds
+  shifted PCM16: max vs auto 0.000000E+000, rms 0.000000E+000, clipping 0
+PASS per-stem WAV offset, polarity, clipping and PCM16 package verification
+PASS manual chords and same-lane layers replay once at a common frame
+PASS v1 migration, relative media references and listening records round trip
+PASS unknown source, invalid groups and broken WAV are rejected
+PASS v2 browser export and reread retain separated judgment, playback and cut samples
+PASS browser export preflight rejects unassigned sound, invalid BPM and off-song notes
+PASS browser package reread rejects missing or outside WAV references
+  Replay PCM16 max=0.000000E+000 RMS=0.000000E+000; auto max=3.051758E-005
+PASS Web replay preserves scheduled attacks, correction, scratch and simultaneous input
+PASS Web replay rejects a mismatched WAV and mismatched chart positions
+PASS Web replay accepts v1 metadata and handles an incomplete take
+PASS quality compares shuffled note IDs and flags timing and device differences
+PASS quality rejects duplicate take IDs and a mismatched chart
+PASS quality median, absolute error P90, coverage and accuracy exclude unsampled notes
+PASS quality validates a 2000-note WinForms WAV package and rereads its chart
+PASS assist detects a single drum hit and preserves its decay and fades
+  Onsets TP=12 FP=0 FN=0 precision=100.00% recall=100.00% MAE=0.479 ms max=1.438 ms
+PASS assist detects repeated, melodic and voice-like attacks amid low-level noise
+PASS assist respects the noise floor, analysis range, minimum separation and cancellation
+PASS assist snaps only judgment position and reapplies BPM and subdivision
+PASS assist assigns fixed, cyclical, per-source and manual lanes and detects density
+PASS assist keeps reviewed and edited candidates after reanalysis
+PASS assist batches adoption without overwriting, reuses overlapping reconstruction and exports v2
+PASS assist project save restores grid, positions, exclusion and source links
+PASS workflow imports four classified WAV parts without changing the original
+PASS workflow imports six parts and retains arbitrary names and alternate methods
+PASS workflow rejects missing, repeated, original, and already registered media
+PASS workflow aligns mismatched rates, channels and lengths and compares sum and residual
+PASS workflow estimates a known delay and exposes inverted polarity
+PASS workflow persists original linkage, software/model terms, source transform history and progress
+PASS workflow leaves manual import available with missing external tools
+PASS workflow CLI preserves literal args, drains both channels and returns the exit code
+PASS workflow cancels the CLI tree and preserves the original WAV
+PASS workflow presets transfer from registered stems to candidate generation and Web export
+  24s float max=1.862645E-009 RMS=2.668882E-011; PCM16 max=3.051758E-005 RMS=5.785275E-007
+PASS 24 second song goes from four stems through candidates, PCM16 package and project restore
+PASS long WAV excerpt preserves frames and rejects invalid, missing, and short media
+PASS evaluation locations and legacy ranges survive project save and restore
+PASS Web PCM preflight enforces package capacity
+PASS sections add, duplicate, switch and delete independently
+PASS section bounds preserve original note and candidate positions and report duplicates
+  Partial vs full reference (44.1→16 kHz, 17.37 ms) max=7.357448E-008
+PASS partial WAV resampling matches the full timeline with offsets and filter margins
+PASS section cache reuses exact windows, enforces budget and observes cancellation
+PASS section project saves shared relative paths and restores edited positions
+PASS a v0.8.1 project migrates to a single interval with unchanged local samples
+PASS section batch exports independently playable v2 packages and verifies PCM
+PASS in-editor multi-section stream crosses original gaps and reuses keys
+PASS full song preserves untouched original, global note IDs, PCM and project round trip
+PASS full song rejects overlapping edited sections, duplicate judgments and size limit
+PASS full chunks stay contiguous and preserve a key tail across a section and chunk
+PASS v3 manual log verifies all WAV fingerprints and schedules recorded times
+PASS tutorial starts, moves back, skips, resumes and resets in isolation
+PASS 24-second self-contained lessons generate, adopt and export real key sounds
+PASS PCM16 attacks at 0, 20, 100 and 500 ms survive cold and repeated preview in A/B/C/D
+PASS mid-song and loop boundaries keep their anti-click fade
+PASS WinMM queue waits for device progress and preserves PCM16 across buffer boundaries
+PASS note audition distinguishes quiet, silent and two-frame clips, preserving PCM and headroom
+PASS 44.1 kHz mono source maps to 48 kHz stereo, guarded repeat and keys-only keep exact frames
+PASS stem removal protects explicit, group and default note sources across sections
+PASS stem removal strips project references, candidates and shared media without touching WAV
+PASS candidate playback matches source and offset, fades simultaneous onsets and resets after seek or pause
+PASS native section playback keeps the 44.1 kHz source and aligned 48 kHz onset on the same timeline
+PASS adopted-only PCM and pulses use the same offset and preserve simultaneous chart notes
+PASS ruler uses sample coordinates at 1, 8 and 30 seconds and preserves an explicit loop start
+PASS sound-clock following stays continuous across an 8-second page and near the song end
+PASS workspace settings round trip and recover from a corrupt file or missing monitor
+PASS 281 candidates: all beat groups and styles preserve every field except lane
+PASS rhythm follows first beat and offbeats
+PASS selection, scratch, exclusion and edited lanes are protected
+PASS simultaneous notes require distinct free lanes
+PASS failed JSON write leaves previous project intact
+PASS repeated syncopation follows the same keys and preserves time
+PASS off-grid notes and unrelated patterns are not forced
+PASS compound, triple and quadruple meter group pulses correctly
+PASS robust tap and compound pulse conversion
+PASS energy periodicity detects click tempo and rejects silence
+PASS metronome preserves original and groups 6/8 into dotted pulses
+PASS attack descriptors distinguish equal RMS and different crossings
+PASS spread and hybrid keep the repeated two-bar template
+PASS distribution protects manual lanes, selection and simultaneous hits
+PASS new origin and tempo re-evaluate matches without moving attacks
+PASS audition steps use corresponding channels and retain tail evidence
+PASS very short preview exposes silence, ramps and source changes independently
+PASS short percussion alone does not trigger a warning
+PASS tail energy follows contiguous windows and stops before another onset
+PASS silence and a quiet key are distinguished
+PASS manual extensions and onset overlap are explicit
+PASS shared preview gain is bounded and does not edit samples
+PASS overlap preview matches rebuilt audio with removal and gain
+PASS proposed start preserves attack time and timing edits
+PASS stale alignment and invalid edits leave input unchanged
+PASS mini waveform covers original, extension and nearby attack
+PASS project filename and Windows reserved names
+PASS legacy v2 without media access and absent candidate counts
+PASS v3 sections use shared stems and independent counts
+PASS backups and renamed projects use contents
+PASS song v2 and v3 never become edit projects
+PASS legacy Web chart and section index identification
+PASS input log, settings, history and diagnostics
+PASS truncated, unsupported and incomplete JSON
+PASS missing and updated project paths
+PASS web windows and scoring
+PASS simultaneous keys, layers, no retrigger
+PASS 5 keys plus scratch on one frame
+PASS background only on MISS
+PASS countdown, live keys and preserved tail
+PASS practice interval, retry, auto
+PASS pitch order C E D and repeated phrase
+PASS short and mixed sounds remain unpitched
+PASS tone groups ignore gain, respect pins
+PASS per-source priority and chord splitting
+PASS conflicting pins prevent application
+PASS preview protects manual notes and source cuts
+PASS source labels and stable ID order
+PASS manual notes and empty runs
+PASS source widths and animation interruption
+PASS source preferences and legacy workspace
+PASS game range validation and legacy defaults
+PASS fade curves and exact end samples
+PASS trim boundaries, outside tails and timing
+PASS manual free assignment and restart
+PASS multi-section game range at 48k and 44.1k
+PASS v2 game package, chord and carry keys
+PASS free keys follow time, not hits
+PASS free keys are opt in
+PASS free keys before range and on retry
+PASS free key layers, scratch and six lanes
+PASS free key overlap, peak and voice bound
+PASS early hit uses next sound and preserves prior assignment
+PASS replay repeated free sounds separately from grades
+PASS free sound PCM and log isolation
+PASS new practice defaults to free play
+PASS implicit v1 OFF upgrades to ON
+PASS explicit v2 OFF is retained
+148/148 tests passed

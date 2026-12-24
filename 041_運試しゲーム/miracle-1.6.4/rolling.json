@@ -1,0 +1,26 @@
+[
+  {
+    "route": "M1",
+    "success": 1024,
+    "supportedDistance": 638.676356142419,
+    "rollingDistance": 636.6115807784159,
+    "seconds": 5.802452894765587,
+    "maxSlip": 3.645972412869014e-13
+  },
+  {
+    "route": "M2",
+    "success": 1024,
+    "supportedDistance": 616.5031849456859,
+    "rollingDistance": 614.4990715500605,
+    "seconds": 5.7010753445713265,
+    "maxSlip": 5.335731856348502e-13
+  },
+  {
+    "route": "M3",
+    "success": 1024,
+    "supportedDistance": 926.3232611218899,
+    "rollingDistance": 922.5415032343973,
+    "seconds": 8.487499884496533,
+    "maxSlip": 3.979039320256561e-13
+  }
+]

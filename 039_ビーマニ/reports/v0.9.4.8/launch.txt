@@ -1,0 +1,4 @@
+RHYTHM AUDIO LAB v0.9.4.8 | 音源・譜面編集 | C:\_wk\github\browser-game\039_ビーマニ\editor\publish\win-x64\RhythmAudioLab.Editor.exe | DPI 96
+WM_GETICON 0 {Width=16, Height=16}
+WM_GETICON 1 {Width=32, Height=32}
+Taskbar RhythmAudioLab.Editor - 1 個の実行中ウィンドウ 759,1152,44,48

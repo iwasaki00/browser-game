@@ -14,7 +14,8 @@ internal sealed partial class EditorForm
         }
         testProjectPicker=_=>null;
         Size=new(1920,1080);
-        var source=Path.GetFullPath(Here("../v945-sources-test/four.ralproj.json"));
+        var source=Here("four.ralproj.json");
+        if(!File.Exists(source))source=Path.GetFullPath(Here("../v945-sources-test/four.ralproj.json"));
         await OpenProjectFileAsync(source);
         Check(stems.Length==4 && assist.Candidates.Length==904 && gameLength==null,"original project");
         var legacy=await ExportAsync(folder,true);
@@ -78,6 +79,7 @@ internal sealed partial class EditorForm
         ShowAssistPanel(stemId:stems[0].Spec.Id,vertical:true);
         assistPanel!.CaptureLengthCharts(folder);
         var rendered=await Task.Run(()=>settings.Render(mix!));
+        await Task.Run(()=>AuditRounds(rendered,folder));
         var comparison=rendered.Compare(rendered.Original.Extent);
         Check(comparison.MaxAbsoluteError<1e-6 && comparison.AutoOver==0,"aligned auto");
         var package=await ExportAsync(folder,true);

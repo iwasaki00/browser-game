@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ja"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MIRACLE LONG SHOT | 11 研究モード v1.6.4</title>
+<link rel="stylesheet" href="cinema.css">
+<style>
+main{grid-template-rows:44px minmax(0,1fr) 26px 44px 44px}
+button,select{padding:0 3px;font-size:12px}
+#stage{flex:2.2}#camera{flex:1.8}canvas{touch-action:none}
+section{background:#173544}
+#debug{position:absolute;top:15%;left:8px;font:11px/1.4 monospace;background:#082734de;color:#fff;border-radius:10px;padding:6px;pointer-events:none}
+#guide{position:absolute;top:22%;background:#0c2734ed;padding:7px 14px;border-radius:12px;pointer-events:none;font-weight:bold}
+#debug:not([hidden])+#guide{display:none}
+textarea{box-sizing:border-box;width:100%;font:16px system-ui}
+#sound[aria-pressed=true]{background:#254957;color:white}
+#sound[aria-pressed=false]{background:#ffda78;color:#102e39}
+#play{flex:1.5}#replay{flex:1.4}
+</style>
+<script defer src="long-shot.js"></script><script defer src="shot-physics.js"></script>
+<script defer src="replay.js"></script><script defer src="review-data.js"></script>
+<script defer src="sound.js"></script><script defer src="cinema-view.js"></script>
+<script defer src="miracle.js"></script><script defer src="miracle-view.js"></script>
+<script defer src="miracle-ui.js"></script>
+<main>
+<header><select id="stage" aria-label="ステージ">
+<option value="M1">M1　1反射</option><option value="M2">M2　2反射</option><option value="M3">M3　長い坂</option>
+<optgroup label="同じ入力・NEW"><option value="A">基準A　飛行</option><option value="B">基準B　反射</option><option value="C">基準C　減速</option></optgroup></select>
+<select id="camera" aria-label="カメラ"><option value="M">自動追従</option><option value="A">先読み</option><option value="B">広角</option><option value="C">ゴール</option></select>
+<button id="sound" aria-pressed="true">音 ON</button><button id="rate">評価</button></header>
+<section><canvas width="680" height="1000" aria-label="引いて離すスリングショット"></canvas>
+<pre id="debug" hidden></pre><span id="guide">引いて離す、または PLAY</span><p id="error" hidden></p></section>
+<div><output id="time"></output><input type="range" id="seek" aria-label="再生位置" min="0" step="any" value="0"></div>
+<nav><button id="input">入力</button><button id="back">−1コマ</button><button id="next">＋1コマ</button><button id="inspect" aria-pressed="false">DEBUG</button></nav>
+<footer><button id="reset">先頭</button><button id="play">PLAY</button><button id="replay">REPLAY</button><button id="slow" aria-pressed="false">0.5×</button></footer>
+</main>
+<dialog id="setup"><form method="dialog"><h2>同一入力で比較</h2>
+<p>ステージを選び直しても入力は保持されます。基準A〜Cは v1.6.1 NEW です。</p>
+<label>横（右＋）<input name="dx" type="number" min="-500" max="500" step="any" required></label>
+<label>縦（下＋）<input name="dy" type="number" min="-500" max="500" step="any" required></label>
+<button value="apply">適用</button> <button value="cancel" formnovalidate>戻る</button></form></dialog>
+<dialog id="rating"><h2>11　人手評価</h2><strong id="condition"></strong>
+<form id="scores"><div id="fields" style="display:block"></div><textarea maxlength="1000" placeholder="見返したい場面、気になる点" aria-label="コメント"></textarea>
+<button>この端末に保存</button></form>
+<p id="message" role="status"></p><article></article><button id="close">戻る</button> <a href="lab.html">SATISFACTION LAB</a></dialog></html>

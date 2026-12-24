@@ -156,7 +156,7 @@ const Miracle=(()=>{
     const a=decks.length?decks.at(-1).b+18:x-115;
     const rise=variant*4;
     const terrain=long?[[-500,400],[240,400],[690,346],[a,346],[a+265,385+rise],[a+390,373],[a+540,400]]:
-      [[-500,400],[240,400],[690,343],[a,343],[a+335,400]];
+      [[-500,400],[240,400],[690,343],[a+110,343],[a+(double?490:590),400]];
     return {decks,terrain,goal:3400,rolling:long?.36:.53};
   }
   function search(route,p){
@@ -180,6 +180,10 @@ const Miracle=(()=>{
       if(!check.success){trial.reason=check.reason;continue;}
       const now=performance.now(),shot=simulate(route,initial,layout,true);
       const order=shot.hits.filter(h=>h.e>0).map(h=>h.kind);
+      const touch=shot.hits.find(h=>h.kind==='ramp');
+      if(!touch||touch.x<=layout.terrain[3][0]||touch.x>=layout.terrain.at(-1)[0]){
+        trial.reason='first landing outside slope';continue;
+      }
       if(order.join()!==layout.decks.map(d=>d.kind).join()||shot.edgeTime-shot.landing<1){
         trial.reason='contact order or roll length';continue;
       }

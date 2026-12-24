@@ -1,4 +1,8 @@
-# RHYTHM AUDIO LAB v0.9.4.7 — APPLICATION ICON & PLAY DEFAULT
+# RHYTHM AUDIO LAB v0.9.4.8 — RELEASE QUALITY AUDIT
+
+[品質監査結果と試験ログ](../reports/v0.9.4.8/README.md) にWindowsとWebの比較、ループ、4音源編集、旧プロジェクトの検証結果と未確認事項をまとめました。正式版の受入は保留中です。
+
+## v0.9.4.7 — APPLICATION ICON & PLAY DEFAULT
 
 テストプレイを開くと、毎回「曲全体（秒数）」から始まります。曲尺を10～75秒に設定した場合は65秒です。縦型譜面の表示範囲や指定位置を使いたい場合は、テストプレイ上部で範囲を選びます。同じ画面でのリトライはその範囲を保ちます。
 

@@ -97,13 +97,16 @@ internal sealed partial class EditorForm
             var metrics = new List<object>();
             void PaintCost(string label)
             {
-                var watch=Stopwatch.StartNew();
+                var samples=new List<double>();
+                for(int run=0;run<3;run++)
                 for(int n=0;n<60;n++)
                 {
+                    var tick=Stopwatch.GetTimestamp();
                     SetVerticalWindow(n*raw.Rate/32);
                     vertical.Update();
+                    samples.Add(Stopwatch.GetElapsedTime(tick).TotalMilliseconds);
                 }
-                metrics.Add(new {label, width=vertical.Width,height=vertical.Height,count=marks.Length,ms=watch.Elapsed.TotalMilliseconds/60});
+                metrics.Add(new {label, width=vertical.Width,height=vertical.Height,count=marks.Length,ms=samples.Average(),median=samples.Order().Skip(89).Take(2).Average(),p95=samples.Order().ElementAt(170),max=samples.Max(),samples});
                 SetVerticalWindow(0);
             }
             sourceView.SelectedIndex=0;
