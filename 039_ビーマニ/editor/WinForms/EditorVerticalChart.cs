@@ -120,7 +120,7 @@ internal sealed partial class EditorForm
             var stemOffset = 0;
             if (chartMode.SelectedIndex == 1)
             {
-                if (editor.FocusedStem is not { } stem) { Report("左の「登録音源」から再生するWAVを選んでください。"); return; }
+                if ((BySource ? source.SelectedItem as LoadedStem : editor.FocusedStem) is not { } stem) { Report("左の「登録音源」から再生するWAVを選んでください。"); return; }
                 mode = PreviewMode.Stem;
                 var corrected = alignedStem.Checked && stem.Aligned is not null;
                 track = corrected ? stem.Aligned!.Track : stem.Raw;
@@ -536,7 +536,7 @@ internal sealed partial class EditorForm
 
         private void RefreshVerticalChart()
         {
-            if (raw is null || !VerticalMode) return;
+            if (raw is null || !VerticalMode) { TintSelectors(null); return; }
             ClearDenseChoices();
             var noteById = editor.notes.ToDictionary(note => note.Id);
             var linkedNotes = new HashSet<int>();
@@ -553,6 +553,9 @@ internal sealed partial class EditorForm
                 placed.Add(new(note.Start, note.Lane, null, note.Id, CandidateStatus.Adopted, note.SourceId));
             marks = placed.OrderBy(item => item.Frame).ThenBy(item => item.CandidateId).ToArray();
             columns = BySource ? SourceColumn.Build(loadedStems.Select(s => s.Spec), editor.assist, editor.notes, sourceOrder) : [];
+            var activeColumn = columns.FirstOrDefault(c => c.Id == (source.SelectedItem as LoadedStem)?.Spec.Id);
+            TintSelectors(activeColumn);
+            vertical.ActiveCounts = activeColumn == null ? "" : Counts(SelectedSourceCandidates());
             vertical.SetSources(columns, (source.SelectedItem as LoadedStem)?.Spec.Id, animateSources.Checked);
             vertical.GameWindow=editor.gameLength is {} window
                 ? new FrameRange(window.Start-editor.SectionOffset,window.End-editor.SectionOffset) : null;
@@ -614,7 +617,9 @@ internal sealed partial class EditorForm
                 .Select(other => (int?)other.Onset).Min();
             vertical.SetSelection(selection, suggestions, item, next);
             var mark = item is null ? null : marks.FirstOrDefault(mark => mark.CandidateId == item.Id);
-            verticalInfo.Text = item is null || mark is null ? "譜面から聴きたい音を選んでください。" : editor.Simple
+            verticalInfo.Text = item is null || mark is null ? (BySource && source.SelectedItem is LoadedStem currentStem
+                ? $"編集中　{currentStem.Spec.Name}\n候補{SelectedSourceCandidates().Length}件\n{vertical.ActiveCounts}\nクリックで選択・F11で試聴\nF5 採用 ／ F6 除外 ／ F7 保留"
+                : "譜面から聴きたい音を選んでください。") : editor.Simple
                 ? $"{mark.Frame / (double)raw.Rate:F3} 秒・{LaneLabel(mark.Lane)}  /  {Ms(item.Cut.Length)} ms\n{CandidateStatusText(item.Status)}\n"
                     + (item.Overlap ? "次の音と重なっています" : "「試聴」で音を確認できます。")
                 : $"候補 #{item.Id} · {LaneLabel(mark.Lane)}\n発音 {Ms(item.Onset)} ms\n判定 {Ms(mark.Frame)} ms\n切り抜き {Ms(item.Cut.Start)}〜{Ms(item.Cut.End)} ms\n"
@@ -734,7 +739,10 @@ internal sealed partial class EditorForm
             if (laneOnly && editor.CurrentLesson?.Id == "lanes" && editor.notes.Select(note => note.Lane).Distinct().Count() == 6)
                 editor.RecordTutorial("lanes");
             Reload(item.CandidateId);
-            Report(laneOnly ? $"ノート #{originalNote.Id} を {LaneLabel(lane)} へ移動しました。" : $"ノート #{originalNote.Id} の判定位置を {Ms(judge)} ms に変更しました。");
+            var name = editor.stems.FirstOrDefault(s=>s.Spec.Id==originalNote.SourceId)?.Spec.Name ?? "統合譜面";
+            var message = $"{name}：1件の" + (laneOnly ? $"配置を{LaneLabel(lane)}へ移動しました。" : $"判定位置を{Ms(judge)} msに変更しました。") + " Ctrl＋Zで戻せます。";
+            Report(message);
+            editor.SetStatus(message);
         });
 
         private void ShowSuggestions()

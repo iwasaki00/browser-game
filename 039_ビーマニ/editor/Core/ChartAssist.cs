@@ -269,6 +269,7 @@ public static class ChartAssist
     {
         if (state.Musical is { } music && (!Enum.IsDefined(music.Mode) || music.Bars is not (1 or 2 or 4 or 8)
             || music.Sources is null || music.Pins is null || music.Sources.Values.Any(x=>!Enum.IsDefined(x))
+            || music.Drums?.Values.Any(b=>b==null || string.IsNullOrWhiteSpace(b.Group) || !DrumMap.Roles.Contains(b.Role) || b.Key is <0 or >6)==true
             || music.Pins.Values.Any(x=>x is <1 or >5)))
             throw new InvalidDataException("音色・音階の設定を確認してください。");
         ValidateGrid(state.Grid ?? throw new InvalidDataException("拍グリッドがありません。"), frames);

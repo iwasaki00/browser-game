@@ -1,0 +1,50 @@
+[
+  {
+    "Key": "オープンハイハット系",
+    "total": 4,
+    "adopted": 0,
+    "high": 0
+  },
+  {
+    "Key": "タム系",
+    "total": 82,
+    "adopted": 57,
+    "high": 0
+  },
+  {
+    "Key": "スネア系",
+    "total": 42,
+    "adopted": 27,
+    "high": 0
+  },
+  {
+    "Key": "不明・混合音",
+    "total": 19,
+    "adopted": 2,
+    "high": 0
+  },
+  {
+    "Key": "クローズドハイハット系",
+    "total": 8,
+    "adopted": 0,
+    "high": 0
+  },
+  {
+    "Key": "キック系",
+    "total": 111,
+    "adopted": 82,
+    "high": 53
+  },
+  {
+    "Key": "ハイハット系",
+    "total": 13,
+    "adopted": 0,
+    "high": 0
+  },
+  {
+    "Key": "その他の打楽器",
+    "total": 2,
+    "adopted": 1,
+    "high": 0
+  }
+]

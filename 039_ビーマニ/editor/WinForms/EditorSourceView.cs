@@ -66,9 +66,20 @@ internal sealed partial class EditorForm
 
         internal void ChooseColumn(string id)
         {
-            if (!BySource || occupied || editor.busy || loadedStems != editor.stems) return;
+            if (!BySource || loadedStems != editor.stems) return;
+            if (occupied || editor.busy) { SyncRegisteredStem(); return; }
             var i = Array.FindIndex(loadedStems, stem => stem.Spec.Id == id);
-            if (i >= 0) source.SelectedIndex = i;
+            if (i >= 0) { source.SelectedIndex = i; SyncRegisteredStem(); }
+        }
+
+        private static string Counts(NoteCandidate[] items) =>
+            $"採用{items.Count(c=>c.Status==CandidateStatus.Adopted)}／保留{items.Count(c=>c.Status==CandidateStatus.Pending)}／除外{items.Count(c=>c.Status==CandidateStatus.Excluded)}";
+
+        internal void TintSelectors(SourceColumn? column)
+        {
+            var tint = column == null ? Color.Empty : VerticalChartView.SourceTint(column.Kind);
+            sourceCaption.BackColor = tint;
+            if (editor.stemPicker.Parent is TableLayoutPanel field) field.BackColor = tint;
         }
 
         private void ClearSourceSelection()

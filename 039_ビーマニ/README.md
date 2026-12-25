@@ -1,5 +1,9 @@
 # RHYTHM AUDIO LAB v0.1.1
 
+[Windows編集ツール v0.9.5.0](reports/v0.9.5.0/README.md) ではDrumsの音色分類を確認し、配置を確定する前にA/B試奏できます。
+
+[Windows編集ツール v0.9.4.9](reports/v0.9.4.9/README.md) で音源列の右クリックと配置提案の対象を修正し、曲尺試聴に時刻表示と波形ズームを追加しました。
+
 [Windows編集ツール v0.9.4.8 品質監査](reports/v0.9.4.8/README.md) にループ検証、Windows・Webの比較、配布版の確認結果を掲載しています。
 
 [Windows編集ツール v0.9.4.7](reports/v0.9.4.7/README.md) はテストプレイを開くたびに「曲全体」を選びます。曲尺設定がある場合は設定区間全体が対象です。[専用アイコンの一覧](editor/WinForms/Assets/IconSizes.png) と [ショートカットの説明](editor/README.md) も参照できます。

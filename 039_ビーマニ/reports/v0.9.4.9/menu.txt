@@ -1,0 +1,23 @@
+Closed immediate=True
+System.ObjectDisposedException: Cannot access a disposed object.
+Object name: 'System.Windows.Forms.ContextMenuStrip'.
+   at System.Windows.Forms.Control.CreateHandle()
+   at System.Windows.Forms.ToolStripDropDown.CreateHandle()
+   at System.Windows.Forms.Control.get_Handle()
+   at System.Windows.Forms.Control.Windows.Win32.Foundation.IHandle<Windows.Win32.Foundation.HWND>.get_Handle()
+   at Windows.Win32.PInvokeCore.SetWindowLong[T](T hWnd, WINDOW_LONG_PTR_INDEX nIndex, IntPtr newValue)
+   at Windows.Win32.PInvokeCore.SetWindowLong[THwnd,TNewValue](THwnd hWnd, WINDOW_LONG_PTR_INDEX nIndex, TNewValue newValue)
+   at System.Windows.Forms.ToolStripDropDown.SetVisibleCore(Boolean visible)
+   at System.Windows.Forms.ToolStripDropDown.SetVisibleCore(Boolean visible)
+   at System.Windows.Forms.ContextMenuStrip.SetVisibleCore(Boolean visible)
+   at System.Windows.Forms.ToolStripDropDown.OnItemClicked(ToolStripItemClickedEventArgs e)
+   at System.Windows.Forms.ToolStrip.HandleItemClick(ToolStripItem dismissingItem)
+   at System.Windows.Forms.ToolStripItem.HandleClick(EventArgs e)
+   at System.Windows.Forms.ToolStripItem.HandleMouseUp(MouseEventArgs e)
+   at System.Windows.Forms.ToolStrip.OnMouseUp(MouseEventArgs mea)
+   at System.Windows.Forms.ToolStripDropDown.OnMouseUp(MouseEventArgs mea)
+   at System.Reflection.MethodBaseInvoker.InterpretedInvoke_Method(Object obj, IntPtr* args)
+   at System.Reflection.MethodBaseInvoker.InvokeDirectByRefWithFewArgs(Object obj, Span`1 copyOfArgs, BindingFlags invokeAttr)
+Closed immediate=False
+Click disposed=False
+completed clicks=1

@@ -2,18 +2,22 @@ using NAudio.Dsp;
 
 namespace RhythmAudioLab;
 
-public enum MusicalMode { Tone, Pitch, Adaptive, Classic }
+public enum MusicalMode { Tone, Pitch, Adaptive, Classic, Drums }
 public sealed record MusicalSettings(MusicalMode Mode, int Bars, Dictionary<string, MusicalMode> Sources,
-    Dictionary<string, int> Pins);
+    Dictionary<string, int> Pins)
+{
+    public Dictionary<string,DrumBinding>? Drums {get;init;}
+}
 public sealed record SoundFeature(string Source, int Group, double Similarity, double? Hz, double Confidence, string Detail)
 {
+    public DrumGuess Drum {get;init;}=DrumGuess.Unknown;
     public string GroupKey => $"{Source}/{Group}";
     public string PitchLabel => Hz is double hz ? $"{hz:F1} Hz（安定度 {Confidence:P0}）" : "音階不明・" + Detail;
 }
 
 public static class MusicalArrangement
 {
-    private sealed record Profile(double[] Bands, double? Hz, double Confidence, string Detail);
+    private sealed record Profile(double[] Bands, double? Hz, double Confidence, string Detail, DrumGuess? Drum=null);
     private static Profile Measure(AudioTrack track, FrameRange cut)
     {
         cut = cut.Intersect(track.Extent);
@@ -39,17 +43,27 @@ public static class MusicalArrangement
             spectrum[i].X=(float)(Sample(i)*(.5-.5*Math.Cos(2*Math.PI*i/len)));
         FastFourierTransform.FFT(true,bits,spectrum);
         double Power(int k)=>spectrum[k].X*spectrum[k].X+spectrum[k].Y*spectrum[k].Y;
-        double energy=0;
+        double energy=0,low=0,body=0,high=0,sum=0,sum2=0,strongest=0;
         for(int k=1;k<n/2;k++)
         {
             double p=Power(k);
             bands[Math.Clamp((int)(3*Math.Log2(k*(double)rate/n/40)),0,23)]+=p;
+            double hzBin=k*(double)rate/n;
+            if(hzBin<145)low+=p;
+            else if(hzBin<520)body+=p;
+            else if(hzBin>5000)high+=p;
+            sum+=hzBin*p;
+            sum2+=hzBin*hzBin*p;
+            strongest=Math.Max(strongest,p);
             energy+=p;
         }
         for(int i=0;i<24;i++) bands[i]=Math.Sqrt(.85*bands[i]/Math.Max(energy,1e-24));
         for(int i=0;i<size;i++) bands[24+i*4/size]+=Sample(i)*Sample(i);
         for(int i=24;i<28;i++) bands[i]=Math.Sqrt(.15*bands[i]/max);
-        Profile Unknown(string why) => new(bands,null,0,why);
+        double den=Math.Max(energy,1e-24), center=sum/den;
+        var drum=DrumGuess.Estimate(low/den,body/den,high/den,center,Math.Sqrt(Math.Max(0,sum2/den-center*center)),
+            (bands[26]*bands[26]+bands[27]*bands[27])/.15,strongest/den,size/(double)rate);
+        Profile Unknown(string why) => new(bands,null,0,why,drum);
         if (size < rate*.09) return Unknown("90ms未満");
 
         // Check periodicity in two overlapping windows. Reject weak fundamentals and mixed spectra.
@@ -93,11 +107,11 @@ public static class MusicalArrangement
             if(Math.Abs(f-Math.Round(f/hz)*hz)<Math.Min(hz*.35,Math.Max(rate*1.6/n,f*.035))) harmonics+=p;
         }
         if(basePower<energy*.09 || harmonics<energy*.78) return Unknown("基音が弱い・混合の可能性");
-        return new(bands,hz,strength,"周期安定");
+        return new(bands,hz,strength,"周期安定",drum);
     }
 
     public static Dictionary<int,SoundFeature> Analyze(AssistState state, IReadOnlyDictionary<string,AudioTrack> sources,
-        IReadOnlyList<ChartNote> notes)
+        IReadOnlyList<ChartNote> notes,CancellationToken token=default)
     {
         var chart=notes.ToDictionary(n=>n.Id);
         var result=new Dictionary<int,SoundFeature>();
@@ -107,6 +121,7 @@ public static class MusicalArrangement
             var groups=new List<(int id,double[] bands)>();
             foreach(var c in source.OrderBy(c=>c.Id))
             {
+                token.ThrowIfCancellationRequested();
                 var cut=c.ChartNoteId is int id && chart.TryGetValue(id,out var note) ? note.Cut : c.Cut;
                 var feature=Measure(audio,cut);
                 double best=0;
@@ -123,7 +138,7 @@ public static class MusicalArrangement
                     groups.Add((group,feature.Bands));
                     best=1;
                 }
-                result[c.Id]=new(source.Key,group,best,feature.Hz,feature.Confidence,feature.Detail);
+                result[c.Id]=new(source.Key,group,best,feature.Hz,feature.Confidence,feature.Detail){Drum=feature.Drum??DrumGuess.Unknown};
             }
         }
         return result;

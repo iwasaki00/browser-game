@@ -41,9 +41,24 @@ internal sealed partial class EditorForm
         internal readonly ComboBox curve=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=145};
         internal readonly CheckBox head=new(){Text="フェードイン",AutoSize=true},tail=new(){Text="フェードアウト",AutoSize=true};
         private readonly Button apply=ButtonFor("この曲尺を使用"), before=ButtonFor("原曲を試聴"), after=ButtonFor("▶ 調整後を試聴");
-        private readonly ComboBox region=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=140};
+        internal readonly ComboBox region=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=140};
         private readonly Label summary=Heading(""), info=Info("",970);
-        private readonly LengthWave wave;
+        internal readonly LengthWave wave;
+        internal readonly Button pause=ButtonFor("一時停止");
+        internal readonly Label time=Heading("");
+        private bool adjusted;
+        private int playbackEnd;
+        private string Stamp(int frame)
+        {
+            long ms=(long)Math.Round(frame*1000d/rate);
+            return $"{ms/60000:00}:{ms/1000%60:00}.{ms%1000:000}";
+        }
+        private void ShowFrame(int at)
+        {
+            wave.CursorFrame=at;
+            time.Text=adjusted ? $"調整後 {Stamp(at-wave.Range.Start)} / {Stamp(wave.Range.Frames)}　原曲位置 {Stamp(at)}"
+                : $"原曲 {Stamp(at)} / {Stamp(total)}";
+        }
         internal GameLength? Value;
         private readonly int rate,total,channels;
         private readonly (int Judge,int Cut,int Play,int Length,int Lane)[] events;
@@ -87,21 +102,41 @@ internal sealed partial class EditorForm
             head.Checked=saved.FadeIn>0;tail.Checked=saved.FadeOut>0;
             curve.Items.AddRange(["直線","緩やかなカーブ","急なカーブ"]);
             curve.SelectedIndex=(int)saved.Curve;
-            region.Items.AddRange(["使用範囲全体","開始付近 5 秒","終了付近 5 秒"]);region.SelectedIndex=0;
+            region.Items.AddRange(["使用範囲全体","開始付近 5 秒","終了付近 5 秒","原曲全体"]);region.SelectedIndex=0;
             var layout=new TableLayoutPanel{Dock=DockStyle.Fill,Padding=new(16),ColumnCount=1,RowCount=7};
             layout.ColumnStyles.Add(new(SizeType.Percent,100));
             for(int i=0;i<7;i++)layout.RowStyles.Add(i==1?new(SizeType.Percent,100):new(SizeType.AutoSize));
             Controls.Add(layout);
             layout.Controls.Add(Buttons(Heading($"原曲  {Sec(total):F3} 秒"),summary),0,0);
-            layout.Controls.Add(wave,0,1);
+            var scope=new Panel{Dock=DockStyle.Fill};
+            var bar=new HScrollBar{Dock=DockStyle.Bottom,Maximum=total-1,SmallChange=Math.Max(1,rate/4)};
+            scope.Controls.Add(wave);
+            scope.Controls.Add(bar);
+            layout.Controls.Add(scope,0,1);
+            var plus=ButtonFor("＋");
+            var minus=ButtonFor("－");
+            var all=ButtonFor("全体表示");
+            var factor=Info("1倍");
+            plus.Click+=(_,_)=>wave.Magnify(wave.Zoom*2);
+            minus.Click+=(_,_)=>wave.Magnify(wave.Zoom/2);
+            all.Click+=(_,_)=>wave.Magnify(1);
+            bar.Scroll+=(_,e)=>wave.ScrollTo(e.NewValue);
+            wave.ViewChanged+=()=>{
+                bar.Value=wave.First;
+                bar.LargeChange=wave.Window;
+                bar.Enabled=minus.Enabled=wave.Zoom>1;
+                plus.Enabled=wave.Zoom<16;
+                factor.Text=$"{wave.Zoom}倍";
+            };
+            wave.Magnify(1);
             var reset=ButtonFor("曲全体に戻す");
             layout.Controls.Add(Buttons(Info("開始（秒）"),from,Info("終了（秒）"),to,reset,Info("波形の両端のマーカーをドラッグできます。",360)),0,2);
             layout.Controls.Add(Buttons(head,attack,tail,release,Info("秒　／　カーブ"),curve),0,3);
             layout.Controls.Add(info,0,4);
             var stop=ButtonFor("■ 停止");
             var back=ButtonFor("キャンセル");back.DialogResult=DialogResult.Cancel;
-            layout.Controls.Add(Buttons(region,before,after,stop,apply,back),0,5);
-            layout.Controls.Add(Info("試聴は同じ位置の原曲を使います。譜面と元のWAVはそのまま残ります。",940),0,6);
+            layout.Controls.Add(Buttons(region,before,after,pause,stop,apply,back),0,5);
+            layout.Controls.Add(Buttons(minus,factor,plus,all,Info("Ctrl＋ホイールで拡大・縮小"),time),0,6);
             CancelButton=back;
             apply.BackColor=Color.Honeydew;apply.DialogResult=DialogResult.OK;
             foreach(var n in new[]{from,to,attack,release})n.ValueChanged+=(_,_)=>UpdateRange();
@@ -112,15 +147,23 @@ internal sealed partial class EditorForm
             reset.Click+=(_,_)=>{from.Value=0;to.Value=Sec(total);head.Checked=tail.Checked=false;curve.SelectedIndex=0;};
             before.Click+=async (_,_)=>await Listen(false);
             after.Click+=async (_,_)=>await Listen(true);
-            region.SelectedIndexChanged+=(_,_)=>Stop();
+            region.SelectedIndexChanged+=(_,_)=>UpdateRange();
             stop.Click+=(_,_)=>Stop();
-            clock.Tick+=(_,_)=>{try{wave.CursorFrame=player.Frame;}catch(Exception ex){Stop();info.Text=ex.Message;}};
-            player.Ended+=(error,_)=>{clock.Stop();wave.CursorFrame=null;if(error!=null)info.Text=error.Message;};
+            pause.Click+=(_,_)=>{
+                try{
+                    player.TogglePause();
+                    pause.Text=player.Paused?"再開":"一時停止";
+                    clock.Enabled=!player.Paused;
+                    if(player.Frame is int at)ShowFrame(at);
+                }catch(Exception ex){Stop();info.Text=ex.Message;}
+            };
+            clock.Tick+=(_,_)=>{try{if(player.Frame is int at)ShowFrame(at);}catch(Exception ex){Stop();info.Text=ex.Message;}};
+            player.Ended+=(error,_)=>{Stop();if(error!=null)info.Text=error.Message;else ShowFrame(playbackEnd);};
             Shown+=async (_,_)=>{
                 try
                 {
                     var peaks=await Task.Run(()=>{
-                        var result=new float[4096];
+                        var result=new float[Math.Min(total,65536)];
                         for(int at=0;at<total;at+=rate*4)
                         {
                             token.ThrowIfCancellationRequested();
@@ -161,7 +204,7 @@ internal sealed partial class EditorForm
                     (outside>0?" 発音が範囲外のため、範囲を広げてください。":"");
                 info.ForeColor=cut+stacked>0?Color.DarkRed:Color.DarkSlateBlue;
                 apply.Enabled=outside==0;
-                before.Enabled=after.Enabled=true;
+                before.Enabled=true; after.Enabled=region.SelectedIndex!=3;
             }
             catch(InvalidDataException ex)
             {
@@ -169,17 +212,20 @@ internal sealed partial class EditorForm
                 apply.Enabled=before.Enabled=after.Enabled=false;
             }
         }
-        private void Stop(){clock.Stop();player.Stop();wave.CursorFrame=null;}
+        private void Stop(){clock.Stop();player.Stop();wave.CursorFrame=null;pause.Enabled=false;pause.Text="一時停止";time.Text="停止中";}
         internal async Task Listen(bool edited)
         {
             Stop();
-            var range=wave.Range;
+            adjusted=edited;
+            var range=region.SelectedIndex==3 && !edited ? new GameLength(0,total):wave.Range;
             int first=region.SelectedIndex==2?Math.Max(range.Start,range.End-rate*5):range.Start;
             int end=region.SelectedIndex==1?Math.Min(range.End,first+rate*5):range.End;
             try
             {
                 var source=new LengthStream(rate,channels,read,first,end,edited?range:null,gain);
-                if(await player.StartLengthAsync(source,new(first,end)))clock.Start();
+                playbackEnd=end;
+                ShowFrame(first);
+                if(await player.StartLengthAsync(source,new(first,end))){pause.Enabled=true;clock.Start();}
             }
             catch(Exception ex){if(!IsDisposed)info.Text=ex.Message;}
         }

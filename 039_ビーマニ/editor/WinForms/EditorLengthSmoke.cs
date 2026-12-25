@@ -53,17 +53,55 @@ internal sealed partial class EditorForm
             dialog.Show(this);
             for(int k=0;k<200&&!dialog.Ready;k++)await Task.Delay(30);
             Check(dialog.Ready,"waveform");
+            var w=dialog.wave;
+            dialog.region.SelectedIndex=3;
+            await dialog.Listen(false);
+            for(int k=0;k<100&&!dialog.Started;k++)await Task.Delay(25);
+            Check(dialog.Started && dialog.time.Text.StartsWith("原曲 "),"full original "+dialog.time.Text);
+            dialog.region.SelectedIndex=0;
             dialog.from.Value=10;dialog.to.Value=75;
             dialog.head.Checked=true;dialog.tail.Checked=true;
             dialog.curve.SelectedIndex=1;
             Check(dialog.Value==new GameLength(10*rate,75*rate,rate/2,rate*3,FadeCurve.Smooth),"numeric + fades");
+            CaptureControl(dialog,Here("length-1.png"));
+            var saved=dialog.Value;
+            int anchor=w.X(rate*10), at=w.FrameAt(anchor);
+            w.Magnify(4,anchor);
+            Check(Math.Abs(w.FrameAt(anchor)-at)<=1 && dialog.Value==saved,"4x anchor unchanged");
+            w.ScrollTo(rate*6);
+            CaptureControl(dialog,Here("length-4.png"));
+            void Drag(int start,int end)
+            {
+                void Send(string name,int sec)=>typeof(LengthWave).GetMethod(name,System.Reflection.BindingFlags.Instance|System.Reflection.BindingFlags.NonPublic)!
+                    .Invoke(w,[new MouseEventArgs(MouseButtons.Left,1,w.X(rate*sec),w.Height/2,0)]);
+                Send("OnMouseDown",start);
+                Send("OnMouseMove",end);
+                Send("OnMouseUp",end);
+            }
+            Drag(10,11);
+            Check(Math.Abs(dialog.from.Value-11)<.05m,"start marker at 4x");
+            dialog.from.Value=10;
+            w.ScrollTo(rate*62);
+            Drag(75,74);
+            Check(Math.Abs(dialog.to.Value-74)<.05m,"end marker at 4x");
+            dialog.to.Value=75;
+            w.Magnify(1);
+            Check(w.First==0 && dialog.Value==saved,"reset zoom preserves fades");
             foreach(bool edited in new[]{false,true})
             {
                 await dialog.Listen(edited);
                 for(int k=0;k<100&&!dialog.Started;k++)await Task.Delay(25);
                 Check(dialog.Started,edited?"after playback":"before playback");
             }
+            await Task.Delay(450);
             CaptureControl(dialog,Here("length.png"));
+            dialog.pause.PerformClick();
+            var frozen=dialog.time.Text;
+            await Task.Delay(200);
+            Check(frozen==dialog.time.Text && frozen.Contains("01:05.000") && frozen.Contains("原曲位置"),"pause "+frozen);
+            dialog.pause.PerformClick();
+            await Task.Delay(250);
+            Check(dialog.time.Text!=frozen,"resume "+dialog.time.Text);
             dialog.Close();
             ApplyLength(dialog.Value);
         }

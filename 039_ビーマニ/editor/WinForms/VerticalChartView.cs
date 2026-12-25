@@ -303,7 +303,7 @@ internal sealed partial class VerticalChartView : Control
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing) { scene?.Dispose(); sourceTimer.Dispose(); columnTips.Dispose(); }
+        if (disposing) { scene?.Dispose(); sourceTimer.Dispose(); columnTips.Dispose(); ColumnMenu.Dispose(); }
         base.Dispose(disposing);
     }
 

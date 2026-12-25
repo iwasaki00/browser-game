@@ -1,0 +1,30 @@
+  Core -> C:\_wk\github\browser-game\039_ビーマニ\editor\Core\bin\Release\net10.0\Core.dll
+  Tests -> C:\_wk\github\browser-game\039_ビーマニ\editor\Tests\bin\Release\net10.0\Tests.dll
+  WinForms -> C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\bin\Release\net10.0-windows\RhythmAudioLab.Editor.dll
+
+ビルドに成功しました。
+    0 個の警告
+    0 エラー
+
+経過時間 00:00:05.41
+focus-test exit=0
+length-test exit=0
+focus-test exit=0
+sources-test exit=0
+sources-restore-test exit=0
+✔ cropped songs keep the free sound before the first judgement on retry and seek (3.525ms)
+✔ manual voices respect the game envelope without fading an on-time hit twice (1.0366ms)
+✔ initial keys cannot spoof a scored ID or reference missing audio (0.4008ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 178.3305
+{"notes":13,"rounds":120,"inputs":3780,"freeHits":1368}
+RHYTHM AUDIO LAB v0.9.4.9 | 音源・譜面編集 | C:\_wk\github\browser-game\039_ビーマニ\editor\publish\win-x64\RhythmAudioLab.Editor.exe | DPI 96
+WM_GETICON 0 {Width=16, Height=16}
+WM_GETICON 1 {Width=32, Height=32}
+Taskbar RhythmAudioLab.Editor - 1 個の実行中ウィンドウ 847,1152,44,48

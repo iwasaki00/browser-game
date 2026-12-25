@@ -1,0 +1,33 @@
+  Core -> C:\_wk\github\browser-game\039_ビーマニ\editor\Core\bin\Release\net10.0\Core.dll
+  Tests -> C:\_wk\github\browser-game\039_ビーマニ\editor\Tests\bin\Release\net10.0\Tests.dll
+  WinForms -> C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\bin\Release\net10.0-windows\RhythmAudioLab.Editor.dll
+
+ビルドに成功しました。
+    0 個の警告
+    0 エラー
+
+経過時間 00:00:05.62
+drum-test exit=0
+arrange-test exit=0
+arrange-restore-test exit=0
+✔ free sequence uses the song clock and never consumes MISS or doubles a hit (3.1049ms)
+✔ range start, loop, backwards seek, OFF and correction (0.6894ms)
+✔ six keys and same-time layers (0.4653ms)
+✔ free voice limit, safe master, same slice, resume and restart (3.6485ms)
+✔ cropped songs keep the free sound before the first judgement on retry and seek (3.4723ms)
+✔ manual voices respect the game envelope without fading an on-time hit twice (0.8837ms)
+✔ initial keys cannot spoof a scored ID or reference missing audio (0.4372ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 127.3311
+Other preserved 144 Drums by lane [ 82, 59, 26, 2, 0, 0 ]
+OK Web matching IDs, lanes, judgement, playback, cut, length 313
+RHYTHM AUDIO LAB v0.9.5.0 | 音源・譜面編集 | C:\_wk\github\browser-game\039_ビーマニ\editor\publish\win-x64\RhythmAudioLab.Editor.exe | DPI 96
+WM_GETICON 0 {Width=16, Height=16}
+WM_GETICON 1 {Width=32, Height=32}
+Taskbar RhythmAudioLab.Editor - 1 個の実行中ウィンドウ 891,1152,44,48

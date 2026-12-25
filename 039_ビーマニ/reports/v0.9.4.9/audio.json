@@ -1,0 +1,21 @@
+{
+  "Verification": {
+    "MaxVsOriginal": 0.000030517578125,
+    "RmsVsOriginal": 9.876784999260176e-7,
+    "MaxVsAuto": 0.000030517578125,
+    "RmsVsAuto": 9.876784999260176e-7,
+    "Peak": 0.248291015625,
+    "Clipped": 0,
+    "Samples": 5733000
+  },
+  "comparison": {
+    "MaxAbsoluteError": 1.4901161193847656e-8,
+    "RmsError": 4.806895311747505e-11,
+    "OriginalPeak": 0.24829102,
+    "BackgroundPeak": 0.24829102,
+    "AutoPeak": 0.24829102,
+    "AutoOver": 0,
+    "Samples": 5733000
+  },
+  "Notes": 13
+}

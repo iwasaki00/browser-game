@@ -130,6 +130,8 @@ internal sealed partial class VerticalChartView
             string name = p.Kind == 5 && rect.Width < LogicalToDeviceUnits(100) ? "原曲等" :
                 rect.Width < LogicalToDeviceUnits(42) ? $"{i+1}" :
                 i == active && rect.Width > LogicalToDeviceUnits(200) && p.Name != p.Label ? $"{p.Label}   /   {p.Name}" : p.Label;
+            if (i == active && p.Kind != 5)
+                name = $"{p.Label}　{p.Count}件　{ActiveCounts}";
             TextRenderer.DrawText(g, name, Font, new Rectangle(rect.X, 2, rect.Width, SourceHeader - 2), accent, style);
             if (i != active && p.Kind != 5)
                 TextRenderer.DrawText(g, p.Count > 0 ? $"{p.Count}" : p.Analyzed ? "0" : "未解析", Font,
@@ -157,6 +159,12 @@ internal sealed partial class VerticalChartView
             $"{part.Name}　{part.Count}件\nクリックで編集、見出しの右クリックで列を移動");
     }
 
+    // A menu item click can still be dispatching when Closed fires.
+    internal readonly ContextMenuStrip ColumnMenu = new();
+    private string menuTarget = "";
+    internal string ActiveCounts = "";
+    internal static Color SourceTint(int kind) => ControlPaint.LightLight(Accents[kind]);
+
     private bool SourceGesture(Point location, MouseButtons button)
     {
         int i = SourceAt(location);
@@ -164,12 +172,17 @@ internal sealed partial class VerticalChartView
         var part = parts[i];
         if (location.Y < SourceHeader && button == MouseButtons.Right && part.Kind != 5)
         {
-            var menu = new ContextMenuStrip();
-            menu.Items.Add(part.Name).Enabled = false;
-            menu.Items.Add("左へ移動", null, (_,_) => MoveSource?.Invoke(part.Id,-1)).Enabled = i > 0;
-            menu.Items.Add("右へ移動", null, (_,_) => MoveSource?.Invoke(part.Id,1)).Enabled = i+1 < parts.Length && parts[i+1].Kind != 5;
-            menu.Closed += (_,_) => menu.Dispose();
-            menu.Show(this, location);
+            if (ColumnMenu.Items.Count == 0)
+            {
+                ColumnMenu.Items.Add("音源").Enabled = false;
+                ColumnMenu.Items.Add("左へ移動", null, (_,_) => MoveSource?.Invoke(menuTarget,-1));
+                ColumnMenu.Items.Add("右へ移動", null, (_,_) => MoveSource?.Invoke(menuTarget,1));
+            }
+            menuTarget = part.Id;
+            ColumnMenu.Items[0].Text = part.Name;
+            ColumnMenu.Items[1].Enabled = i > 0;
+            ColumnMenu.Items[2].Enabled = i+1 < parts.Length && parts[i+1].Kind != 5;
+            ColumnMenu.Show(this, location);
             return true;
         }
         if (Transitioning && location.Y >= SourceHeader) return true;

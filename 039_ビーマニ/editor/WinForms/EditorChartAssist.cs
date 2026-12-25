@@ -74,6 +74,7 @@ internal sealed partial class EditorForm
         if (!assistOpen || assistPanel!.Busy) return;
         assistPanelHeight = candidateSplit.Panel2.Height;
         assistPanel.StopTrial();
+        assistPanel.TintSelectors(null);
         if (verticalListening) StopPlayback();
         SetVerticalWorkspace(false);
         candidateSplit.Panel2Collapsed = true;
@@ -221,6 +222,7 @@ internal sealed partial class EditorForm
         private readonly ComboBox filter = Choice();
         private readonly TabControl tabs = new() { Dock = DockStyle.Fill };
         private readonly FlowLayoutPanel actions;
+        private readonly Label sourceCaption = Info("対象音源");
         private readonly FlowLayoutPanel candidateHeader;
         private readonly CandidateGrid rows = new()
         {
@@ -276,7 +278,7 @@ internal sealed partial class EditorForm
             analyze = ActionButton("発音を解析", AnalyzeAsync);
             applyGrid = ActionButton("拍グリッドを適用", ApplyGridAsync);
             var close = ActionButton("折りたたむ", () => { editor.HideAssistPanel(); return Task.CompletedTask; });
-            candidateHeader = Buttons(Heading("ノート候補"), Info("対象音源"), source, analyze, applyGrid, viewMode, Info("表示"), filter, close, cancel);
+            candidateHeader = Buttons(Heading("ノート候補"), sourceCaption, source, analyze, applyGrid, viewMode, Info("表示"), filter, close, cancel);
             layout.Controls.Add(candidateHeader, 0, 0);
             layout.SetColumnSpan(candidateHeader, 2);
             gridFrame.Controls.Add(rows);
