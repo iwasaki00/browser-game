@@ -1,5 +1,6 @@
 'use strict';
 (()=>{
+  if(!legacy)return;
   const canvas=document.querySelector('#launch'),tabs=[...document.querySelectorAll('#variants button')];
   let route='A',pointer,origin;
   const engines=[...document.querySelectorAll('#engines [data-engine]')];

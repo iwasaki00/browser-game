@@ -7,6 +7,9 @@ const paper = document.querySelector('#paper');
 const spark = document.querySelector('#spark');
 const title = document.querySelector('h1');
 const field = document.querySelector('#field');
+const legacy=new URLSearchParams(location.search).get('legacy')==='1';
+main.classList.toggle('normal',!legacy);
+const outcome=document.querySelector('#outcome');
 const games = [
   { id:'01', name:'ピタッとブロック', hint:'四角を弾いてみよう', icon:'menu-icon.svg',
     target:piece, model:Block, draw:drawBlock, effect:sound.knock },
@@ -30,7 +33,12 @@ const games = [
   { id:'10', name:'スルスルほどけるケーブル', hint:'プラグを引いてみよう', icon:'cable.svg',
     target:document.querySelector('#plug'), model:Cable, draw:CableView.draw,
     pick:CableView.pick, effect:sound.cable }
-];
+].filter(game=>legacy||Physical.ids.includes(game.id));
+if(!legacy){
+  const hints=['四角を弾いてみよう','紙を上に弾いてみよう','コインを下に弾いてみよう',
+    '上に弾いて一回転させよう','リングを狙って上に弾こう','白球で番号球を落とそう','真ん中を狙って上に弾こう'];
+  games.forEach((game,i)=>game.hint=hints[i]);
+}
 let current, tape, stop;
 const requestedMode=new URLSearchParams(location.search).get('mode');
 const mode=Variety.modes.includes(requestedMode)?requestedMode:'BALANCED';
@@ -47,31 +55,38 @@ function drawBlock({ x, y, angle, depth }, elapsed = -1) {
   ring.style.opacity = elapsed < 0 ? 0 : 1 - pulse;
   ring.style.transform = `scale(${1 + pulse * .75})`;
 }
-function drawPaper({x,y,angle,depth}, elapsed = -10) {
+function drawPaper({x,y,angle,depth,behind}, elapsed = -10) {
   const size = (1 - depth*.31) * (main.dataset.state === 'held' ? 1.1 : 1);
   paper.style.transform = `translate(${x/10-3}em,${y/10-3}em) rotate(${angle}rad) scale(${size})`;
   // Pass behind the front wall only once the ball is above the opening.
-  paper.style.zIndex = elapsed < -.56 ? 3 : 1;
+  paper.style.zIndex = behind==null?(elapsed < -.56 ? 3 : 1):(behind ? 1 : 3);
   const pulse = Math.max(0, Math.min(1, (elapsed+.16)/.47));
   spark.style.opacity = Math.sin(Math.PI*pulse);
   spark.style.transform = `translateY(${-pulse*3}em)`;
 }
 
 function reset() {
+  outcome.textContent='';
   main.dataset.state = 'ready';
   current.draw(current.model.start);
 }
 function run(slow) {
+  outcome.textContent='';
   main.dataset.state = slow ? 'slow' : 'playing';
   if(slow)current.replayStarted?.(tape);
   sound.unlock();
   stop = Replay.play(tape, slow ? .5 : 1, current.draw, current.effect, () => {
     main.dataset.state = 'done';
     if(current.complete)current.complete(tape,slow);
-    else if(!slow)Variety.complete(current.id,mode,tape);
+    else if(legacy){if(!slow)Variety.complete(current.id,mode,tape);}
+    else{
+      outcome.dataset.result=tape.success?'hit':'miss';
+      outcome.textContent=tape.success?'成功！':'惜しい！';
+    }
   }, current.rim);
 }
 function select(game) {
+  outcome.textContent='';
   stop?.();
   sound.stop();
   current?.cancel();
@@ -105,6 +120,11 @@ for (const game of games) {
     game.draw(game.model.start, undefined, selected);
     return true;
   }, (vx, vy) => {
+    if(!legacy){
+      tape=Physical.launch(game.id,vx,vy);
+      run(false);
+      return;
+    }
     const motion=Variety.choose(game,vx,vy,selected,mode,Variety.history(game.id,mode));
     tape = Replay.record(withContacts(game.id,motion));
     tape.route=motion.route;

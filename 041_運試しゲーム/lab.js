@@ -5,10 +5,20 @@
     '奇跡のビリヤード','ピタッとパズル','USB一発挿し','奇跡のダーツ','スルスルほどけるケーブル'];
   const labels=['操作感','動きの自然さ','成功した瞬間の爽快感','もう一度遊びたい度'];
   const versions=['v1.0.0','v1.1.0','v1.2.0','v1.3.0','v1.4.0','v1.5.0','v1.6.0'];
-  const supportsPlay=version=>versions.indexOf(version)>=2;
+  versions.push('v1.7.0');
+  const archived=new URLSearchParams(location.search).get('legacy')==='1';
+  const active=id=>archived||!['07','08','10'].includes(id);
+  const edition=archived?'v1.6.0':'v1.7.0';
+  if(archived){
+    el('version').options[0].remove();
+    el('deviceEdition').textContent='旧10作品の実機記録 · v1.6.0';
+    document.querySelector('h1').textContent='SATISFACTION LAB · 旧10作品';
+  }
+  const supportsPlay=version=>versions.indexOf(version)>=2&&version!=='v1.7.0';
+  el('linkLabel').hidden=!supportsPlay(edition);
   const modes=['BALANCED','SURPRISE','QUICK'];
   const mode=el('mode'),link=el('link');
-  mode.onchange=()=>el('play').href='index.html?mode='+mode.value;
+  mode.onchange=()=>el('legacyPlay').href='index.html?legacy=1&mode='+mode.value;
   const validPlay=p=>p&&modes.includes(p.mode)&&typeof p.route==='string'&&
     /^[a-z]{1,20}$/.test(p.route)&&typeof p.time==='string'&&Number.isFinite(Date.parse(p.time));
   const key='luck.satisfaction.v1';
@@ -20,7 +30,7 @@
     parent.append(n);
     return n;
   }
-  names.forEach((name,i)=>game.add(new Option(ids[i]+' '+name,ids[i])));
+  names.forEach((name,i)=>{if(active(ids[i]))game.add(new Option(ids[i]+' '+name,ids[i]));});
   labels.forEach((name,i)=>{
     const group=node(el('scores'),'fieldset');
     node(group,'legend',name);
@@ -171,7 +181,7 @@
       const ranked=ids.map((id,i)=>{
         const records=rows.filter(r=>r.version===version&&r.game===id);
         return {score:average(records),name:names[i],count:records.length};
-      }).filter(r=>r.count).sort((a,b)=>b.score-a.score);
+      }).filter((r,i)=>active(ids[i])&&r.count).sort((a,b)=>b.score-a.score);
       if(!ranked.length)node(ranking,'p','未評価');
       let rank=0;
       ranked.forEach(({score,name,count},i)=>{
@@ -229,7 +239,7 @@
   const schema='luck.satisfaction.iphone.v1';
   const status=el('deviceStatus'),device=el('deviceName'),memo=el('deviceMemo');
   const target=el('deviceGame'),history=el('deviceHistory');
-  names.forEach((name,i)=>target.add(new Option(ids[i]+' '+name,ids[i])));
+  names.forEach((name,i)=>{if(active(ids[i]))target.add(new Option(ids[i]+' '+name,ids[i]));});
   const fields={
     display:'表示',flick:'フリックの感触',smooth:'滑らかさ',volume:'効果音の音量',
     timing:'発音タイミング',thrill:'成功時の爽快感',replay:'0.5倍リプレイ',again:'もう一度遊びたい度',
@@ -253,7 +263,7 @@
     const seen=new Set();
     return data.records.map(({id,game,version,time,model,notes,checks})=>{
       if(typeof id!=='string'||!id||id.length>100||seen.has(id)||!ids.includes(game)||
-        !['v1.4.0','v1.5.0','v1.6.0'].includes(version)||typeof time!=='string'||!Number.isFinite(Date.parse(time))||
+        !['v1.4.0','v1.5.0','v1.6.0','v1.7.0'].includes(version)||typeof time!=='string'||!Number.isFinite(Date.parse(time))||
         typeof model!=='string'||!model.trim()||model.length>100||typeof notes!=='string'||notes.length>1500||
         Object.keys(checks).length!==keys.length||
         !keys.every(k=>Array.from(controls[k].options).some(o=>o.value===checks[k])))throw Error();
@@ -267,6 +277,7 @@
     return raw===null?[]:decodeDevice(raw);
   }
   function showDevice(rows){
+    rows=rows.filter(r=>active(r.game));
     history.replaceChildren();
     for(const r of rows.slice().sort((a,b)=>Date.parse(b.time)-Date.parse(a.time))){
       const item=node(history,'details');
@@ -299,7 +310,7 @@
     e.preventDefault();
     try{
       appendDevice(pack([{id:Date.now()+'-'+crypto.getRandomValues(new Uint32Array(2)).join('-'),
-        game:target.value,version:'v1.6.0',time:new Date().toISOString(),model:device.value.trim(),
+        game:target.value,version:edition,time:new Date().toISOString(),model:device.value.trim(),
         notes:memo.value,checks:Object.fromEntries(keys.map(k=>[k,controls[k].value]))}]));
       resetChecks();
     }catch{status.textContent=failure;}
@@ -314,7 +325,7 @@
     try{
       const a=document.createElement('a');
       a.href=URL.createObjectURL(new Blob([pack(readDevice())],{type:'application/json'}));
-      a.download='iphone-1.6.0-'+Date.now()+'.json';
+      a.download='iphone-'+edition+'-'+Date.now()+'.json';
       a.click();
       setTimeout(()=>URL.revokeObjectURL(a.href),60000);
     }catch{status.textContent=failure;}

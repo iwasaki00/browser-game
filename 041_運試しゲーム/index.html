@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#fff8e9">
-  <title>運試しゲーム v1.6.4</title>
+  <title>運試しゲーム v1.7.0</title>
   <link rel="stylesheet" href="style.css">
   <script defer src="input.js"></script>
   <script defer src="sound.js"></script>
@@ -28,6 +28,8 @@
   <script defer src="cable.js"></script>
   <script defer src="cable-view.js"></script>
   <script defer src="variety.js"></script>
+  <script defer src="floor-play.js"></script>
+  <script defer src="physical.js"></script>
   <script defer src="game.js"></script>
   <script defer src="long-shot.js"></script>
   <script defer src="long-view.js"></script>
@@ -50,6 +52,7 @@
     </header>
     <nav id="cards" aria-label="ゲーム選択"></nav>
     <div id="board">
+      <output id="outcome" aria-live="polite"></output>
       <div id="field">
         <canvas id="launch" width="680" height="1000" aria-label="引っ張って離すボール"></canvas>
         <div id="engines" role="group" aria-label="軌道方式">

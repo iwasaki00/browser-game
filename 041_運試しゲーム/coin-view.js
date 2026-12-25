@@ -55,7 +55,7 @@ const drawCoin = (() => {
     // to the slot, so nothing is painted on the board below it.
     if (depth > 0) {
       ctx.beginPath();
-      ctx.rect(-s.width/2,-s.height/2,s.width,s.height);
+      ctx.rect(s.x-x-s.width/2,s.y-y-s.height/2,s.width,s.height);
       ctx.clip();
       ctx.translate(0,depth*(s.height/2+r));
     }

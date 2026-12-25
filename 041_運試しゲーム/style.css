@@ -369,6 +369,21 @@ main:not([data-game="09"]) :is(#dartboard,#dart),
 /* 10 */
 [data-state="home"] #cards {grid-template-rows:repeat(4,minmax(146px,1fr));touch-action:pan-y}
 #cards button:last-child {grid-column:2}
+main.normal[data-state="home"] #cards {
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  grid-template-rows:repeat(4,minmax(104px,1fr));
+  gap:10px 12px;
+}
+.normal #cards button:last-child {grid-column:1/-1;width:calc(50% - 6px);justify-self:center}
+.normal #cards button {grid-template-rows:minmax(0,1fr) 2.4em}
+.normal #field {overflow:hidden}
+#outcome:not(:empty) {
+  position:absolute;z-index:8;left:50%;top:4%;transform:translateX(-50%);
+  padding:.42em 1.1em;border-radius:2em;background:#183d43;color:white;
+  pointer-events:none;animation:result-in .18s ease-out;
+}
+#outcome[data-result="hit"] {background:#ffda69;color:#183d43;border:2px solid}
+@keyframes result-in {from{opacity:0;top:6%}}
 #experiment {
   grid-column:span 2;position:relative;display:grid;grid-template-rows:minmax(0,1fr) 3em;
   border:3px solid;border-radius:22px;overflow:hidden;color:var(--ink);text-decoration:none;
