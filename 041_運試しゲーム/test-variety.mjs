@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const read=f=>readFileSync(new URL(f+'.js',import.meta.url),'utf8');
-const files=['block','paper','coin','bottle','hoops','pool','puzzle','usb','darts','cable'];
+const files=['games/01-block/block','games/02-paper/paper','games/03-coin/coin','games/04-bottle/bottle','games/05-hoops/hoops','games/06-pool/pool','games/07-puzzle/puzzle','games/08-usb/usb','games/09-darts/darts','games/10-cable/cable'];
 let tick;
 const {models,V,Replay,withContacts}=new Function('requestAnimationFrame',
   [...files,'variety','replay','sound'].map(read).join('\n')+

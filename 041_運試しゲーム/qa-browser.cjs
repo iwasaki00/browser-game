@@ -12,7 +12,7 @@ async function open(b,[width,height],dpr=1) {
   page.on('crash',()=>page.failures.push('crash'));
   await page.route('**/*',route=>{
     const u=new URL(route.request().url()),name=u.pathname.slice(1);
-    return u.origin+'/'===url&&/^[a-z-]+\.(html|js|css|svg)$/.test(name)?
+    return u.origin+'/'===url&&/^(?:games\/\d{2}-[a-z-]+\/)?[a-z-]+\.(html|js|css|svg)$/.test(name)?
       route.fulfill({path:path.join(__dirname,name)}):route.abort();
   });
   await page.goto(url+'index.html');

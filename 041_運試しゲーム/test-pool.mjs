@@ -4,7 +4,7 @@ import {runInNewContext} from 'node:vm';
 
 const source = name => readFileSync(new URL(name,import.meta.url),'utf8');
 let tick;
-const {Pool,Replay}=runInNewContext(source('pool.js')+'\n'+source('replay.js')+
+const {Pool,Replay}=runInNewContext(source('games/06-pool/pool.js')+'\n'+source('replay.js')+
   '\n;({Pool,Replay})',{requestAnimationFrame:fn=>{tick=fn;}});
 const {rack,r,pockets}=Pool;
 let seed=606;

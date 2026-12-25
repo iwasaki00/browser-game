@@ -53,7 +53,7 @@
   };
   const entry=document.createElement('a');
   entry.id='experiment';entry.href='#experiment';
-  entry.innerHTML='<img alt="" src="long.svg"><span><small>11</small><strong>実験ラボ：超ロングショット</strong><b>PLAY ▸</b></span>';
+  entry.innerHTML='<img alt="" src="games/11-long-shot/long.svg"><span><small>11</small><strong>実験ラボ：超ロングショット</strong><b>PLAY ▸</b></span>';
   entry.onclick=e=>{e.preventDefault();select(experiment);};
   document.querySelector('#cards').append(entry);
   for(const b of engines)b.onclick=()=>{

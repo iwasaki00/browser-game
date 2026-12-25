@@ -3,7 +3,7 @@ import {readFileSync} from 'node:fs';
 const src=f=>readFileSync(new URL(f,import.meta.url),'utf8');
 let tick;
 const {Cable,Replay}=new Function('requestAnimationFrame',
-  src('cable.js')+'\n'+src('replay.js')+'\nreturn {Cable,Replay}')(fn=>tick=fn);
+  src('games/10-cable/cable.js')+'\n'+src('replay.js')+'\nreturn {Cable,Replay}')(fn=>tick=fn);
 const {count:N,total,n}=Cable;
 const counts={slide:0,chain:0,tight:0,ring:0};
 const X=Array.from({length:N+1},(_,i)=>'x'+i),Y=X.map((_,i)=>'y'+i);

@@ -4,7 +4,7 @@ import {runInNewContext} from 'node:vm';
 
 const source=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 let tick;
-const {USB,Replay}=runInNewContext(source('usb.js')+'\n'+source('replay.js')+
+const {USB,Replay}=runInNewContext(source('games/08-usb/usb.js')+'\n'+source('replay.js')+
   '\n;({USB,Replay})',{requestAnimationFrame:fn=>{tick=fn;}});
 const {plug,port}=USB;
 let seed=808;

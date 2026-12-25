@@ -4,7 +4,7 @@ import { runInNewContext } from 'node:vm';
 
 const load = name => readFileSync(new URL(name, import.meta.url), 'utf8');
 let tick;
-const {Block, Replay} = runInNewContext(load('block.js') + '\n' + load('replay.js') +
+const {Block, Replay} = runInNewContext(load('games/01-block/block.js') + '\n' + load('replay.js') +
   '\n;({ Block, Replay })', {requestAnimationFrame: fn => { tick = fn; }});
 const routes = new Set();
 let count = 0, min = Infinity, max = 0;
@@ -59,7 +59,7 @@ for (const speed of [0, .001, 50, 500, 1800, 1e8]) {
 assert.equal(routes.size, 3);
 console.log({ count, routes, min, max });
 
-const Paper = runInNewContext(load('paper.js') + '\n;Paper');
+const Paper = runInNewContext(load('games/02-paper/paper.js') + '\n;Paper');
 const shots = new Map();
 let longestStep = 0;
 for (const speed of [0, .001, 50, 500, 1800, 1e8]) {
@@ -115,7 +115,7 @@ for (const speed of [0, .001, 50, 500, 1800, 1e8]) {
 assert.equal(shots.size,3);
 console.log({ shots, longestStep });
 
-const Coin = runInNewContext(load('coin.js')+'\n;Coin');
+const Coin = runInNewContext(load('games/03-coin/coin.js')+'\n;Coin');
 const patterns = {flip:0,roll:0,return:0};
 const {slot, radius} = Coin;
 let shortest = Infinity, longest = 0, maxStep = 0, maxAngularChange = 0;
@@ -187,7 +187,7 @@ for (const speed of [0,.001,50,500,950,1000,1800,1e8]) {
 assert(Object.values(patterns).every(n=>n>0));
 console.log({patterns,shortest,longest,maxStep,maxAngularChange});
 
-const Bottle = runInNewContext(load('bottle.js')+'\n;Bottle');
+const Bottle = runInNewContext(load('games/04-bottle/bottle.js')+'\n;Bottle');
 const flips = {clean:0,rock:0,bounce:0,cap:0};
 const replayed = new Set();
 let seed = 404, minTime=Infinity, maxTime=0, maxMove=0, maxSpinChange=0;
@@ -273,7 +273,7 @@ assert.equal(replayed.size,4);
 const samples=Object.values(flips).reduce((a,b)=>a+b,0);
 console.log({flips,samples,capPercent:100*flips.cap/samples,minTime,maxTime,maxMove,maxSpinChange});
 
-const Hoops = runInNewContext(load('hoops.js')+'\n;Hoops');
+const Hoops = runInNewContext(load('games/05-hoops/hoops.js')+'\n;Hoops');
 const buckets = {swish:0,bank:0,rim:0,buzzer:0};
 const goal = Hoops.hoop;
 seed=505;

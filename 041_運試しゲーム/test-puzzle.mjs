@@ -4,7 +4,7 @@ import {runInNewContext} from 'node:vm';
 
 const source=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 let tick;
-const {Puzzle,Replay}=runInNewContext(source('puzzle.js')+'\n'+source('replay.js')+
+const {Puzzle,Replay}=runInNewContext(source('games/07-puzzle/puzzle.js')+'\n'+source('replay.js')+
   '\n;({Puzzle,Replay})',{requestAnimationFrame:fn=>{tick=fn;}});
 const {pieces,seams,boundaries}=Puzzle;
 const eps=1e-6;

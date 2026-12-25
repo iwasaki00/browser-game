@@ -1,7 +1,7 @@
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 const read=f=>readFileSync(new URL(f+'.js',import.meta.url),'utf8');
-const files=['block','paper','coin','bottle','hoops','pool','puzzle','usb','darts','cable'];
+const files=['games/01-block/block','games/02-paper/paper','games/03-coin/coin','games/04-bottle/bottle','games/05-hoops/hoops','games/06-pool/pool','games/07-puzzle/puzzle','games/08-usb/usb','games/09-darts/darts','games/10-cable/cable'];
 const models=new Function(files.map(read).join('\n')+'\nreturn [Block,Paper,Coin,Bottle,Hoops,Pool,Puzzle,USB,Darts,Cable]')();
 const V=process.argv.includes('--legacy')?null:new Function(read('variety')+';return Variety')();
 function rng(s){return ()=>((s=(Math.imul(s,1664525)+1013904223)>>>0)/4294967296);}
@@ -18,7 +18,7 @@ const percent=x=>(100*x).toFixed(2);
 console.log('# MIRACLE VARIETY\n\n各作品・各モード10,000回。入力と特別枠は同じ乱数列。詳細は VARIETY.md を参照。');
 for(const [i,model] of models.entries()) {
   const id=String(i+1).padStart(2,'0');
-  console.log('\n## '+id+' '+files[i]+'\n\n|方式|100回|1,000回|10,000回|最長連続|類似%|平均秒|経路別 出現% / 平均秒|\n|---|---|---|---|---|---|---|---|');
+  console.log('\n## '+id+' '+files[i].split('/').at(-1)+'\n\n|方式|100回|1,000回|10,000回|最長連続|類似%|平均秒|経路別 出現% / 平均秒|\n|---|---|---|---|---|---|---|---|');
   let legacyRare;
   for(const mode of ['v1.1',...(V?V.modes:[])]) {
     const input=rng(1200),rare=rng(1201),choice=rng(1202);

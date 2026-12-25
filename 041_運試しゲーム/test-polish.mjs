@@ -37,7 +37,7 @@ for(const speed of [0,140,750,2200]) {
 if(!old) {
   let tick;
   const {Block,Paper,Coin,Replay,withContacts}=runInNewContext(
-    ['block.js','paper.js','coin.js','replay.js','sound.js'].map(source).join('\n')+
+    ['games/01-block/block.js','games/02-paper/paper.js','games/03-coin/coin.js','replay.js','sound.js'].map(source).join('\n')+
     '\n;({Block,Paper,Coin,Replay,withContacts})',{requestAnimationFrame:fn=>tick=fn});
   for(const [game,id,vx,vy,name] of [
     [Block,'01',800,0,'wood'],[Block,'01',0,1800,'wood'],

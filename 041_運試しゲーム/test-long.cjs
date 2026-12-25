@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {LongShot:L,Replay}=new Function(['long-shot','replay'].map(n=>
+const {LongShot:L,Replay}=new Function(['games/11-long-shot/long-shot','replay'].map(n=>
   fs.readFileSync(__dirname+'/'+n+'.js','utf8')).join('\n')+'\nreturn {LongShot,Replay}')();
 for(const route of 'ABC'){
   let min=12,max=0,step=0,pan=0;

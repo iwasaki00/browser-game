@@ -6,7 +6,7 @@ async function test(browser,width) {
   page.on('pageerror',e=>errors.push(e.message));
   await page.route(root+'**',route=>{
     const file=new URL(route.request().url()).pathname.slice(1);
-    return /^[a-z-]+\.(html|js|css|svg)$/.test(file)?route.fulfill({path:__dirname+'/'+file}):route.abort();
+    return /^(?:games\/\d{2}-[a-z-]+\/)?[a-z-]+\.(html|js|css|svg)$/.test(file)?route.fulfill({path:__dirname+'/'+file}):route.abort();
   });
   page.setDefaultTimeout(18000);
   const tap=s=>page.locator(s).tap();

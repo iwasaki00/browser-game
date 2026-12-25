@@ -2,7 +2,7 @@
 // Compare matched successes only. Never use this subset to report success rates.
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const dir=__dirname+'/feel-1.6.2/';
-const {L,S,F,D}=new Function(['shot-physics','long-shot','replay','review-data','feel-physics'].map(n=>
+const {L,S,F,D}=new Function(['games/11-long-shot/shot-physics','games/11-long-shot/long-shot','replay','games/11-long-shot/review-data','games/11-long-shot/feel-physics'].map(n=>
   fs.readFileSync(__dirname+'/'+n+'.js','utf8')).join('\n')+'\nreturn {L:LongShot,S:ShotPhysics,F:Feel,D:ReviewData}')();
 const prior=require('./feel-1.6.2/search.json');
 let summary='# 同一入力での比較（v1.6.2）\n\n各ルート内で4条件とも成功した入力を使用。表は算術平均。未到達を含めた探索率と物理設定は [全体レポート](REPORT.md) を参照。縁は入口通過時の水平速度、直前は底との接触直前の速さ。時間は秒。\n';

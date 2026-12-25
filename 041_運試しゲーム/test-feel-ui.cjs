@@ -3,7 +3,7 @@ const {open,launch,url}=require('./qa-browser.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs');
 function reference(folder){
   return new Function(['shot-physics','long-shot','replay','review-data'].map(n=>
-    fs.readFileSync(__dirname+'/'+folder+n+'.js','utf8')).join('\n')+'\nreturn ReviewData')();
+    fs.readFileSync(__dirname+'/'+folder+(folder||n==='replay'?'':'games/11-long-shot/')+n+'.js','utf8')).join('\n')+'\nreturn ReviewData')();
 }
 const frozen=reference('feel-1.6.2/baseline/'),live=reference('');
 for(const route of 'ABC'){

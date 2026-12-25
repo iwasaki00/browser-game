@@ -1,7 +1,7 @@
 'use strict';
 const {open,launch,url}=require('./qa-browser.cjs');
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {D,L,S}=new Function(['shot-physics','long-shot','replay','review-data'].map(n=>
+const {D,L,S}=new Function(['games/11-long-shot/shot-physics','games/11-long-shot/long-shot','replay','games/11-long-shot/review-data'].map(n=>
   fs.readFileSync(path.join(__dirname,n+'.js'),'utf8')).join('\n')+'\nreturn {D:ReviewData,L:LongShot,S:ShotPhysics}')();
 for(const route of 'ABC'){
   const pair=D.pair(route);

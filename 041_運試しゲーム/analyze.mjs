@@ -5,9 +5,13 @@ import {fileURLToPath} from 'node:url';
 import {createHash} from 'node:crypto';
 const cwd=fileURLToPath(new URL('.',import.meta.url));
 const old=process.argv.includes('--baseline');
-const source=f=>old?execFileSync('git',['show','bd7f0a0:./'+f+'.js'],{cwd,encoding:'utf8'}):
-  readFileSync(new URL(f+'.js',import.meta.url),'utf8');
 const names=['block','paper','coin','bottle','hoops','pool','puzzle','usb','darts','cable'];
+function sourcePath(name) {
+  const id=names.indexOf(name)+1;
+  return id ? 'games/'+String(id).padStart(2,'0')+'-'+name+'/'+name+'.js' : name+'.js';
+}
+const source=f=>old?execFileSync('git',['show','bd7f0a0:./'+f+'.js'],{cwd,encoding:'utf8'}):
+  readFileSync(new URL(sourcePath(f),import.meta.url),'utf8');
 let tick;
 const {models,Replay,decorate}=new Function('requestAnimationFrame',
   [...names,'replay','sound'].map(source).join('\n')+

@@ -1,7 +1,7 @@
 'use strict';
 // Independent pass over sustained rolling, excluding free hops over the crest.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {M,L}=new Function(['shot-physics','long-shot','miracle'].map(n=>
+const {M,L}=new Function(['games/11-long-shot/shot-physics','games/11-long-shot/long-shot','games/11-long-shot/miracle'].map(n=>
   fs.readFileSync(__dirname+'/'+n+'.js','utf8')).join('\n')+'\nreturn {M:Miracle,L:LongShot}')();
 const rows=[];
 for(const route of ['M1','M2','M3']){

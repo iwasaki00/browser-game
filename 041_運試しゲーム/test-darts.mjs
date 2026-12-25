@@ -4,7 +4,7 @@ import {runInNewContext} from 'node:vm';
 
 const source=name=>readFileSync(new URL(name,import.meta.url),'utf8');
 let tick;
-const {Darts,Replay}=runInNewContext(source('darts.js')+'\n'+source('replay.js')+
+const {Darts,Replay}=runInNewContext(source('games/09-darts/darts.js')+'\n'+source('replay.js')+
   '\n;({Darts,Replay})',{requestAnimationFrame:fn=>{tick=fn;}});
 const {board,point,length:shaft,wall}=Darts;
 const counts={direct:0,spin:0,wall:0,triple:0};

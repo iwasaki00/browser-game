@@ -1,7 +1,7 @@
 'use strict';
 // Outcomes under the normal rules. Original route tests still exercise legacy models.
 const assert=require('node:assert/strict');
-const fs=require('fs');const {Physical:P,Replay,Coin,Bottle,Pool}=new Function(['replay','block','paper','coin','bottle','hoops','pool','darts','physical','floor-play'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')+';return {Physical,Replay,Coin,Bottle,Pool}')();
+const fs=require('fs');const {Physical:P,Replay,Coin,Bottle,Pool}=new Function(['replay','games/01-block/block','games/02-paper/paper','games/03-coin/coin','games/04-bottle/bottle','games/05-hoops/hoops','games/06-pool/pool','games/09-darts/darts','physical','floor-play'].map(n=>fs.readFileSync(n+'.js','utf8')).join('\n')+';return {Physical,Replay,Coin,Bottle,Pool}')();
 const aimed={'01':[0,1000],'02':[0,-1000],'03':[0,1000],'04':[0,-1640],
   '05':[0,-1000],'06':[500,-1200],'09':[0,-650]};
 const kinds=t=>t.contacts.map(c=>c.kind);

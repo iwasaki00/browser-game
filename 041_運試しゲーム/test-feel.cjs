@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {S,L,Replay,F}=new Function(['shot-physics','long-shot','replay','feel-physics'].map(n=>
+const {S,L,Replay,F}=new Function(['games/11-long-shot/shot-physics','games/11-long-shot/long-shot','replay','games/11-long-shot/feel-physics'].map(n=>
   fs.readFileSync(__dirname+'/'+n+'.js','utf8')).join('\n')+'\nreturn {S:ShotPhysics,L:LongShot,Replay,F:Feel}')();
 const {dt,g,k,R,I,m}=S;
 const near=(a,b,tol=1e-6)=>assert(Math.abs(a-b)<tol,a+' != '+b);

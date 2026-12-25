@@ -2,7 +2,7 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),crypto=require('node:crypto');
 const out=__dirname+'/cinema-1.6.3/';
 fs.mkdirSync(out,{recursive:true});
-const {D,V,C,R}=new Function(['shot-physics','long-shot','replay','review-data','feel-physics','feel-view','cinema-view'].map(n=>
+const {D,V,C,R}=new Function(['games/11-long-shot/shot-physics','games/11-long-shot/long-shot','replay','games/11-long-shot/review-data','games/11-long-shot/feel-physics','games/11-long-shot/feel-view','games/11-long-shot/cinema-view'].map(n=>
   fs.readFileSync(__dirname+'/'+n+'.js','utf8')).join('\n')+'\nreturn {D:ReviewData,V:FeelView,C:CinemaView,R:Replay}')();
 const hash=s=>crypto.createHash('sha256').update(JSON.stringify([s.tape,s.events,s.frames])).digest('hex');
 const rows=[],misses=[];
