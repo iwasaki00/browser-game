@@ -86,13 +86,13 @@ internal sealed partial class EditorForm
             BackColor=Color.FromArgb(240,245,251);ForeColor=Color.FromArgb(20,48,82);
             var host=new Panel{Dock=DockStyle.Fill,AutoScroll=true};
             Controls.Add(host);
-            var root=new TableLayoutPanel{RowCount=7,ColumnCount=1,Padding=new(14),MinimumSize=new(850,510)};
+            var root=new TableLayoutPanel{RowCount=7,ColumnCount=1,Padding=new(14),MinimumSize=new(830,460)};
             root.ColumnStyles.Add(new(SizeType.Percent,100));
             for(int i=0;i<7;i++)root.RowStyles.Add(i==4?new(SizeType.Percent,100):new(SizeType.AutoSize));
             host.Controls.Add(root);
             void Fit(){
-                int w=Math.Max(LogicalToDeviceUnits(850),host.ClientSize.Width);
-                int h=Math.Max(LogicalToDeviceUnits(510),host.ClientSize.Height);
+                int w=Math.Max(LogicalToDeviceUnits(830),host.ClientSize.Width-2);
+                int h=Math.Max(LogicalToDeviceUnits(460),host.ClientSize.Height-2);
                 root.Size=new(w,h);
                 foreach(var row in root.Controls.OfType<FlowLayoutPanel>())row.MaximumSize=new(w-root.Padding.Horizontal,0);
                 totals.MaximumSize=status.MaximumSize=new(w-root.Padding.Horizontal-12,0);
@@ -141,6 +141,12 @@ internal sealed partial class EditorForm
             foreach(var (title,width) in new[]{("候補",70),("発音 秒",96),("音源",115),("提案",106),("KEY",110)})
                 table.Columns.Add(title,width);
             split.Panel1.Controls.Add(table);
+            table.Resize+=(_,_)=>{
+                int width=table.ClientSize.Width-SystemInformation.VerticalScrollBarWidth-6;
+                if(width<=0)return;
+                int[] weights=[15,20,19,23,23];
+                for(int i=0;i<weights.Length;i++)table.Columns[i].Width=Math.Max(LogicalToDeviceUnits(52),width*weights[i]/100);
+            };
             split.Panel2.Controls.Add(details);
             details.BorderStyle=BorderStyle.FixedSingle;
             split.Resize+=(_,_)=>{if(split.Width>400)split.SplitterDistance=split.Width*48/100;};
@@ -152,7 +158,7 @@ internal sealed partial class EditorForm
             summary.Font=new Font(Font.FontFamily,11);summary.Padding=new(16);summary.BackColor=Color.White;
             content.Controls.Add(summary);
             board.KeysText=owner.laneKeys.Select(KeyLabel).ToArray();
-            choice.Width=lane.Width=94;ab.Width=160;scope.Width=150;compare.Width=180;
+            choice.Width=lane.Width=94;ab.Width=140;scope.Width=138;compare.Width=155;
             tools=Buttons(listen,groupListen,choice,lane,role,change);
             transport=Buttons(compare,ab,scope,play,stop,apply);
             root.Controls.Add(tools,0,5);root.Controls.Add(transport,0,6);
@@ -218,7 +224,8 @@ internal sealed partial class EditorForm
             EnableActions();
             void Changed(){
                 if(draft==null)return;
-                Stop();apply.Enabled=play.Enabled=change.Enabled=false;
+                Stop();
+                if(Current){status.Text="現在の案と同じ条件です。試奏して確認してください。";return;}
                 status.Text="条件を変更しました。「自動作成」で再提案してください。";
             }
             level.SelectedIndexChanged+=(_,_)=>Changed();
@@ -233,15 +240,17 @@ internal sealed partial class EditorForm
         BuilderRow? Row=>table.SelectedItems.Count==1?table.SelectedItems[0].Tag as BuilderRow:null;
         void EnableActions()
         {
-            bool idle=work==null && round==null;
+            bool idle=work==null && round==null && !preparing;
+            if(draft!=null)apply.Text=$"{level.Items[draft.Report.Options.Difficulty]}を採用";
             scratch.Enabled=targets.Enabled=level.Enabled=policy.Enabled=run.Enabled=idle && parts.Length>0;
             change.Enabled=idle && Current && !historical && Row is {Protected:false};
             listen.Enabled=idle && Row!=null;
             apply.Enabled=idle && Current && !historical && draft!.Report.Rows.Length>0;
-            play.Enabled=work==null && Current;
+            play.Enabled=work==null && Current && !preparing;
             cancel.Visible=cancel.Enabled=progress.Visible=work!=null;
             bool has=draft!=null;
             bool list=has && filterBy.SelectedIndex>0;
+            technical.Visible=list;
             totals.Visible=filters.Visible=has && round==null;
             configure.Visible=has && idle;
             guidanceCard.Visible=!has;
@@ -290,6 +299,7 @@ internal sealed partial class EditorForm
         {
             var rows=draft!.Report.Rows;
             var events=PlannedNotes().ToArray();
+            var lines=new List<string>();
             string Counts(IEnumerable<BuilderRow> list)=>string.Join(" / ",Enum.GetValues<Proposal>().Select(p=>list.Count(r=>r.Choice==p)));
             var keys=string.Join("  ",Enumerable.Range(1,6).Select(k=>$"{(k==6?"SCR":"K"+k)} {events.Count(n=>n.Lane==k)/(double)Math.Max(1,events.Length):P0}"));
             summary.Text=$"候補 {rows.Length}　採用 / 保留 / 見送り　{Counts(rows)}　｜　保護 {rows.Count(r=>r.Protected)}　計 {events.Length} 音　{events.Length*raw.Rate/(double)raw.Frames:F2} 音/秒　同時刻 {events.GroupBy(n=>n.At).Count(g=>g.Count()>1)} 組　競合 {Conflicts()} 件\n{keys}"+
@@ -299,7 +309,7 @@ internal sealed partial class EditorForm
                 var group=rows.Where(r=>r.Source==part.Id).ToArray();
                 string Top(Proposal p)=>group.Where(r=>r.Choice==p).CountBy(r=>r.Code).OrderByDescending(t=>t.Value).Select(t=>t.Key switch{
                     "rank-ok"=>"強度・音色等の基準を通過","density"=>"密度","chord"=>"同時押し","rank"=>"優先値不足","keep"=>"既存保護",_=>"手動"}).FirstOrDefault()??"—";
-                summary.Text+=$"\n{part.Label}　{group.Length}件　{Counts(group)}　配置変更 {group.Count(r=>r.Choice==Proposal.Take && r.Before!=r.Lane)}　主な採用理由　{Top(Proposal.Take)}　／　見送り　{Top(Proposal.Skip)}";
+                lines.Add($"{part.Label}　{group.Length}件　{Counts(group)}　配置変更 {group.Count(r=>r.Choice==Proposal.Take && r.Before!=r.Lane)}　主な採用理由　{Top(Proposal.Take)}　／　見送り　{Top(Proposal.Skip)}");
             }
             var clashes=events.GroupBy(n=>n).Where(g=>g.Count()>1).Select(g=>g.Key).ToHashSet();
             bool Review(BuilderRow r)=>r.Uncertain || r.Quality!="" || r.Code is "similar" or "fixed" or "busy" or "quiet" ||
@@ -307,7 +317,7 @@ internal sealed partial class EditorForm
             int scr=events.Count(n=>n.Lane==6);
             int chords=events.GroupBy(n=>n.At).Count(g=>g.Count()>1);
             totals.Text=$"{level.Items[draft.Report.Options.Difficulty]}　採用予定 {events.Length}　 保留 {rows.Count(r=>r.Choice==Proposal.Wait)}　 要確認 {rows.Count(Review)}　 KEY変更 {rows.Count(r=>r.Choice==Proposal.Take && r.Before!=r.Lane)}　 SCRATCH {scr} / 候補 {rows.Count(r=>r.ScratchEvidence!=null)}　 同時押し {chords}組　 競合 {Conflicts()}";
-            summary.Text="音源別の提案　　採用 / 保留 / 見送り\n\n"+string.Join("\n",summary.Text.Split('\n').Skip(2))+
+            summary.Text="音源別の提案　　採用 / 保留 / 見送り\n\n"+string.Join("\n",lines)+
                 $"\n\n検出 {rows.Length} 音　保護 {rows.Count(r=>r.Protected)} 音　{events.Length*raw.Rate/(double)raw.Frames:F2} 音/秒\n{keys}\n\n「確認が必要」で音の重なりや推定が難しい候補を確認できます。";
             var visible=rows.Where(r=>filterBy.SelectedIndex switch{
                 1=>true,2=>Review(r),3=>r.Choice==Proposal.Take,4=>r.Choice==Proposal.Wait,5=>r.Choice==Proposal.Skip,
@@ -348,6 +358,8 @@ internal sealed partial class EditorForm
                 "conflict"=>"同じキーでの同時押しや短い連打を避けます。",
                 "travel"=>"近くの音から手が離れすぎないようにします。",
                 "balance"=>"各キーの使用回数を考慮します。","manual"=>"手動で指定した配置です。",_=>r.KeyReason};
+            if(r.ScratchEvidence!=null && r.KeyCode!="scratch" && !r.Manual)
+                key+=" 近接音があるためSCRATCHを見送りました。";
             string tone=r.Tone.Contains(" Hz")?"音高を推定できる音色":r.Tone;
             details.Lines=[$"  {parts.Single(p=>p.Id==r.Source).Name}　 #{r.Id}",$"  発音 {c.Onset/(double)raw.Rate:F3} 秒　{tone}","",
                 $"  ■ {LabelFor(r.Choice)}"+(r.Protected?"（保護）":r.Manual?"（手動）":"予定"),"  "+why,"",
@@ -370,9 +382,10 @@ internal sealed partial class EditorForm
             rows[Array.IndexOf(rows,r)]=row;
             Render(r.Id);
         }
+        bool preparing;
         void Stop()
         {
-            revision++;sequence.Clear();clock.Stop();output.Stop();held.Clear();round=null;board.Visible=false;split.Visible=true;
+            preparing=false;revision++;sequence.Clear();clock.Stop();output.Stop();held.Clear();round=null;board.Visible=false;split.Visible=true;
             play.Text="この譜面を試奏";EnableActions();
         }
         internal async Task Listen()
@@ -407,6 +420,7 @@ internal sealed partial class EditorForm
         internal async Task Play()
         {
             Stop();int token=revision;
+            preparing=true;EnableActions();
             try
             {
                 var options=draft!.Report.Options;
@@ -443,7 +457,7 @@ internal sealed partial class EditorForm
                 if(length!=null)range=new FrameRange(range.Start+offset-mix.GameOrigin,range.End+offset-mix.GameOrigin).Intersect(mix.Original.Extent);
                 if(range.Length<=0)throw new InvalidOperationException("ゲーム範囲内を選択してください。");
                 var game=new Practice(mix,range,false,.45f,true);
-                round=board.Game=game;board.Frame=game.First;board.ClearJudgments();Array.Clear(board.Flash);
+                preparing=false;round=board.Game=game;board.Frame=game.First;board.ClearJudgments();Array.Clear(board.Flash);
                 split.Visible=false;board.Visible=true;board.Focus();play.Text="リトライ";EnableActions();
                 status.Text=$"{ab.Text}　{game.Notes.Length} 音　アドリブ ON　｜　"+(game.Notes.Length>0?"停止で案に戻ります":original && notes.Length==0?"変更前は採用ノートがないため原曲だけが流れます。":"選択範囲にノートがありません。");
                 if(await output.StartPracticeAsync(game) && token==revision)clock.Start();

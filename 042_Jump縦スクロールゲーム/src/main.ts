@@ -1,0 +1,576 @@
+﻿import { defaults, dt, apex } from "./physics.ts";
+import type { Config, Kind } from "./physics.ts";
+import { Game, audit } from "./stage.ts";
+import { Controls, modes } from "./input.ts";
+import type { Mode } from "./input.ts";
+import { draw } from "./art.ts";
+import { book, patterns, kinds, scale, stars } from "./catalog.ts";
+import { unlock, sound, tone } from "./sound.ts";
+
+const $ = (id: string) => document.getElementById(id)!;
+const home = $("home"),
+  hud = $("hud"),
+  overlay = $("overlay"),
+  card = $("card"),
+  panel = document.querySelector("aside")!;
+const control = new Controls(hud);
+const normal = { ...defaults };
+let c = normal,
+  g = new Game(c, 1),
+  lab = false,
+  paused = true,
+  muted = false,
+  auto = false,
+  slow = false,
+  mistakes = 0;
+let savedMode = control.mode,
+  savedReverse = false,
+  savedZero = 0,
+  savedMute = false;
+let best = 0;
+const key = "jump-infinity.best.1";
+try {
+  best = Number(localStorage.getItem(key)) || 0;
+} catch {}
+let special = false,
+  preview = 0,
+  next = 0,
+  failure = "",
+  history: string[] = [];
+const saveKey = "jump-infinity.v2";
+const recordData = {
+  version: 2,
+  previous: 0,
+  maxCombo: 0,
+  bonus: 0,
+  saves: 0,
+  rise: 0,
+  stars: {} as Record<string, string>,
+  settings: {} as Partial<Config>,
+  mode: control.mode,
+  reverse: false,
+  mute: false,
+  zero: 0,
+};
+try {
+  const data = JSON.parse(localStorage.getItem(saveKey) || "null");
+  if (data?.version === 2) {
+    Object.assign(recordData, data);
+    Object.assign(normal, data.settings);
+    muted = data.mute;
+    control.reverse = data.reverse;
+    control.zero = data.zero;
+    if (data.mode in modes && data.mode !== "tilt") control.mode = data.mode;
+  }
+} catch {}
+function persist() {
+  if (lab) return;
+  const { volume, sensitivity, dead, smooth } = normal;
+  Object.assign(recordData, {
+    settings: { volume, sensitivity, dead, smooth },
+    mode: control.mode,
+    reverse: control.reverse,
+    mute: muted,
+    zero: control.zero,
+  });
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(recordData));
+  } catch {}
+}
+let flags: string[] = [],
+  acc = 0,
+  last = performance.now(),
+  frame = 0,
+  physics = 0,
+  fps = 60;
+$("game").oncontextmenu = (e) => e.preventDefault();
+function title() {
+  card.replaceChildren();
+  panel.replaceChildren();
+  if (lab) {
+    control.reverse = savedReverse;
+    control.zero = savedZero;
+    muted = savedMute;
+    if (savedMode !== control.mode) void control.choose(savedMode);
+  }
+  c = normal;
+  paused = true;
+  lab = auto = slow = false;
+  flags = [];
+  panel.hidden = hud.hidden = overlay.hidden = true;
+  home.hidden = false;
+  $("best").textContent = String(best);
+  control.clear();
+}
+function start(fixture?: Kind | Kind[]) {
+  unlock();
+  control.clear();
+  g = new Game(
+    c,
+    lab
+      ? Number(($("seed") as HTMLInputElement).value)
+      : Math.random() * 2 ** 32,
+    fixture,
+  );
+  if (!lab) {
+    history = [];
+    next = 0;
+    g.previous = recordData.previous;
+    persist();
+  }
+  paused = false;
+  acc = 0;
+  last = performance.now();
+  home.hidden = overlay.hidden = true;
+  hud.hidden = false;
+  $("pause").hidden = lab;
+  $("hint").textContent = "";
+}
+function dialog(html: string) {
+  paused = true;
+  control.clear();
+  overlay.hidden = false;
+  card.innerHTML = html;
+  card.scrollTop = 0;
+}
+function resume() {
+  paused = false;
+  overlay.hidden = true;
+  control.clear();
+  last = performance.now();
+}
+function pause() {
+  if (lab) {
+    if (!g.over) paused = !paused;
+    control.clear();
+    return;
+  }
+  dialog(
+    '<h2>一時停止</h2><button class="gold" id="resume">続ける</button><button id="edit">操作・サウンド設定</button><button id="exit">タイトルへ</button>',
+  );
+  $("resume").onclick = resume;
+  $("exit").onclick = title;
+  $("edit").onclick = () => settings(true);
+}
+function tick() {
+  if (!lab && g.time >= next) {
+    history.push(g.snapshot());
+    if (history.length > 13) history.shift();
+    next += 0.25;
+  }
+  const t0 = performance.now();
+  const hit = g.step(auto ? g.cpu(special) : control.read(g.b.x, c), auto);
+  if (lab) g.stage.stats[g.kind].ms += performance.now() - t0;
+  const v = muted ? 0 : c.volume;
+  if (hit) sound(g, v);
+  if (g.saveAt === g.time) tone(290, v, 0.55, 1500);
+  if (g.starAt === g.time && !lab) {
+    for (const id of g.found) recordData.stars[id] ??= new Date().toISOString();
+    persist();
+  }
+  if (lab && hit) {
+    const position = (x: number, y: number) =>
+      Math.round(x) + "," + Math.round(y);
+    $("info").textContent =
+      book[hit.kind][0] +
+      " " +
+      position(hit.x, hit.y) +
+      (hit.exit
+        ? " → " + position(hit.exit.x, hit.exit.y)
+        : hit.kind === "rocket"
+          ? " → " + position(g.b.x, g.b.y + c.rocket)
+          : "") +
+      " / " +
+      book[hit.kind][4];
+  }
+  if (!lab && g.time >= g.until) {
+    const p = g.stage.ps.find(
+      (p) =>
+        p.kind !== "normal" &&
+        p.y < g.cam + 560 &&
+        p.y > g.cam - 90 &&
+        !g.intro.includes(p.kind),
+    );
+    if (p) {
+      g.intro.push(p.kind);
+      g.say(book[p.kind][0] + "　" + book[p.kind][4]);
+    }
+  }
+  if (!g.over) return;
+  paused = true;
+  tone(360, v, 0.42, 70);
+  if (lab) {
+    if (!auto) mistakes++;
+    $("hint").textContent = auto ? "CPU 落下" : "手動で落下";
+    return;
+  }
+  failure = history[0];
+  history = [];
+  try {
+    sessionStorage.setItem("practice.2", failure);
+  } catch {}
+  Object.assign(recordData, {
+    previous: g.peak,
+    maxCombo: Math.max(recordData.maxCombo, g.maxCombo),
+    bonus: Math.max(recordData.bonus, g.bonus),
+    rise: Math.max(recordData.rise, g.rise),
+    saves: recordData.saves + g.saves,
+  });
+  persist();
+  const record = g.score > best;
+  best = Math.max(best, g.score);
+  let note = "";
+  try {
+    localStorage.setItem(key, String(best));
+  } catch {
+    note = "端末への保存不可";
+  }
+  dialog(
+    `<h2>${record ? "新記録！" : "GAME OVER"}</h2><h1>${g.score} m</h1><p>最大 ${g.maxCombo} CHAIN　+${g.bonus} pt<br>生還 ${g.saves} 回　上昇 ${(g.rise / 10).toFixed(1)} m<br>★ 星座 ${Object.keys(recordData.stars).length}/5　歴代 ${recordData.maxCombo} CHAIN</p><p>★ BEST　${best} m　${note}</p><button id="again" class="gold">もう一度</button><button id="exit">タイトルへ</button>`,
+  );
+  $("again").onclick = () => start();
+  $("exit").onclick = title;
+}
+type Range = [keyof Config, string, number, number, number];
+const ranges: Range[] = [
+  ["sensitivity", "感度", 0.2, 3, 0.1],
+  ["dead", "遊び角 °", 0, 15, 1],
+  ["smooth", "平滑化係数", 2, 40, 1],
+  ["volume", "音量 %", 0, 100, 1],
+  ["gravity", "重力", 800, 1700, 10],
+  ["jump", "初速", 540, 870, 10],
+  ["speed", "横速度", 160, 340, 5],
+  ["accel", "加速", 900, 3000, 50],
+  ["brake", "減速", 1000, 3200, 50],
+  ["width", "足場幅", 50, 116, 2],
+  ["gap", "間隔", 60, 185, 1],
+  ["move", "移動速度", 0, 140, 5],
+  ["line", "開始位置 %", 32, 65, 1],
+  ["follow", "カメラ追従", 4, 20, 1],
+  ["period", "消滅周期 s", 1, 6, 0.1],
+  ["iceTime", "氷 s", 0.1, 2, 0.1],
+  ["boost", "中央倍率", 1.1, 2, 0.01],
+  ["rocket", "ロケット px", 240, 660, 10],
+  ["spin", "回転 rad/s", 0.5, 4, 0.1],
+  ["growth", "成長 px/s", 5, 40, 1],
+  ["frequency", "特殊島 %", 0, 100, 1],
+];
+function sliders(list: Range[]) {
+  return list
+    .map(
+      ([k, name, min, max, step]) =>
+        `<label>${name}<b id="v${k}">${c[k]}</b><input data-key="${k}" type="range" min="${min}" max="${max}" step="${step}" value="${c[k]}"></label>`,
+    )
+    .join("");
+}
+function options() {
+  return `<select id="mode">${Object.entries(modes)
+    .map(
+      ([k, v]) =>
+        `<option value="${k}" ${control.mode === k ? "selected" : ""}>${v}</option>`,
+    )
+    .join("")}</select>
+ <button id="allow">傾きセンサーを許可・再試行</button>
+ <button id="cal">今の傾きを基準にする</button><output id="sensor"></output>
+ <label>傾き左右反転<input type="checkbox" id="rev" ${control.reverse ? "checked" : ""}></label>
+ ${sliders(ranges.slice(0, 4))}<label>ミュート<input type="checkbox" id="mute" ${muted ? "checked" : ""}></label>`;
+}
+function bind(root: HTMLElement) {
+  root.querySelectorAll<HTMLInputElement>("[data-key]").forEach(
+    (el) =>
+      (el.oninput = () => {
+        const k = el.dataset.key as keyof Config;
+        c[k] = Number(el.value);
+        $("v" + k).textContent = el.value;
+        if (k === "width")
+          for (const p of g.stage.ps) p.w = c.width * (p.route ? 1 : 0.78);
+      }),
+  );
+  const select = $("mode") as HTMLSelectElement;
+  select.onchange = () => void control.choose(select.value as Mode);
+  $("allow").onclick = () => void control.choose("tilt");
+  $("cal").onclick = () => {
+    control.zero = control.gamma || 0;
+    control.filtered = 0;
+  };
+  $("rev").onchange = () => (control.reverse = !control.reverse);
+  $("mute").onchange = () => (muted = !muted);
+}
+function settings(inGame = false) {
+  dialog(
+    "<h2>設定</h2>" +
+      options() +
+      "<details><summary>記録・星座 " +
+      Object.keys(recordData.stars).length +
+      "/5</summary><p>生還 " +
+      recordData.saves +
+      " 回　最大上昇 " +
+      (recordData.rise / 10).toFixed(1) +
+      " m<br>最高 " +
+      recordData.maxCombo +
+      " CHAIN　+" +
+      recordData.bonus +
+      " pt</p>" +
+      stars
+        .map(
+          (name, i) =>
+            "<p>" +
+            name +
+            "　" +
+            (recordData.stars[i]
+              ? new Date(recordData.stars[i]).toLocaleDateString()
+              : "未発見") +
+            "</p>",
+        )
+        .join("") +
+      "</details>" +
+      '<button class="gold" id="done">戻る</button>',
+  );
+  bind(card);
+  $("done").onclick = () => {
+    persist();
+    inGame ? pause() : title();
+  };
+}
+function labScreen() {
+  special = false;
+  panel.hidden = false;
+  panel.innerHTML = `<h2>DEBUG LAB</h2>
+ <button id="stop">停止</button><button id="step">1 コマ</button><button id="slow">×1</button><button id="cpu">CPU OFF</button>
+ <pre id="stats"></pre>
+ <input id="seed" type="number" value="42" aria-label="シード"><button id="reset">シード再生成</button>
+ <button id="exit">終了</button>
+ <details><summary>物理・生成（間隔は新規生成分）</summary>
+ <label>跳躍高 px<input type="range" id="height" step="any"></label>${sliders(ranges.slice(4, 13))}</details>
+ <details><summary>操作・センサー・音</summary>${options()}</details>
+ <label>接触枠<input type="checkbox" value="hit" class="flag"></label>
+ <label>無入力予測<input type="checkbox" value="path" class="flag"></label>
+ <label>静止からの移動範囲<input type="checkbox" value="area" class="flag"></label>
+ <label>通常ルート<input type="checkbox" value="route" class="flag"></label>
+ <details open><summary>PLATFORM LAB　20種類</summary>
+ <button id="practice">落下前から練習</button><button id="save">生還テスト</button>
+ <button id="stars">星座テスト</button><button id="listen">♪ 試聴</button>
+ <label>特殊島を狙うCPU<input id="special" type="checkbox"></label>
+ ${[0, 1, 2].map((i) => '<select aria-label="連鎖 ' + (i + 1) + '" id="slot' + i + '">' + kinds.map((k) => '<option value="' + k + '" ' + (k === ["spring", "trampoline", "rocket"][i] ? "selected" : "") + ">" + book[k][0] + "</option>").join("") + "</select>").join("")}
+ <button id="sequence">3連配置</button>
+ <output id="info">足場を選ぶと個別テストを開始します</output>
+ ${kinds.map((k) => '<button data-kind="' + k + '">' + book[k][1] + " " + book[k][0] + "</button>").join("")}
+ ${sliders(ranges.slice(13))}
+ </details>
+ <details><summary>足場統計・演奏履歴</summary><pre id="metrics"></pre></details><p><button id="audit">生成検証 10 × 60段</button><button id="restore">初期値復元</button></p>
+ <output id="result"></output>`;
+  bind(panel);
+  const height = $("height") as HTMLInputElement;
+  function syncHeight() {
+    height.min = String(540 ** 2 / (2 * c.gravity));
+    height.max = String(870 ** 2 / (2 * c.gravity));
+    height.value = String(apex(c));
+  }
+  height.oninput = () => {
+    c.jump =
+      Math.round(Math.sqrt(2 * c.gravity * Number(height.value)) / 10) * 10;
+    panel.querySelector<HTMLInputElement>("[data-key=jump]")!.value = String(
+      c.jump,
+    );
+    $("vjump").textContent = String(c.jump);
+  };
+  panel.oninput = syncHeight;
+  syncHeight();
+  $("exit").onclick = title;
+  $("restore").onclick = () => {
+    c = { ...defaults };
+    control.reverse = muted = auto = slow = false;
+    control.zero = mistakes = 0;
+    flags = [];
+    void control.choose(
+      matchMedia("(pointer:coarse)").matches ? "touch" : "keys",
+    );
+    labScreen();
+  };
+  $("stop").onclick = pause;
+  $("step").onclick = () => {
+    paused = true;
+    if (!g.over) tick();
+  };
+  $("slow").onclick = () => {
+    slow = !slow;
+    $("slow").textContent = slow ? "×0.25" : "×1";
+  };
+  $("cpu").onclick = () => {
+    auto = !auto;
+    $("cpu").textContent = auto ? "CPU ON" : "CPU OFF";
+  };
+  const select = (id: string) => $(id) as HTMLInputElement;
+  $("special").onchange = () => (special = select("special").checked);
+  $("sequence").onclick = () =>
+    start([0, 1, 2].map((i) => select("slot" + i).value as Kind));
+  $("listen").onclick = () => {
+    unlock();
+    tone(scale[preview++ % scale.length], muted ? 0 : c.volume, 0.65);
+  };
+  $("practice").onclick = () => {
+    try {
+      failure ||= sessionStorage.getItem("practice.2") || "";
+    } catch {}
+    if (!failure) {
+      $("info").textContent = "通常プレイで一度落下してください";
+      return;
+    }
+    start();
+    g = Game.restore(failure);
+    Object.assign(c, g.c);
+    g.c = c;
+    paused = true;
+    panel.querySelectorAll<HTMLInputElement>("[data-key]").forEach((el) => {
+      const k = el.dataset.key as keyof Config;
+      el.value = String(c[k]);
+      $("v" + k).textContent = el.value;
+    });
+    syncHeight();
+    $("info").textContent = "復元済み・再開で練習";
+  };
+  $("save").onclick = () => {
+    start("rebound");
+    g.cam = g.stage.ps[1].y + 82;
+    g.b.y = g.cam + 100;
+    g.b.vy = -780;
+    g.stage.ps = g.stage.ps.filter((p) => p.kind === "rebound" || p.y > g.b.y);
+  };
+  $("stars").onclick = () => {
+    start(["note", "note", "note"]);
+    const id = Math.abs(Math.trunc(Number(select("seed").value))) % 5;
+    for (const p of g.stage.ps) delete p.star;
+    g.stage.ps.slice(1, 4).forEach((p, i) => {
+      p.star = id * 3 + i;
+      p.origin = p.x = 180 + patterns[id][i];
+    });
+  };
+  $("reset").onclick = () => start();
+  panel.querySelectorAll<HTMLButtonElement>("[data-kind]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const k = b.dataset.kind as Kind;
+        start(k);
+        $("info").textContent =
+          book[k][4] + " / " + book[k][5] + " / 解放 " + book[k][3] + " 段";
+      }),
+  );
+  panel.onchange = () =>
+    (flags = Array.from(
+      panel.querySelectorAll<HTMLInputElement>(".flag:checked"),
+      (e) => e.value,
+    ));
+  $("audit").onclick = () => {
+    paused = true;
+    const a = audit(
+      c,
+      Number(($("seed") as HTMLInputElement).value),
+      10,
+      60,
+      special,
+    );
+    $("result").textContent =
+      `検査 ${a.checked}段　到達不能 ${a.unreachable}　生成失敗 ${a.failed}\nCPU成功 ${a.success}　CPU失敗 ${a.cpuFail}\n手動落下（別集計） ${mistakes}`;
+  };
+  start();
+}
+$("lab").onclick = () => {
+  savedMode = control.mode;
+  savedReverse = control.reverse;
+  savedZero = control.zero;
+  savedMute = muted;
+  lab = true;
+  c = { ...normal };
+  mistakes = 0;
+  labScreen();
+};
+$("play").onclick = () => start();
+$("settings").onclick = () => settings();
+$("pause").onclick = pause;
+document.addEventListener("visibilitychange", () => {
+  last = performance.now();
+  acc = 0;
+  control.clear();
+  if (document.hidden && !paused) pause();
+});
+window.addEventListener("blur", () => control.clear());
+window.addEventListener("keydown", (e) => {
+  if (e.code === "Escape" && !e.repeat && home.hidden && !g.over)
+    paused ? resume() : pause();
+});
+function loop(now: number) {
+  const startTime = performance.now(),
+    elapsed = Math.max(0, now - last);
+  last = now;
+  fps = 0.94 * fps + 0.06 * (1000 / Math.max(elapsed, 1));
+  control.watch();
+  if (!overlay.hidden || lab) {
+    const root = lab ? panel : card,
+      sel = root.querySelector<HTMLSelectElement>("#mode");
+    if (sel) {
+      sel.value = control.mode;
+      root.querySelector("#sensor")!.textContent =
+        `γ ${Number.isFinite(control.gamma) ? control.gamma.toFixed(1) : "—"}°　基準 ${control.zero.toFixed(1)}°　${control.status}`;
+    }
+  }
+  if (!paused) {
+    acc += Math.min(0.08, elapsed / 1000) * (slow ? 0.25 : 1);
+    while (acc >= dt && !paused) {
+      tick();
+      acc -= dt;
+    }
+    physics = performance.now() - startTime;
+  }
+  draw(g, home.hidden ? g.time : now / 1000, !home.hidden, flags);
+  $("score").textContent = g.score + " m";
+  if (!lab && home.hidden)
+    $("hint").textContent = control.status.includes("不可")
+      ? "傾き取得不可・左右タッチ"
+      : g.time < 3
+        ? {
+            keys: "← → または A / D で移動",
+            mouse: "マウスで左右に移動",
+            drag: "押した位置から左右にドラッグ",
+            touch: "画面の左・右を長押し",
+            tilt: "端末を左右に傾ける",
+          }[control.mode]
+        : "";
+  if (lab) {
+    $("stop").textContent = paused ? "再開" : "停止";
+    if (Math.floor(now / 200) !== Math.floor((now - elapsed) / 200)) {
+      $("metrics").textContent =
+        "出現 着地 CPU 平均/最大px 連鎖 落下 却下 ms\n" +
+        kinds
+          .map((k) => {
+            const m = g.stage.stats[k];
+            return (
+              book[k][0] +
+              " " +
+              [
+                m.seen,
+                m.hits,
+                m.cpu,
+                Math.round(m.total / (m.hits || 1)) + "/" + Math.round(m.max),
+                m.combos,
+                m.falls,
+                m.reject,
+                m.ms.toFixed(1),
+              ].join(" ")
+            );
+          })
+          .join("\n") +
+        "\n♪ " +
+        g.notes
+          .slice(-8)
+          .map((n) => n.hz)
+          .join(" ");
+    }
+    const b = g.b;
+    $("stats").textContent =
+      `${fps.toFixed()} FPS　処理 ${frame.toFixed(2)} ms　物理 ${physics.toFixed(2)} ms\nXY ${b.x.toFixed()}, ${b.y.toFixed()}　速度 ${b.vx.toFixed()}, ${b.vy.toFixed()}\n最高跳躍 ${apex(c).toFixed(1)} px　生成 ${g.stage.count}　着地 ${g.landings}\n${g.combo} CHAIN　+${g.bonus} pt　生還 ${g.saves}　★ ${g.found.length}`;
+  }
+  frame = performance.now() - startTime;
+  requestAnimationFrame(loop);
+}
+title();
+requestAnimationFrame(loop);

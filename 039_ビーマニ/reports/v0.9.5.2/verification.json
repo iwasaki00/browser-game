@@ -1,0 +1,722 @@
+{
+  "webMatched": 354,
+  "scratchWeb": 13,
+  "checks": [
+    "100ms kick + separate pitch + duplicate",
+    "forced chord conflict",
+    "protected manual KEY4 0",
+    "protected manual KEY4 1",
+    "protected manual KEY4 2",
+    "existing project protected 4 notes",
+    "cancel before commit",
+    "904 candidates 0",
+    "SCR reasons 0",
+    "reasons + no collision 0",
+    "904 candidates 2",
+    "SCR reasons 2",
+    "reasons + no collision 2",
+    "904 candidates 1",
+    "SCR reasons 1",
+    "reasons + no collision 1",
+    "repeatable from same candidates",
+    "summary before table",
+    "policy 0 SCR 0 stable IDs",
+    "policy 2 SCR 86 stable IDs",
+    "filter 2 529",
+    "filter 3 354",
+    "filter 4 28",
+    "filter 5 522",
+    "filter 6 14",
+    "filter 1 904",
+    "columns fit 125",
+    "columns fit 150",
+    "manual hold",
+    "manual take",
+    "A/B practice 0 A 現在の譜面　0 音　アドリブ ON　｜　変更前は採用ノートがないため原曲だけが流れます。",
+    "A/B practice 1 B 提案譜面　354 音　アドリブ ON　｜　停止で案に戻ります",
+    "judged first note using audio clock",
+    "difficulty 1/0 A かんたん　16 音　アドリブ ON　｜　停止で案に戻ります",
+    "difficulty 1/1 B ふつう　29 音　アドリブ ON　｜　停止で案に戻ります",
+    "difficulty 2/0 A ふつう　29 音　アドリブ ON　｜　停止で案に戻ります",
+    "difficulty 2/1 B むずかしい　17 音　アドリブ ON　｜　停止で案に戻ります",
+    "preview non-destructive",
+    "commit",
+    "undo",
+    "redo",
+    "save",
+    "reload",
+    "signature",
+    "SCR saved and restored",
+    "no duplicates on reapply",
+    "web 354"
+  ],
+  "levels": [
+    {
+      "difficulty": 0,
+      "scratch": [
+        {
+          "Id": 290,
+          "Tone": "タム系（中）",
+          "Frame": 1157376,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 295,
+          "Tone": "タム系（中）",
+          "Frame": 1217835,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 300,
+          "Tone": "タム系（中）",
+          "Frame": 1278332,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 332,
+          "Tone": "タム系（中）",
+          "Frame": 1641221,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 342,
+          "Tone": "タム系（中）",
+          "Frame": 1762200,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 352,
+          "Tone": "タム系（中）",
+          "Frame": 1883138,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 363,
+          "Tone": "タム系（中）",
+          "Frame": 2004112,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 373,
+          "Tone": "タム系（中）",
+          "Frame": 2125113,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 406,
+          "Tone": "タム系（中）",
+          "Frame": 2487962,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 430,
+          "Tone": "タム系（中）",
+          "Frame": 2729936,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 455,
+          "Tone": "タム系（中）",
+          "Frame": 2971827,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 468,
+          "Tone": "タム系（中）",
+          "Frame": 3092801,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 520,
+          "Tone": "タム系（中）",
+          "Frame": 3697591,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        }
+      ],
+      "ms": 1217,
+      "workingMiB": 460,
+      "peakMiB": 461,
+      "total": 904,
+      "take": 199,
+      "wait": 181,
+      "skip": 524,
+      "rate": 2.3697001117897702,
+      "conflict": 0,
+      "agreement": 0.9195979899497487,
+      "source": [
+        {
+          "Label": "Drums",
+          "Count": 281,
+          "accepted": 149,
+          "roles": [
+            {
+              "Key": "オープンハイハット系",
+              "n": 4,
+              "accepted": 3
+            },
+            {
+              "Key": "タム系",
+              "n": 82,
+              "accepted": 43
+            },
+            {
+              "Key": "スネア系",
+              "n": 42,
+              "accepted": 20
+            },
+            {
+              "Key": "音色 #248",
+              "n": 4,
+              "accepted": 0
+            },
+            {
+              "Key": "クローズドハイハット系",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "音色 #240",
+              "n": 1,
+              "accepted": 0
+            },
+            {
+              "Key": "キック系",
+              "n": 111,
+              "accepted": 73
+            },
+            {
+              "Key": "音色 #310",
+              "n": 8,
+              "accepted": 0
+            },
+            {
+              "Key": "ハイハット系",
+              "n": 13,
+              "accepted": 0
+            },
+            {
+              "Key": "その他の打楽器",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #381",
+              "n": 1,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #399",
+              "n": 2,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #284",
+              "n": 3,
+              "accepted": 0
+            }
+          ]
+        },
+        {
+          "Label": "Bass",
+          "Count": 169,
+          "accepted": 10,
+          "roles": null
+        },
+        {
+          "Label": "Vocals",
+          "Count": 215,
+          "accepted": 10,
+          "roles": null
+        },
+        {
+          "Label": "Other",
+          "Count": 239,
+          "accepted": 30,
+          "roles": null
+        }
+      ],
+      "reasons": {
+        "rank": 283,
+        "rank-ok": 199,
+        "density": 421,
+        "chord": 1
+      },
+      "placement": {
+        "tone": 438,
+        "pitch": 200,
+        "drum": 247,
+        "travel": 2,
+        "conflict": 4,
+        "scratch": 13
+      }
+    },
+    {
+      "difficulty": 1,
+      "scratch": [
+        {
+          "Id": 739,
+          "Tone": "Vocals / 音階不明・周期が不安定",
+          "Frame": 1021771,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・後半にも強い響き・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・後半にも強い響き・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 295,
+          "Tone": "タム系（中）",
+          "Frame": 1217835,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 300,
+          "Tone": "タム系（中）",
+          "Frame": 1278332,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 556,
+          "Tone": "Bass / 音階不明・周期が不安定",
+          "Frame": 1513075,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・同系音が少ない・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・同系音が少ない・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 342,
+          "Tone": "タム系（中）",
+          "Frame": 1762200,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 363,
+          "Tone": "タム系（中）",
+          "Frame": 2004112,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 373,
+          "Tone": "タム系（中）",
+          "Frame": 2125113,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 597,
+          "Tone": "Bass / 音階不明・周期が不安定",
+          "Frame": 2172991,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・後半にも強い響き・同系音が少ない・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・後半にも強い響き・同系音が少ない・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 406,
+          "Tone": "タム系（中）",
+          "Frame": 2487962,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 629,
+          "Tone": "Bass / 122.7 Hz（安定度 98%）",
+          "Frame": 2722689,
+          "Lane": 5,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・同系音が少ない・前後の音と間隔がある",
+          "KeyReason": "推定 122.7 Hz を音源内の低音から高音の順に配置。近接音があるためSCRATCHは見送り"
+        },
+        {
+          "Id": 430,
+          "Tone": "タム系（中）",
+          "Frame": 2729936,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 455,
+          "Tone": "タム系（中）",
+          "Frame": 2971827,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 468,
+          "Tone": "タム系（中）",
+          "Frame": 3092801,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 520,
+          "Tone": "タム系（中）",
+          "Frame": 3697591,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        }
+      ],
+      "ms": 708,
+      "workingMiB": 578,
+      "peakMiB": 579,
+      "total": 904,
+      "take": 354,
+      "wait": 28,
+      "skip": 522,
+      "rate": 4.215446430017984,
+      "conflict": 0,
+      "agreement": 0.8898305084745762,
+      "source": [
+        {
+          "Label": "Drums",
+          "Count": 281,
+          "accepted": 214,
+          "roles": [
+            {
+              "Key": "オープンハイハット系",
+              "n": 4,
+              "accepted": 3
+            },
+            {
+              "Key": "タム系",
+              "n": 82,
+              "accepted": 73
+            },
+            {
+              "Key": "スネア系",
+              "n": 42,
+              "accepted": 37
+            },
+            {
+              "Key": "音色 #248",
+              "n": 4,
+              "accepted": 0
+            },
+            {
+              "Key": "クローズドハイハット系",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "音色 #240",
+              "n": 1,
+              "accepted": 1
+            },
+            {
+              "Key": "キック系",
+              "n": 111,
+              "accepted": 87
+            },
+            {
+              "Key": "音色 #310",
+              "n": 8,
+              "accepted": 1
+            },
+            {
+              "Key": "ハイハット系",
+              "n": 13,
+              "accepted": 2
+            },
+            {
+              "Key": "その他の打楽器",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #381",
+              "n": 1,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #399",
+              "n": 2,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #284",
+              "n": 3,
+              "accepted": 0
+            }
+          ]
+        },
+        {
+          "Label": "Bass",
+          "Count": 169,
+          "accepted": 54,
+          "roles": null
+        },
+        {
+          "Label": "Vocals",
+          "Count": 215,
+          "accepted": 28,
+          "roles": null
+        },
+        {
+          "Label": "Other",
+          "Count": 239,
+          "accepted": 58,
+          "roles": null
+        }
+      ],
+      "reasons": {
+        "rank-ok": 354,
+        "density": 517,
+        "rank": 33
+      },
+      "placement": {
+        "tone": 427,
+        "pitch": 193,
+        "drum": 246,
+        "conflict": 16,
+        "travel": 9,
+        "scratch": 13
+      }
+    },
+    {
+      "difficulty": 2,
+      "scratch": [
+        {
+          "Id": 750,
+          "Tone": "Vocals / 音階不明・周期が不安定",
+          "Frame": 1126049,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 295,
+          "Tone": "タム系（中）",
+          "Frame": 1217835,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 300,
+          "Tone": "タム系（中）",
+          "Frame": 1278332,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 556,
+          "Tone": "Bass / 音階不明・周期が不安定",
+          "Frame": 1513075,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・同系音が少ない・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・同系音が少ない・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 342,
+          "Tone": "タム系（中）",
+          "Frame": 1762200,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 363,
+          "Tone": "タム系（中）",
+          "Frame": 2004112,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 373,
+          "Tone": "タム系（中）",
+          "Frame": 2125113,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 406,
+          "Tone": "タム系（中）",
+          "Frame": 2487962,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 430,
+          "Tone": "タム系（中）",
+          "Frame": 2729936,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 455,
+          "Tone": "タム系（中）",
+          "Frame": 2971827,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        },
+        {
+          "Id": 468,
+          "Tone": "タム系（中）",
+          "Frame": 3092801,
+          "Lane": 6,
+          "ScratchEvidence": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある",
+          "KeyReason": "音源内の平均と周波数分布が異なる・立ち上がりが強い・冒頭に音が集中・前後の音と間隔がある。特徴音としてSCRATCHを提案"
+        }
+      ],
+      "ms": 685,
+      "workingMiB": 504,
+      "peakMiB": 505,
+      "total": 904,
+      "take": 404,
+      "wait": 352,
+      "skip": 148,
+      "rate": 4.8108484681561166,
+      "conflict": 0,
+      "agreement": 0.8539603960396039,
+      "source": [
+        {
+          "Label": "Drums",
+          "Count": 281,
+          "accepted": 255,
+          "roles": [
+            {
+              "Key": "オープンハイハット系",
+              "n": 4,
+              "accepted": 4
+            },
+            {
+              "Key": "タム系",
+              "n": 82,
+              "accepted": 79
+            },
+            {
+              "Key": "スネア系",
+              "n": 42,
+              "accepted": 42
+            },
+            {
+              "Key": "音色 #248",
+              "n": 4,
+              "accepted": 2
+            },
+            {
+              "Key": "クローズドハイハット系",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "音色 #240",
+              "n": 1,
+              "accepted": 1
+            },
+            {
+              "Key": "キック系",
+              "n": 111,
+              "accepted": 92
+            },
+            {
+              "Key": "音色 #310",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "ハイハット系",
+              "n": 13,
+              "accepted": 13
+            },
+            {
+              "Key": "その他の打楽器",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #381",
+              "n": 1,
+              "accepted": 1
+            },
+            {
+              "Key": "音色 #399",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #284",
+              "n": 3,
+              "accepted": 1
+            }
+          ]
+        },
+        {
+          "Label": "Bass",
+          "Count": 169,
+          "accepted": 86,
+          "roles": null
+        },
+        {
+          "Label": "Vocals",
+          "Count": 215,
+          "accepted": 29,
+          "roles": null
+        },
+        {
+          "Label": "Other",
+          "Count": 239,
+          "accepted": 34,
+          "roles": null
+        }
+      ],
+      "reasons": {
+        "capacity": 351,
+        "rank-ok": 404,
+        "density": 148,
+        "rank": 1
+      },
+      "placement": {
+        "tone": 431,
+        "pitch": 185,
+        "drum": 250,
+        "conflict": 27,
+        "scratch": 11
+      }
+    }
+  ],
+  "off": 0,
+  "active": 86
+}

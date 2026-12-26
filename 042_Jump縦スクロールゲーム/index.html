@@ -1,0 +1,37 @@
+﻿<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>JUMP INFINITY | MIRACLE CHAIN</title>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <main>
+      <section id="game">
+        <canvas width="360" height="680"></canvas>
+        <div id="home">
+          <div class="best">★ BEST　<span id="best"></span> m</div>
+          <div class="menu">
+            <button id="play" class="gold">▶　プレイ</button>
+            <div class="row">
+              <button id="settings">⚙ 設定</button
+              ><button id="lab">DEBUG LAB</button>
+            </div>
+            <small>v0.2.0　 /　 MIRACLE CHAIN</small>
+          </div>
+        </div>
+        <div id="hud" hidden>
+          <strong id="score"></strong><button id="pause">Ⅱ</button>
+          <div id="hint"></div>
+        </div>
+        <div id="overlay" hidden><article id="card"></article></div>
+      </section>
+      <aside hidden></aside>
+    </main>
+    <script src="./dist/game.js"></script>
+  </body>
+</html>

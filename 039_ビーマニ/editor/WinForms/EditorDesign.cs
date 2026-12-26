@@ -132,7 +132,7 @@ internal sealed partial class EditorForm
         settingsDirty?"詳細編集で処理設定を反映してください。":
         notes.Length>0?"保存してテストプレイできます。調整後はWebへ書き出しましょう。":
         assist.Candidates.Length>0?"譜面で音を選び、F5で採用できます。":
-        "「2. 自動譜面作成」から登録音源をまとめて譜面にできます。";
+        "「2. 自動譜面作成」で音源管理欄へ移動し、「自動譜面作成」を押します。";
 
     private void UpdateNavigation()
     {
@@ -161,7 +161,7 @@ internal sealed partial class EditorForm
             }
         }
         if(currentStage!=next) PaintStage(next);
-        guidance.Text="次におすすめの操作\n\n"+Recommendation;
+        guidance.Text="次のおすすめ\n\n"+Recommendation;
         if (tutorial is not null) guidance.Text = "小さなガイドの案内に沿って操作します。";
         else if (ready[4]) guidance.Text = "書き出し完了。Webプレイヤーで曲を開きましょう。";
     }
@@ -170,7 +170,7 @@ internal sealed partial class EditorForm
     {
         currentStage = index;
         if(index==1)index=0;
-        guidance.Text = "次におすすめの操作\n\n"+Recommendation;
+        guidance.Text = "次のおすすめ\n\n"+Recommendation;
         for (int i = 0; i < 5; i++)
         {
             stages[i].BackColor = i == index ? Color.FromArgb(206, 231, 255) : Color.White;

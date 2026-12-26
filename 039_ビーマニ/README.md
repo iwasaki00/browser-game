@@ -1,5 +1,7 @@
 # RHYTHM AUDIO LAB v0.1.1
 
+[Windows編集ツール v0.9.5.2](reports/v0.9.5.2/README.md) は、音源登録から試奏・出力までの4工程を案内します。SCRATCHの配置理由と難易度別の試奏を確認できます。
+
 [Windows編集ツール v0.9.5.1](reports/v0.9.5.1/README.md) の「自動譜面作成」で、分離音源をまとめて評価し、採用・配置理由を見ながら確定前に試奏できます。
 
 [Windows編集ツール v0.9.5.0](reports/v0.9.5.0/README.md) ではDrumsの音色分類を確認し、配置を確定する前にA/B試奏できます。

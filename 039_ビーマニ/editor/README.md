@@ -1,4 +1,8 @@
-# RHYTHM AUDIO LAB v0.9.5.1 — AUTO CHART BUILDER
+# RHYTHM AUDIO LAB v0.9.5.2 — EDITOR UX REDESIGN & SPECIAL SCRATCH MAPPING
+
+「音源登録」→「自動譜面作成」→「譜面調整」→「試奏・出力」の順に進めます。[操作手順・SCRATCHの根拠・画面比較](../reports/v0.9.5.2/README.md)
+
+## v0.9.5.1 — AUTO CHART BUILDER
 
 縦型編集の「音源管理・発音解析」→「自動譜面作成」から作成します。[使い方・評価基準・実測結果](../reports/v0.9.5.1/README.md)
 
