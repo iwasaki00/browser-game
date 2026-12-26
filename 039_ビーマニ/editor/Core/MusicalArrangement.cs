@@ -10,6 +10,7 @@ public sealed record MusicalSettings(MusicalMode Mode, int Bars, Dictionary<stri
 }
 public sealed record SoundFeature(string Source, int Group, double Similarity, double? Hz, double Confidence, string Detail)
 {
+    internal double[] Spectrum {get;init;}=[];
     public DrumGuess Drum {get;init;}=DrumGuess.Unknown;
     public string GroupKey => $"{Source}/{Group}";
     public string PitchLabel => Hz is double hz ? $"{hz:F1} Hz（安定度 {Confidence:P0}）" : "音階不明・" + Detail;
@@ -138,7 +139,7 @@ public static class MusicalArrangement
                     groups.Add((group,feature.Bands));
                     best=1;
                 }
-                result[c.Id]=new(source.Key,group,best,feature.Hz,feature.Confidence,feature.Detail){Drum=feature.Drum??DrumGuess.Unknown};
+                result[c.Id]=new(source.Key,group,best,feature.Hz,feature.Confidence,feature.Detail){Spectrum=feature.Bands,Drum=feature.Drum??DrumGuess.Unknown};
             }
         }
         return result;

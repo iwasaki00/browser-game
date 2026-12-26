@@ -1,4 +1,8 @@
-# RHYTHM AUDIO LAB v0.9.5.0 — DRUM SOUND MAPPING & LIVE PREVIEW
+# RHYTHM AUDIO LAB v0.9.5.1 — AUTO CHART BUILDER
+
+縦型編集の「音源管理・発音解析」→「自動譜面作成」から作成します。[使い方・評価基準・実測結果](../reports/v0.9.5.1/README.md)
+
+## v0.9.5.0 — DRUM SOUND MAPPING & LIVE PREVIEW
 
 Drums列を選んで「譜面の配置を提案」を開き、右の候補を選んでF11で確認します。「音色グループ」で分類とKEYを仮設定し、「譜面へ戻る」で比較します。開始秒・長さを指定し、AまたはBを選んで「この配置を試奏」を押します。2秒のカウント後、現在のキー設定で演奏します。停止して別案を選び、もう一度試奏できます。「この配置を採用」まで変更は下書きです。
 

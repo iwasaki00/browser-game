@@ -90,15 +90,7 @@ internal sealed partial class EditorForm
             stepNext.Enabled = !busy && CurrentLesson is { } lesson && LessonReady(lesson.Id);
             return;
         }
-        var text = stage switch
-        {
-            0 => original is null ? "「デモを読み込む」で練習するか、原曲WAVを開きます。" : "曲を読み込みました。「次の工程」で分離音源を確認します。",
-            1 => maximum < 2 ? "「分離済みWAVを追加」でドラムなどの分離音源を登録します。" : "分離音源を登録しました。「次の工程」で音を選びます。",
-            2 => "分離音源を選んで「ノート候補生成」を開きます。発音を解析し、試聴して使う音を採用します。採用後は一覧でノートを選び、レーンを変更できます。",
-            3 => "下の原曲・背景・オートを再生し、抜いた音が戻るか確認します。",
-            _ => "「Webプレイ用に書き出し」で保存し、Webプレイヤーの「曲フォルダを選ぶ」で開きます。",
-        };
-        stepGuide.Text = text + (settingsDirty ? "\n未反映の処理設定は詳細編集で反映できます。" : "\n音量・フェードなどは詳細編集で変更できます。");
+        stepGuide.Text="次におすすめの操作\n"+Recommendation;
         stepBack.Enabled = !busy && simpleStep > 0;
         stepNext.Enabled = !busy && simpleStep < maximum;
     }

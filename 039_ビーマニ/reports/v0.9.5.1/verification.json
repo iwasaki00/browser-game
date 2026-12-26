@@ -1,0 +1,466 @@
+{
+  "webMatched": 354,
+  "adoption": 904,
+  "placement": 904,
+  "checks": [
+    "100ms kick + separate pitch + duplicate",
+    "forced chord conflict",
+    "existing project protected 4 notes",
+    "cancel before commit",
+    "904 candidates 0",
+    "reasons + no collision 0",
+    "904 candidates 2",
+    "reasons + no collision 2",
+    "904 candidates 1",
+    "reasons + no collision 1",
+    "repeatable from same candidates",
+    "manual hold",
+    "manual take",
+    "A/B practice 0 A 現在の譜面　0 音　アドリブ ON　｜　停止で案に戻ります",
+    "A/B practice 1 B 提案譜面　354 音　アドリブ ON　｜　停止で案に戻ります",
+    "judged first note using audio clock",
+    "preview non-destructive",
+    "commit",
+    "undo",
+    "redo",
+    "save",
+    "reload",
+    "signature",
+    "no duplicates on reapply",
+    "web 354"
+  ],
+  "synthetic": [
+    {
+      "Id": 1,
+      "Source": "Bass",
+      "Frame": 4410,
+      "Before": 1,
+      "Lane": 2,
+      "Tone": "Bass / 440.0 Hz（安定度 100%）",
+      "Group": "Bass/1",
+      "Strength": 1,
+      "Rms": 0.16953460836542483,
+      "Rise": 0.9994104976516079,
+      "Repeat": 0,
+      "Beat": 0,
+      "Rank": 0.8098703094833537,
+      "Bonus": 0.09,
+      "Priority": 0.8098703094833537,
+      "Quality": "",
+      "Choice": 0,
+      "Code": "rank-ok",
+      "Reason": "優先値 0.810 ≥ 0.36・間隔と密度に空き。相対強度 1.00 / 立ち上がり 1.00 / 音色反復 0.00 / 役割加点 0.09",
+      "KeyCode": "conflict",
+      "KeyReason": "類似音色グループ 1 を同じKEYへ（KEY1）より同時刻のKEY競合を回避を優先",
+      "Protected": false,
+      "Pin": 0,
+      "Manual": false
+    },
+    {
+      "Id": 2,
+      "Source": "Drums",
+      "Frame": 4410,
+      "Before": 1,
+      "Lane": 1,
+      "Tone": "キック系（高）",
+      "Group": "キック系",
+      "Strength": 1,
+      "Rms": 0.16966521381181482,
+      "Rise": 0.9994109511733609,
+      "Repeat": 0,
+      "Beat": 0,
+      "Rank": 0.8798704092581394,
+      "Bonus": 0.16,
+      "Priority": 0.8798704092581394,
+      "Quality": "",
+      "Choice": 0,
+      "Code": "rank-ok",
+      "Reason": "優先値 0.880 ≥ 0.36・間隔と密度に空き。相対強度 1.00 / 立ち上がり 1.00 / 音色反復 0.00 / 役割加点 0.16",
+      "KeyCode": "drum",
+      "KeyReason": "キック系（高） の基本配置",
+      "Protected": false,
+      "Pin": 0,
+      "Manual": false
+    },
+    {
+      "Id": 3,
+      "Source": "Other",
+      "Frame": 4410,
+      "Before": 1,
+      "Lane": 3,
+      "Tone": "Other / 80.0 Hz（安定度 97%）",
+      "Group": "Other/3",
+      "Strength": 1,
+      "Rms": 0.16966521381181482,
+      "Rise": 0.9994109511733609,
+      "Repeat": 0,
+      "Beat": 0,
+      "Rank": 0.7898704092581394,
+      "Bonus": 0.07,
+      "Priority": 0.7898704092581394,
+      "Quality": "",
+      "Choice": 1,
+      "Code": "similar",
+      "Reason": "他音源 #2 と発音・スペクトルが近く、重複の可能性",
+      "KeyCode": "tone",
+      "KeyReason": "類似音色グループ 3 を同じKEYへ（参考配置・未予約）",
+      "Protected": false,
+      "Pin": 0,
+      "Manual": false
+    }
+  ],
+  "levels": [
+    {
+      "difficulty": 0,
+      "ms": 2207,
+      "workingMiB": 373,
+      "peakMiB": 427,
+      "total": 904,
+      "take": 199,
+      "wait": 181,
+      "skip": 524,
+      "rate": 2.3697001117897702,
+      "conflict": 0,
+      "agreement": 0.9849246231155779,
+      "source": [
+        {
+          "Label": "Drums",
+          "Count": 281,
+          "accepted": 149,
+          "roles": [
+            {
+              "Key": "オープンハイハット系",
+              "n": 4,
+              "accepted": 3
+            },
+            {
+              "Key": "タム系",
+              "n": 82,
+              "accepted": 43
+            },
+            {
+              "Key": "スネア系",
+              "n": 42,
+              "accepted": 20
+            },
+            {
+              "Key": "音色 #248",
+              "n": 4,
+              "accepted": 0
+            },
+            {
+              "Key": "クローズドハイハット系",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "音色 #240",
+              "n": 1,
+              "accepted": 0
+            },
+            {
+              "Key": "キック系",
+              "n": 111,
+              "accepted": 73
+            },
+            {
+              "Key": "音色 #310",
+              "n": 8,
+              "accepted": 0
+            },
+            {
+              "Key": "ハイハット系",
+              "n": 13,
+              "accepted": 0
+            },
+            {
+              "Key": "その他の打楽器",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #381",
+              "n": 1,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #399",
+              "n": 2,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #284",
+              "n": 3,
+              "accepted": 0
+            }
+          ]
+        },
+        {
+          "Label": "Bass",
+          "Count": 169,
+          "accepted": 10,
+          "roles": null
+        },
+        {
+          "Label": "Vocals",
+          "Count": 215,
+          "accepted": 10,
+          "roles": null
+        },
+        {
+          "Label": "Other",
+          "Count": 239,
+          "accepted": 30,
+          "roles": null
+        }
+      ],
+      "reasons": {
+        "rank": 283,
+        "rank-ok": 199,
+        "density": 421,
+        "chord": 1
+      },
+      "placement": {
+        "tone": 438,
+        "pitch": 200,
+        "drum": 260,
+        "travel": 2,
+        "conflict": 4
+      }
+    },
+    {
+      "difficulty": 1,
+      "ms": 1322,
+      "workingMiB": 451,
+      "peakMiB": 452,
+      "total": 904,
+      "take": 354,
+      "wait": 28,
+      "skip": 522,
+      "rate": 4.215446430017984,
+      "conflict": 0,
+      "agreement": 0.9180790960451978,
+      "source": [
+        {
+          "Label": "Drums",
+          "Count": 281,
+          "accepted": 214,
+          "roles": [
+            {
+              "Key": "オープンハイハット系",
+              "n": 4,
+              "accepted": 3
+            },
+            {
+              "Key": "タム系",
+              "n": 82,
+              "accepted": 73
+            },
+            {
+              "Key": "スネア系",
+              "n": 42,
+              "accepted": 37
+            },
+            {
+              "Key": "音色 #248",
+              "n": 4,
+              "accepted": 0
+            },
+            {
+              "Key": "クローズドハイハット系",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "音色 #240",
+              "n": 1,
+              "accepted": 1
+            },
+            {
+              "Key": "キック系",
+              "n": 111,
+              "accepted": 87
+            },
+            {
+              "Key": "音色 #310",
+              "n": 8,
+              "accepted": 1
+            },
+            {
+              "Key": "ハイハット系",
+              "n": 13,
+              "accepted": 2
+            },
+            {
+              "Key": "その他の打楽器",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #381",
+              "n": 1,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #399",
+              "n": 2,
+              "accepted": 0
+            },
+            {
+              "Key": "音色 #284",
+              "n": 3,
+              "accepted": 0
+            }
+          ]
+        },
+        {
+          "Label": "Bass",
+          "Count": 169,
+          "accepted": 54,
+          "roles": null
+        },
+        {
+          "Label": "Vocals",
+          "Count": 215,
+          "accepted": 28,
+          "roles": null
+        },
+        {
+          "Label": "Other",
+          "Count": 239,
+          "accepted": 58,
+          "roles": null
+        }
+      ],
+      "reasons": {
+        "rank-ok": 354,
+        "density": 517,
+        "rank": 33
+      },
+      "placement": {
+        "tone": 430,
+        "pitch": 193,
+        "drum": 256,
+        "conflict": 16,
+        "travel": 9
+      }
+    },
+    {
+      "difficulty": 2,
+      "ms": 1451,
+      "workingMiB": 377,
+      "peakMiB": 427,
+      "total": 904,
+      "take": 404,
+      "wait": 352,
+      "skip": 148,
+      "rate": 4.8108484681561166,
+      "conflict": 0,
+      "agreement": 0.8787128712871287,
+      "source": [
+        {
+          "Label": "Drums",
+          "Count": 281,
+          "accepted": 255,
+          "roles": [
+            {
+              "Key": "オープンハイハット系",
+              "n": 4,
+              "accepted": 4
+            },
+            {
+              "Key": "タム系",
+              "n": 82,
+              "accepted": 79
+            },
+            {
+              "Key": "スネア系",
+              "n": 42,
+              "accepted": 42
+            },
+            {
+              "Key": "音色 #248",
+              "n": 4,
+              "accepted": 2
+            },
+            {
+              "Key": "クローズドハイハット系",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "音色 #240",
+              "n": 1,
+              "accepted": 1
+            },
+            {
+              "Key": "キック系",
+              "n": 111,
+              "accepted": 92
+            },
+            {
+              "Key": "音色 #310",
+              "n": 8,
+              "accepted": 8
+            },
+            {
+              "Key": "ハイハット系",
+              "n": 13,
+              "accepted": 13
+            },
+            {
+              "Key": "その他の打楽器",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #381",
+              "n": 1,
+              "accepted": 1
+            },
+            {
+              "Key": "音色 #399",
+              "n": 2,
+              "accepted": 2
+            },
+            {
+              "Key": "音色 #284",
+              "n": 3,
+              "accepted": 1
+            }
+          ]
+        },
+        {
+          "Label": "Bass",
+          "Count": 169,
+          "accepted": 86,
+          "roles": null
+        },
+        {
+          "Label": "Vocals",
+          "Count": 215,
+          "accepted": 29,
+          "roles": null
+        },
+        {
+          "Label": "Other",
+          "Count": 239,
+          "accepted": 34,
+          "roles": null
+        }
+      ],
+      "reasons": {
+        "capacity": 351,
+        "rank-ok": 404,
+        "density": 148,
+        "rank": 1
+      },
+      "placement": {
+        "tone": 433,
+        "pitch": 185,
+        "drum": 259,
+        "conflict": 27
+      }
+    }
+  ]
+}

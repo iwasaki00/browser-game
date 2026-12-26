@@ -190,6 +190,7 @@ internal sealed partial class EditorForm
         private bool settingSplit;
         private bool ChartFocused => chartWorkspace.Panel1Collapsed;
         private readonly Button toggleWave = ButtonFor("横波形を表示");
+        internal readonly Button BuilderTarget=ButtonFor("自動譜面作成");
         internal Control TrackSlot => trackSlot;
         internal TableLayoutPanel WorkflowSlot => workflowStack;
         internal Control VerticalTarget => vertical;
@@ -296,6 +297,11 @@ internal sealed partial class EditorForm
             editStack.RowStyles.Add(new(SizeType.AutoSize));
             editStack.RowStyles.Add(new(SizeType.AutoSize));
             var audio = Stack();
+            var builder=BuilderTarget;
+            builder.BackColor=Color.LightCyan;
+            editor.hints.SetToolTip(builder,"登録した音源をまとめて解析し、ノートの採用とKEY配置を提案します");
+            builder.Click+=async (_,_)=>await BuildChartAsync();
+            AddRow(audio, Buttons(builder));
             AddRow(audio, trackSlot);
             AddRow(audio, analysisStack);
             AddWorkspaceGroup("音源管理・発音解析", audio);

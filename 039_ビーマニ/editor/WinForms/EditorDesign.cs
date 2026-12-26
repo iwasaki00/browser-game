@@ -24,11 +24,11 @@ internal sealed partial class EditorForm
         return currentSources;
     }
 
-    private static readonly string[] Steps = ["曲を開く", "分離音源を追加", "候補を解析", "採用・除外を編集", "Webへ書き出し"];
+    private static readonly string[] Steps = ["音源登録", "分離音源を追加", "自動譜面作成", "譜面調整", "試奏・出力"];
     private static readonly string[] Directions = [
         "まず「原曲WAVを開く」を押します。デモでも練習できます。",
         "「分離済みWAVを追加」でドラムなどを登録します。",
-        "対象音源を選び「発音を解析」を押します。",
+        "「自動譜面作成」で音を選び、譜面を提案できます。",
         "譜面の音を選び、試聴してから F5 で採用、F6 で除外します。",
         "採用ノートを聴き、Webプレイ用に書き出しましょう。"];
 
@@ -45,6 +45,7 @@ internal sealed partial class EditorForm
         AddRow(rail, title);
         for (int i = 0; i < 5; i++)
         {
+            if(i==1)continue; // Original and stems share the registration step.
             var index = i;
             var b = stages[i];
             b.Font = new Font(Font, FontStyle.Bold);
@@ -87,22 +88,23 @@ internal sealed partial class EditorForm
     private void FitRail()
     {
         var compact = desk.Width < LogicalToDeviceUnits(1490);
-        var width = !Simple || assistPanel?.InFocus == true && assistOpen ? 0 : LogicalToDeviceUnits(compact ? 92 : 170);
+        var width = !Simple || assistPanel?.InFocus == true && assistOpen ? 0 : LogicalToDeviceUnits(compact ? 124 : 180);
         if (desk.ColumnStyles[0].Width == width && stages[0].Text.Length > 0) return;
         desk.ColumnStyles[0].Width = width;
         desk.GetControlFromPosition(0, 0)!.Visible = width > 0;
-        guidance.Visible = !compact;
+        guidance.MaximumSize=new(width>0?width-LogicalToDeviceUnits(14):1,0);
         for (int i = 0; i < 5; i++)
         {
             var b = stages[i];
             b.TextImageRelation = compact ? TextImageRelation.ImageAboveText : TextImageRelation.ImageBeforeText;
-            b.Text = $"{i + 1}. " + (compact ? new[] { "曲を開く", "音源追加", "解析", "編集", "Web出力" }[i] : Steps[i]);
+            b.Text = $"{Math.Max(1,i)}. {Steps[i]}";
         }
     }
 
     private void NavigateStage(int index)
     {
         if (busy || tutorial is not null) return;
+        if(index==0 && original!=null && stems.Length==0)index=1;
         var maximum = original is null ? 0 : notes.Length > 0 && index == 4 ? 4
             : stems.Any(s => s.Aligned is not null) ? assist.Candidates.Length > 0 ? 3 : 2 : 1;
         if (index > maximum) { SetStatus(Directions[maximum]); index = maximum; }
@@ -113,7 +115,7 @@ internal sealed partial class EditorForm
         {
             0 => loadOriginal,
             1 => loadStem,
-            2 => assistPanel?.AnalyzeTarget ?? openAssist,
+            2 => assistPanel?.BuilderTarget ?? openAssist,
             3 => assistPanel?.EditTarget ?? openAssist,
             _ => exportPlayer
         };
@@ -124,6 +126,13 @@ internal sealed partial class EditorForm
         SetStatus(Directions[index]);
         PaintStage(index);
     }
+
+    private string Recommendation => original==null?"原曲WAVを開いてください。":
+        !stems.Any(s=>s.Aligned!=null)?"分離済みWAVを追加してください。":
+        settingsDirty?"詳細編集で処理設定を反映してください。":
+        notes.Length>0?"保存してテストプレイできます。調整後はWebへ書き出しましょう。":
+        assist.Candidates.Length>0?"譜面で音を選び、F5で採用できます。":
+        "「2. 自動譜面作成」から登録音源をまとめて譜面にできます。";
 
     private void UpdateNavigation()
     {
@@ -143,15 +152,16 @@ internal sealed partial class EditorForm
         for (int i = 0; i < 5; i++)
         {
             var b = stages[i];
-            b.Enabled = tutorial is null && !busy;
-            var icon = ready[i] ? "check" : new[] { "open", "audio", "search", "edit", "export" }[i];
+            b.Enabled = tutorial is null && !busy && (i==0 || i==2 && ready[1] || i==3 && (ready[2] || ready[3]) || i==4 && ready[3]);
+            var icon = ready[i==0?1:i] ? "check" : new[] { "open", "audio", "search", "edit", "export" }[i];
             if (!Equals(b.Tag, icon))
             {
                 b.Tag = icon;
-                SetIcon(b, icon, ready[i] ? Color.SeaGreen : Color.RoyalBlue);
+                SetIcon(b, icon, ready[i==0?1:i] ? Color.SeaGreen : Color.RoyalBlue);
             }
         }
-        if (currentStage != next || !ready[4] && guidance.Text != Directions[next]) PaintStage(next);
+        if(currentStage!=next) PaintStage(next);
+        guidance.Text="次におすすめの操作\n\n"+Recommendation;
         if (tutorial is not null) guidance.Text = "小さなガイドの案内に沿って操作します。";
         else if (ready[4]) guidance.Text = "書き出し完了。Webプレイヤーで曲を開きましょう。";
     }
@@ -159,7 +169,8 @@ internal sealed partial class EditorForm
     private void PaintStage(int index)
     {
         currentStage = index;
-        guidance.Text = Directions[index];
+        if(index==1)index=0;
+        guidance.Text = "次におすすめの操作\n\n"+Recommendation;
         for (int i = 0; i < 5; i++)
         {
             stages[i].BackColor = i == index ? Color.FromArgb(206, 231, 255) : Color.White;

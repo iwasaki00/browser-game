@@ -26,6 +26,7 @@ public sealed record NoteCandidate(int Id, string SourceId, int SourceOffset, in
 public sealed record CandidateAction(DateTimeOffset At, string Action, int[] CandidateIds);
 public sealed record AssistState(BeatGrid Grid, AnalysisRun[] Runs, NoteCandidate[] Candidates, CandidateAction[] History)
 {
+    public BuilderReport? Builder { get; init; }
     public MusicalSettings? Musical { get; init; }
     public static AssistState Empty { get; } = new(new(), [], [], []);
 }
