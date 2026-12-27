@@ -3,6 +3,16 @@
 
   const games = [
     {
+      number: "042",
+      title: "JUMP INFINITY",
+      genre: "Action / Endless Jump",
+      description: "左右に動いて足場を渡り、キツネと一緒に空の果てを目指そう。ゲートの先には氷晶の世界や、巨大クジラが泳ぐ天空の海が待っています。",
+      href: "./042_Jump縦スクロールゲーム/index.html",
+      icon: "./042_Jump縦スクロールゲーム/menu-icon.svg",
+      alt: "青空の浮島からジャンプするドット絵のキツネ",
+      cta: "JUMP INFINITYを遊ぶ"
+    },
+    {
       number: "041",
       title: "運試しゲーム",
       genre: "Physics / Flick",
