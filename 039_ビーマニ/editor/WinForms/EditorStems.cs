@@ -9,21 +9,10 @@ internal sealed partial class EditorForm
     private LoadedStem? FocusedStem => stemPicker.SelectedItem as LoadedStem;
     private sealed record StemChoice(string? Id, string Label) { public override string ToString() => Label; }
 
+    private bool updatingStems;
     private void BindStemActions()
     {
-        stemPicker.SelectedIndexChanged += (_, _) =>
-        {
-            var stem = FocusedStem;
-            if (assistOpen && assistPanel!.BySource && stem != null) assistPanel.ChooseColumn(stem.Spec.Id);
-            else if (timelinePreview is { Mode: PreviewMode.Stem }) StopPlayback();
-            assistPanel?.RefreshStemTarget();
-            sourceInfo.Text = stem is null ? "未登録" : $"{stem.Spec.Group} / {stem.Spec.Method}\n{(stem.Spec.Active ? "採用中" : "比較候補")} · {TrackInfo(stem.Raw)}";
-            alignmentResult.Text = "選択範囲から補正の候補を求めます。";
-            alignmentInfo.Text = AlignmentText();
-            wave.RevealStem(stem?.Spec.Id);
-            if (selectedNote is null) SelectNoteSource(stem?.Spec.Id);
-            SynchronizeButtons();
-        };
+        stemPicker.SelectedIndexChanged += (_, _) => { if (!updatingStems) StemSelectionChanged(); };
         editStem.Click += async (_, _) => await EditStemAsync();
         activateStem.Click += async (_, _) =>
         {
@@ -49,22 +38,26 @@ internal sealed partial class EditorForm
     private sealed record LibraryState(LoadedStem[] Tracks, SectionProject? Sections, StemWorkflowState Workflow,string? Focus);
     private LibraryState CaptureLibrary()=>new(stems,sectionProject,workflow,FocusedStem?.Spec.Id);
 
-    private async Task ApplyLibraryAsync(AssistEdit edit, LibraryState next)
+    private async Task ApplyLibraryAsync(AssistEdit edit, LibraryState next, CancellationToken token = default, IProgress<string>? progress = null, bool adding = false)
     {
         var prior=CaptureLibrary();
         var previous=AssistSnapshot();
-        async Task Install(AssistEdit value,LibraryState library)
+        async Task Install(AssistEdit value,LibraryState library, bool rollback = false)
         {
+            var cancellation = rollback ? CancellationToken.None : token;
+            cancellation.ThrowIfCancellationRequested();
             if(original is null)
             {
+                StemLibrary.Validate(library.Tracks.Select(s => s.Spec).ToArray());
                 stems=library.Tracks;
                 RefreshStemControls(library.Focus);
             }
             else
                 await InstallProjectAsync(original,library.Tracks,value.Notes,applied,false,
-                    focusId:library.Focus,recordAssistUndo:false,libraryEdit:true);
+                    focusId:library.Focus,recordAssistUndo:false,libraryEdit:true,token:cancellation,progress:progress);
             sectionProject=library.Sections;
-            workflow=library.Workflow;
+            workflow=adding && !rollback && original != null
+                ? StemWorkflow.RecordConversions(library.Workflow,original,stems) : library.Workflow;
             assist=value.State;
             RefreshAssist();
             assistPanel?.RestoreSelection(value);
@@ -73,7 +66,7 @@ internal sealed partial class EditorForm
         try { await Install(edit,next); }
         catch
         {
-            if(!ReferenceEquals(stems,prior.Tracks)) await Install(previous,prior);
+            if(!ReferenceEquals(stems,prior.Tracks)) await Install(previous,prior,true);
             throw;
         }
     }
@@ -187,21 +180,50 @@ internal sealed partial class EditorForm
         }
     }
 
+    private void StemSelectionChanged()
+    {
+        var stem = FocusedStem;
+        if (assistOpen && assistPanel!.BySource && stem != null) assistPanel.ChooseColumn(stem.Spec.Id);
+        else if (timelinePreview is { Mode: PreviewMode.Stem }) StopPlayback();
+        switchProbe?.Mark("stemSync");
+        if (assistPanel?.BySource != true || !assistOpen) assistPanel?.RefreshStemTarget();
+        sourceInfo.Text = stem is null ? "未登録" : $"{stem.Spec.Group} / {stem.Spec.Method}\n{(stem.Spec.Active ? "採用中" : "比較候補")} · {TrackInfo(stem.Raw)}";
+        alignmentResult.Text = "選択範囲から補正の候補を求めます。";
+        alignmentInfo.Text = AlignmentText();
+        switchProbe?.Mark("info");
+        wave.RevealStem(stem?.Spec.Id);
+        switchProbe?.Mark("reveal");
+        if (selectedNote is null) SelectNoteSource(stem?.Spec.Id);
+        SynchronizeButtons();
+        switchProbe?.Mark("buttons");
+    }
+
     private void RefreshStemControls(string? focus)
     {
+        updatingStems = true;
         stemPicker.BeginUpdate();
-        stemPicker.Items.Clear();
-        stemPicker.Items.AddRange(stems);
-        stemPicker.EndUpdate();
-        var index = Array.FindIndex(stems, item => item.Spec.Id == focus);
-        stemPicker.SelectedIndex = index >= 0 ? index : stems.Length > 0 ? 0 : -1;
-
-        var noteId = selectedNote?.SourceId ?? FocusedStem?.Spec.Id;
-        noteSource.Items.Clear();
-        noteSource.Items.Add(new StemChoice(null, "既定の採用音源"));
-        noteSource.Items.Add(new StemChoice(StemLibrary.OriginalId, "原曲を切り抜く"));
-        foreach (var item in stems) noteSource.Items.Add(new StemChoice(item.Spec.Id, $"{item.Spec.Name} [{item.Spec.Group}]"));
-        SelectNoteSource(noteId);
+        noteSource.BeginUpdate();
+        try
+        {
+            stemPicker.SelectedIndex = -1;
+            stemPicker.Items.Clear();
+            stemPicker.Items.AddRange(stems);
+            var index = Array.FindIndex(stems, item => item.Spec.Id == focus);
+            stemPicker.SelectedIndex = index >= 0 ? index : stems.Length > 0 ? 0 : -1;
+            noteSource.SelectedIndex = -1;
+            noteSource.Items.Clear();
+            noteSource.Items.Add(new StemChoice(null, "既定の採用音源"));
+            noteSource.Items.Add(new StemChoice(StemLibrary.OriginalId, "原曲を切り抜く"));
+            foreach (var item in stems) noteSource.Items.Add(new StemChoice(item.Spec.Id, $"{item.Spec.Name} [{item.Spec.Group}]"));
+            SelectNoteSource(selectedNote?.SourceId ?? FocusedStem?.Spec.Id);
+        }
+        finally
+        {
+            noteSource.EndUpdate();
+            stemPicker.EndUpdate();
+            updatingStems = false;
+        }
+        StemSelectionChanged();
     }
 
     private void SelectNoteSource(string? id)
@@ -239,9 +261,19 @@ internal sealed partial class EditorForm
                 }
                 return list.ToArray();
             });
-            await SetStemLibraryAsync(next, next.LastOrDefault()?.Spec.Id,token,progress);
+            await CommitAddedStemsAsync(next, sectionProject, token, progress);
         });
         SetStatus($"分離音源を{paths.Length}件登録しました。{MissingWarning()}");
+    }
+
+    private async Task CommitAddedStemsAsync(LoadedStem[] next, SectionProject? sections, CancellationToken token, IProgress<string>? progress)
+    {
+        var prior = CaptureLibrary();
+        var snapshot = AssistSnapshot();
+        var focus = assistOpen && assistPanel!.BySource ? prior.Focus : next.LastOrDefault()?.Spec.Id;
+        await ApplyLibraryAsync(snapshot, prior with { Tracks=next, Sections=sections, Focus=focus },
+            token, progress, adding:true);
+        RememberAssist(snapshot with { Library=prior });
     }
 
     private async Task SetStemLibraryAsync(LoadedStem[] next, string? focus, CancellationToken token=default, IProgress<string>? progress=null)

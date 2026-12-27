@@ -45,7 +45,15 @@ export function tone(hz: number, v: number, d = 0.34, end = hz) {
 }
 export function sound(g: Game, v: number, pitch = 1) {
   const i = kinds.indexOf(g.kind);
-  if (!g.melody)
+  const effect = g.fox.gear[8];
+  if (!g.melody && effect)
+    tone(
+      [0, 1050, 420, 340][effect] * pitch,
+      v,
+      0.16,
+      [0, 1460, 195, 880][effect] * pitch,
+    );
+  else if (!g.melody)
     tone((230 + i * 24) * pitch, v, 0.12 + i * 0.007, (490 + i * 39) * pitch);
   if (g.combo > 1)
     tone(640 * pitch * 2 ** (Math.min(g.combo, 12) / 12), v * 0.55, 0.3);

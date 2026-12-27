@@ -128,13 +128,13 @@ public static class StudyJson
 {
     private static readonly JsonSerializerOptions Options = new() { WriteIndented = true };
 
-    public static void Save<T>(string path, T value)
+    public static void Save<T>(string path, T value, bool overwrite = true)
     {
         var pending = path + "." + Guid.NewGuid().ToString("N") + ".tmp";
         try
         {
             File.WriteAllText(pending, JsonSerializer.Serialize(value, Options) + "\n");
-            File.Move(pending, path, overwrite: true);
+            File.Move(pending, path, overwrite);
         }
         finally { if (File.Exists(pending)) File.Delete(pending); }
     }

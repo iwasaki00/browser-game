@@ -6,6 +6,7 @@
   <meta name="theme-color" content="#121720">
   <title>RHYTHM AUDIO LAB • PLAYER</title>
   <link rel="stylesheet" href="player.css">
+  <link rel="stylesheet" href="library.css">
   <script type="module" src="main.js"></script>
 </head>
 <body data-page="home">
@@ -20,12 +21,20 @@
       <div class="jacket"><b>RHYTHM<br>AUDIO<br>LAB<span>.</span></b><small>05 KEYS　+　01 SCRATCH</small></div>
     </div>
     <div class="pick">
-      <small>TRACK SELECT　 /　 01</small>
-      <h2>曲を選ぶ</h2>
-      <label class="file primary">曲ZIPを読み込む <span>↗</span><input id="zip" type="file" accept=".zip,application/zip"></label>
-      <label class="file">曲フォルダを読み込む <span>＋</span><input id="folder" type="file" webkitdirectory multiple></label>
-      <button id="demo">デモ曲で遊ぶ <span>▷</span></button>
-      <p>編集ツールから出力した曲ZIPをそのまま選べます。<br>ファイルはこの端末内で読み込みます。</p>
+      <small>TRACK SELECT　 /　 LIBRARY</small>
+      <div class="library-title"><h2 id="library-title">公開曲を選ぶ</h2><button id="library-update">↻ 再読み込み</button></div>
+      <div id="library-list" role="group" aria-labelledby="library-title"></div>
+      <div class="library-message">
+        <p id="library-info" role="status"></p>
+        <button id="library-cancel" hidden>キャンセル</button>
+      </div>
+      <progress id="library-meter" aria-label="公開曲の読み込み" max="1" hidden></progress>
+      <div class="local-tracks">
+        <label class="file">曲ZIPを読み込む <span>↗</span><input id="zip" type="file" accept=".zip,application/zip"></label>
+        <label class="file">曲フォルダを読み込む <span>＋</span><input id="folder" type="file" webkitdirectory multiple></label>
+        <button id="demo">デモ曲で遊ぶ <span>▷</span></button>
+      </div>
+      <p>選んだ公開曲だけをダウンロードします。手元のZIPやフォルダは端末内で読み込みます。</p>
     </div>
   </section>
   <div class="panel"><section class="practice-guide" id="practice-guide" hidden aria-labelledby="practice-title">
@@ -50,7 +59,7 @@
     <button id="play" class="primary" disabled>プレイ開始</button>
   </div>
   <p id="status" role="status"></p>
-  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.6.0</small></div>
+  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.6.2</small></div>
   <section class="playfield" aria-label="6レーンの演奏画面">
         <div class="board">
           <canvas id="highway" aria-label="落下ノートと判定ライン"></canvas>
@@ -106,6 +115,7 @@
 </dialog>
 <dialog id="how">
   <form method="dialog"><button class="close-dialog">閉じる</button></form><h2>操作方法</h2>
+  <p>「公開曲を選ぶ」で曲を選び、読み込みが終わったら「プレイ開始」を押します。手元の曲ZIPも利用できます。</p>
   <p>ノートが下の判定ラインに重なる瞬間に入力します。連続成功でコンボが伸び、グルーブゲージが上がります。</p>
   <h3>Windows</h3><p id="keymap"></p><p>複数のノートが並んだら同時に押します。キーは設定から変更できます。</p>
   <h3>タッチ</h3><p>画面下のKEYをタップします。右端のSCRは指を滑らせてください。</p>
@@ -115,15 +125,12 @@
   <form method="dialog"><button class="close-dialog">閉じる</button></form><h2>iPhoneから遊ぶ</h2>
   <p id="connection" role="status"></p><div id="addresses"></div>
   <ol>
-    <li>Windowsでゲームサーバーを起動</li>
-    <li>Windows PCとiPhoneを同じWi-Fiに接続</li>
-    <li>iPhoneのSafariで表示URLを開く</li>
-    <li>「曲ZIPを読み込む」をタップ</li>
-    <li>「ファイル」から転送済みの曲ZIPを選ぶ</li>
+    <li>Safariでプレイヤーを開く。公開サイトにはPCの起動やZIPの転送は不要です。</li>
+    <li>「公開曲を選ぶ」で曲をタップ。手元のファイルを使う場合は「曲ZIPを読み込む」を選びます。</li>
     <li>横向きにして「プレイ開始」</li>
     <li>KEYをタップ、SCRATCHをスワイプ</li>
   </ol>
-  <details><summary>接続できないとき</summary>PCのサーバーが起動中か、Wi-Fiの端末間通信、ファイアウォールのプライベートネットワーク許可、ポート番号を確認してください。VPN利用時はWi-Fi側のURLを選んでください。信頼できるLANでだけご利用ください。</details>
+  <details><summary>PCのLANサーバーに接続できないとき</summary>Windows PCとiPhoneを同じWi-Fiに接続し、PCのサーバーが起動中か、Wi-Fiの端末間通信、ファイアウォールのプライベートネットワーク許可、ポート番号を確認してください。VPN利用時はWi-Fi側のURLを選んでください。信頼できるLANでだけご利用ください。</details>
 </dialog>
 <dialog id="keys-dialog" aria-labelledby="keys-title">
     <form method="dialog"><button class="close-dialog">閉じる</button></form>

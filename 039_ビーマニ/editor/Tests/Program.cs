@@ -43,6 +43,12 @@ if (args is ["--assist-fixture", var fixtureDirectory])
     return 0;
 }
 
+if (args is ["--catalog-demo", var catalogRoot])
+{
+    Console.WriteLine($"PAGES_DEMO={PlayerTests.CatalogDemo(catalogRoot)}");
+    return 0;
+}
+
 if (args is ["--player-demo", var output])
 {
     var result = PlayerTests.ExportDemo(output);

@@ -1,10 +1,11 @@
 ﻿param(
-    [ValidateSet('Editor', 'Player', 'Both', 'StopPlayer')]
+    [ValidateSet('Editor', 'Player', 'Both', 'StopPlayer', 'NodeHelp')]
     [string] $Mode = 'Both',
     [switch] $NoBrowser
 )
 
 $ErrorActionPreference = 'Stop'
+if ($Mode -eq 'NodeHelp') { Write-Host 'Node.js を起動できません。Node.js 22 以降のインストールと PATH を確認してください。'; exit 1 }
 $root = Split-Path -Parent $PSScriptRoot
 $editor = Join-Path $root 'editor'
 
@@ -122,6 +123,10 @@ function Start-Player {
             }
         } finally { $process.Dispose() }
     }
+    if ($server.accessVersion -ne 1 -or $server.libraryVersion -ne 1) {
+        throw "ポート $port に旧版のゲームサーバーが起動しています。ゲームサーバーを停止.cmd または起動した端末の Ctrl+C で停止してから再起動してください。"
+    }
+    Write-Host "ポート $port / 起動モード $($server.mode)"
     $url = "http://127.0.0.1:$port/player/"
     Write-Host $url
     if (-not $NoBrowser) { Start-Process -FilePath $url }

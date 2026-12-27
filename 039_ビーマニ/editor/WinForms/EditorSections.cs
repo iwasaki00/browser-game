@@ -85,22 +85,29 @@ internal sealed partial class EditorForm
     {
         using var picker = new OpenFileDialog { Title = "全区間で参照する分離WAVを追加", Filter = "WAV (*.wav)|*.wav", Multiselect = true };
         if (picker.ShowDialog(this) != DialogResult.OK) return;
-        await WorkAsync("分離音源を追加しています。", () => WithSectionProgressAsync("共通の分離音源を追加する", async (progress, token) =>
+        await WorkAsync("分離音源を追加しています。", () => WithSectionProgressAsync("共通の分離音源を追加する", (progress, token) =>
+            RegisterSharedStemsAsync(picker.FileNames,progress,token)));
+    }
+
+    private async Task RegisterSharedStemsAsync(string[] paths, IProgress<string> progress, CancellationToken token)
+    {
+        if (settingsDirty) throw new InvalidOperationException("「処理設定を反映」を押してから音源を追加してください。");
+        ConfirmLongAudio(paths);
+        var current = sectionProject!.Capture(CaptureProject());
+        var initial = await Task.Run(() => SectionProject.Create(current.OriginalPath
+            ?? throw new InvalidOperationException("デモにWAVを追加するには、まず通常のWAVで区間プロジェクトを作成してください。"),
+            current.Media.Where(item => !item.Demo).Select(item => item.Path!).Concat(paths).ToArray()), token);
+        var newMedia = initial.Media.TakeLast(paths.Length).ToArray();
+        var sourceSpecs = (initial with { Media = newMedia }).Add("仮", 0, 1).Sections[0].State.Stems!;
+        var entries = current.Sections.Select(section => section with { State = section.State with
         {
-            if (settingsDirty) throw new InvalidOperationException("「処理設定を反映」を押してから音源を追加してください。");
-            ConfirmLongAudio(picker.FileNames);
-            var current = sectionProject!.Capture(CaptureProject());
-            var initial = await Task.Run(() => SectionProject.Create(current.OriginalPath
-                ?? throw new InvalidOperationException("デモにWAVを追加するには、まず通常のWAVで区間プロジェクトを作成してください。"),
-                current.Media.Where(item => !item.Demo).Select(item => item.Path!).Concat(picker.FileNames).ToArray()), token);
-            var newMedia = initial.Media.TakeLast(picker.FileNames.Length).ToArray();
-            var sourceSpecs = (initial with { Media = newMedia }).Add("仮", 0, 1).Sections[0].State.Stems!;
-            var entries = current.Sections.Select(section => section with { State = section.State with
-            {
-                Stems = [.. section.State.Stems!, .. sourceSpecs.Select(spec => spec with { Group = $"{spec.Group} {spec.Id[..6]}" })],
-            } }).ToArray();
-            await OpenSectionAsync(current with { Media = [.. current.Media, .. newMedia], Sections = entries }, progress, token);
-        }));
+            Stems = [.. section.State.Stems!, .. sourceSpecs.Select(spec => spec with { Group = $"{spec.Group} {spec.Id[..6]}" })],
+        } }).ToArray();
+        var next = current with { Media = [.. current.Media, .. newMedia], Sections = entries };
+        var entry = next.Find(next.Active);
+        var (_, tracks) = await Task.Run(() => sectionCache.Load(next, entry, progress, token), token);
+        await CommitAddedStemsAsync(tracks, next, token, progress);
+        ShowActiveSection();
     }
 
     private async Task WithSectionProgressAsync(string title, Func<IProgress<string>, CancellationToken, Task> run)

@@ -4,7 +4,7 @@ internal sealed partial class EditorForm
 {
     private readonly WaveTimeline wave = new() { Dock = DockStyle.Fill };
     private readonly HScrollBar scroll = new() { Dock = DockStyle.Fill, Height = 19, SmallChange = 100, LargeChange = 1 };
-    private readonly Label originalInfo = Info("未読み込み"), sourceInfo = Info("未読み込み"), alignmentInfo = Info("　");
+    private readonly Label originalInfo = Info("未読み込み"), sourceInfo = new SourceSummary("未読み込み", 224), alignmentInfo = new SourceSummary("　", 224);
     private readonly NumericUpDown originalGain = Number(0, 200, 100), sourceGain = Number(0, 200, 100), removal = Number(0, 100, 100);
     private readonly CheckBox originalMute = new() { Text = "ミュート", AutoSize = true }, originalSolo = new() { Text = "ソロ", AutoSize = true };
     private readonly CheckBox sourceMute = new() { Text = "ミュート", AutoSize = true }, sourceSolo = new() { Text = "ソロ", AutoSize = true };
@@ -16,7 +16,7 @@ internal sealed partial class EditorForm
     private readonly NumericUpDown fadeIn = Number(0, 10000, 3, 3), fadeOut = Number(0, 10000, 10, 3);
     private readonly NumericUpDown noteGain = Number(0, 100, 100), timing = Number(-1000, 1000, 0, 3), previewGain = Number(0, 100, 75);
     private readonly ComboBox lanes = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
-    private readonly ListBox noteList = new() { Dock = DockStyle.Fill, Height = 125, IntegralHeight = false, AccessibleName = "ノート一覧" };
+    private readonly EditorListBox noteList = new() { Dock = DockStyle.Fill, Height = 125, IntegralHeight = false, AccessibleName = "ノート一覧" };
     private readonly Label selectionInfo = Info("範囲未選択"), metrics = Info("再構成の比較結果がここに表示されます。"), status = Info("原曲WAVまたはデモを読み込んでください。", 1150);
     private readonly Label manualFeedback = Info("", 1150);
     private readonly Button add = ButtonFor("範囲から追加"), update = ButtonFor("ノートを更新"), delete = ButtonFor("削除");

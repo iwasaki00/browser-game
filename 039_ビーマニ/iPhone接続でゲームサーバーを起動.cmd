@@ -1,9 +1,11 @@
 @echo off
 setlocal
-chcp 65001 >nul
 cd /d "%~dp0"
-echo 同じWi-FiのiPhoneから接続する場合は下のLANアドレスをSafariで開いてください。
-echo 127.0.0.1 はPC専用です。停止は Ctrl+C です。
-where node >nul 2>nul || (echo Node.js をインストールしてください。 & pause & exit /b 1)
-node tools/serve.js --player --lan
-pause
+node.exe --version >nul 2>&1
+if errorlevel 1 (
+  "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\launch.ps1" -Mode NodeHelp
+  pause
+  exit /b 1
+)
+node.exe tools/serve.js --player --lan
+if errorlevel 1 (pause & exit /b 1)

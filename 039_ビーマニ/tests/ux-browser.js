@@ -54,7 +54,7 @@ export async function run({send,evaluate,click,wait,name,url}) {
   await click('#stop');
   await size(1366,768);
   // The PC stays on loopback. Supply a simulated answer only for the example screenshot.
-  await evaluate(`window.normalFetch=fetch;window.fetch=async()=>Response.json({urls:['http://192.168.10.17:9071/player/','http://10.4.2.3:9071/player/']})`);
+  await evaluate(`window.normalFetch=fetch;window.fetch=async()=>Response.json({mode:'lan',urls:['http://192.168.10.17:9071/player/','http://10.4.2.3:9071/player/']})`);
   await click('[data-open=phone]');
   await wait('document.querySelectorAll("#addresses input").length===2','LAN');
   await evaluate(`document.querySelector('#phone h2').textContent+='（模擬応答）'; window.fetch=normalFetch`);

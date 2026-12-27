@@ -69,7 +69,7 @@ internal sealed partial class EditorForm
             if (!BySource || loadedStems != editor.stems) return;
             if (occupied || editor.busy) { SyncRegisteredStem(); return; }
             var i = Array.FindIndex(loadedStems, stem => stem.Spec.Id == id);
-            if (i >= 0) { source.SelectedIndex = i; SyncRegisteredStem(); }
+            if (i >= 0 && source.SelectedIndex != i) source.SelectedIndex = i;
         }
 
         private static string Counts(NoteCandidate[] items) =>
@@ -109,7 +109,7 @@ internal sealed partial class EditorForm
                 SyncRegisteredStem();
             }
             RestoreSourceOptions();
-            Reload();
+            Reload(sourceSwitch: BySource && columns.Length != 0 && loadedStems == editor.stems);
         }
 
         private bool InActiveColumn(VerticalChartView.Item item) => !BySource || item.SourceId == SelectedSource.Spec.Id;

@@ -1,0 +1,19 @@
+音源・譜面編集を起動.cmd
+editor/publish/win-x64/RhythmAudioLab.Editor.exe
+RHYTHM AUDIO LAB v0.9.5.6 | 音源・譜面編集
+Responding True
+
+ビルドに成功しました。
+    0 個の警告
+    0 エラー
+
+経過時間 00:00:05.09
+PASS v2 browser export and reread retain separated judgment, playback and cut samples
+PASS browser export preflight rejects unassigned sound, invalid BPM and off-song notes
+PASS browser package reread rejects missing or outside WAV references
+PASS ZIP-only and dual export preserve the package and never overwrite
+PASS ZIP staging rejects missing sounds and inconsistent charts, cleans up on cancellation
+PASS Pages export stages a verified Japanese song without repacking its ZIP
+PASS Pages updates require confirmation and keep earlier revisions and other songs
+PASS Pages export protects existing catalogs from bad ZIPs, paths and collisions
+8/8 tests passed

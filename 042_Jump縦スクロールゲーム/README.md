@@ -1,3 +1,38 @@
+# JUMP INFINITY v0.5.1　LIVING VILLAGE EVOLUTION
+
+[ゲームを起動](index.html) ・ [開発結果](LIVING_REPORT.md) ・ [村の遊び方](VILLAGE_SPEC.md) ・ [動画 66秒](living-media/living.mp4) ・ [全員の動作 4秒](living-media/gallery.mp4)
+
+冒険の操作は左右移動だけ。キーボードの矢印や A / D、スマートフォンでは画面の左右を長押しする。「プレイ」で出発し、「もう一度」で再挑戦できる。「村へ → くらし」から次の機能を開く。
+
+- **相関図、キツネの日記、村の新聞** で住人の交流や最近の発見を読む。
+- **小さな冒険** で住人の探索を観戦。**空の地図** で自分の旅路を確認し、訪れた世界へ練習に行く。いずれも通常の記録は増えない。
+- **発展の記録** で以前の村を再現。**観察モード** で住人を追い、UIを隠す。画面をタップすれば戻せる。
+- **動作図鑑** で8種類×19動作を比較。**記録の管理** でJSONを保存・復元する。
+- **VILLAGE LAB** は試験専用。通常の村と分けて、施設、祭り、人数、時間、植物の成長などを試せる。
+
+![天空都市の例](living-media/level-4.png) ![相関図](living-media/friends.png)
+
+Node.js 25.9.0 で検証。初回は `npm.cmd ci`、開発は `npm.cmd run dev`、配布は `npm.cmd run build`。静的配布に必要なのは index.html、style.css、dist/game.js。検証は [試験記録](TEST_REPORT.md)、[性能](PERFORMANCE_REPORT.md)、[制約](KNOWN_ISSUES.md) を参照。動画はLABで条件を設定した実際のゲーム画面で、無音。
+
+---
+
+# JUMP INFINITY v0.5.0　FOX VILLAGE
+
+[ゲームを起動](index.html) · [遊び方と仕様](MASTER_SPEC.md) · [試験](TEST_REPORT.md) · [制約](KNOWN_ISSUES.md)
+
+タイトルか結果画面で「村へ」を選ぶ。住人と衣装を選んだら、下の黄色いボタンで冒険に出発。初めての冒険では、60 m 以降に出る「救出」のキツネに触れてみよう。落下して結果が出ると、仲間が村に引っ越してくる。
+
+- 「住人」で8種類の加入条件と個別記録を確認。「個性を使う」は初期状態でオフ。標準と個性ありの最高高度はキツネごとに分けて記録する。タイトルの BEST は共通。
+- 「施設」で10施設の開放条件を確認。空中花園に到達すると庭園、天空の海で水族館が開く。建物を直接タップしても入れる。
+- 「着替え」で帽子や翼、軌跡などを変更。村 Lv.2 から組み合わせを3着まで保存できる。
+- 既存の記録を引き継ぐには同じブラウザと同じ配信元で開く。村のデータは localStorage の `ji5.village` に保存する。
+
+![始まりの浮島](village-start.png) ![天空都市のテストデータ](village-city.png)
+
+開発環境は Node.js 25.9.0。初回は `npm.cmd ci`、開発時は `npm.cmd run dev` を実行する。配布用の更新は `npm.cmd run build`。自動試験は `npm.cmd test`、村の画面試験は `npm.cmd run browser:village` を使う。画面試験には Playwright の Chromium と WebKit が必要。
+
+---
+
 # JUMP INFINITY v0.4.0　WORLD INFINITY & SKY EXPLORER
 
 [起動](index.html) · [動画 17秒・無音](sky-demo.mp4) · [世界仕様](WORLD_SPEC.md) · [試験](TEST_REPORT.md) · [性能](PERFORMANCE_REPORT.md) · [制約](KNOWN_ISSUES.md)

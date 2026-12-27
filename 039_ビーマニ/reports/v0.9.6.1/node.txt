@@ -1,0 +1,14 @@
+✔ LAN advertises only listening private adapters with bound ports (10.386ms)
+✔ loopback service reports actual state, never exposes WAV or project files (143.6772ms)
+✔ no usable private NIC is distinct from loopback-only launch (1.0592ms)
+✔ reject old API, inconsistent state and unbound targets (0.9909ms)
+✔ public URL excludes credentials, query and fragment; no localhost suggestion (1.0315ms)
+✔ Windows launcher refuses stale server even when project id matches (1231.0486ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1788.2207

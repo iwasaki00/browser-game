@@ -117,8 +117,12 @@ type RecordEntry = {
 const collection: Record<string, RecordEntry> = read("museum") || {};
 let active: Game | undefined,
   cursor = 0;
-export function discoveries(){return Object.fromEntries(Object.entries(collection).map(([k,d])=>[k,d.at]))}
-export function register(g: Game) {
+export function discoveries() {
+  return Object.fromEntries(
+    Object.entries(collection).map(([k, d]) => [k, d.at]),
+  );
+}
+export function register(g: Game, log?: (key: string, h: number) => void) {
   if (active !== g) {
     active = g;
     cursor = 0;
@@ -128,6 +132,7 @@ export function register(g: Game) {
     if (e.n > cursor) {
       const d = catalog.find((o) => o.id === e.key);
       if (!d) continue;
+      log?.(e.key, e.h);
       const m = (collection[e.key] ??= {
         id: d.id,
         name: d.name,
@@ -137,7 +142,7 @@ export function register(g: Game) {
         height: e.h,
         count: 0,
         seed: g.a.seed,
-        version: "0.5.0",
+        version: "0.5.1",
         highlight:
           e.key === "title/relay" ? d.name : g.a.events.at(-1)?.name || d.name,
         notes: g.a.music.slice(-8),
@@ -149,9 +154,16 @@ export function register(g: Game) {
   if (g.sky.history.length)
     put("branches", { seed: g.a.seed, list: g.sky.history });
 }
-export function museum(root: HTMLElement, exit: () => void, v: number) {
+export function museum(
+  root: HTMLElement,
+  exit: () => void,
+  v: number,
+  back = "タイトルへ",
+) {
   root.innerHTML =
-    '<h2>SKY MUSEUM</h2><button id="back">タイトルへ</button><p>' +
+    '<h2>SKY MUSEUM</h2><button id="back">' +
+    back +
+    "</button><p>" +
     catalog.filter((d) => collection[d.id]).length +
     " / " +
     catalog.length +

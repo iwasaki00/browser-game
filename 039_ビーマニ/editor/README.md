@@ -1,4 +1,12 @@
-# RHYTHM AUDIO LAB v0.9.5.4 — EDITOR WORKFLOW POLISH & ZIP EXPORT
+# RHYTHM AUDIO LAB v0.9.5.6 — PROJECT UX & SOURCE SWITCH PERFORMANCE
+
+保存済みのプロジェクトも、新規作成の前に確認します。音源別の譜面で音源を切り替えても、スクロール位置や表示秒数を維持します。[計測結果と画面](../reports/v0.9.5.6/README.md)
+
+「Webプレイ用に書き出し」で曲ZIPを作り、完了画面の「GitHub Pages用に準備…」を押すと、指定フォルダに曲一覧とZIPを作成できます。配信権を持つ音声のみを使用してください。[登録と公開手順](../player/README.md)
+
+## v0.9.5.5 の変更
+
+「新規プロジェクト」（Ctrl＋N）で音源登録に戻ります。未保存時に「保存して新規作成」を選ぶと新しいファイル名で保存します。WAV追加はCtrl＋Z／Ctrl＋Yで取り消し・やり直しできます。[今回の限定試験](../reports/v0.9.5.5/README.md)
 
 [操作画面・限定検証の結果](../reports/v0.9.5.4/README.md) · [操作録画](../reports/v0.9.5.4/workflow.mp4)
 

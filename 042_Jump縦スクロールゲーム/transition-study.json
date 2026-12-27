@@ -1,0 +1,61 @@
+{
+  "version": "148.0.7778.96",
+  "samples": [
+    {
+      "cycles": 0,
+      "heap": 3081348,
+      "documents": 1,
+      "nodes": 138,
+      "jsEventListeners": 61,
+      "pending": 1,
+      "peak": 1,
+      "voices": 0,
+      "timers": 0
+    },
+    {
+      "cycles": 1,
+      "heap": 3023908,
+      "documents": 1,
+      "nodes": 141,
+      "jsEventListeners": 61,
+      "pending": 1,
+      "peak": 1,
+      "voices": 0,
+      "timers": 0
+    },
+    {
+      "cycles": 10,
+      "heap": 3180744,
+      "documents": 1,
+      "nodes": 141,
+      "jsEventListeners": 61,
+      "pending": 1,
+      "peak": 1,
+      "voices": 0,
+      "timers": 0
+    },
+    {
+      "cycles": 20,
+      "heap": 3331292,
+      "documents": 1,
+      "nodes": 141,
+      "jsEventListeners": 61,
+      "pending": 1,
+      "peak": 1,
+      "voices": 0,
+      "timers": 0
+    },
+    {
+      "cycles": 30,
+      "heap": 3348420,
+      "documents": 1,
+      "nodes": 141,
+      "jsEventListeners": 61,
+      "pending": 1,
+      "peak": 1,
+      "voices": 0,
+      "timers": 0
+    }
+  ],
+  "errors": []
+}

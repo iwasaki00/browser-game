@@ -49,7 +49,7 @@ async function runBrowser(name, executable, url) {
   const profile = await mkdtemp(join(tempRoot, 'rhythm-lab-cdp-'));
   const browser = spawn(executable, ['--headless=new', '--remote-debugging-port=0', '--no-first-run', '--mute-audio',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
-    ...(playerOnly || fullOnly || tutorialOnly || process.argv[2] === '--ux' ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    ...(playerOnly || fullOnly || tutorialOnly || ['--ux','--library'].includes(process.argv[2]) ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
   let processError;
   browser.on('error', error => { processError = error; });
   let socket;
@@ -102,6 +102,18 @@ async function runBrowser(name, executable, url) {
     }`);
     const position = () => evaluate('parseFloat(document.querySelector("#position").textContent)');
     await send('Runtime.enable');
+    if (process.argv[2] === '--library') {
+      const { checkLibrary } = await import('./library-browser.js');
+      await checkLibrary({send,evaluate,click,wait,name,url,fixture:playerPackage});
+      assert.deepEqual(exceptions,[]);
+      return;
+    }
+    if (process.argv[2] === '--access') {
+      const { checkAccess } = await import('./access-browser.js');
+      await checkAccess({send,evaluate,click,wait,name,url:playerPackage || new URL('player/',url).href});
+      assert.deepEqual(exceptions,[]);
+      return;
+    }
     if (process.argv[2] === '--zip') {
       const { writeFile } = await import('node:fs/promises');
       assert.ok(playerPackage, 'Specify the editor-exported ZIP path(s)');

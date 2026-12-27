@@ -1,0 +1,527 @@
+{
+  "studies": [
+    {
+      "days": 30,
+      "count": 1,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 0,
+      "duplicates": 0,
+      "maxBytes": 90125,
+      "skew": 22,
+      "total": [
+        142,
+        85,
+        52,
+        101,
+        38,
+        0,
+        31,
+        29,
+        0,
+        88,
+        90
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 656,
+      "ms": 88,
+      "maxed": 0
+    },
+    {
+      "days": 30,
+      "count": 5,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 69,
+      "duplicates": 0,
+      "maxBytes": 100841,
+      "skew": 15,
+      "total": [
+        328,
+        312,
+        194,
+        372,
+        178,
+        81,
+        113,
+        142,
+        401,
+        337,
+        266
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 481,
+      "ms": 82,
+      "maxed": 0
+    },
+    {
+      "days": 30,
+      "count": 8,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 67,
+      "duplicates": 0,
+      "maxBytes": 103661,
+      "skew": 14,
+      "total": [
+        526,
+        533,
+        234,
+        614,
+        234,
+        84,
+        231,
+        299,
+        634,
+        521,
+        521
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 478,
+      "ms": 69,
+      "maxed": 0
+    },
+    {
+      "days": 30,
+      "count": 10,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 134,
+      "duplicates": 0,
+      "maxBytes": 104554,
+      "skew": 14,
+      "total": [
+        693,
+        651,
+        297,
+        753,
+        324,
+        85,
+        278,
+        330,
+        769,
+        662,
+        643
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 458,
+      "ms": 73,
+      "maxed": 0
+    },
+    {
+      "days": 30,
+      "count": 20,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 230,
+      "duplicates": 0,
+      "maxBytes": 105515,
+      "skew": 14,
+      "total": [
+        1335,
+        1310,
+        581,
+        1530,
+        621,
+        209,
+        582,
+        694,
+        1539,
+        1314,
+        1247
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 467,
+      "ms": 140,
+      "maxed": 0
+    },
+    {
+      "days": 30,
+      "count": 50,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 575,
+      "duplicates": 0,
+      "maxBytes": 106427,
+      "skew": 14,
+      "total": [
+        3222,
+        3218,
+        1415,
+        3848,
+        1531,
+        451,
+        1531,
+        1697,
+        3902,
+        3248,
+        3303
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 449,
+      "ms": 282,
+      "maxed": 0
+    },
+    {
+      "days": 100,
+      "count": 1,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 0,
+      "duplicates": 0,
+      "maxBytes": 98115,
+      "skew": 23,
+      "total": [
+        494,
+        294,
+        154,
+        304,
+        125,
+        0,
+        120,
+        100,
+        0,
+        306,
+        294
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 2191,
+      "ms": 213,
+      "maxed": 0
+    },
+    {
+      "days": 100,
+      "count": 5,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 211,
+      "duplicates": 0,
+      "maxBytes": 106751,
+      "skew": 15,
+      "total": [
+        1147,
+        1100,
+        597,
+        1225,
+        570,
+        263,
+        385,
+        465,
+        1344,
+        1146,
+        955
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 1593,
+      "ms": 274,
+      "maxed": 0
+    },
+    {
+      "days": 100,
+      "count": 8,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 200,
+      "duplicates": 0,
+      "maxBytes": 108894,
+      "skew": 14,
+      "total": [
+        1755,
+        1795,
+        802,
+        2023,
+        788,
+        270,
+        796,
+        971,
+        2095,
+        1738,
+        1767
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 1582,
+      "ms": 442,
+      "maxed": 0
+    },
+    {
+      "days": 100,
+      "count": 10,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 399,
+      "duplicates": 0,
+      "maxBytes": 108973,
+      "skew": 14,
+      "total": [
+        2313,
+        2153,
+        1009,
+        2526,
+        1053,
+        262,
+        951,
+        1134,
+        2573,
+        2169,
+        2192
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 1540,
+      "ms": 328,
+      "maxed": 0
+    },
+    {
+      "days": 100,
+      "count": 20,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 723,
+      "duplicates": 0,
+      "maxBytes": 109069,
+      "skew": 14,
+      "total": [
+        4472,
+        4390,
+        1946,
+        5122,
+        2034,
+        741,
+        1950,
+        2332,
+        5204,
+        4433,
+        4284
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 1567,
+      "ms": 329,
+      "maxed": 0
+    },
+    {
+      "days": 100,
+      "count": 50,
+      "stuck": 0,
+      "invalid": 0,
+      "repeats": 0,
+      "highest": 999,
+      "duplicates": 0,
+      "maxBytes": 110307,
+      "skew": 14,
+      "total": [
+        11002,
+        10874,
+        4741,
+        12855,
+        5003,
+        1547,
+        5113,
+        5811,
+        12969,
+        10886,
+        11090
+      ],
+      "extra": 0,
+      "events": 160,
+      "minCycles": 1541,
+      "ms": 504,
+      "maxed": 9
+    }
+  ],
+  "report": {
+    "id": 0,
+    "seed": 42,
+    "zone": 5,
+    "policy": 9,
+    "height": 3380,
+    "worlds": [
+      "天空の海"
+    ],
+    "actors": [
+      "巨大クラゲ",
+      "天空クジラ"
+    ],
+    "isles": [],
+    "highlights": [
+      "EDGE SAVE",
+      "巨大クラゲ",
+      "PERFECT FEVER",
+      "shoal/warp/spring",
+      "急上昇",
+      "spring/normal/orbit"
+    ],
+    "prize": "旅人キツネ・天空の海の旗"
+  },
+  "news": [
+    {
+      "id": 420,
+      "kind": "交流",
+      "at": "2026-12-27T22:29:38.653Z",
+      "time": 1305,
+      "who": [
+        0,
+        1
+      ],
+      "site": 0,
+      "cause": "pair/419",
+      "result": "旅人キツネと森キツネがおしゃべりした",
+      "weight": 2,
+      "image": "fox/0"
+    },
+    {
+      "id": 419,
+      "kind": "交流",
+      "at": "2026-12-27T22:29:38.652Z",
+      "time": 1293,
+      "who": [
+        4,
+        7
+      ],
+      "site": 0,
+      "cause": "pair/418",
+      "result": "雪キツネと星キツネが食事を分けた",
+      "weight": 2,
+      "image": "fox/4"
+    }
+  ],
+  "sample": [
+    {
+      "id": 427,
+      "kind": "交流",
+      "at": "2026-12-27T22:29:38.654Z",
+      "time": 1335,
+      "who": [
+        2,
+        3
+      ],
+      "site": 5,
+      "cause": "pair/426",
+      "result": "花キツネと雲キツネが合奏した",
+      "weight": 2,
+      "image": "fox/2"
+    },
+    {
+      "id": 426,
+      "kind": "観察",
+      "at": "2026-12-27T22:29:38.654Z",
+      "time": 1331,
+      "who": [
+        5
+      ],
+      "site": 4,
+      "cause": "watch/425",
+      "result": "海キツネが彗星魚を観察した",
+      "weight": 1,
+      "image": "fox/5"
+    },
+    {
+      "id": 425,
+      "kind": "観察",
+      "at": "2026-12-27T22:29:38.654Z",
+      "time": 1331,
+      "who": [
+        7
+      ],
+      "site": 4,
+      "cause": "watch/424",
+      "result": "星キツネが小型天空クジラを観察した",
+      "weight": 1,
+      "image": "fox/7"
+    },
+    {
+      "id": 424,
+      "kind": "交流",
+      "at": "2026-12-27T22:29:38.654Z",
+      "time": 1331,
+      "who": [
+        7,
+        5
+      ],
+      "site": 4,
+      "cause": "pair/423",
+      "result": "星キツネと海キツネが水槽を眺めた",
+      "weight": 2,
+      "image": "fox/7"
+    },
+    {
+      "id": 423,
+      "kind": "交流",
+      "at": "2026-12-27T22:29:38.654Z",
+      "time": 1328,
+      "who": [
+        4,
+        1
+      ],
+      "site": 5,
+      "cause": "pair/422",
+      "result": "雪キツネと森キツネが合奏した",
+      "weight": 2,
+      "image": "fox/4"
+    },
+    {
+      "id": 422,
+      "kind": "交流",
+      "at": "2026-12-27T22:29:38.653Z",
+      "time": 1323,
+      "who": [
+        6,
+        2
+      ],
+      "site": 9,
+      "cause": "pair/421",
+      "result": "音楽家キツネと花キツネが一緒に散歩した",
+      "weight": 2,
+      "image": "fox/6"
+    },
+    {
+      "id": 421,
+      "kind": "観察",
+      "at": "2026-12-27T22:29:38.653Z",
+      "time": 1321,
+      "who": [
+        5
+      ],
+      "site": 4,
+      "cause": "watch/420",
+      "result": "海キツネが彗星魚を観察した",
+      "weight": 1,
+      "image": "fox/5"
+    },
+    {
+      "id": 420,
+      "kind": "交流",
+      "at": "2026-12-27T22:29:38.653Z",
+      "time": 1305,
+      "who": [
+        0,
+        1
+      ],
+      "site": 0,
+      "cause": "pair/419",
+      "result": "旅人キツネと森キツネがおしゃべりした",
+      "weight": 2,
+      "image": "fox/0"
+    }
+  ]
+}

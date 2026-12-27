@@ -1,0 +1,3 @@
+{"version":"0.5.1","scene":"village","seconds":600,"browser":"148.0.7778.96","gcStart":1906080,"dom":{"documents":1,"nodes":158,"jsEventListeners":56}}
+{"fps":60.02,"p95":20.200000047683716,"ms":0.776,"worst":30.899999976158142,"live":2,"peak":4,"total":88,"voices":86,"maxPending":1,"heap":[2198436,4320167],"events":18,"size":10540,"screen":"村","used":3145088,"dom":{"documents":1,"nodes":193,"jsEventListeners":60},"errors":[]}
+{"fps":59.99,"p95":18.299999952316284,"ms":0.615,"worst":26.899999976158142,"live":1,"peak":4,"total":187,"voices":99,"maxPending":1,"heap":[2487146,3373463],"events":24,"size":13567,"screen":"村","used":2474844,"dom":{"documents":1,"nodes":208,"jsEventListeners":68},"errors":[]}

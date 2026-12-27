@@ -17,6 +17,7 @@ internal sealed partial class EditorForm
 
     private void BindProjects()
     {
+        newProject.Click += async (_,_) => await NewProjectAsync();
         saveAsProject.Click += async (_,_) => await ChooseSaveProjectAsync(asNew:true);
         recentProjects.Click += async (_,_) => await ShowRecentProjectsAsync();
         foreach(var field in new[]{manualOffset,previewGain}) field.ValueChanged += (_,_)=>UpdateNavigation();
@@ -52,7 +53,7 @@ internal sealed partial class EditorForm
         InitialDirectory = projectFile == null ? "" : Path.GetDirectoryName(projectFile) ?? ""
     };
 
-    private async Task<bool> ChooseSaveProjectAsync(bool includePending=false,bool asNew=false)
+    private async Task<bool> ChooseSaveProjectAsync(bool includePending=false,bool asNew=false,bool newFileOnly=false)
     {
         if(original is null || busy || tutorial is not null) return false;
         var path=projectFile;
@@ -60,13 +61,18 @@ internal sealed partial class EditorForm
         else if(asNew || path is null)
         {
             using var picker = CreateSavePicker();
+            if (newFileOnly)
+            {
+                picker.Title = "編集中のプロジェクトを別名で保存";
+                picker.OverwritePrompt = false;
+            }
             if(picker.ShowDialog(this)!=DialogResult.OK) return false;
             path=picker.FileName;
         }
-        return path is not null && await SaveProjectFileAsync(path,includePending || settingsDirty);
+        return path is not null && await SaveProjectFileAsync(path,includePending || settingsDirty,newFileOnly);
     }
 
-    private async Task<bool> SaveProjectFileAsync(string path,bool includePending=false)
+    private async Task<bool> SaveProjectFileAsync(string path,bool includePending=false,bool newFileOnly=false)
     {
         if(!string.Equals(Path.GetExtension(path),".json",StringComparison.OrdinalIgnoreCase))
         { SetStatus("保存先には .json を指定してください。",true); return false; }
@@ -75,6 +81,7 @@ internal sealed partial class EditorForm
         {
             if (File.Exists(path))
             {
+                if (newFileOnly) throw new IOException("既存ファイルを保護するため、別のファイル名で保存してください。");
                 var destination = await Task.Run(() => ProjectFile.Inspect(path));
                 if (!destination.CanOpen)
                     throw new InvalidOperationException($"「{destination.FileName}」は上書きできません（{destination.Description}）。「名前を付けて保存」で別の名前を指定してください。");
@@ -88,10 +95,10 @@ internal sealed partial class EditorForm
             if(sectionProject is { } active)
             {
                 var saved=active.Capture(state);
-                await Task.Run(()=>saved.Save(path));
+                await Task.Run(()=>saved.Save(path,overwrite:!newFileOnly));
                 if(!settingsDirty) sectionProject=saved;
             }
-            else await Task.Run(()=>StudyJson.Save(path,StudyJson.RelativePaths(path,state)));
+            else await Task.Run(()=>StudyJson.Save(path,StudyJson.RelativePaths(path,state),overwrite:!newFileOnly));
             SetStatus($"保存しました。{path}");
             RememberProject(path);
             success=true;
@@ -176,6 +183,7 @@ internal sealed partial class EditorForm
     {
         Button? command=key switch
         {
+            Keys.Control|Keys.N=>newProject,
             Keys.Control|Keys.O=>openProject,
             Keys.Control|Keys.S=>saveProject,
             Keys.Control|Keys.Shift|Keys.S=>saveAsProject,

@@ -501,6 +501,7 @@ internal sealed partial class EditorForm
             var bpm = editor.Simple ? editor.bpm.Value : tempo.Value;
             var token = processing!.Token;
             feedback.Text = "分離WAVの立ち上がりを解析しています。";
+            if (editor.switchProbe is { } probe) probe.Analysis++;
             var found = await Task.Run(() => ChartAssist.Detect(aligned, stem.Spec.Id, options, grid, bpm, token), token);
             token.ThrowIfCancellationRequested();
             var run = new AnalysisRun(editor.assist.Runs.Length + 1, stem.Spec.Id, aligned.OffsetFrames, options, DateTimeOffset.Now, found.Length, Bpm: bpm, Grid: grid);

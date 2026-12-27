@@ -1,4 +1,5 @@
-import {hero,paintFox} from "./sprites.ts"
+import { hero, paintFox } from "./sprites.ts";
+import { creature, dna } from "./ecology.ts";
 import { scenery, feature, overlaySky, rendering } from "./scenery.ts";
 import { colors, fevers, grades, keys, items, techs } from "./action.ts";
 export const standard = {
@@ -229,7 +230,27 @@ function logo(word: string, y: number, s: number) {
 let facing = 1;
 export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   if (home || !g.live) sky(t, home ? 0 : g.cam);
-  else scenery(ctx, g, t);
+  else {
+    scenery(ctx, g, t);
+    const variant = dna(g.a.seed, g.sky.id);
+    box(
+      0,
+      0,
+      360,
+      680,
+      variant % 12 === 0
+        ? "#e15dff30"
+        : ["#00dcc610", "#fcc65612", "#413fc415"][variant % 3],
+    );
+    for (let i = 0; i < 6; i++)
+      box(
+        dna(variant, i) % 356,
+        ((dna(variant, i + 6) % 680) + t * 8) % 680,
+        variant % 12 === 0 ? 4 : 2,
+        2,
+        "#fffacf99",
+      );
+  }
   const objStart = performance.now();
   if (home) {
     logo("JUMP", 92, 12);
@@ -250,7 +271,17 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     ctx.save();
     ctx.translate(180, 402 - Math.abs(Math.sin(t * 2)) * 63);
     ctx.scale(1.55, 1.55);
-    paintFox(ctx,g.fox.id,Math.sin(t*4)<0?7:5,t,0,0,3,1,g.fox.gear);
+    paintFox(
+      ctx,
+      g.fox.id,
+      Math.sin(t * 4) < 0 ? 7 : 5,
+      t,
+      0,
+      0,
+      3,
+      1,
+      g.fox.gear,
+    );
     ctx.restore();
     return;
   }
@@ -391,17 +422,43 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         box(sim.x, Y(sim.y), 4, 4, ink);
     }
   }
-  if(g.fox.lost){
-const l=g.fox.lost, y=Y(l.y);
-for(const x of [l.x-360,l.x,l.x+360]){
-paintFox(ctx,l.id,15,t,x,y,1.65);
-badge(x,y-38,"救出","#ffdf73",11)
-}}
-if (Math.abs(b.vx) > 10) facing = Math.sign(b.vx);
+  if (g.sky.id === 5 && g.fox.fish >= 0 && t - g.fox.fishAt < 5) {
+    const age = t - g.fox.fishAt;
+    creature(
+      ctx,
+      g.fox.fish,
+      400 - age * 88,
+      210 + 18 * Math.sin(age * 3),
+      t,
+      2,
+      -1,
+    );
+  }
+  if (g.fox.lost) {
+    const l = g.fox.lost,
+      y = Y(l.y);
+    for (const x of [l.x - 360, l.x, l.x + 360]) {
+      paintFox(ctx, l.id, 15, t, x, y, 1.65);
+      badge(x, y - 38, "救出", "#ffdf73", 11);
+    }
+  }
+  if (Math.abs(b.vx) > 10) facing = Math.sign(b.vx);
   const a = g.time - g.last;
   for (const x of [b.x - W, b.x, b.x + W]) {
     if (x < -75 || x > 435) continue;
-    hero(ctx,g,t,x,Y(b.y),facing);
+    if (b.ice > 0)
+      for (let n = 1; n <= 7; n++) {
+        ctx.globalAlpha = Math.min(1, b.ice * 3) * (1 - n / 8);
+        box(
+          x - n * b.vx * 0.048,
+          Y(b.y) - 18 + Math.sin(t * 18 + n) * 4,
+          6,
+          3,
+          "#9cffff",
+        );
+      }
+    ctx.globalAlpha = 1;
+    hero(ctx, g, t, x, Y(b.y), facing);
     if (flags.includes("hit")) box(x - 11, Y(b.y) - 2, 22, 3, "red");
   }
   if (g.live) overlaySky(ctx, g, Y, badge);

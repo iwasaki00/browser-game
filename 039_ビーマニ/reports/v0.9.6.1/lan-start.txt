@@ -1,0 +1,4 @@
+信頼できるLANでのみ使用してください。停止は Ctrl+C です。
+PC用 http://127.0.0.1:19861/player/
+iPhone Safari用（待受中・疎通未確認） http://192.168.3.17:19861/player/
+iPhone Safari用（待受中・疎通未確認） http://172.24.48.1:19861/player/

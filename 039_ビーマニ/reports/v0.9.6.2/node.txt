@@ -1,0 +1,19 @@
+✔ LAN advertises only listening private adapters with bound ports (138.934ms)
+✔ loopback service reports actual state, never exposes WAV or project files (572.1461ms)
+✔ no usable private NIC is distinct from loopback-only launch (16.4471ms)
+✔ reject old API, inconsistent state and unbound targets (5.6643ms)
+✔ public URL excludes credentials, query and fragment; no localhost suggestion (2.1081ms)
+✔ Windows launcher refuses stale server even when project id matches (4048.2937ms)
+✔ catalog uses sibling data under a Pages subdirectory, including Japanese names (282.2537ms)
+✔ catalog rejects unexpected versions, duplicate IDs and external or mismatched ZIP paths (2.5483ms)
+✔ local player exposes the catalog but blocks unapproved extensions, folders and source files (585.7277ms)
+✔ download handles 404, broken connection, damaged ZIP, excessive lengths and cancellation (306.4342ms)
+✔ verified demo matches catalog, incorrect metadata fails and WAV import is cancellable (1240.4236ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 6366.2991

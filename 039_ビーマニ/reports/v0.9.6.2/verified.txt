@@ -1,0 +1,32 @@
+ポート 19622 / 起動モード local
+http://127.0.0.1:19622/player/
+v0.9.6.2 WinForms 連携デモ 16 8
+ゲームサーバーを停止しました。
+✔ LAN advertises only listening private adapters with bound ports (1.4075ms)
+✔ loopback service reports actual state, never exposes WAV or project files (47.3081ms)
+✔ no usable private NIC is distinct from loopback-only launch (0.6958ms)
+✔ reject old API, inconsistent state and unbound targets (0.4626ms)
+✔ public URL excludes credentials, query and fragment; no localhost suggestion (0.4569ms)
+✔ Windows launcher refuses stale server even when project id matches (691.8726ms)
+✔ catalog uses sibling data under a Pages subdirectory, including Japanese names (1.3536ms)
+✔ catalog rejects unexpected versions, duplicate IDs and external or mismatched ZIP paths (0.5279ms)
+✔ local player exposes the catalog but blocks unapproved extensions, folders and source files (53.1904ms)
+✔ download handles 404, broken connection, damaged ZIP, excessive lengths and cancellation (48.85ms)
+✔ verified demo matches catalog, incorrect metadata fails and WAV import is cancellable (298.3728ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3257.8435
+
+Chrome end check {"page":"results","state":"ended","visible":"visible","frame":"384000","message":"最高コンボ 1 · MISS 15"}
+Chrome {"id":"demo-ja","title":"WinForms 連携デモ","url":"demo-ja/v1/song.zip","durationSeconds":8,"bpm":120,"noteCount":16,"difficulty":"かんたん","version":1} no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK
+Edge hidden / interrupted at frame 264960
+Edge end check {"page":"results","state":"ended","visible":"visible","frame":"384000","message":"最高コンボ 1 · MISS 15"}
+Edge {"id":"demo-ja","title":"WinForms 連携デモ","url":"demo-ja/v1/song.zip","durationSeconds":8,"bpm":120,"noteCount":16,"difficulty":"かんたん","version":1} no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK
+Edge hidden / interrupted at frame 319744
+Edge end check {"page":"results","state":"ended","visible":"visible","frame":"384000","message":"最高コンボ 1 · MISS 15"}
+Edge {"id":"demo-ja","title":"WinForms 連携デモ","url":"demo-ja/v1/song.zip","durationSeconds":8,"bpm":120,"noteCount":16,"difficulty":"かんたん","version":1} no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK

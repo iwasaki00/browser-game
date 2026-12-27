@@ -4,7 +4,7 @@ namespace RhythmAudioLab.Editor;
 
 internal sealed partial class EditorForm
 {
-    const string TransferTip="iPhoneなどで遊ぶ場合は、曲ZIPを転送し、Webプレイヤーの『曲ZIPを選ぶ』から読み込んでください。";
+    const string TransferTip="公開曲は「GitHub Pages用に準備…」から登録できます。手元のZIPはプレイヤーの「曲ZIPを読み込む」で選んでください。";
 
     private sealed class WebExportDialog : Form
     {
@@ -68,11 +68,11 @@ internal sealed partial class EditorForm
     private Form ExportComplete(WebFiles files)
     {
         var result=new Form{Text="Web用の曲データを書き出しました",StartPosition=FormStartPosition.CenterParent,
-            ClientSize=new(640,260),AutoScaleMode=AutoScaleMode.Dpi,MinimizeBox=false,MaximizeBox=false,FormBorderStyle=FormBorderStyle.FixedDialog};
+            ClientSize=new(640,files.Zip == null ? 260 : 318),AutoScaleMode=AutoScaleMode.Dpi,MinimizeBox=false,MaximizeBox=false,FormBorderStyle=FormBorderStyle.FixedDialog};
         var list=new TextBox{ReadOnly=true,Multiline=true,ScrollBars=ScrollBars.Vertical,Dock=DockStyle.Fill,TabStop=false,
             Text=string.Join("\r\n\r\n",new[]{files.Zip,files.Folder}.OfType<string>())};
         var hint=new Label{Dock=DockStyle.Top,Height=66,Padding=new(10),BackColor=Color.AliceBlue,
-            Text=files.Zip==null?"Webプレイヤーで「曲フォルダを選ぶ」を押し、下のフォルダを選択してください。":TransferTip};
+            Text=files.Zip==null?"Webプレイヤーで「曲フォルダを読み込む」を押し、下のフォルダを選択してください。":TransferTip};
         var play=ButtonFor("プレイヤーで開く");
         play.Click+=(_,_)=>OpenLocalPlayer();
         var open=ButtonFor("出力先を開く");
@@ -93,6 +93,18 @@ internal sealed partial class EditorForm
         actions.Dock=DockStyle.Bottom;
         result.Padding=new(14);
         result.Controls.AddRange([list,hint,actions]);
+        if (files.Zip is { } archive)
+        {
+            var prepare = ButtonFor("GitHub Pages用に準備…");
+            prepare.Click += (_,_) =>
+            {
+                using var dialog = new PagesDialog(archive);
+                dialog.ShowDialog(result);
+            };
+            var publish = Buttons(prepare, Info("公開用の曲一覧とZIPをPCに作成します。", 345));
+            publish.Dock = DockStyle.Bottom;
+            result.Controls.Add(publish);
+        }
         return result;
     }
 

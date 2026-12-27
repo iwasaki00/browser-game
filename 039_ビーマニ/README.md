@@ -1,8 +1,16 @@
-# RHYTHM AUDIO LAB v0.1.1
+# RHYTHM AUDIO LAB
 
-[Webプレイヤー v0.9.6.0](reports/v0.9.6.0/README.md) は「ゲームを起動.cmd」から開けます。iPhone用に待ち受ける場合だけ「iPhone接続でゲームサーバーを起動.cmd」を使います。[プレイヤーの使い方](player/README.md)
+[Windows Editor v0.9.5.6](reports/v0.9.5.6/README.md) ／ [Web Player v0.9.6.2](reports/v0.9.6.2/README.md)
 
-[Windows編集ツール v0.9.5.4](reports/v0.9.5.4/README.md) では音源別に採用ノートを試聴できます。F6で除外、F7で保留、Ctrl＋Zで取り消せます。曲ZIPを書き出してWebプレイヤーの「曲ZIPを読み込む」から開けます。[操作録画](reports/v0.9.5.4/workflow.mp4)
+「ゲームを起動.cmd」から一覧の「WinForms 連携デモ」を選び、読み込み後に「プレイ開始」を押します。「音源・譜面編集を起動.cmd」では、Web用ZIPの出力完了画面から公開曲を登録できます。公開時は配信権のある音源だけをお使いください。
+
+[GitHub Pagesへの配置・曲の追加と更新・iPhoneの操作](player/README.md) ／ [編集ツールの使い方](editor/README.md)
+
+## 以前のバージョン
+
+[Webプレイヤー v0.9.6.1](reports/v0.9.6.1/README.md) は「ゲームを起動.cmd」から開けます。iPhone用に待ち受ける場合だけ「iPhone接続でゲームサーバーを起動.cmd」を使います。[プレイヤーの使い方](player/README.md)
+
+[Windows編集ツール v0.9.5.5](reports/v0.9.5.5/README.md) では音源別に採用ノートを試聴できます。F6で除外、F7で保留、Ctrl＋Zで取り消せます。曲ZIPを書き出してWebプレイヤーの「曲ZIPを読み込む」から開けます。[操作録画](reports/v0.9.5.4/workflow.mp4)
 
 [Windows編集ツール v0.9.5.3](reports/v0.9.5.3/README.md) では、長時間WAVを確認後に読み込めます。自動譜面作成はKEY1～5を使用し、SCRATCHは手動で割り当てます。
 
@@ -95,7 +103,7 @@ Node.js 22 以降を用意し、このディレクトリで次を実行します
 npm start
 ```
 
-Chrome または Edge で `http://127.0.0.1:8080/` を開きます。入口は `phase0_rhythm_audio_test.html` です。モジュールを読み込むため HTTP 配信で起動します。ポートは環境変数 `LAB_PORT` で変更できます。iPhone で LAN 内の開発サーバーに接続するときは、信頼できるネットワークで `$env:LAB_HOST = '0.0.0.0'` を指定して起動し、Safari から PC の LAN 内 IP アドレスとポートを開きます。
+Chrome または Edge で `http://127.0.0.1:8080/` を開きます。入口は `phase0_rhythm_audio_test.html` です。モジュールを読み込むため HTTP 配信で起動します。ポートは環境変数 `LAB_PORT` で変更できます。iPhone で LAN 内の開発サーバーに接続するときは、信頼できるネットワークで 「iPhone接続でゲームサーバーを起動.cmd」を実行し、Safari から PC の LAN 内 IP アドレスとポートを開きます。
 
 ## 試し方
 

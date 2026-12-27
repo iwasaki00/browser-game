@@ -1,3 +1,9 @@
+import { village } from "./village.ts";
+import { equip, rank } from "./fox.ts";
+import { startAt, worlds } from "./world.ts";
+import { populate } from "./action.ts";
+import { journey, loadTown, readVillage, saveTown } from "./village-save.ts";
+import { discoveries } from "./world-lab.ts";
 import { adapt, rendering } from "./scenery.ts";
 import { music, silence } from "./sound.ts";
 import {
@@ -114,14 +120,49 @@ try {
   if (data?.version === 2) {
     Object.assign(recordData, data);
     Object.assign(normal, data.settings);
-    muted = data.mute;
-    control.reverse = data.reverse;
-    control.zero = data.zero;
+    muted = recordData.mute;
+    control.reverse = recordData.reverse;
+    control.zero = Number.isFinite(data.zero) ? data.zero : 0;
+    recordData.stars ??= {};
     if (data.mode in modes && data.mode !== "tilt") control.mode = data.mode;
   }
 } catch {}
+let training = -1;
+const rawTown = readVillage();
+const town = loadTown(
+  rawTown,
+  discoveries(),
+  best,
+  data.coins,
+  recordData.stars,
+  data.records,
+);
+const villageScreen = village(
+  town,
+  title,
+  () => start(),
+  () => (muted ? 0 : c.volume),
+  (id: number) => {
+    training = id;
+    start();
+  },
+  () => ({
+    combo: recordData.maxCombo,
+    saves: recordData.saves,
+    perfect: data.perfect,
+    echoes: data.echoes,
+  }),
+  () => (muted ? 0 : volume),
+);
+let trip = journey(g);
+function enterVillage() {
+  title();
+  home.hidden = true;
+  villageScreen.open();
+}
+$("village").onclick = enterVillage;
 function persist() {
-  if (lab) return;
+  if (lab || training >= 0) return;
   const { volume, sensitivity, dead, smooth } = normal;
   Object.assign(recordData, {
     settings: { volume, sensitivity, dead, smooth },
@@ -142,6 +183,7 @@ let flags: string[] = [],
   fps = 60;
 $("game").oncontextmenu = (e) => e.preventDefault();
 function title() {
+  training = -1;
   silence();
   restore();
   playback = null;
@@ -161,6 +203,7 @@ function title() {
   flags = [];
   panel.hidden = hud.hidden = overlay.hidden = true;
   home.hidden = false;
+  equip(g, town);
   $("best").textContent = String(best);
   control.clear();
 }
@@ -180,9 +223,15 @@ function start(fixture?: Kind | Kind[]) {
     fixture,
   );
   if (!lab) {
+    equip(g, town);
+    if (training >= 0) {
+      startAt(g, training, worlds[training].m);
+      populate(g);
+    }
+    trip = journey(g);
     history = [];
     next = 0;
-    g.previous = recordData.previous;
+    g.previous = training >= 0 ? 0 : recordData.previous;
     g.a.best = best;
     persist();
   }
@@ -216,6 +265,13 @@ function pause() {
   dialog(
     '<h2>一時停止</h2><button class="gold" id="resume">続ける</button><button id="edit">操作・サウンド設定</button><button id="exit">タイトルへ</button>',
   );
+  if (training >= 0) {
+    $("exit").textContent = "村へ戻る";
+    $("exit").onclick = enterVillage;
+    $("resume").onclick = resume;
+    $("edit").hidden = true;
+    return;
+  }
   $("resume").onclick = resume;
   $("exit").onclick = title;
   $("edit").onclick = () => settings(true);
@@ -238,7 +294,7 @@ function tick() {
   const input = auto ? g.cpu() : control.read(g.b.x, c),
     index = g.a.audioIndex;
   const hit = g.step(input, auto);
-  if (!lab) register(g);
+  if (!lab && training < 0) register(g, trip.log);
   rec.end(g, input);
   sounds(g, index);
   if (lab) g.stage.stats[g.kind].ms += performance.now() - t0;
@@ -247,7 +303,7 @@ function tick() {
   if (g.sky.stageTime === g.time)
     tone(330 + g.sky.id * 70, v, 0.54, 840 + g.sky.id * 95);
   if (g.saveAt === g.time) tone(290, v, 0.55, 1500);
-  if (g.starAt === g.time && !lab) {
+  if (g.starAt === g.time && !lab && training < 0) {
     for (const [id, m] of Object.entries(g.a.echoes)) data.echoes[id] ??= m;
     save("profile", data);
     for (const id of g.found) recordData.stars[id] ??= new Date().toISOString();
@@ -289,10 +345,24 @@ function tick() {
     $("hint").textContent = auto ? "CPU 落下" : "手動で落下";
     return;
   }
+  if (training >= 0) {
+    dialog(
+      "<h2>練習旅行　" +
+        worlds[training].name +
+        "</h2><p>" +
+        g.score +
+        ' m　記録・報酬の対象外</p><button id="trainAgain">もう一度</button><button id="trainExit">村に戻る</button>',
+    );
+    $("trainAgain").onclick = () => start();
+    $("trainExit").onclick = enterVillage;
+    return;
+  }
   lastEnd = performance.now();
   const previous = Math.floor(recordData.previous / 10),
     oldBest = best,
     summary = finish(g, rec.clips);
+  const changes = trip.finish(town, discoveries());
+  const saved = saveTown(town);
   failure = history[0];
   history = [];
   try {
@@ -308,14 +378,14 @@ function tick() {
   persist();
   const record = g.score > best;
   best = Math.max(best, g.score);
-  let note = "";
+  let note = saved ? "" : "村の記録を保存できません";
   try {
     localStorage.setItem(key, String(best));
   } catch {
     note = "端末への保存不可";
   }
   dialog(
-    `<h2>${record ? "新記録！" : "GAME OVER"}</h2><button id="again" class="gold">もう一度</button><h1>${g.score} m</h1><p>前回差 ${g.score - previous} m　BEST差 ${g.score - oldBest} m<br>★ BEST ${best} m ${note}<br>最大 ${g.maxCombo} CHAIN　生還 ${g.saves} 回</p>${summary}<button id="exit">タイトルへ</button>`,
+    `<h2>${record ? "新記録！" : "GAME OVER"}</h2><button id="again" class="gold">もう一度</button><h1>${g.score} m</h1><p>前回差 ${g.score - previous} m　BEST差 ${g.score - oldBest} m<br>★ BEST ${best} m ${note}<br>最大 ${g.maxCombo} CHAIN　生還 ${g.saves} 回</p><button id="visit">村へ　Lv.${rank(town)}</button><p>${changes.join(" ・ ")}</p>${summary}<button id="exit">タイトルへ</button>`,
   );
   $("music").onclick = () => listen(g.a.music, muted ? 0 : c.volume);
   card
@@ -323,6 +393,7 @@ function tick() {
     .forEach(
       (el) => (el.onclick = () => watch(highlights[Number(el.dataset.clip)])),
     );
+  $("visit").onclick = enterVillage;
   $("again").onclick = () => start();
   $("exit").onclick = title;
 }
@@ -637,6 +708,10 @@ document.addEventListener("visibilitychange", () => {
 });
 window.addEventListener("blur", () => control.clear());
 window.addEventListener("keydown", (e) => {
+  if (e.code === "Escape" && !e.repeat && villageScreen.active) {
+    villageScreen.back();
+    return;
+  }
   if (e.code === "Escape" && !e.repeat && home.hidden && !g.over)
     paused ? resume() : pause();
 });
@@ -646,11 +721,19 @@ function loop(now: number) {
   last = now;
   fps = 0.94 * fps + 0.06 * (1000 / Math.max(elapsed, 1));
   control.watch();
-  if (!overlay.hidden || lab) {
+  if (villageScreen.active) {
+    if (!document.hidden) villageScreen.draw(Math.min(0.1, elapsed / 1000));
+    requestAnimationFrame(loop);
+    return;
+  }
+  if (
+    (!overlay.hidden || lab) &&
+    Math.floor(now / 100) !== Math.floor((now - elapsed) / 100)
+  ) {
     const root = lab ? panel : card,
       sel = root.querySelector<HTMLSelectElement>("#mode");
     if (sel) {
-      sel.value = control.mode;
+      if (sel.value !== control.mode) sel.value = control.mode;
       root.querySelector("#sensor")!.textContent =
         `γ ${Number.isFinite(control.gamma) ? control.gamma.toFixed(1) : "—"}°　基準 ${control.zero.toFixed(1)}°　${control.status}`;
     }
@@ -695,21 +778,28 @@ function loop(now: number) {
   draw(g, home.hidden ? g.time : now / 1000, !home.hidden, flags);
   timing.draw = performance.now() - drawAt;
   timing.frame = elapsed;
-  $("score").textContent = g.score + " m";
-  if (!lab && home.hidden)
-    $("hint").textContent = control.status.includes("不可")
-      ? "傾き取得不可・左右タッチ"
-      : g.time < 3
-        ? {
-            keys: "← → または A / D で移動",
-            mouse: "マウスで左右に移動",
-            drag: "押した位置から左右にドラッグ",
-            touch: "画面の左・右を長押し",
-            tilt: "端末を左右に傾ける",
-          }[control.mode]
-        : "";
+  if ($("score").textContent !== g.score + " m")
+    $("score").textContent = g.score + " m";
+  if (!lab && home.hidden) {
+    const hint =
+      training >= 0
+        ? "練習旅行・記録対象外"
+        : control.status.includes("不可")
+          ? "傾き取得不可・左右タッチ"
+          : g.time < 3
+            ? {
+                keys: "← → または A / D で移動",
+                mouse: "マウスで左右に移動",
+                drag: "押した位置から左右にドラッグ",
+                touch: "画面の左・右を長押し",
+                tilt: "端末を左右に傾ける",
+              }[control.mode]
+            : "";
+    if ($("hint").textContent !== hint) $("hint").textContent = hint;
+  }
   if (lab) {
-    $("stop").textContent = paused ? "再開" : "停止";
+    if ($("stop").textContent !== (paused ? "再開" : "停止"))
+      $("stop").textContent = paused ? "再開" : "停止";
     if (Math.floor(now / 200) !== Math.floor((now - elapsed) / 200)) {
       worldMeter(g, fps);
       meter(g);
@@ -741,8 +831,9 @@ function loop(now: number) {
           .join(" ");
     }
     const b = g.b;
-    $("stats").textContent =
-      `${fps.toFixed()} FPS　処理 ${frame.toFixed(2)} ms　物理 ${physics.toFixed(2)} ms\nXY ${b.x.toFixed()}, ${b.y.toFixed()}　速度 ${b.vx.toFixed()}, ${b.vy.toFixed()}\n最高跳躍 ${apex(c).toFixed(1)} px　生成 ${g.stage.count}　着地 ${g.landings}\n${g.combo} CHAIN　+${g.bonus} pt　生還 ${g.saves}　★ ${g.found.length}`;
+    if (paused || Math.floor(now / 80) !== Math.floor((now - elapsed) / 80))
+      $("stats").textContent =
+        `${fps.toFixed()} FPS　処理 ${frame.toFixed(2)} ms　物理 ${physics.toFixed(2)} ms\nXY ${b.x.toFixed()}, ${b.y.toFixed()}　速度 ${b.vx.toFixed()}, ${b.vy.toFixed()}\n最高跳躍 ${apex(c).toFixed(1)} px　生成 ${g.stage.count}　着地 ${g.landings}\n${g.combo} CHAIN　+${g.bonus} pt　生還 ${g.saves}　★ ${g.found.length}`;
   }
   frame = performance.now() - startTime;
   if (lab && $("bench")?.dataset.active === "1")

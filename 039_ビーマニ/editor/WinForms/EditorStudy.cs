@@ -46,7 +46,7 @@ internal sealed partial class EditorForm
     {
         openCompare.Enabled = reconstruct;
         saveAsProject.Enabled = saveProject.Enabled = ready && tutorial is null;
-        openProject.Enabled = recentProjects.Enabled = !busy && tutorial is null;
+        newProject.Enabled = openProject.Enabled = recentProjects.Enabled = !busy && tutorial is null;
         estimateAlignment.Enabled = ready && FocusedStem is not null;
         showWavReport.Enabled = ready && lastPcm16 is not null;
         showTiming.Enabled = ready && manualInputs.Count != 0;

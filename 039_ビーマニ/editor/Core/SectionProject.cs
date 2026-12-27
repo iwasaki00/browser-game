@@ -193,11 +193,11 @@ public sealed record SectionProject(int SchemaVersion, string Title, string? Ori
         return project.Paths(reference => StudyJson.ResolvePath(path, reference));
     }
 
-    public void Save(string path)
+    public void Save(string path, bool overwrite = true)
     {
         Validate();
         var folder = Path.GetDirectoryName(Path.GetFullPath(path))!;
-        StudyJson.Save(path, Paths(reference => reference is null ? null : Path.GetRelativePath(folder, reference)));
+        StudyJson.Save(path, Paths(reference => reference is null ? null : Path.GetRelativePath(folder, reference)), overwrite);
     }
 
     private SectionProject Paths(Func<string?, string?> change) => this with

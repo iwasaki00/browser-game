@@ -20,7 +20,12 @@ internal sealed partial class EditorForm
     {
         // Rebuilding the mix creates new PCM buffers even when only a lane changed.
         if (currentSources.Length != stems.Length || !currentSources.SequenceEqual(stems.Select(x => x.Spec)))
-            currentSources = stems.Select(x => x.Spec).ToArray();
+        {
+            // Undo may restore an equal source list in a new array. Revision compares array identity.
+            var specs = stems.Select(x => x.Spec).ToArray();
+            currentSources = savedVersion is { } saved && specs.SequenceEqual(saved.Sources) ? saved.Sources
+                : exportedVersion is { } exported && specs.SequenceEqual(exported.Sources) ? exported.Sources : specs;
+        }
         return currentSources;
     }
 
@@ -139,8 +144,8 @@ internal sealed partial class EditorForm
         if (desk.Controls.Count == 0) return;
         FitRail();
         var version = CurrentVersion;
-        if (savedVersion?.Sources != version.Sources || !ReferenceEquals(savedVersion?.Track, original)) savedVersion = null;
-        if (exportedVersion?.Sources != version.Sources || !ReferenceEquals(exportedVersion?.Track, original)) exportedVersion = null;
+        if (!ReferenceEquals(savedVersion?.Track, original)) savedVersion = null;
+        if (!ReferenceEquals(exportedVersion?.Track, original)) exportedVersion = null;
         savedLabel.Text = original is null ? "曲未選択" : savedVersion != version ? "未保存" : "保存済み";
         projectName.Text = (projectFile is null ? original is null ? "新規プロジェクト" : song.Text : Path.GetFileName(projectFile)) + (Unsaved ? " *" : "");
         keyBar.Text = keySummary.Text;

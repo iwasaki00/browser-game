@@ -431,6 +431,13 @@ export function overlaySky(
       12,
     );
 }
+export function postcardSky(c: C, id: number) {
+  for (let i = 0; i < 3; i++) {
+    c.globalAlpha = [1, 0.68, 0.74][i];
+    c.drawImage(tile(id, i), 0, 0);
+  }
+  c.globalAlpha = 1;
+}
 export function preview(id: number) {
   return tile(id, 2).toDataURL();
 }

@@ -6,7 +6,7 @@ import { drawWindow, Game, laneForKey, noteY, scratchDistance } from './game.js'
 import { bindKeySettings, currentKeyText, keyLabel, loadBindings, textInput } from './keys.js';
 import { importSong, LANES } from './song.js';
 import { installTiming, judgmentFrame, shiftFrame } from './timing.js';
-import { zipFiles } from './zip.js';
+import { mountLibrary, fetchSong, importZip } from './library.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('highway');
@@ -180,7 +180,18 @@ function install(next) {
   refresh();
 }
 
-async function load(loader) {
+let publicRequest;
+const library = mountLibrary(entry => {
+  const controller = new AbortController();
+  load(progress => song?.release === entry ? song
+    : fetchSong(entry, controller.signal, library.progress, progress), entry, controller);
+});
+
+async function load(loader, entry, controller) {
+  publicRequest?.abort();
+  publicRequest = controller;
+  if (entry) library.begin(entry, controller);
+  else library.finish('');
   const token = ++settledLoad;
   transport?.pause();
   loading = true;
@@ -188,13 +199,25 @@ async function load(loader) {
   refresh();
   try {
     const next = await loader((done, count) => {
-      if (token === settledLoad) status(`WAVを確認しています。${done + 1} / ${count}`, 'loading');
+      if (token === settledLoad) {
+        if (entry) library.check(done, count);
+        status(`WAVを確認しています。${done + 1} / ${count}`, 'loading');
+      }
     });
-    if (token === settledLoad) install(next);
+    if (token === settledLoad) {
+      controller?.signal.throwIfAborted();
+      install(next);
+      if (entry) library.finish('読込完了　' + entry.title + '　v' + entry.version);
+    }
   } catch (error) {
-    if (token === settledLoad) status(error.message + ' ファイルを確認して選び直してください。' + (song?' 現在の曲は変更していません。':''), 'error');
+    if (token === settledLoad) {
+      const cancelled = controller?.signal.aborted;
+      const reason = cancelled ? '曲の読み込みをキャンセルしました。' : error.message;
+      if (entry) library.finish(reason);
+      status(reason + (entry ? '' : ' ファイルを確認して選び直してください。') + (song?' 現在の曲は変更していません。':''), cancelled ? 'ready' : 'error');
+    }
   } finally {
-    if (token === settledLoad) { loading = false; refresh(); }
+    if (token === settledLoad) { publicRequest = null; loading = false; refresh(); }
   }
 }
 
@@ -625,10 +648,7 @@ for (const id of ['folder', 'files']) $(id).addEventListener('change', event => 
 $('zip').addEventListener('change', event => {
   const file = event.target.files[0];
   event.target.value = '';
-  if (file) load(async progress => {
-    try { return await importSong(await zipFiles(file), progress); }
-    catch (error) { throw new Error(error.message+' ZIPと展開後は各165 MiB、1項目40 MiB、最大2,200項目です。'); }
-  });
+  if (file) load(progress => importZip(file, progress));
 });
 $('mode').addEventListener('change', () => { if (transport?.state === 'ended') stop(); refresh(); });
 $('play').addEventListener('click', () => start());

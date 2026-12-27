@@ -191,10 +191,15 @@ internal sealed partial class EditorForm
                 var index = Array.FindIndex(loadedStems, stem => stem.Spec.Id == id);
                 var refreshOptions = replaced || index < 0;
                 filling = true;
-                source.Items.Clear();
-                source.Items.AddRange(loadedStems);
-                source.SelectedIndex = Math.Max(0, index);
-                filling = false;
+                source.BeginUpdate();
+                try
+                {
+                    source.SelectedIndex = -1;
+                    source.Items.Clear();
+                    source.Items.AddRange(loadedStems);
+                    source.SelectedIndex = Math.Max(0, index);
+                }
+                finally { source.EndUpdate(); filling = false; }
                 if (refreshOptions) { RestoreSourceOptions(); if (BySource) ClearSourceSelection(); }
                 draft = null;
             }
@@ -254,12 +259,13 @@ internal sealed partial class EditorForm
 
         private static double Milliseconds(AudioTrack track, int frames) => track.MsFromFrames(frames);
 
-        private void Reload(int? keep = null)
+        private void Reload(int? keep = null, bool sourceSwitch = false)
         {
             if (source.SelectedItem is not LoadedStem stem) return;
             SyncRegisteredStem();
+            editor.switchProbe?.Mark("listStart");
             var focused = keep ?? focusedId;
-            selection.IntersectWith(editor.assist.Candidates.Select(item => item.Id));
+            if (selection.Count != 0) selection.IntersectWith(editor.assist.Candidates.Select(item => item.Id));
             filling = true;
             rows.SuspendLayout();
             try
@@ -268,7 +274,8 @@ internal sealed partial class EditorForm
                 visibleCandidates.Clear();
                 var noteIds = AdoptedFocus ? editor.notes.Select(note => note.Id).ToHashSet() : null;
                 var offsets = loadedStems.ToDictionary(item => item.Spec.Id, item => item.Aligned?.OffsetFrames);
-                foreach (var item in editor.assist.Candidates.Where(item => noteIds is not null
+                var pool = AdoptedFocus && !BySource ? editor.assist.Candidates : SelectedSourceCandidates();
+                foreach (var item in pool.Where(item => noteIds is not null
                     ? (!BySource || item.SourceId == stem.Spec.Id) && item.Status == CandidateStatus.Adopted && item.ChartNoteId is int id && noteIds.Contains(id)
                     : item.SourceId == stem.Spec.Id && (currentFilter is null || item.Status == currentFilter)))
                 {
@@ -306,8 +313,11 @@ internal sealed partial class EditorForm
                 rows.CurrentCell = match?.Cells[1];
             }
             finally { rows.ResumeLayout(); filling = false; }
-            RefreshVerticalChart();
+            editor.switchProbe?.Mark("listEnd");
+            RefreshVerticalChart(sourceSwitch && BySource, refreshSelection: false);
+            editor.switchProbe?.Mark("chartEnd");
             ShowSelection();
+            editor.switchProbe?.Mark("selectionEnd");
         }
 
         private void SortCandidates(DataGridViewColumn column, ListSortDirection order)
@@ -456,8 +466,21 @@ internal sealed partial class EditorForm
             return true;
         }
 
-        private NoteCandidate[] SelectedSourceCandidates() => source.SelectedItem is LoadedStem stem
-            ? editor.assist.Candidates.Where(item => item.SourceId == stem.Spec.Id).ToArray() : [];
+        private NoteCandidate[]? groupedCandidates;
+        private Dictionary<string, NoteCandidate[]> byStem = [];
+
+        private NoteCandidate[] SelectedSourceCandidates()
+        {
+            if (source.SelectedItem is not LoadedStem stem) return [];
+            // Assist edits, including undo, replace the candidate array.
+            var items = editor.assist.Candidates;
+            if (!ReferenceEquals(items, groupedCandidates))
+            {
+                byStem = items.GroupBy(c => c.SourceId).ToDictionary(g => g.Key, g => g.ToArray());
+                groupedCandidates = items;
+            }
+            return byStem.GetValueOrDefault(stem.Spec.Id) ?? [];
+        }
 
         private HashSet<int> Selection() => selection.Where(visibleCandidates.ContainsKey).ToHashSet();
 

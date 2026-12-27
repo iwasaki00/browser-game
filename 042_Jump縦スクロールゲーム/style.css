@@ -271,16 +271,168 @@ summary {
 pre {
   overflow-wrap: anywhere;
 }
-#museum {
+#village {
+  background: #a5f4d2;
+  box-shadow:
+    inset 0 -4px #5fc9ac,
+    0 4px #151633;
+}
+#town,
+#vSheet {
   position: absolute;
-  bottom: calc(100% + 6px);
-  left: 20%;
-  width: 60%;
-  padding: 5px;
-  background: #202659;
-  color: #fff6bd;
+  inset: 0;
+}
+#town {
+  font-size: 4cqw;
+  background: #407fbe;
+}
+#guide {
+  position: absolute;
+  top: 14%;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 1.5cqw 3cqw;
+  border-radius: 4cqw;
+  background: #1f315bdf;
+  color: #fff8b6;
+  font-size: 3.5cqw;
+}
+#map,
+#view {
+  image-rendering: pixelated;
+}
+#vTop,
+#vFoot {
+  position: absolute;
+  left: 4%;
+  width: 92%;
+  text-align: center;
+}
+#vTop {
+  top: 2.6%;
+  display: flex;
+  align-items: center;
+  gap: 1.5cqw;
+  text-align: left;
+  padding: 2.2cqw 2.8cqw;
+  background: #1e244fe8;
+  border: 2px solid #ffffff80;
+  border-radius: 4cqw;
+  font-size: 3.4cqw;
+  line-height: 1.7;
+}
+#vTop div {
+  flex: 1;
+}
+#vTop strong {
+  font-size: 4.2cqw;
+  color: #ffdf65;
+}
+#vTop button {
+  padding: 1.7cqw;
+}
+#vFoot {
+  bottom: 3.3%;
+}
+#vWarning:not(:empty) {
+  padding: 4px;
+  background: #772741;
+}
+.vNav {
+  display: flex;
+  gap: 2.4cqw;
+  margin-bottom: 3.7cqw;
+}
+.vNav button {
+  flex: 1;
+}
+#town .lot {
+  position: absolute;
+  transform: translateX(-50%);
+  width: 20%;
+  height: 9.6%;
+  border: none;
+  background: transparent;
   box-shadow: none;
-  border: 2px solid #9aa5ff;
+  padding: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.lot span {
+  background: #22214bf2;
+  border: 1px solid #fff9b3;
+  border-radius: 2cqw;
+  color: #fffad9;
+  font-size: 3.1cqw;
+  padding: 0.65cqw 1.5cqw;
+  white-space: nowrap;
+}
+.lot:hover span,
+.lot:focus-visible span {
+  background: #66429b;
+}
+#vSheet {
+  display: grid;
+  place-items: center;
+  background: #10113594;
+}
+#vBody {
+  padding: 0 4cqw 4cqw;
+  scrollbar-width: thin;
+}
+#vBody select {
+  width: 62%;
+  font-size: 3.6cqw;
+  margin: 0;
+}
+#vBody #view.tank {
+  background: linear-gradient(#9af7ed 0%, #389dd1 27%, #195794 82%, #143865);
+}
+#vBody button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+#vBody h3 {
+  color: #90f3dc;
+}
+#vBody p {
+  line-height: 1.7;
+  font-size: 3.75cqw;
+}
+#vBody small {
+  letter-spacing: 0;
+}
+.vBar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #212750;
+  padding: 2cqw 0;
+}
+.vBar h2 {
+  margin: 0;
+}
+#vClose {
+  width: auto;
+}
+#view {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: linear-gradient(#4284df, #70dcd4);
+  border-radius: 3cqw;
+  touch-action: pan-y;
+}
+.letter {
+  border-radius: 3cqw;
+  background: #354276;
+  margin: 1em 0;
+  padding: 0.8em;
 }
 #world {
   padding: 9px;
@@ -311,4 +463,122 @@ pre {
 }
 #card summary {
   padding: 7px;
+}
+
+#vBody .choices,
+#observer .choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2cqw;
+  margin: 2cqw 0;
+}
+#vBody .choices button,
+#observer button,
+.vNav button {
+  font-size: 3.55cqw;
+  padding: 2.1cqw 1cqw;
+  margin: 0;
+}
+#guide {
+  max-width: 92%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  border: 1px solid #fff6c4;
+  box-shadow: none;
+  cursor: pointer;
+}
+#town.watching .lot,
+#town.watching #guide,
+#town.watching #vFoot,
+#town.watching #vTop,
+#town.clean #observer {
+  display: none;
+}
+#observer {
+  position: absolute;
+  bottom: 1%;
+  left: 5%;
+  width: 90%;
+  padding: 2cqw 4cqw;
+  border-radius: 4cqw;
+  background: #171c48ec;
+  text-align: center;
+}
+#observer label {
+  font-size: 3.3cqw;
+  margin: 1cqw;
+}
+#observer select {
+  padding: 0.3em;
+  width: 68%;
+}
+#game:fullscreen {
+  width: min(100vw, 52.94dvh);
+  height: auto;
+  margin: auto;
+}
+.atlas {
+  overflow: auto;
+  height: 74cqw;
+  overscroll-behavior: contain;
+}
+#atlas {
+  position: static;
+  width: 720px;
+  height: 980px;
+  touch-action: pan-x pan-y;
+  image-rendering: pixelated;
+}
+.paper {
+  background: #fff2ce;
+  color: #202346;
+  font-size: 4cqw;
+  padding: 3cqw;
+  border: 4px double #8d6141;
+}
+.paper strong {
+  font: 900 7cqw Georgia;
+}
+#vBody .paper h3 {
+  color: #883424;
+}
+.paper section {
+  border-top: 2px solid #a67550;
+  padding: 2cqw;
+  margin-top: 3cqw;
+}
+.route {
+  text-align: left;
+  border-left: 3px solid #68e3cf;
+  padding-left: 1em;
+}
+#vBody input[type="file"] {
+  max-width: 70%;
+}
+#vBody #labInfo {
+  font-size: 3.35cqw;
+}
+#town .vBar h2 {
+  font-size: 5.1cqw;
+}
+#vBody .vNav {
+  justify-content: center;
+}
+#vBody .vNav button {
+  flex: 1;
+}
+#vBody:has(#era) #view,
+#vBody:has(#depart) #view {
+  width: 68%;
+}
+#vBody #desk {
+  width: 12%;
+  padding: 0.2em;
+  font-size: 5cqw;
+}
+#vBody #view[height="680"] {
+  width: 80%;
+}
+#vBody:has(#era) #view {
+  width: 65%;
 }

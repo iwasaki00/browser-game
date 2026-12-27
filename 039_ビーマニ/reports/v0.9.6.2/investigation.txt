@@ -1,0 +1,50 @@
+ 3257.8435
+Chrome {"id":"demo-ja","title":"WinForms 連携デモ","url":"demo-ja/v1/song.zip","durationSeconds":8,"bpm":120,"noteCount":16,"difficulty":"かんたん","version":1} no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK
+file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:29
+  throw new Error(`待機タイムアウト · ${label}`);
+        ^
+
+Error: 待機タイムアウト · results
+    at waitFor (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:29:9)
+    at async checkLibrary (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/library-browser.js:126:5)
+    at async runBrowser (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:107:7)
+    at async file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:307:42
+
+Node.js v25.9.0
+
+
+Chrome end check {"page":"results","state":"ended","visible":"visible","frame":"384000","message":"最高コンボ 0 · MISS 16"}
+Chrome {"id":"demo-ja","title":"WinForms 連携デモ","url":"demo-ja/v1/song.zip","durationSeconds":8,"bpm":120,"noteCount":16,"difficulty":"かんたん","version":1} no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK
+Edge end check {"page":"game","state":"interrupted","visible":"hidden","frame":"221312","message":"A / S / D / F / G、スクラッチは Space または専用パッドをスワイプ"}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: 演奏が中断されました {"page":"game","state":"interrupted","visible":"hidden","frame":"221312","message":"A / S / D / F / G、スクラッチは Space または専用パッドをスワイプ"}
+    at checkLibrary (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/library-browser.js:130:14)
+    at async runBrowser (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:107:7)
+    at async file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:307:42 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: undefined,
+  expected: undefined,
+  operator: 'fail',
+  diff: 'simple'
+}
+
+Node.js v25.9.0
+
+
+Chrome end check {"page":"results","state":"ended","visible":"visible","frame":"384000","message":"最高コンボ 1 · MISS 15"}
+Chrome {"id":"demo-ja","title":"WinForms 連携デモ","url":"demo-ja/v1/song.zip","durationSeconds":8,"bpm":120,"noteCount":16,"difficulty":"かんたん","version":1} no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK
+Edge hidden / interrupted at frame 233344
+file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:81
+        const timer = setTimeout(() => { waiting.delete(callId); reject(new Error(`${name} CDP timeout · ${action}`)); }, qualityOnly ? 25000 : 10000);
+                                                                        ^
+
+Error: Edge CDP timeout · Input.dispatchTouchEvent (touchEnd)
+    at Timeout._onTimeout (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:81:73)
+    at listOnTimeout (node:internal/timers:605:17)
+    at process.processTimers (node:internal/timers:541:7)
+
+Node.js v25.9.0

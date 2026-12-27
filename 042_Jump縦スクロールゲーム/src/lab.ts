@@ -33,7 +33,7 @@ function read<T>(key: string, def: T): T {
   }
 }
 type Discovery = { count: number; at: string; seed: number };
-export const data = read("profile", {
+const profile = {
   version: 3,
   coins: 0,
   perfect: 0,
@@ -48,7 +48,11 @@ export const data = read("profile", {
   lastMusic: [] as SoundEvent[],
   accuracy: [0, 0, 0, 0, 0],
   items: {} as Record<string, number>,
-});
+};
+export const data = {
+  ...profile,
+  ...read("profile", {} as Partial<typeof profile>),
+};
 fx.labels = data.labels;
 fx.shake = data.shake;
 export let highlights = read<Clip[]>("highlights4", []);

@@ -309,6 +309,7 @@ internal sealed partial class EditorForm : Form
             token.ThrowIfCancellationRequested();
             progress?.Report("背景音とオートを再構成しています。");
             start = System.Diagnostics.Stopwatch.GetTimestamp();
+            if (switchProbe is { } probe) probe.Mixes++;
             var reconstruction = Reconstructor.BuildStems(nextOriginal, prepared, settings.UseFullMix, nextNotes, settings.Levels);
             return (Stems: prepared, Bands: bands, Mix: reconstruction, WaveMs: waveMs,
                 MixMs: System.Diagnostics.Stopwatch.GetElapsedTime(start).TotalMilliseconds);
@@ -337,6 +338,8 @@ internal sealed partial class EditorForm : Form
         lastPcm16 = null;
         lastComparison = null;
         measurementRange = null;
+        var unchangedRows = libraryEdit && ReferenceEquals(notes, nextNotes) && stems.All(old =>
+            nextStems.Any(s => s.Spec.Id == old.Spec.Id && s.Spec.Name == old.Spec.Name));
         (original, stems, notes, applied, mix) = (nextOriginal, result.Stems, nextNotes, settings, result.Mix);
         previewMix = null;
         adoptedPreview = null;
@@ -347,7 +350,7 @@ internal sealed partial class EditorForm : Form
         originalInfo.Text = TrackInfo(original);
         wave.SetAudio(original, result.Bands, notes, reset);
         RefreshStemControls(focusId ?? FocusedStem?.Spec.Id);
-        RefillNotes(selectId);
+        if (!unchangedRows) RefillNotes(selectId);
         metrics.Text = "選択範囲を測定できます。";
         if(!libraryEdit) RefreshAssist();
     }
@@ -418,18 +421,22 @@ internal sealed partial class EditorForm : Form
 
     private void RefillNotes(int? id)
     {
-        refreshingList = true;
-        noteList.BeginUpdate();
-        noteList.Items.Clear();
         var byId = stems.ToDictionary(item => item.Spec.Id, item => item.Spec.Name);
-        foreach (var note in notes.OrderBy(note => note.Start).ThenBy(note => note.Id))
+        var rows = notes.OrderBy(note => note.Start).ThenBy(note => note.Id).Select(note =>
         {
             var name = note.SourceId == StemLibrary.OriginalId ? "原曲" : note.SourceId is { } sourceId ? byId.GetValueOrDefault(sourceId, "既定") : "既定";
             var lane = note.Lane == 6 ? "SCR" : $"KEY{note.Lane}";
-            noteList.Items.Add(new NoteRow(note, $"#{note.Id:D3} · {lane} · {original!.MsFromFrames(note.Start) / 1000:F3}s · {name}"));
+            return new NoteRow(note, $"#{note.Id:D3} · {lane} · {original!.MsFromFrames(note.Start) / 1000:F3}s · {name}");
+        }).ToArray();
+        refreshingList = true;
+        noteList.BeginUpdate();
+        try
+        {
+            noteList.ClearSelected();
+            noteList.Items.Clear();
+            noteList.Items.AddRange(rows);
         }
-        noteList.EndUpdate();
-        refreshingList = false;
+        finally { noteList.EndUpdate(); refreshingList = false; }
         if (id is int value) SelectList(value);
         else SelectNote(null);
     }
@@ -597,7 +604,7 @@ internal sealed partial class EditorForm : Form
         var gain = selectedTrack is not null && assistPanel is not null ? assistPanel.ResolveTimelineGain(selectedTrack) : Gain(previewGain);
         var preparation = output.StartAsync(mode, track, selection, gain, mode == PreviewMode.Manual ? mix.Clips : null, paused: paused);
         SynchronizeButtons();
-        if (!await preparation || IsDisposed) return;
+        if (!await AwaitPreviewAsync(preparation) || IsDisposed) return;
         if (mode == PreviewMode.Manual)
         {
             manualInputs.Clear();

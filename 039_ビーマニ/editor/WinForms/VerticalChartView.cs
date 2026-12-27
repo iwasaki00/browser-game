@@ -73,6 +73,13 @@ internal sealed partial class VerticalChartView : Control
         AccessibleName = "縦型譜面。上から下へ時間が進みます";
     }
 
+    internal void SetSourcePeaks(WaveTimeline.WavePeaks? envelope)
+    {
+        peaks = envelope;
+        candidatePulses.Clear();
+        InvalidateScene();
+    }
+
     internal void SetChart(Item[] sorted, WaveTimeline.WavePeaks? envelope, int sampleRate, int length, BeatGrid beat, decimal tempo)
     {
         items = sorted;

@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "songs": [
+    {
+      "id": "demo-ja",
+      "title": "WinForms 連携デモ",
+      "url": "demo-ja/v1/song.zip",
+      "durationSeconds": 8,
+      "bpm": 120,
+      "noteCount": 16,
+      "difficulty": "かんたん",
+      "version": 1
+    }
+  ]
+}

@@ -58,7 +58,7 @@ internal sealed partial class EditorForm
         };
     }
 
-    private void ResetPracticeWorkspace()
+    private void ResetPracticeWorkspace(bool keepMode = false)
     {
         HideAssistPanel();
         projectFile = null; savedVersion = exportedVersion = null;
@@ -93,7 +93,7 @@ internal sealed partial class EditorForm
         RefreshAssist();
         settingsDirty = false;
         simpleStep = 0;
-        editMode.SelectedIndex = 0;
+        if (!keepMode) editMode.SelectedIndex = 0;
         ShowActiveSection();
     }
 }

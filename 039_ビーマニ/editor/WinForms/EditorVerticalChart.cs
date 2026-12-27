@@ -216,7 +216,7 @@ internal sealed partial class EditorForm
                 {
                     editor.StopPlayback();
                     ShowChartPlaying("採用ノートを合成しています…");
-                    var signal = await Task.Run(() => PreviewAudio.AdoptedOnly(audition));
+                    var signal = await editor.AwaitPreviewAsync(Task.Run(() => PreviewAudio.AdoptedOnly(audition)));
                     if (editor.IsDisposed || editor.mix != current || revision != chartRequest || !editor.assistOpen ||
                         (stem is not null && PlaybackStem?.Spec.Id != adoptedSourceId)) return;
                     editor.previewMix = current;
@@ -253,9 +253,9 @@ internal sealed partial class EditorForm
         private int? lastPlayhead;
         private readonly CheckBox loop = new() { Text = "ループ", AutoSize = true },
             useBeat = new() { Text = "確認済みの拍を優先", AutoSize = true };
-        private readonly Label verticalInfo = Info("候補を選ぶと発音位置を確認できます。", 177);
+        private readonly Label verticalInfo = new SourceSummary("候補を選ぶと発音位置を確認できます。", 250);
         private readonly Label denseTitle = Heading("重なった音");
-        private readonly ListBox denseList = new() { Dock = DockStyle.Fill, Height = 91, IntegralHeight = false, AccessibleName = "重なった音から選ぶ" };
+        private readonly EditorListBox denseList = new() { Dock = DockStyle.Fill, Height = 91, IntegralHeight = false, AccessibleName = "重なった音から選ぶ" };
         private sealed record DenseChoice(VerticalChartView.Item Item, string Text)
         {
             public override string ToString() => Text;
@@ -598,25 +598,31 @@ internal sealed partial class EditorForm
             suggestions = [];
         }
 
-        private void RefreshVerticalChart()
+        private void RefreshVerticalChart(bool reuseColumns = false, bool refreshSelection = true)
         {
             if (raw is null || !VerticalMode) { TintSelectors(null); return; }
             ClearDenseChoices();
-            var noteById = editor.notes.ToDictionary(note => note.Id);
-            var linkedNotes = new HashSet<int>();
-            var allLinked = editor.assist.Candidates.Where(item => item.ChartNoteId.HasValue).Select(item => item.ChartNoteId!.Value).ToHashSet();
-            var placed = new List<VerticalChartView.Item>(visibleCandidates.Count + editor.notes.Length);
-            foreach (var item in DisplayCandidates())
+            // All sources are already in the split view. A focus change only alters the active column.
+            if (!reuseColumns)
             {
-                var note = item.ChartNoteId is int id ? noteById.GetValueOrDefault(id) : null;
-                if (note is not null) linkedNotes.Add(note.Id);
-                placed.Add(new(note?.Start ?? item.Judge, note?.Lane ?? item.Lane, item.Id, note?.Id, item.Status, item.SourceId));
+                var noteById = editor.notes.ToDictionary(note => note.Id);
+                var linkedNotes = new HashSet<int>();
+                var allLinked = editor.assist.Candidates.Where(item => item.ChartNoteId.HasValue).Select(item => item.ChartNoteId!.Value).ToHashSet();
+                var placed = new List<VerticalChartView.Item>(visibleCandidates.Count + editor.notes.Length);
+                foreach (var item in DisplayCandidates())
+                {
+                    var note = item.ChartNoteId is int id ? noteById.GetValueOrDefault(id) : null;
+                    if (note is not null) linkedNotes.Add(note.Id);
+                    placed.Add(new(note?.Start ?? item.Judge, note?.Lane ?? item.Lane, item.Id, note?.Id, item.Status, item.SourceId));
+                }
+                foreach (var note in editor.notes.Where(note => !linkedNotes.Contains(note.Id)
+                    && (AdoptedFocus || !allLinked.Contains(note.Id) || currentFilter is null or CandidateStatus.Adopted)))
+                    placed.Add(new(note.Start, note.Lane, null, note.Id, CandidateStatus.Adopted, note.SourceId));
+                marks = placed.OrderBy(item => item.Frame).ThenBy(item => item.CandidateId).ToArray();
+                columns = BySource ? SourceColumn.Build(loadedStems.Select(s => s.Spec), editor.assist, editor.notes, sourceOrder) : [];
             }
-            foreach (var note in editor.notes.Where(note => !linkedNotes.Contains(note.Id)
-                && (AdoptedFocus || !allLinked.Contains(note.Id) || currentFilter is null or CandidateStatus.Adopted)))
-                placed.Add(new(note.Start, note.Lane, null, note.Id, CandidateStatus.Adopted, note.SourceId));
-            marks = placed.OrderBy(item => item.Frame).ThenBy(item => item.CandidateId).ToArray();
-            columns = BySource ? SourceColumn.Build(loadedStems.Select(s => s.Spec), editor.assist, editor.notes, sourceOrder) : [];
+            else if (editor.switchProbe is { } probe) probe.Hits++;
+            editor.switchProbe?.Mark("chartBuilt");
             var activeColumn = columns.FirstOrDefault(c => c.Id == (source.SelectedItem as LoadedStem)?.Spec.Id);
             RefreshStemTarget();
             TintSelectors(activeColumn);
@@ -624,10 +630,16 @@ internal sealed partial class EditorForm
             vertical.SetSources(columns, (source.SelectedItem as LoadedStem)?.Spec.Id, animateSources.Checked);
             vertical.GameWindow=editor.gameLength is {} window
                 ? new FrameRange(window.Start-editor.SectionOffset,window.End-editor.SectionOffset) : null;
-            vertical.SetChart(marks, waveform.PeaksFor((source.SelectedItem as LoadedStem)?.Spec.Id), raw.Rate, raw.Frames,
+            editor.switchProbe?.Mark("waveStart");
+            var envelope = waveform.PeaksFor((source.SelectedItem as LoadedStem)?.Spec.Id);
+            editor.switchProbe?.Mark("waveEnd");
+            if (reuseColumns) vertical.SetSourcePeaks(envelope);
+            else vertical.SetChart(marks, envelope, raw.Rate, raw.Frames,
                 editor.assist.Grid, editor.bpm.Value);
+            editor.switchProbe?.Mark("chartSet");
             SetVerticalWindow(verticalStart);
-            RefreshVerticalSelection();
+            editor.switchProbe?.Mark("window");
+            if (refreshSelection) RefreshVerticalSelection();
         }
 
         private void SetVerticalWindow(int start)
@@ -682,6 +694,7 @@ internal sealed partial class EditorForm
                 .Select(other => (int?)other.Onset).Min();
             vertical.SetSelection(selection, suggestions, item, next);
             var mark = item is null ? null : marks.FirstOrDefault(mark => mark.CandidateId == item.Id);
+            editor.switchProbe?.Mark("infoStart");
             verticalInfo.Text = item is null || mark is null ? (BySource && source.SelectedItem is LoadedStem currentStem
                 ? $"編集中　{currentStem.Spec.Name}\n候補{SelectedSourceCandidates().Length}件\n{vertical.ActiveCounts}\nクリックで選択・F11で試聴\nF5 採用 ／ F6 除外 ／ F7 保留"
                 : "譜面から聴きたい音を選んでください。") : editor.Simple
@@ -691,6 +704,7 @@ internal sealed partial class EditorForm
                     + (next is int onset ? $"次の発音 {Ms(onset)} ms\n" : "") + CandidateHint(item);
             if (standaloneNote is int noteId && editor.notes.FirstOrDefault(note => note.Id == noteId) is { } note)
                 verticalInfo.Text = $"譜面 #{note.Id} · {LaneLabel(note.Lane)} · {raw.MsFromFrames(note.Start) / 1000:F3} 秒";
+            editor.switchProbe?.Mark("infoEnd");
             RefreshNoteAudition(item);
         }
 
@@ -705,6 +719,7 @@ internal sealed partial class EditorForm
         private void ClearDenseChoices()
         {
             denseAwaitingChoice = false;
+            denseList.ClearSelected();
             denseList.Items.Clear();
             denseTitle.Visible = denseList.Visible = false;
         }
@@ -715,6 +730,7 @@ internal sealed partial class EditorForm
             denseModifiers = keys;
             denseAwaitingChoice = true;
             fillingDense = true;
+            denseList.ClearSelected();
             denseList.Items.Clear();
             foreach (var hit in hits)
             {
