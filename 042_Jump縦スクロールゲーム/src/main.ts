@@ -1,4 +1,61 @@
-﻿import { defaults, dt, apex } from "./physics.ts";
+import { adapt, rendering } from "./scenery.ts";
+import { music, silence } from "./sound.ts";
+import {
+  worldPanel,
+  bindWorld,
+  volume,
+  register,
+  museum,
+  restore,
+  preferences,
+  worldMeter,
+  quality,
+} from "./world-lab.ts";
+import {
+  actionLab,
+  album,
+  bindAlbum,
+  bindAction,
+  meter,
+  timing,
+  highlights,
+  finish,
+  data,
+  save,
+} from "./lab.ts";
+import { Recorder } from "./replay.ts";
+import type { Clip } from "./replay.ts";
+import { fx, standard } from "./art.ts";
+import { listen, stopPlayback } from "./sound.ts";
+let rec = new Recorder(),
+  playback: { game: Game; clip: Clip; i: number } | null = null,
+  lastEnd = 0,
+  inputAt = 0;
+function watch(clip?: Clip) {
+  if (!clip) {
+    if (lab) $("report").textContent = "再生できる記録がありません";
+    return;
+  }
+  paused = true;
+  overlay.hidden = true;
+  stopPlayback();
+  playback = { game: Game.restore(clip.state), clip, i: 0 };
+  acc = 0;
+  last = performance.now();
+  $("hint").textContent = "▶ REPLAY";
+  $("pause").hidden = true;
+}
+function sounds(game: Game, index: number) {
+  const n = game.a.audioIndex - index;
+  if (n > 0)
+    for (const e of game.a.music.slice(-n))
+      tone(e.hz * fx.pitch, muted ? 0 : c.volume, e.d);
+}
+for (const name of ["keydown", "pointerdown", "pointermove"])
+  window.addEventListener(name, () => {
+    if (!paused && !auto && !inputAt) inputAt = performance.now();
+  });
+import { defaults, dt, apex } from "./physics.ts";
 import type { Config, Kind } from "./physics.ts";
 import { Game, audit } from "./stage.ts";
 import { Controls, modes } from "./input.ts";
@@ -85,6 +142,11 @@ let flags: string[] = [],
   fps = 60;
 $("game").oncontextmenu = (e) => e.preventDefault();
 function title() {
+  silence();
+  restore();
+  playback = null;
+  stopPlayback();
+  Object.assign(fx, standard, { labels: data.labels, shake: data.shake });
   card.replaceChildren();
   panel.replaceChildren();
   if (lab) {
@@ -104,6 +166,11 @@ function title() {
 }
 function start(fixture?: Kind | Kind[]) {
   unlock();
+  stopPlayback();
+  rec = new Recorder();
+  playback = null;
+  inputAt = 0;
+  if (lastEnd && !lab) timing.retry = performance.now() - lastEnd;
   control.clear();
   g = new Game(
     c,
@@ -116,6 +183,7 @@ function start(fixture?: Kind | Kind[]) {
     history = [];
     next = 0;
     g.previous = recordData.previous;
+    g.a.best = best;
     persist();
   }
   paused = false;
@@ -158,13 +226,30 @@ function tick() {
     if (history.length > 13) history.shift();
     next += 0.25;
   }
+  if (inputAt) {
+    timing.delay = performance.now() - inputAt;
+    inputAt = 0;
+  }
   const t0 = performance.now();
-  const hit = g.step(auto ? g.cpu(special) : control.read(g.b.x, c), auto);
+  g.policy = lab
+    ? Number(($("policy") as HTMLSelectElement).value) || Number(special)
+    : 0;
+  rec.begin(g);
+  const input = auto ? g.cpu() : control.read(g.b.x, c),
+    index = g.a.audioIndex;
+  const hit = g.step(input, auto);
+  if (!lab) register(g);
+  rec.end(g, input);
+  sounds(g, index);
   if (lab) g.stage.stats[g.kind].ms += performance.now() - t0;
   const v = muted ? 0 : c.volume;
-  if (hit) sound(g, v);
+  if (hit) sound(g, v, fx.pitch);
+  if (g.sky.stageTime === g.time)
+    tone(330 + g.sky.id * 70, v, 0.54, 840 + g.sky.id * 95);
   if (g.saveAt === g.time) tone(290, v, 0.55, 1500);
   if (g.starAt === g.time && !lab) {
+    for (const [id, m] of Object.entries(g.a.echoes)) data.echoes[id] ??= m;
+    save("profile", data);
     for (const id of g.found) recordData.stars[id] ??= new Date().toISOString();
     persist();
   }
@@ -204,10 +289,14 @@ function tick() {
     $("hint").textContent = auto ? "CPU 落下" : "手動で落下";
     return;
   }
+  lastEnd = performance.now();
+  const previous = Math.floor(recordData.previous / 10),
+    oldBest = best,
+    summary = finish(g, rec.clips);
   failure = history[0];
   history = [];
   try {
-    sessionStorage.setItem("practice.2", failure);
+    sessionStorage.setItem("practice.4", failure);
   } catch {}
   Object.assign(recordData, {
     previous: g.peak,
@@ -226,8 +315,14 @@ function tick() {
     note = "端末への保存不可";
   }
   dialog(
-    `<h2>${record ? "新記録！" : "GAME OVER"}</h2><h1>${g.score} m</h1><p>最大 ${g.maxCombo} CHAIN　+${g.bonus} pt<br>生還 ${g.saves} 回　上昇 ${(g.rise / 10).toFixed(1)} m<br>★ 星座 ${Object.keys(recordData.stars).length}/5　歴代 ${recordData.maxCombo} CHAIN</p><p>★ BEST　${best} m　${note}</p><button id="again" class="gold">もう一度</button><button id="exit">タイトルへ</button>`,
+    `<h2>${record ? "新記録！" : "GAME OVER"}</h2><button id="again" class="gold">もう一度</button><h1>${g.score} m</h1><p>前回差 ${g.score - previous} m　BEST差 ${g.score - oldBest} m<br>★ BEST ${best} m ${note}<br>最大 ${g.maxCombo} CHAIN　生還 ${g.saves} 回</p>${summary}<button id="exit">タイトルへ</button>`,
   );
+  $("music").onclick = () => listen(g.a.music, muted ? 0 : c.volume);
+  card
+    .querySelectorAll<HTMLButtonElement>("[data-clip]")
+    .forEach(
+      (el) => (el.onclick = () => watch(highlights[Number(el.dataset.clip)])),
+    );
   $("again").onclick = () => start();
   $("exit").onclick = title;
 }
@@ -299,7 +394,9 @@ function bind(root: HTMLElement) {
 function settings(inGame = false) {
   dialog(
     "<h2>設定</h2>" +
+      quality() +
       options() +
+      album() +
       "<details><summary>記録・星座 " +
       Object.keys(recordData.stars).length +
       "/5</summary><p>生還 " +
@@ -327,6 +424,8 @@ function settings(inGame = false) {
       '<button class="gold" id="done">戻る</button>',
   );
   bind(card);
+  preferences(false);
+  bindAlbum(() => (muted ? 0 : c.volume));
   $("done").onclick = () => {
     persist();
     inGame ? pause() : title();
@@ -339,7 +438,7 @@ function labScreen() {
  <button id="stop">停止</button><button id="step">1 コマ</button><button id="slow">×1</button><button id="cpu">CPU OFF</button>
  <pre id="stats"></pre>
  <input id="seed" type="number" value="42" aria-label="シード"><button id="reset">シード再生成</button>
- <button id="exit">終了</button>
+ <button id="exit">終了</button><output hidden id="bench"></output>${worldPanel()}${actionLab()}
  <details><summary>物理・生成（間隔は新規生成分）</summary>
  <label>跳躍高 px<input type="range" id="height" step="any"></label>${sliders(ranges.slice(4, 13))}</details>
  <details><summary>操作・センサー・音</summary>${options()}</details>
@@ -347,7 +446,7 @@ function labScreen() {
  <label>無入力予測<input type="checkbox" value="path" class="flag"></label>
  <label>静止からの移動範囲<input type="checkbox" value="area" class="flag"></label>
  <label>通常ルート<input type="checkbox" value="route" class="flag"></label>
- <details open><summary>PLATFORM LAB　20種類</summary>
+ <details open><summary>PLATFORM LAB　28種類</summary>
  <button id="practice">落下前から練習</button><button id="save">生還テスト</button>
  <button id="stars">星座テスト</button><button id="listen">♪ 試聴</button>
  <label>特殊島を狙うCPU<input id="special" type="checkbox"></label>
@@ -374,10 +473,22 @@ function labScreen() {
     );
     $("vjump").textContent = String(c.jump);
   };
-  panel.oninput = syncHeight;
+  panel.oninput = (e) => {
+    syncHeight();
+    if (
+      (e.target as HTMLInputElement).dataset.key ||
+      ["threshold", "duration", "power", "perfect", "great", "edge"].includes(
+        (e.target as HTMLInputElement).dataset.tune || "",
+      )
+    ) {
+      rec = new Recorder();
+      rec.serial = g.a.serial;
+    }
+  };
   syncHeight();
   $("exit").onclick = title;
   $("restore").onclick = () => {
+    Object.assign(fx, standard);
     c = { ...defaults };
     control.reverse = muted = auto = slow = false;
     control.zero = mistakes = 0;
@@ -410,7 +521,7 @@ function labScreen() {
   };
   $("practice").onclick = () => {
     try {
-      failure ||= sessionStorage.getItem("practice.2") || "";
+      failure ||= sessionStorage.getItem("practice.4") || "";
     } catch {}
     if (!failure) {
       $("info").textContent = "通常プレイで一度落下してください";
@@ -473,6 +584,33 @@ function labScreen() {
       `検査 ${a.checked}段　到達不能 ${a.unreachable}　生成失敗 ${a.failed}\nCPU成功 ${a.success}　CPU失敗 ${a.cpuFail}\n手動落下（別集計） ${mistakes}`;
   };
   start();
+  panel.onclick = (e) => {
+    if (["take", "hazard"].includes((e.target as HTMLElement).id)) {
+      rec = new Recorder();
+      rec.serial = g.a.serial;
+    }
+  };
+  bindWorld(() => g, start);
+  bindAction(
+    () => g,
+    start,
+    watch,
+    () => {
+      const f = rec.frames[0];
+      if (!f) return undefined;
+      return {
+        state: f.state,
+        inputs: f.inputs.slice(),
+        at: g.time,
+        name: "比較",
+        seed: g.a.seed,
+        weight: 1,
+        policy: auto ? "CPU" : "手動",
+        version: 4,
+        end: "",
+      };
+    },
+  );
 }
 $("lab").onclick = () => {
   savedMode = control.mode;
@@ -483,6 +621,10 @@ $("lab").onclick = () => {
   c = { ...normal };
   mistakes = 0;
   labScreen();
+};
+$("museum").onclick = () => {
+  dialog("");
+  museum(card, title, muted ? 0 : c.volume);
 };
 $("play").onclick = () => start();
 $("settings").onclick = () => settings();
@@ -513,6 +655,32 @@ function loop(now: number) {
         `γ ${Number.isFinite(control.gamma) ? control.gamma.toFixed(1) : "—"}°　基準 ${control.zero.toFixed(1)}°　${control.status}`;
     }
   }
+  if (playback) {
+    const player = playback;
+    acc += Math.min(0.08, elapsed / 1000);
+    while (acc >= dt && player.i < player.clip.inputs.length) {
+      const index = player.game.a.audioIndex;
+      const h = player.game.step(
+        player.clip.inputs[player.i++],
+        player.clip.policy !== "手動",
+      );
+      if (h) sound(player.game, muted ? 0 : c.volume, fx.pitch);
+      sounds(player.game, index);
+      acc -= dt;
+    }
+    if (!muted) music(player.game, volume);
+    draw(player.game, player.game.time, false, flags);
+    $("score").textContent = player.game.score + " m";
+    if (player.i >= player.clip.inputs.length) {
+      playback = null;
+      overlay.hidden = lab;
+      $("hint").textContent = "";
+      $("pause").hidden = lab;
+      acc = 0;
+    }
+    requestAnimationFrame(loop);
+    return;
+  }
   if (!paused) {
     acc += Math.min(0.08, elapsed / 1000) * (slow ? 0.25 : 1);
     while (acc >= dt && !paused) {
@@ -521,7 +689,12 @@ function loop(now: number) {
     }
     physics = performance.now() - startTime;
   }
+  const drawAt = performance.now();
+  adapt(elapsed, now);
+  if (!paused && !muted) music(g, volume);
   draw(g, home.hidden ? g.time : now / 1000, !home.hidden, flags);
+  timing.draw = performance.now() - drawAt;
+  timing.frame = elapsed;
   $("score").textContent = g.score + " m";
   if (!lab && home.hidden)
     $("hint").textContent = control.status.includes("不可")
@@ -538,6 +711,8 @@ function loop(now: number) {
   if (lab) {
     $("stop").textContent = paused ? "再開" : "停止";
     if (Math.floor(now / 200) !== Math.floor((now - elapsed) / 200)) {
+      worldMeter(g, fps);
+      meter(g);
       $("metrics").textContent =
         "出現 着地 CPU 平均/最大px 連鎖 落下 却下 ms\n" +
         kinds
@@ -570,6 +745,20 @@ function loop(now: number) {
       `${fps.toFixed()} FPS　処理 ${frame.toFixed(2)} ms　物理 ${physics.toFixed(2)} ms\nXY ${b.x.toFixed()}, ${b.y.toFixed()}　速度 ${b.vx.toFixed()}, ${b.vy.toFixed()}\n最高跳躍 ${apex(c).toFixed(1)} px　生成 ${g.stage.count}　着地 ${g.landings}\n${g.combo} CHAIN　+${g.bonus} pt　生還 ${g.saves}　★ ${g.found.length}`;
   }
   frame = performance.now() - startTime;
+  if (lab && $("bench")?.dataset.active === "1")
+    $("bench").dataset.sample = [
+      frame,
+      physics,
+      timing.draw,
+      g.time,
+      g.a.fever,
+      g.a.audioIndex,
+      ...rendering.layers,
+      rendering.objects,
+      g.sky.id,
+      rendering.level,
+      g.score,
+    ].join(",");
   requestAnimationFrame(loop);
 }
 title();

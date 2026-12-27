@@ -1,4 +1,14 @@
-﻿import {
+import {
+  atmosphere,
+  physics,
+  decorate,
+  updateWorld,
+  touch,
+  carry,
+  change,
+} from "./world.ts";
+import { action, landing, before, after, populate, award } from "./action.ts";
+import {
   dt,
   H,
   wrap,
@@ -98,15 +108,20 @@ export class Stage {
     const w = c.width * (1 - 0.22 * d);
     const p = this.add(platform(wrap(a.x + dx), a.y + h, w));
     this.top = p;
+    p.row = row;
     if (r() * 100 < c.frequency || (this.phrase > 0 && c.frequency > 0)) {
       const options = kinds.filter(
-        (k) => k !== "normal" && k !== this.previous && book[k][3] <= row,
+        (k) =>
+          kinds.indexOf(k) < 20 &&
+          k !== "normal" &&
+          k !== this.previous &&
+          book[k][3] <= row,
       );
       const k = this.phrase
         ? "note"
         : options[Math.floor(options.length * r())];
       if (this.phrase) this.phrase--;
-      else if (k === "note" && row % 3 === 0) this.phrase = 2;
+      else if (k === "note" && row % 3 === 0) this.phrase = row > 100 ? 4 : 2;
       const q = platform(
         wrap(p.x - Math.sign(dx || 1) * 151),
         p.y,
@@ -137,6 +152,15 @@ export class Stage {
   }
 }
 export class Game {
+  sky = atmosphere();
+  get live() {
+    return !!(this.c.worlds && this.c.actions && !this.fixtures);
+  }
+  a: ReturnType<typeof action>;
+  policy = 0;
+  legacyIce = false;
+  fixtures = false;
+
   c: Config;
   stage: Stage;
   b = body();
@@ -177,6 +201,8 @@ export class Game {
   starAt = -10;
   constructor(c: Config, seed: number, fixture?: Kind | Kind[]) {
     this.c = c;
+    this.a = action(seed);
+    this.fixtures = !!fixture;
     this.stage = new Stage(seed);
     this.b.vy = c.jump;
     if (fixture) {
@@ -190,6 +216,10 @@ export class Game {
         y += gap;
         this.stage.rows++;
         const p = this.stage.special(platform(x, y, c.width, k), c);
+        if (k === "portal") {
+          p.gate = 3;
+          this.fixtures = false;
+        }
         this.stage.top = p;
         p.tone = i % scale.length;
         if (p.exit) {
@@ -209,6 +239,12 @@ export class Game {
       }
     }
     this.stage.fill(c, 0);
+    if (this.live) {
+      change(this, 0, true);
+      decorate(this);
+    }
+    if (c.actions && !fixture) populate(this);
+    this.a.checkpoint = { ...this.b };
   }
   snapshot() {
     return JSON.stringify(this);
@@ -227,7 +263,7 @@ export class Game {
   }
   target(special = false) {
     const { x, y, vy } = this.b,
-      c = this.c,
+      c = physics(this),
       max = y + Math.max(0, vy) ** 2 / (2 * c.gravity);
     let pick: Platform | undefined,
       best = -Infinity;
@@ -241,7 +277,29 @@ export class Game {
         (p.kind === "vanish" && (p.clock + t) % c.period >= c.period * 0.72)
       )
         continue;
-      const extra =
+      if (this.b.ice > 0 && !this.legacyIce) {
+        const time = flight(c, goal.y - y, vy);
+        const delta = diff(goal.x - x),
+          sign = Math.sign(delta),
+          start = this.b.vx * sign;
+        const tIce = Math.min(time, this.b.ice);
+        const accel = c.accel * 0.17;
+        const t1 = Math.min(tIce, (c.speed - start) / accel);
+        const max1 = start * t1 + (accel * t1 * t1) / 2 + (tIce - t1) * c.speed;
+        const v1 = start + accel * t1;
+        const rem = time - tIce,
+          t2 = Math.min(rem, (c.speed - v1) / c.accel);
+        if (
+          max1 +
+            v1 * t2 +
+            (c.accel * t2 * t2) / 2 +
+            c.speed * (rem - t2) +
+            p.w * 0.4 <
+          Math.abs(delta)
+        )
+          continue;
+      }
+      let extra =
         special &&
         !p.uses &&
         p.kind !== "normal" &&
@@ -249,6 +307,48 @@ export class Game {
         Math.abs(diff(goal.x - x)) < reach(c, t) + p.w / 2
           ? 190
           : 0;
+      if (this.policy === 2)
+        extra =
+          p.kind === "rocket"
+            ? 310
+            : p.kind === "spring" || p.kind === "rebound"
+              ? 110
+              : 0;
+      if (
+        this.policy === 3 &&
+        p.kind !== "normal" &&
+        !p.uses &&
+        goal.y > this.launch
+      )
+        extra += p.kind === "copy" ? 260 : 100;
+      if (
+        this.policy === 5 &&
+        p.star !== undefined &&
+        p.star % 3 === this.points.length % 3
+      )
+        extra += 400;
+      if (this.policy === 6 && p.kind === "rebound") extra += 500;
+      if (this.live) {
+        if (
+          this.sky.enemies.some(
+            (e) =>
+              Math.abs(e.y - goal.y) < 70 && Math.abs(diff(e.x - goal.x)) < 60,
+          )
+        )
+          extra -= 110;
+        if (
+          !p.uses &&
+          goal.y > this.launch &&
+          [
+            p.gate !== undefined,
+            p.actor !== undefined,
+            p.isle !== undefined,
+            p.path !== undefined,
+            this.sky.event >= 0 && p.kind === "spring",
+          ][this.policy - 8]
+        )
+          extra += 420;
+      }
       if (goal.y + extra > best) {
         best = goal.y + extra;
         pick = p;
@@ -257,11 +357,27 @@ export class Game {
     return pick;
   }
   cpu(special = false) {
-    const p = this.target(special);
+    const p = this.target(special || this.policy > 0);
+    if (this.policy === 4 || this.policy === 7) {
+      const targets =
+        this.policy === 4
+          ? this.a.groups.flatMap((v) => v.coins)
+          : this.a.drops;
+      const coin = targets
+        .filter((t) => t.y > this.b.y && t.y < this.b.y + 175)
+        .sort((a, b) => a.y - b.y)[0];
+      if (
+        coin &&
+        this.b.vy > 100 &&
+        (!this.live || !p || Math.abs(diff(coin.x - p.x)) < 85)
+      )
+        return clamp((diff(coin.x - this.b.x) * 8 - this.b.vx) / 40);
+    }
     if (!p) return 0;
     const { x, y, vx, vy } = this.b;
-    const goal = future(p, this.c, flight(this.c, p.y - y, vy));
-    return clamp((diff(goal.x - x) * 7 - vx) / 25);
+    const c = physics(this),
+      goal = future(p, c, flight(c, p.y - y, vy));
+    return clamp((diff(goal.x - x) * 7 - vx - c.wind) / 25);
   }
   say(text: string) {
     this.message = text;
@@ -274,6 +390,9 @@ export class Game {
       c = this.c,
       stat = s.stats[k],
       first = !p.uses++;
+    const crisis = this.danger,
+      prior = this.last;
+    p.bounce = this.time;
     this.fx = b.x;
     this.fy = p.y;
     this.last = this.time;
@@ -286,7 +405,7 @@ export class Game {
     this.combo = k !== "normal" && first ? this.combo + 1 : 0;
     this.maxCombo = Math.max(this.maxCombo, this.combo);
     if (this.combo > 1) {
-      this.bonus += this.combo * 50;
+      award(this, this.combo * 50);
       stat.combos++;
     }
     if (first && (this.danger || (k === "rebound" && b.impact >= c.jump))) {
@@ -359,20 +478,45 @@ export class Game {
         }
       }
     }
+    if (this.live) touch(this, p);
+    if (c.actions) landing(this, p, crisis, prior);
   }
   step(input: number, cpu = false) {
     if (this.over) return;
     this.usedCPU = cpu;
     this.time += dt;
+    if (this.live) updateWorld(this);
     const b = this.b,
-      c = this.c,
+      c = physics(this),
       s = this.stage;
-    const h = advance(b, s.ps, input, c, this.rocketLeft > 0);
+    this.sky.wind = c.wind;
+    this.sky.gravity = c.gravity / this.c.gravity;
+    if (c.actions) before(this);
+    const e = this.a.effects;
+    const motion = e.wing
+      ? {
+          ...c,
+          speed: c.speed * (this.a.fusion === 2 ? 1.6 : 1.3),
+          accel: c.accel * 1.45,
+        }
+      : c;
+    const h = advance(
+      b,
+      s.ps,
+      input,
+      motion,
+      this.rocketLeft > 0 || this.sky.ride > 0,
+      !!e.stop,
+    );
+    if (this.sky.ride > 0) carry(this, input);
     if (this.rocketLeft > 0) {
       const dy = Math.min(this.rocketLeft, 900 * dt);
       this.rocketLeft -= dy;
       b.y += dy;
-      if (!this.rocketLeft) b.vy = c.jump;
+      if (!this.rocketLeft) {
+        b.vy = c.jump;
+        this.a.checkpoint = { ...b };
+      }
     }
     if (b.y < this.cam - 18 && b.vy <= 0) this.danger = true;
     if (h) this.land(h);
@@ -402,8 +546,12 @@ export class Game {
     this.cam +=
       Math.max(0, b.y + 100 - H * (1 - c.line / 100) - this.cam) *
       (1 - Math.exp(-c.follow * dt));
-    s.fill(c, this.cam);
+    const n = s.rows;
+    s.fill({ ...c, gravity: this.c.gravity }, this.cam);
+    if (s.rows !== n && this.live) decorate(this);
+    if (c.actions && !this.fixtures && s.rows !== n) populate(this);
     this.over = b.y + 140 < this.cam;
+    if (c.actions) after(this);
     if (this.over) stat.falls++;
     return h;
   }
@@ -442,7 +590,7 @@ export function audit(
       }
     }
     if (!valid) continue;
-    const g = new Game(c, seed + i);
+    const g = new Game({ ...c, actions: 0 }, seed + i);
     for (let j = 0; j < rows * 260 && !g.over && g.b.y < s.top.y; j++)
       g.step(g.cpu(special), true);
     if (g.b.y >= s.top.y) success++;

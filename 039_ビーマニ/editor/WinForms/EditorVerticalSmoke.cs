@@ -19,7 +19,7 @@ internal sealed partial class EditorForm
         ShowAssistPanel(stemId: stems.Single(stem => stem.Spec.Path == files[1] || stem.Spec.Name.Contains("drums", StringComparison.OrdinalIgnoreCase)).Spec.Id);
         var measured = await assistPanel!.ExerciseVerticalAsync(directory);
         stemPicker.SelectedItem = stems.Single(stem => stem.Spec.Path == files[1]);
-        await RemoveFocusedStemAsync(directory, dialog => { dialog.DialogResult = DialogResult.Yes; });
+        await RemoveFocusedStemAsync(directory, dialog => { dialog.DialogResult = DialogResult.Cancel; });
         if (stems.Length != 4 || notes.Length == 0)
             throw new InvalidOperationException("参照される音源の登録解除を防止できません。");
         var removable = stems.Single(stem => stem.Spec.Path == files[4]);
@@ -31,9 +31,11 @@ internal sealed partial class EditorForm
         });
         if (stems.Length != 4) throw new InvalidOperationException("キャンセルで登録が変更されました。");
         await RemoveFocusedStemAsync(directory, dialog => { dialog.DialogResult = DialogResult.Yes; });
-        var backup = Directory.GetFiles(directory, "before-stem-removal-*.json").Single();
-        if (stems.Any(stem => stem.Spec.Id == removable.Spec.Id) || !File.Exists(files[4]) || StudyJson.ReadProject(backup).Stems?.Length != 4)
-            throw new InvalidOperationException("登録解除後の参照、元WAV、バックアップのいずれかが不正です。");
+        if (stems.Any(stem => stem.Spec.Id == removable.Spec.Id) || !File.Exists(files[4]))
+            throw new InvalidOperationException("登録解除後の参照または元WAVが不正です。");
+        await TravelAssistAsync(true);
+        if(stems.Length!=4) throw new InvalidOperationException("音源を復元できません。");
+        await TravelAssistAsync(false);
         var expected = notes;
         var expectedCandidates = assist.Candidates;
         var project = Path.Combine(directory, "vertical-project.json");
@@ -138,7 +140,7 @@ internal sealed partial class EditorForm
             CaptureControl(editor, Path.Combine(directory, "function-keys.png"));
             await ExerciseFunctionKeysAsync(ids);
             CaptureControl(editor, Path.Combine(directory, "function-keys-adopted.png"));
-            await SetStateAsync(CandidateStatus.Excluded, (count, affected) => count == 4 && affected == 4);
+            await SetStateAsync(CandidateStatus.Excluded);
             Check(editor.notes.Length == 0, "一括除外で対応ノートを削除できません。");
             CaptureControl(editor, Path.Combine(directory, "vertical-batch.png"));
             await TravelAsync(true);

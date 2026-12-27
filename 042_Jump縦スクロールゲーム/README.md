@@ -1,3 +1,55 @@
+# JUMP INFINITY v0.4.0　WORLD INFINITY & SKY EXPLORER
+
+[起動](index.html) · [動画 17秒・無音](sky-demo.mp4) · [世界仕様](WORLD_SPEC.md) · [試験](TEST_REPORT.md) · [性能](PERFORMANCE_REPORT.md) · [制約](KNOWN_ISSUES.md)
+
+左右矢印・A/D、または画面左右の長押しでキツネを操作。ジャンプは自動。設定ではドラッグや傾き、効果音とBGM、画質を変更できる。傾きはHTTPSで許可して使う。約920mから現れるゲートに着地して世界を選ぶ。通常足場を渡ってもよい。海ではクジラの背から左右入力で離れられる。タイトルの SKY MUSEUM で発見を確認。
+
+## 開発と再現
+
+Node.js 25.9.0 で検証。プロジェクト直下で npm.cmd ci → npm.cmd run dev → 表示されたURLを開く。npm.cmd run build で型検査と配布用 dist/game.js 更新。静的配布時は index.html、style.css と dist を同じ階層構造で置く。
+
+DEBUG LAB → WORLD LAB で世界・高度・天候・試験を選び「ここから開始」。プレイ中に行き先を変えて「選択世界へ遷移」で背景と曲を比較。CPUや一時停止も併用できる。自然生成での再現は [試験記録](TEST_REPORT.md) を参照。旧版のシード例は旧版専用。
+
+![草原](sky-1.png) ![巨大樹](sky-2.png) ![空中花園](sky-3.png)
+![雲](sky-4.png) ![氷晶](sky-5.png) ![天空の海](sky-6.png)
+
+---
+
+## 旧版資料
+
+# JUMP INFINITY v0.3.0　MIRACLE ACTION & FEVER
+
+[ゲームを起動](index.html) · [仕様](MASTER_SPEC.md) · [検証](TEST_REPORT.md) · [制約](KNOWN_ISSUES.md)
+
+キツネは自動でジャンプ。キーは左右矢印またはA/D。スマホは左右長押しが初期設定で、ドラッグ・傾きも選択可能。傾きはHTTPS環境推奨。通常プレイは左右移動だけで全効果が発動する。足場の中央でPERFECT、端でEDGE SAVE。コインを同じ組で5枚集めるとAIR LINK。ゲージが満ちると直近のプレイに応じてFEVERが始まる。
+
+「設定」内の図鑑で評価表示と振動を切り替え、発見済みの星座の音を再生できる。結果画面のPLAY MUSICは直近96音。ハイライト再生中の記録は通常記録に反映されない。
+
+## 再現してみる
+
+1. DEBUG LAB → ACTION LAB / DISCOVERY を開き、シード42を入力。「特殊島を狙うCPU」はオフ、方式を「安全」にする。
+2. CPU ON → シード再生成。初期パラメータで手動介入せず観察。約10.28秒でマグネット、13.57秒と16.75秒でコメットロケット、17.37秒でGOLD FEVER。
+3. 同じ42で「コイン」を選び再生成すると、約4.22秒のMUSIC FEVERから4.44秒のトレジャーパラソルへつながる。
+4. 「8方式を探索」で指定シードを方式ごとに20秒相当走らせる。結果の点数は候補を絞るための指標。「上位再生」で最上位の短い場面を確認。
+5. 「停止」→「直近を再生」で直前の入力を再生する。停止したままLIGHT、STANDARD、EXCITINGを切り替え、同じ場面を比較。評価1〜5はLAB専用に保存。
+6. 「発動」「合体試験」はステージを再開始。「取得」は現在の場面で発動。「障害物」は試験用。「旧版比較」はアクション追加分を停止してv0.2の氷や連鎖を比較する。
+
+## 開発
+
+Node.js 25.9.0で検証。初回は npm.cmd ci、開発は npm.cmd run dev。npm.cmd run build で型検査と dist/game.js 更新。配布は index.html、style.css、dist/game.js。ローカル保存の安定性を重視する場合はHTTP配信を利用する。
+
+- npm.cmd test　評価・FEVER・アイテム・リプレイと影響範囲の物理・生成テスト
+- node ice.mjs　旧/新CPUの氷の比較
+- node survey.mjs　20シード×8方式の探索
+- npm.cmd run browser　Chromium / WebKitの操作・保存テスト
+- node perf.mjs　2環境×2条件×45秒の連続測定
+
+以下は以前の版の記録。現行の設定・結果は上記リンクを参照。
+
+---
+
+## 旧版資料
+
 # JUMP INFINITY v0.2.0　PLATFORM LAB & MIRACLE CHAIN
 
 [ゲーム起動](index.html) · [足場仕様](MASTER_SPEC.md) · [検証と統計](TEST_REPORT.md)

@@ -39,8 +39,7 @@ internal sealed partial class EditorForm
         internal readonly ComboBox level=Choice("かんたん","ふつう","むずかしい"), policy=Choice("楽器・音階を重視","演奏しやすさを重視","KEYバランスを重視");
         internal readonly ComboBox choice=Choice("採用","保留","見送り"),lane=Choice("KEY1","KEY2","KEY3","KEY4","KEY5","SCR"),
             role=Choice(["分類を維持",..DrumMap.Roles]),ab=Choice("A 現在の譜面","B 提案譜面"),scope=Choice("全体","表示中の範囲");
-        internal readonly ComboBox scratch=Choice("使用しない","特徴的な音を優先","積極的に使用"),
-            filterBy=Choice("概要","すべて","確認が必要","採用予定","保留","見送り","SCRATCH"),
+        internal readonly ComboBox filterBy=Choice("概要","すべて","確認が必要","採用予定","保留","見送り","SCRATCH"),
             compare=Choice("変更前／提案後","かんたん／ふつう","ふつう／むずかしい");
         internal readonly CheckBox technical=new(){AutoSize=true,Text="分析詳細"};
         readonly Label totals=Info("",1200);
@@ -112,9 +111,9 @@ internal sealed partial class EditorForm
             }
             level.SelectedIndex=saved?.Options.Difficulty??1;
             policy.SelectedIndex=saved?.Options.Policy??0;
-            scratch.SelectedIndex=saved?.Options.Scratch??1;
+
             targets.Width=272;targets.Height=114;
-            policy.Width=184;scratch.Width=174;level.Width=110;
+            policy.Width=184;level.Width=110;
             cancel.Visible=false;run.Enabled=parts.Length>0;
             void Accent(Button b,Color color)
             {
@@ -126,7 +125,7 @@ internal sealed partial class EditorForm
             {
                 var box=Stack();AddRow(box,Info(label));AddRow(box,item);return box;
             }
-            setup=Buttons(FieldBox("対象音源",targets),FieldBox("難易度",level),FieldBox("配置方針",policy),FieldBox("SCRATCH",scratch),run);
+            setup=Buttons(FieldBox("対象音源",targets),FieldBox("難易度",level),FieldBox("配置方針",policy),run);
             root.Controls.Add(setup,0,0);
             status.Text=parts.Length==0?"分離音源が未登録です。":"使う音源を選び、「自動作成」を押してください。";
             status.ForeColor=Color.FromArgb(0,82,148);
@@ -153,7 +152,7 @@ internal sealed partial class EditorForm
             content.Controls.Add(board);board.BringToFront();
             content.Controls.Add(guidanceCard);guidanceCard.BringToFront();
             guidanceCard.Font=new Font(Font.FontFamily,12);
-            guidanceCard.Text="音源を選ぶ　 →　 提案を確認する　 →　 試奏して決める\n\n初めてなら「ふつう」で始めましょう。\n\nSCRATCH は特徴的な音を演奏するレーンです。\n合う音がなければ、配置されないこともあります。\n\n「この譜面を採用」を押すまで、編集中の譜面は変わりません。";
+            guidanceCard.Text="音源を選ぶ　 →　 提案を確認する　 →　 試奏して決める\n\n初めてなら「ふつう」で始めましょう。\n\nSCRATCHは手動編集で設定します。自動譜面作成ではKEY1～KEY5を使用します。\n\n「この譜面を採用」を押すまで、編集中の譜面は変わりません。";
             summary.Dock=DockStyle.Fill;summary.AutoSize=false;summary.MaximumSize=Size.Empty;
             summary.Font=new Font(Font.FontFamily,11);summary.Padding=new(16);summary.BackColor=Color.White;
             content.Controls.Add(summary);
@@ -230,19 +229,19 @@ internal sealed partial class EditorForm
             }
             level.SelectedIndexChanged+=(_,_)=>Changed();
             policy.SelectedIndexChanged+=(_,_)=>Changed();
-            scratch.SelectedIndexChanged+=(_,_)=>Changed();
+
             targets.ItemCheck+=(_,_)=>BeginInvoke(Changed);
         }
-        BuilderOptions Options()=>new(targets.CheckedIndices.Cast<int>().Select(i=>parts[i].Id).ToArray(),level.SelectedIndex,policy.SelectedIndex,owner.bpm.Value){Scratch=scratch.SelectedIndex};
+        BuilderOptions Options()=>new(targets.CheckedIndices.Cast<int>().Select(i=>parts[i].Id).ToArray(),level.SelectedIndex,policy.SelectedIndex,owner.bpm.Value);
         bool CurrentSources()=>draft!=null && draft.Report.Options.Sources.ToHashSet().SetEquals(Options().Sources);
-        bool Current=>draft is {} d && d.Report.Options.Difficulty==level.SelectedIndex && d.Report.Options.Policy==policy.SelectedIndex && d.Report.Options.Scratch==scratch.SelectedIndex &&
+        bool Current=>draft is {} d && d.Report.Options.Difficulty==level.SelectedIndex && d.Report.Options.Policy==policy.SelectedIndex &&
             d.Report.Options.Sources.ToHashSet().SetEquals(Options().Sources);
         BuilderRow? Row=>table.SelectedItems.Count==1?table.SelectedItems[0].Tag as BuilderRow:null;
         void EnableActions()
         {
             bool idle=work==null && round==null && !preparing;
             if(draft!=null)apply.Text=$"{level.Items[draft.Report.Options.Difficulty]}を採用";
-            scratch.Enabled=targets.Enabled=level.Enabled=policy.Enabled=run.Enabled=idle && parts.Length>0;
+            targets.Enabled=level.Enabled=policy.Enabled=run.Enabled=idle && parts.Length>0;
             change.Enabled=idle && Current && !historical && Row is {Protected:false};
             listen.Enabled=idle && Row!=null;
             apply.Enabled=idle && Current && !historical && draft!.Report.Rows.Length>0;
@@ -315,8 +314,10 @@ internal sealed partial class EditorForm
             bool Review(BuilderRow r)=>r.Uncertain || r.Quality!="" || r.Code is "similar" or "fixed" or "busy" or "quiet" ||
                 r.Choice==Proposal.Take && clashes.Contains((r.Frame,r.Lane));
             int scr=events.Count(n=>n.Lane==6);
+            int manual=historical?0:rows.Count(r=>r.Manual && !r.Protected && r.Choice==Proposal.Take && r.Lane==6);
+            int existing=owner.notes.Count(n=>n.Lane==6);
             int chords=events.GroupBy(n=>n.At).Count(g=>g.Count()>1);
-            totals.Text=$"{level.Items[draft.Report.Options.Difficulty]}　採用予定 {events.Length}　 保留 {rows.Count(r=>r.Choice==Proposal.Wait)}　 要確認 {rows.Count(Review)}　 KEY変更 {rows.Count(r=>r.Choice==Proposal.Take && r.Before!=r.Lane)}　 SCRATCH {scr} / 候補 {rows.Count(r=>r.ScratchEvidence!=null)}　 同時押し {chords}組　 競合 {Conflicts()}";
+            totals.Text=$"{level.Items[draft.Report.Options.Difficulty]}　採用予定 {events.Length}　 保留 {rows.Count(r=>r.Choice==Proposal.Wait)}　 要確認 {rows.Count(Review)}　 KEY変更 {rows.Count(r=>r.Choice==Proposal.Take && r.Before!=r.Lane)}　 SCR {scr}（既存 {existing}・手動追加 {manual}・自動追加 {scr-existing-manual}）　 同時押し {chords}組　 競合 {Conflicts()}";
             summary.Text="音源別の提案　　採用 / 保留 / 見送り\n\n"+string.Join("\n",lines)+
                 $"\n\n検出 {rows.Length} 音　保護 {rows.Count(r=>r.Protected)} 音　{events.Length*raw.Rate/(double)raw.Frames:F2} 音/秒\n{keys}\n\n「確認が必要」で音の重なりや推定が難しい候補を確認できます。";
             var visible=rows.Where(r=>filterBy.SelectedIndex switch{
@@ -448,7 +449,7 @@ internal sealed partial class EditorForm
                 int offset=owner.SectionOffset;
                 var range=scope.SelectedIndex==0?raw.Extent:view;
                 status.Text="試奏を準備しています…";
-                change.Enabled=apply.Enabled=run.Enabled=play.Enabled=targets.Enabled=level.Enabled=policy.Enabled=scratch.Enabled=false;
+                change.Enabled=apply.Enabled=run.Enabled=play.Enabled=targets.Enabled=level.Enabled=policy.Enabled=false;
                 var mix=await Task.Run(()=>{
                     var built=Reconstructor.BuildStems(raw,tracks,false,notes,levels);
                     return length?.Render(built,offset)??built;

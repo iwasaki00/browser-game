@@ -74,7 +74,7 @@ internal sealed partial class EditorForm
             Verify(Selection().Count == 3 && Selection().IsSubsetOf(picked), "矩形選択が表示中の候補に限定されません。");
             SelectVisible();
             Verify(Selection().SetEquals(picked), "表示分の全選択は84件に限定されません。");
-            await SetStateAsync(CandidateStatus.Excluded, (count, affected) => count == 84 && affected == 84);
+            await SetStateAsync(CandidateStatus.Excluded);
             Verify(editor.notes.Length == 0 && marks.Length == 0
                 && editor.assist.Candidates.Count(item => item.Status == CandidateStatus.Pending) == 155, "一括除外が保留候補に影響しました。");
             playAdopted.PerformClick();

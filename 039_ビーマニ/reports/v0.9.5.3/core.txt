@@ -1,0 +1,7 @@
+  24s float max=1.862645E-009 RMS=2.668882E-011; PCM16 max=3.051758E-005 RMS=5.785275E-007
+PASS 24 second song goes from four stems through candidates, PCM16 package and project restore
+PASS long WAV excerpt preserves frames and rejects invalid, missing, and short media
+PASS stem removal protects explicit, group and default note sources across sections
+PASS stem removal strips project references, candidates and shared media without touching WAV
+PASS native section playback keeps the 44.1 kHz source and aligned 48 kHz onset on the same timeline
+5/5 tests passed

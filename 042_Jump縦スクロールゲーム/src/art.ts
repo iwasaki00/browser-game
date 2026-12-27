@@ -1,4 +1,31 @@
-﻿import { book, kinds } from "./catalog.ts";
+import { scenery, feature, overlaySky, rendering } from "./scenery.ts";
+import { colors, fevers, grades, keys, items, techs } from "./action.ts";
+export const standard = {
+  landing: 10,
+  squash: 1,
+  sink: 6,
+  trail: 7,
+  sparks: 30,
+  shake: 0,
+  pitch: 1,
+  fever: 1,
+  combo: 1,
+  labels: true,
+};
+export const fx = { ...standard };
+export function preset(i: number) {
+  const amount = [0.45, 1, 1.55][i];
+  Object.assign(fx, standard, {
+    landing: Math.round(10 * amount),
+    squash: amount,
+    sink: 6 * amount,
+    trail: Math.round(7 * amount),
+    sparks: Math.round(30 * amount),
+    fever: amount,
+    combo: amount,
+  });
+}
+import { book, kinds } from "./catalog.ts";
 import { active } from "./physics.ts";
 import { patterns } from "./catalog.ts";
 function badge(x: number, y: number, str: string, bg: string, size = 16) {
@@ -71,7 +98,7 @@ function hero(
 ) {
   ctx.save();
   ctx.translate(Math.round(x), Math.round(y));
-  const squash = Math.max(0, 1 - land * 7);
+  const squash = Math.max(0, 1 - land * 7) * fx.squash;
   ctx.scale(dir * (1 + squash * 0.22), 1 - squash * 0.27 + (fall ? 0.04 : 0));
   const pal = {
     "#": ink,
@@ -165,7 +192,7 @@ function sky(t: number, cam: number) {
     const w = Math.round(Math.sqrt(110 - j * j)) * 4;
     box(285 - w, 350 + j * 4, w * 2, 4, "#fff9c4");
   }
-  for (let i = 0; i < 10; i++) {
+  for (let i = 0; i < fx.landing; i++) {
     const x = ((i * 239 + t * (4 + (i % 3))) % 560) - 110,
       y = ((i * 113 + cam * 0.16) % 470) - 42;
     for (const [dx, dy, w, h] of [
@@ -256,7 +283,9 @@ function logo(word: string, y: number, s: number) {
 }
 let facing = 1;
 export function draw(g: Game, t: number, home: boolean, flags: string[]) {
-  sky(t, g.cam);
+  if (home || !g.live) sky(t, home ? 0 : g.cam);
+  else scenery(ctx, g, t);
+  const objStart = performance.now();
   if (home) {
     logo("JUMP", 92, 12);
     logo("INFINITY", 196, 7);
@@ -283,6 +312,43 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   const b = g.b,
     Y = (y: number) => H - 100 + g.cam - y,
     c = g.c;
+  const ac = g.a,
+    F = ac.fever;
+  ctx.save();
+  if (t - g.last < 0.14 && fx.shake)
+    ctx.translate(0, fx.shake * Math.sin(t * 90));
+  if (F >= 0) {
+    const bg = ctx.createLinearGradient(0, 0, 0, H);
+    bg.addColorStop(0, F === 6 ? "#120743ed" : "#30155cc9");
+    bg.addColorStop(1, colors[F] + "42");
+    ctx.fillStyle = bg;
+    ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < fx.sparks * fx.fever; i++)
+      box((i * 57) % W, (i * 103 + t * 86) % H, 3, 3, colors[(F + i) % 7]);
+  }
+  if (g.rocketLeft || b.vy > 850)
+    for (let i = 0; i < 16; i++)
+      box(i * 23, (i * 76 + t * 630) % H, 2, 48, "#ffffff94");
+  for (const v of ac.groups)
+    for (const coin of v.coins) {
+      const x = coin.x,
+        y = Y(coin.y);
+      box(x - 6, y - 8, 12, 16, "#863b31");
+      box(x - 8, y - 5, 16, 10, "#863b31");
+      box(x - 5, y - 6, 10, 12, "#ffcb11");
+      box(x - 3, y - 5, 3, 8, "#fff9ad");
+    }
+  for (const p of ac.drops)
+    badge(p.x, Y(p.y), items[p.id][1], colors[keys.indexOf(p.id) % 7], 19);
+  for (const p of ac.hazards) badge(p.x, Y(p.y), "✹", "#ff6971", 22);
+  if (fx.trail && (g.combo > 1 || F >= 0 || ac.effects.rainbow)) {
+    const tail = ac.trail.slice(
+      -Math.max(1, Math.min(fx.trail, F >= 0 ? 12 : g.combo + 1)),
+    );
+    tail.forEach((p, i) =>
+      box(p.x - 5 - i, Y(p.y) - 24, 10 + 2 * i, 17, colors[i % 7] + "ae"),
+    );
+  }
   if (g.previous) {
     box(0, Y(g.previous), 360, 2, "#fff7aa");
     badge(44, Y(g.previous) - 12, "⚑ 前回", "#ffce55", 12);
@@ -337,7 +403,8 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         ctx.globalAlpha = 0.38;
       if (p.wave && t - p.wave < 0.48)
         box(x - p.w / 2 - 4, y - 5, p.w + 8, 33, "#fff990");
-      island(p, x, y);
+      if (y < -120 || y > 710 || feature(ctx, p, x, y, t, badge)) continue;
+      island(p, x, y + fx.sink * Math.max(0, 1 - (t - (p.bounce ?? -1)) * 6));
       if (kinds.indexOf(k) > 3 && p.age < 0) {
         if (k === "balloon") {
           ctx.fillStyle = "#ff559b";
@@ -382,9 +449,12 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   if (Math.abs(b.vx) > 10) facing = Math.sign(b.vx);
   const a = g.time - g.last;
   for (const x of [b.x - W, b.x, b.x + W]) {
+    if (x < -75 || x > 435) continue;
     hero(x, Y(b.y), t, facing, b.vy < 0, a, b.vx);
     if (flags.includes("hit")) box(x - 11, Y(b.y) - 2, 22, 3, "red");
   }
+  if (g.live) overlaySky(ctx, g, Y, badge);
+  rendering.objects = performance.now() - objStart;
   if (g.points.length && (g.points.length < 3 || t - g.starAt < 2.4)) {
     const path = patterns[g.group % patterns.length];
     box(12, 68, 56, 57, "#202659dd");
@@ -396,9 +466,13 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
       box(x - 3, y - 3, 6, 6, i < g.points.length ? "#ffda38" : "#a4b5dd");
     });
   }
+  ctx.restore();
+  const rank = ["C", "B", "A", "S", "SS", "SSS", "MIRACLE"][
+    [3, 5, 8, 12, 18, 25].filter((n) => g.combo >= n).length
+  ];
   if (g.combo > 1) {
-    badge(180, 44, g.combo + " CHAIN  +" + g.bonus, "#ffdb47", 13);
-    for (let i = 0; i < 6; i++)
+    badge(180, 43, rank + "  " + g.combo + " CHAIN", "#ffdb47", 12);
+    for (let i = 0; i < 6 * fx.combo; i++)
       box(
         b.x + 31 * Math.cos(t * 5 + i),
         Y(b.y) - 22 + 30 * Math.sin(t * 5 + i),
@@ -418,7 +492,93 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         9,
         i % 2 ? "#ffdd45" : "#fff",
       );
-  if (t < g.until) badge(180, 93, g.message, "#fff0a6", 15);
+  box(84, 67, 192, 10, ink);
+  box(
+    86,
+    69,
+    Math.round(
+      188 *
+        clamp01(
+          F >= 0 ? (ac.finish - t) / c.duration : ac.charge / c.threshold,
+        ),
+    ),
+    6,
+    F >= 0 ? colors[F] : "#ffb532",
+  );
+  badge(
+    180,
+    86,
+    F >= 0
+      ? fevers[F] + " FEVER"
+      : "FEVER  " + Math.floor((ac.charge / c.threshold) * 100) + "%",
+    "#fff8d6",
+    11,
+  );
+  badge(310, 82, "● " + ac.coins, "#ffdd49", 12);
+  if (t - ac.glowAt < 1.3) {
+    const technique = techs.indexOf(ac.glow);
+    badge(
+      180,
+      116,
+      ac.glow,
+      technique >= 0 ? colors[technique] : "#fff5b0",
+      15,
+    );
+    if (technique >= 0 || ac.fusion >= 0) {
+      const radius = 30 + Math.min(60, 80 * (t - ac.glowAt));
+      for (let i = 0; i < Math.min(24, fx.sparks); i++) {
+        const angle = i * 2.4 + t * (technique + 2);
+        box(
+          b.x + radius * Math.cos(angle),
+          Y(b.y) - 18 + radius * Math.sin(angle),
+          4,
+          4,
+          colors[(i + technique + 7) % 7],
+        );
+      }
+    }
+  } else if (t < g.until) badge(180, 116, g.message, "#fff0a6", 13);
+  if (ac.grade >= 0 && fx.labels && a < 0.55)
+    badge(
+      Math.max(62, Math.min(298, g.fx)),
+      Math.min(630, Y(g.fy) - 42 - 42 * a),
+      grades[ac.grade] + (ac.streak > 1 ? " ×" + ac.streak : ""),
+      colors[ac.grade + 1],
+      13,
+    );
+  if (t - ac.coinAt < 0.48)
+    badge(180, 602, "AIR LINK ×" + ac.link, "#ffe675", 12);
+  const buffs = keys
+    .filter((k) => ac.effects[k])
+    .map((k) => items[k][1] + Math.ceil(ac.effects[k]! - t));
+  if (buffs.length) badge(180, 144, buffs.join("  "), "#bafaff", 12);
+  if (ac.effects.jet) {
+    box(b.x - 10, Y(b.y) + 2, 20, 12 + 6 * Math.sin(t * 40), "#ff7238");
+    box(b.x - 6, Y(b.y), 12, 10, "#fff389");
+  }
+  if (ac.effects.chute) {
+    ctx.beginPath();
+    ctx.arc(b.x, Y(b.y) - 55, 26, Math.PI, 2 * Math.PI);
+    ctx.fillStyle = "#ffdf83";
+    ctx.fill();
+    for (const d of [-1, 1])
+      line(b.x + d * 26, Y(b.y) - 55, b.x, Y(b.y) - 22, ink);
+  }
+  if (ac.effects.bubble) {
+    ctx.beginPath();
+    ctx.arc(b.x, Y(b.y) - 20, 32, 0, Math.PI * 2);
+    ctx.strokeStyle = "#c6faff";
+    ctx.stroke();
+  }
+  if (ac.grade === 0 || ac.grade === 3)
+    for (let i = 0; i < fx.landing && a < 0.34; i++)
+      box(
+        g.fx + Math.sin(i * 5) * 140 * a,
+        Y(g.fy) - i * 9 * a,
+        4,
+        5,
+        ac.grade === 0 ? "#ffe438" : "#ff6091",
+      );
   if (a < 0.32)
     for (let i = 0; i < 10; i++) {
       const boost = g.kind === "spring";
@@ -430,4 +590,8 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         boost ? "#fff247" : "white",
       );
     }
+}
+
+function clamp01(x: number) {
+  return Math.max(0, Math.min(1, x));
 }

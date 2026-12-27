@@ -85,6 +85,10 @@ if (args is ["--player-demo", var output])
     ("implicit v1 OFF upgrades to ON", () => TestPreference("""{"Version":1,"FreeKeys":false,"Chart":{"Seconds":17}}""",true,17)),
     ("explicit v2 OFF is retained", () => TestPreference("""{"Version":2,"FreeKeys":false}""",false)),
 ];
+if(args is ["--web-output"]) testCases = PlayerTests.Cases;
+if(args is ["--safe-import"])
+    testCases=testCases.Where(t=>t.Name.StartsWith("stem removal") || t.Name.StartsWith("long WAV excerpt") ||
+        t.Name.StartsWith("native section playback") || t.Name.StartsWith("24 second song")).ToArray();
 var failures = 0;
 foreach (var (name, test) in testCases)
 {

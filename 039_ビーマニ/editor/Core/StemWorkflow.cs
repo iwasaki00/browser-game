@@ -57,7 +57,7 @@ public static class StemWorkflow
     };
 
     public static LoadedStem[] ReadBatch(AudioTrack original, string? originalPath, IEnumerable<string> paths, SeparationDetails details,
-        IEnumerable<LoadedStem> existing, int expected = 0, CancellationToken token = default)
+        IEnumerable<LoadedStem> existing, int expected = 0, CancellationToken token = default, IProgress<string>? progress = null)
     {
         var filenames = paths.Select(Path.GetFullPath).ToArray();
         var prior = existing.ToArray();
@@ -76,7 +76,7 @@ public static class StemWorkflow
         foreach (var path in filenames)
         {
             token.ThrowIfCancellationRequested();
-            var wav = WaveFiles.Read(path);
+            var wav = WaveFiles.Read(path, token, progress);
             decoded += wav.Samples.Length;
             if (decoded > 128_000_000) throw new InvalidDataException("分離音源がメモリ上限を超えます。不要なパートを外すか、15～30秒の実験区間を作ってから取り込んでください。");
             using var reader = WaveFiles.Open(path);

@@ -86,7 +86,7 @@ internal sealed partial class EditorForm
             var scratch = new CheckBox { Text = "SCRATCHも使う", AutoSize = true };
             var manual = new CheckBox { Text = "手動編集済みも含める", AutoSize = true };
             var speed = Number(1, 999, editor.bpm.Value, 2);
-            var first = Number(-180000, 180000, (decimal)state.Grid.Origin * 1000 / raw.Rate, 3);
+            var first = Number(-20000000, 20000000, (decimal)state.Grid.Origin * 1000 / raw.Rate, 3);
             first.Minimum = -(first.Maximum = (decimal)raw.Frames * 1000 / raw.Rate);
             speed.Dock = first.Dock = DockStyle.None;
             var confirmed = new CheckBox { Text = "第1拍を確認済み", AutoSize = true, Checked = state.Grid.OriginConfirmed };

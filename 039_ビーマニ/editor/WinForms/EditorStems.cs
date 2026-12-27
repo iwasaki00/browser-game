@@ -16,6 +16,7 @@ internal sealed partial class EditorForm
             var stem = FocusedStem;
             if (assistOpen && assistPanel!.BySource && stem != null) assistPanel.ChooseColumn(stem.Spec.Id);
             else if (timelinePreview is { Mode: PreviewMode.Stem }) StopPlayback();
+            assistPanel?.RefreshStemTarget();
             sourceInfo.Text = stem is null ? "未登録" : $"{stem.Spec.Group} / {stem.Spec.Method}\n{(stem.Spec.Active ? "採用中" : "比較候補")} · {TrackInfo(stem.Raw)}";
             alignmentResult.Text = "選択範囲から補正の候補を求めます。";
             alignmentInfo.Text = AlignmentText();
@@ -41,89 +42,148 @@ internal sealed partial class EditorForm
             + "3. 特徴的な音を波形上で短く選び、右の元の音源とレーンを選んで「範囲から追加」を数回使います。\n"
             + "4. 比較したい区間を選び、背景を聴いて他楽器の欠損・混入を確認します。\n5. オート再構成でアタックや余韻を確認します。\n"
             + "6. 手動再演奏を区間の最後まで流し、早押し・遅押し・同時押しも試します。\n"
-            + "7. A/B/C/D 比較で背景と手動の自然さを別々に記録し、プロジェクトを保存します。\n\n"
+            + "7. 「音の抜き出し・復元を比較」で背景と手動の自然さを別々に記録し、プロジェクトを保存します。\n\n"
             + "同じ楽器の候補には音源設定で同じグループ名を付け、「方式を比較」を使います。", "実楽曲での試聴の手順");
     }
 
-    private async Task RemoveFocusedStemAsync(string? backupFolder = null, Action<Form>? inspectDialog = null)
+    private sealed record LibraryState(LoadedStem[] Tracks, SectionProject? Sections, StemWorkflowState Workflow,string? Focus);
+    private LibraryState CaptureLibrary()=>new(stems,sectionProject,workflow,FocusedStem?.Spec.Id);
+
+    private async Task ApplyLibraryAsync(AssistEdit edit, LibraryState next)
     {
-        if (busy || FocusedStem is not { } chosen) return;
+        var prior=CaptureLibrary();
+        var previous=AssistSnapshot();
+        async Task Install(AssistEdit value,LibraryState library)
+        {
+            if(original is null)
+            {
+                stems=library.Tracks;
+                RefreshStemControls(library.Focus);
+            }
+            else
+                await InstallProjectAsync(original,library.Tracks,value.Notes,applied,false,
+                    focusId:library.Focus,recordAssistUndo:false,libraryEdit:true);
+            sectionProject=library.Sections;
+            workflow=library.Workflow;
+            assist=value.State;
+            RefreshAssist();
+            assistPanel?.RestoreSelection(value);
+            if(sectionProject!=null) sectionCache.RetainMedia(sectionProject);
+        }
+        try { await Install(edit,next); }
+        catch
+        {
+            if(!ReferenceEquals(stems,prior.Tracks)) await Install(previous,prior);
+            throw;
+        }
+    }
+
+    private async Task RemoveFocusedStemAsync(string? replacement = null, Action<Form>? inspectDialog = null)
+    {
+        if (busy || assistPanel?.Busy==true || FocusedStem is not { } chosen) return;
         var id = chosen.Spec.Id;
         var state = original is null ? null : CaptureProject();
         var current = state is null ? null : sectionProject?.Capture(state);
         StemRemoval.Impact[] impacts = current is not null
             ? current.Sections.Select(item => StemRemoval.Inspect(item.State, id, item.Name)).ToArray()
             : state is null ? [new("編集中", chosen.Spec, 0, 0, null)] : [StemRemoval.Inspect(state, id, "編集中")];
-        var blocked = impacts.Any(item => item.Notes > 0);
-        using var confirm = new StemRemovalDialog(chosen.Spec.Name, impacts, blocked, state is not null);
+        using var confirm = new StemRemovalDialog(chosen.Spec, impacts, Unsaved);
         if (inspectDialog is not null) confirm.Shown += (_, _) => inspectDialog(confirm);
-        if (confirm.ShowDialog(this) != DialogResult.Yes || blocked) return;
-        await WorkAsync("登録を解除しています。", async () =>
+        var answer=confirm.ShowDialog(this);
+        if(answer is not (DialogResult.Yes or DialogResult.Retry)) return;
+        if(answer==DialogResult.Retry && inspectDialog==null)
         {
-            var updated = current is null ? null : StemRemoval.Remove(current, id);
-            var retained = state is null ? null : StemRemoval.Remove(state, id);
-            var specs = retained?.Stems ?? StemRemoval.Remaining(stems.Select(item => item.Spec).ToArray(), id);
-            var byId = specs.ToDictionary(item => item.Id);
-            var next = stems.Where(item => byId.ContainsKey(item.Spec.Id)).Select(item => item with { Spec = byId[item.Spec.Id] }).ToArray();
-            string? backup = null;
-            if (state is not null)
+            using var picker=new OpenFileDialog{Title="差し替える分離WAV", Filter="WAV (*.wav)|*.wav"};
+            if(picker.ShowDialog(this)!=DialogResult.OK)return;
+            replacement=picker.FileName;
+        }
+        await WorkAsync("音源と参照を確認しています。",async () =>
+        {
+            var prior=AssistSnapshot() with{Library=CaptureLibrary()};
+            var next=prior with{Selected=[],Focus=null,Standalone=null,Library=null};
+            if(answer==DialogResult.Yes)
             {
-                var directory = backupFolder ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "RhythmAudioLab", "Backups");
-                backup = Path.Combine(directory, $"before-stem-removal-{DateTime.Now:yyyyMMdd-HHmmss}-{Guid.NewGuid():N}.json");
-                await Task.Run(() =>
+                var updated=current==null?null:StemRemoval.Remove(current,id,true);
+                var retained=state==null?null:StemRemoval.Remove(state,id,true);
+                var specs=retained?.Stems??StemRemoval.Remaining(stems.Select(s=>s.Spec).ToArray(),id);
+                var tracks=specs.Select(spec=>stems.Single(s=>s.Spec.Id==spec.Id) with{Spec=spec}).ToArray();
+                next=next with {State=retained?.ChartAssist??AssistState.Empty,Notes=retained?.Notes??[]};
+                await ApplyLibraryAsync(next,new(tracks,updated,retained?.Workflow??workflow,tracks.FirstOrDefault(s=>s.Spec.Active)?.Spec.Id));
+            }
+            else
+            {
+                var path=Path.GetFullPath(replacement!);
+                if(string.Equals(path,originalPath,StringComparison.OrdinalIgnoreCase) ||
+                    stems.Any(s=>string.Equals(s.Spec.Path,path,StringComparison.OrdinalIgnoreCase)))
+                    throw new InvalidDataException("原曲・登録済みWAV以外を選択してください。");
+                await ImportAudioAsync([path],async (token,progress)=>
                 {
-                    Directory.CreateDirectory(directory);
-                    if (current is not null) current.Save(backup);
-                    else StudyJson.Save(backup, StudyJson.RelativePaths(backup, state));
+                    var updated=current==null?null:current with{Media=current.Media.Select(m=>m.Id==id?m with{Path=path,Demo=false}:m).ToArray()};
+                    var spec=chosen.Spec with{Path=path,Demo=false,Name=Path.GetFileNameWithoutExtension(path)};
+                    var track=await Task.Run(()=>
+                    {
+                        var wav=WaveFiles.Read(path,token,progress);
+                        var old=current==null?chosen.Raw:WaveFiles.Read(chosen.Spec.Path!,token,progress);
+                        if(wav.Rate!=old.Rate || wav.Channels!=old.Channels || wav.Frames!=old.Frames ||
+                           !wav.Samples.AsSpan().SequenceEqual(old.Samples))
+                            throw new InvalidDataException("長さ・時刻基準または音声が異なります。誤った分類や切り抜きの引継ぎを防ぐため、別音源として登録し再解析してください。");
+                        // Identical PCM allows all undo entries to share immutable audio buffers.
+                        if(updated!=null)
+                        {
+                            var slice=new SectionAudioCache().LoadStem(original!,updated.Find(updated.Active).Start,spec,token:token);
+                            if(!slice.Raw.Samples.AsSpan().SequenceEqual(chosen.Raw.Samples))
+                                throw new InvalidDataException("登録後に音声が変わっています。元のWAVを確認してください。");
+                        }
+                        if(current!=null)
+                            foreach(var section in current.Sections)
+                                StemRemoval.ValidateCuts(section.State,id,section.Start,wav);
+                        else if(state!=null) StemRemoval.ValidateCuts(state,id,0,wav);
+                        return chosen with{Spec=spec,Raw=chosen.Raw with{Name=wav.Name}};
+                    },token);
+                    if(updated!=null) updated=updated with{Sections=updated.Sections.Select(s=>s with{State=s.State with{
+                        Stems=s.State.Stems!.Select(x=>x.Id==id?x with{Name=spec.Name,Demo=false}:x).ToArray()}}).ToArray()};
+                    token.ThrowIfCancellationRequested();
+                    var tracks=stems.Select(s=>s.Spec.Id==id?track:s).ToArray();
+                    await ApplyLibraryAsync(next,new(tracks,updated,workflow,id));
                 });
             }
-            await SetStemLibraryAsync(next, null);
-            if (retained is not null)
-            {
-                assist = retained.ChartAssist ?? AssistState.Empty;
-                workflow = retained.Workflow ?? StemWorkflowState.Empty;
-                sectionProject = updated;
-                if (updated is not null) sectionCache.RetainMedia(updated);
-                RefreshAssist();
-            }
-            SetStatus($"{chosen.Spec.Name} の登録を削除しました。元のWAVは残っています。"
-                + (backup is null ? "" : $" 復元用の編集設定を保存しました。{backup}"));
-        });
+            RememberAssist(prior);
+            SetStatus($"{chosen.Spec.Name} の登録を変更しました。元WAVは残っています。Ctrl＋Zで元に戻せます。");
+        },saveDraft:false);
     }
 
     private sealed class StemRemovalDialog : Form
     {
-        internal StemRemovalDialog(string name, StemRemoval.Impact[] impacts, bool blocked, bool backup)
+        internal StemRemovalDialog(StemSpec spec, StemRemoval.Impact[] impacts, bool dirty)
         {
-            Text = blocked ? "登録音源を削除できません" : "登録音源の削除を確認";
-            AutoScaleMode = AutoScaleMode.Dpi;
-            StartPosition = FormStartPosition.CenterParent;
-            FormBorderStyle = FormBorderStyle.FixedDialog;
-            MaximizeBox = MinimizeBox = ShowInTaskbar = false;
-            ClientSize = new(540, 306);
-            var intro = new Label { Dock = DockStyle.Top, Height = 51, Padding = new(12, 8, 12, 0),
-                AutoEllipsis = true, Text = blocked
-                    ? $"分離音源「{name}」を参照するノートがあります。"
-                    : $"分離音源「{name}」のプロジェクト登録を削除します。\n元のWAVファイルはそのまま残ります。" };
-            var details = new TextBox { Dock = DockStyle.Fill, ReadOnly = true, Multiline = true, ScrollBars = ScrollBars.Vertical,
-                Text = string.Join(Environment.NewLine, impacts.Where(item => item.Stem is not null || item.Candidates > 0 || item.Notes > 0)
-                    .Select(item => $"{item.Section}　候補 {item.Candidates}件 ／ 参照ノート {item.Notes}件"
-                        + (item.Stem is { } stem ? $"　{stem.Group}（{(stem.Active ? "採用中" : "比較用")}・背景生成{(stem.IncludeInBackground ? "対象" : "対象外")}）" : "")
-                        + (item.NextActive is { } next ? $"　次の採用音源「{next}」" : ""))) };
-            var footer = new TableLayoutPanel { Dock = DockStyle.Bottom, Height = 96, ColumnCount = 1, RowCount = 2, Padding = new(10, 6, 10, 6) };
-            var hint = new Label { Dock = DockStyle.Fill, Text = blocked
-                ? "参照ノートの元音源を編集するか、関連ノートを整理してから、もう一度お試しください。"
-                : "関連する候補と切り抜き設定も登録から外れます。" + (backup ? " 解除前の編集設定は復元用に保存します。" : "") };
-            var close = ButtonFor(blocked ? "閉じる" : "キャンセル");
-            var remove = ButtonFor("登録を削除");
-            close.DialogResult = DialogResult.No;
-            remove.DialogResult = DialogResult.Yes;
-            AcceptButton = CancelButton = close;
-            footer.Controls.Add(hint, 0, 0);
-            footer.Controls.Add(blocked ? Buttons(close) : Buttons(close, remove), 0, 1);
-            Controls.Add(details);
-            Controls.Add(footer);
-            Controls.Add(intro);
+            Text="登録音源の変更を確認";
+            AutoScaleMode=AutoScaleMode.Dpi;
+            StartPosition=FormStartPosition.CenterParent;
+            ClientSize=new(625,365);
+            FormBorderStyle=FormBorderStyle.FixedDialog;
+            MaximizeBox=MinimizeBox=ShowInTaskbar=false;
+            var cancel=ButtonFor("キャンセル");
+            cancel.DialogResult=DialogResult.Cancel;
+            var replace=ButtonFor("別WAVへ差し替える");
+            replace.Enabled=!spec.Demo;
+            replace.DialogResult=DialogResult.Retry;
+            var remove=ButtonFor(impacts.Any(i=>i.Notes+i.Candidates>0)?"音源と関連ノートを削除":"登録を解除");
+            remove.ForeColor=Color.DarkRed;
+            remove.DialogResult=DialogResult.Yes;
+            var actions=new FlowLayoutPanel{Dock=DockStyle.Bottom,AutoSize=true,Padding=new(8),FlowDirection=FlowDirection.RightToLeft};
+            actions.Controls.AddRange([cancel,remove,replace]);
+            var rows=impacts.Select(i=>$"{i.Section}　候補 {i.Candidates}　採用 {i.Notes}　保留 {i.Pending}　除外 {i.Excluded}　キー音 {i.Keys}"+
+                (i.Shared>0?$"（共有参照 {i.Shared} 件を含む）":"")+(i.NextActive==null?"":$"　次の採用音源 {i.NextActive}"));
+            Controls.Add(new TextBox{Multiline=true,ReadOnly=true,Dock=DockStyle.Fill,ScrollBars=ScrollBars.Vertical,TabStop=false,
+                Text=$"{spec.Name}　{Path.GetFileName(spec.Path)}\r\n\r\n"+string.Join("\r\n",rows)});
+            Controls.Add(new Label{Dock=DockStyle.Top,Height=84,Padding=new(12,10,12,0),
+                Text=$"対象の候補 {impacts.Sum(i=>i.Candidates)} 件 ／ 関連ノート {impacts.Sum(i=>i.Notes)} 件"+(dirty?"　【未保存の編集あり】":"")+
+                "\n削除すると関連ノート・候補・音色分類・KEY固定・配置提案も解除されます。\n元のWAVファイルは削除されません。"});
+            Controls.Add(new Label{Dock=DockStyle.Bottom,Height=64,Padding=new(10,6,10,0),
+                Text="差し替えは、長さ・レート・チャンネルと全サンプルが一致するWAVのみです。\n異なる音は新しい音源として追加してください。変更はCtrl＋Zで戻せます。"});
+            Controls.Add(actions);
+            AcceptButton=CancelButton=cancel;
+            Shown+=(_,_)=>cancel.Focus();
         }
     }
 
@@ -162,29 +222,33 @@ internal sealed partial class EditorForm
     {
         var current = stems;
         if (current.Length + paths.Length > StemLibrary.MaxStems) throw new InvalidDataException($"分離音源は{StemLibrary.MaxStems}件までです。");
-        var next = await Task.Run(() =>
+        await ImportAudioAsync(paths, async (token,progress) =>
         {
-            var list = current.ToList();
-            foreach (var path in paths)
+            var next = await Task.Run(() =>
             {
-                var group = Path.GetFileNameWithoutExtension(path);
-                var display = group;
-                for (var suffix = 2; list.Any(item => string.Equals(item.Spec.Group, group, StringComparison.OrdinalIgnoreCase)); suffix++)
-                    group = $"{display} {suffix}";
-                list.Add(new(new(Guid.NewGuid().ToString("N"), group, display, "未設定", Path.GetFullPath(path)), WaveFiles.Read(path)));
-                if (list.Sum(item => (long)item.Raw.Samples.Length) > 128_000_000)
-                    throw new InvalidDataException("登録した音源がメモリ上限を超えます。短いWAVを使用してください。");
-            }
-            return list.ToArray();
+                var list = current.ToList();
+                foreach (var path in paths)
+                {
+                    var group = Path.GetFileNameWithoutExtension(path);
+                    var display = group;
+                    for (var suffix = 2; list.Any(item => string.Equals(item.Spec.Group, group, StringComparison.OrdinalIgnoreCase)); suffix++)
+                        group = $"{display} {suffix}";
+                    list.Add(new(new(Guid.NewGuid().ToString("N"), group, display, "未設定", Path.GetFullPath(path)), WaveFiles.Read(path,token,progress)));
+                    if (list.Sum(item => (long)item.Raw.Samples.Length) > 128_000_000)
+                        throw new InvalidDataException("登録した音源がメモリ上限を超えます。短いWAVを使用してください。");
+                }
+                return list.ToArray();
+            });
+            await SetStemLibraryAsync(next, next.LastOrDefault()?.Spec.Id,token,progress);
         });
-        await SetStemLibraryAsync(next, next.LastOrDefault()?.Spec.Id);
         SetStatus($"分離音源を{paths.Length}件登録しました。{MissingWarning()}");
     }
 
-    private async Task SetStemLibraryAsync(LoadedStem[] next, string? focus)
+    private async Task SetStemLibraryAsync(LoadedStem[] next, string? focus, CancellationToken token=default, IProgress<string>? progress=null)
     {
         if (original is null)
         {
+            token.ThrowIfCancellationRequested();
             StemLibrary.Validate(next.Select(stem => stem.Spec).ToArray());
             stems = next;
             RefreshStemControls(focus);
@@ -198,7 +262,7 @@ internal sealed partial class EditorForm
                 next = await Task.Run(() => next.Select(item => item.Aligned?.OffsetFrames == raw.FramesFromMs(item.Spec.OffsetMs) ? item
                     : sectionCache.LoadStem(raw, start, item.Spec, item.Spec.Demo ? DemoAudio.Create().Target : null)).ToArray());
             }
-            await InstallProjectAsync(original, next, notes, applied, false, selectedNote?.Id, focus);
+            await InstallProjectAsync(original, next, notes, applied, false, selectedNote?.Id, focus,token:token,progress:progress);
         }
     }
 

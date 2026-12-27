@@ -163,7 +163,7 @@ internal sealed partial class EditorForm
         "stems" => stems.Length > 0,
         "exclude" => assist.Candidates.Any(candidate => candidate.Status == CandidateStatus.Excluded),
         "adopt" => notes.Length > 0 && assist.Candidates.Any(candidate => candidate.Status == CandidateStatus.Adopted),
-        "export" => tutorial.Package is { } package && File.Exists(Path.Combine(package, "song.json")),
+        "export" => tutorial.Package is { } package && Delivered(package),
         _ => false,
     });
 
@@ -185,13 +185,13 @@ internal sealed partial class EditorForm
         if (assistOpen && assistPanel!.VerticalMode && !ready)
             instruction = step?.Id switch
             {
-                "audition" => "左の「選択音源を再生」でパートを聞けます。譜面をクリックし、右の「試聴」で候補音を確認してください。",
+                "audition" => "左の「選択音源のWAVを聴く」でパートを聞けます。譜面をクリックし、右の「試聴」で候補音を確認してください。",
                 "exclude" => "縦型譜面で使わない音を選び、「選択を除外」を押してください。",
                 "adopt" => "縦型譜面で使う音を選び、「選択を採用 (F5)」を押してください。F5キーでも採用できます。",
                 "lanes" => "採用した音を左右にドラッグして、6つのレーンすべてに音を置いてください。",
                 "compare" when showKeys => "左の「表示設定」で「採用ノートのみ表示」にチェックを入れて、使う音だけを確認しましょう。",
-                "compare" when playKeys => "「採用ノートのみ再生」を押して、使う音だけを聴きましょう。",
-                "compare" => "「A/B/C/D 比較」を開き、「B 背景のみ」と「C オート・現在」を聴き比べてください。",
+                "compare" when playKeys => "「全音源の採用ノートを聴く」を押して、使う音だけを聴きましょう。",
+                "compare" => "「音の抜き出し・復元を比較」を開き、「再生」を押して「B 背景のみ」と「C オート再構成」を聴き比べてください。",
                 _ => instruction,
             };
         if ((showKeys || playKeys) && (!assistOpen || !assistPanel!.VerticalMode))
@@ -199,7 +199,7 @@ internal sealed partial class EditorForm
         tutorialStemField.BackColor = step?.Id == "drums" && !ready ? Color.OrangeRed : SystemColors.Control;
         if (tutorialStemField.Controls.Count > 0) tutorialStemField.Controls[0].BackColor = SystemColors.Control;
         tutorialTake.Visible = step?.Id == "web";
-        tutorialTake.Enabled = !busy && tutorial?.Package is { } package && File.Exists(Path.Combine(package, "song.json"));
+        tutorialTake.Enabled = !busy && tutorial?.Package is { } package && Delivered(package);
         var button = step?.Id switch
         {
             "demo" => loadDemo, "own" => loadOriginal, "stems" => loadStem,
@@ -277,7 +277,7 @@ internal sealed partial class EditorForm
         "stems" or "drums" => "確認済み。分離音源が選択されました。",
         "detect" => "確認済み。ノート候補一覧が更新されました。",
         "adopt" or "lanes" => "確認済み。ノート一覧に編集結果が反映されました。",
-        "export" => "確認済み。Webプレイ用フォルダーの出力に成功しました。",
+        "export" => "確認済み。Web用の曲データの出力に成功しました。",
         _ => "確認済み。「次へ」で続けます。",
     };
 
@@ -307,7 +307,7 @@ internal sealed partial class EditorForm
     {
         tutorial = tutorial! with { Package = package, Evidence = tutorial.Evidence.Where(id => id != "web").ToArray() };
         Tutorial.Save(tutorialRoot!, tutorial);
-        lessonFeedback = $"確認済み。曲フォルダ {package}";
+        lessonFeedback = $"確認済み。出力先 {package}";
     }
 
     private Task LoadTutorialDemoAsync() => WorkAsync("教材のWAVと練習譜面を準備しています。", async () =>
@@ -376,7 +376,7 @@ internal sealed partial class EditorForm
 
     private async Task VerifyTutorialTakeAsync()
     {
-        var package = tutorial?.Package ?? throw new InvalidOperationException("先にWeb用の曲フォルダを書き出してください。");
+        var package = tutorial?.Package ?? throw new InvalidOperationException("先にWeb用の曲データを書き出してください。");
         using var picker = new OpenFileDialog { Title = "Webで保存した手動演奏ログ", Filter = "演奏ログ (*.json)|*.json" };
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         await CheckTutorialTakeAsync(picker.FileName, package);
@@ -384,7 +384,7 @@ internal sealed partial class EditorForm
 
     private async Task CheckTutorialTakeAsync(string log, string package)
     {
-        var review = await Task.Run(() => WebReplay.Inspect(log, package));
+        var review = await Task.Run(() => WebOutput.WithFolder(package,dir=>WebReplay.Inspect(log,dir)));
         if (review.Limit <= review.Take.StartFrame || !review.Rows.Any(row => row.ScheduledFrame is not null || row.Result == "MISS"))
             throw new InvalidDataException("ノートが判定されるまで演奏し、入力ログを保存してください。");
         RecordTutorial("web");

@@ -128,9 +128,7 @@ internal sealed partial class EditorForm
             filter.SelectedIndex = 2;
             SelectCandidate(batch[1]);
             SelectRow(rows.Rows.Cast<DataGridViewRow>().Single(row => (int)row.Tag! == batch[2]).Index, true, Keys.None);
-            await SetStateAsync(CandidateStatus.Excluded, (_, _) => false);
-            if (editor.notes.Length != 47) throw new InvalidOperationException("確認をキャンセルしてもノートが削除されました。");
-            await SetStateAsync(CandidateStatus.Excluded, (count, affected) => count == 2 && affected == 2);
+            await SetStateAsync(CandidateStatus.Excluded);
             if (editor.notes.Length != 45) throw new InvalidOperationException("採用済みの2件を取り消せません。");
             await TravelAsync(true);
             if (editor.notes.Length != 47) throw new InvalidOperationException("採用済み2件の除外を一度に戻せません。");

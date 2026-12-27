@@ -108,7 +108,7 @@ internal sealed partial class EditorForm : Form
                 if (tutorial is not null && output.Started)
                 {
                     RecordTutorial(output.Mode switch { PreviewMode.Original => "original", PreviewMode.Background => "background", PreviewMode.Auto => "auto", _ => null });
-                    if (CurrentLesson?.Id == "compare" && output.Mode == PreviewMode.Adopted && output.Diagnostics?.Saw("first-nonzero-pcm") == true)
+                    if (CurrentLesson?.Id == "compare" && output.Mode == PreviewMode.Adopted && timelinePreview?.AdoptedSourceId is null && output.Diagnostics?.Saw("first-nonzero-pcm") == true)
                         RecordTutorial("play-keys");
                 }
                 if (output.Mode == PreviewMode.Manual && frame is int current) manualReached = Math.Max(manualReached, current);
@@ -220,7 +220,7 @@ internal sealed partial class EditorForm : Form
 
     private static float Gain(NumericUpDown control) => (float)(control.Value / 100);
 
-    private async Task WorkAsync(string working, Func<Task> action)
+    private async Task WorkAsync(string working, Func<Task> action, bool saveDraft=true)
     {
         if (busy) return;
         busy = true;
@@ -229,7 +229,8 @@ internal sealed partial class EditorForm : Form
         workArea.Enabled = false;
         SetStatus(working);
         UpdateTutorial();
-        try { await action(); SaveTutorialDraft(); }
+        try { await action(); if(saveDraft) SaveTutorialDraft(); }
+        catch (OperationCanceledException) { SetStatus("操作をキャンセルしました。"); }
         catch (Exception error) { SetStatus(error.Message, true); TutorialError(error.Message); }
         finally
         {
@@ -260,15 +261,18 @@ internal sealed partial class EditorForm : Form
             await RegisterWavsAsync([path]);
             return;
         }
-        var track = await Task.Run(() => WaveFiles.Read(path));
-        var available = retainExistingStems ? EnsureActive(stems.Where(stem => !stem.Spec.Demo).ToArray()) : [];
-        await InstallProjectAsync(track, available, [], ReadSettings(), true);
-        projectFile = null;
-        originalPath = path;
-        originalDemo = false;
-        evaluations.Clear();
-        song.Text = Path.GetFileNameWithoutExtension(path);
-        SetStatus($"{track.Name} を読み込みました。{MissingWarning()}");
+        await ImportAudioAsync([path], async (token, progress) =>
+        {
+            var track = await Task.Run(() => WaveFiles.Read(path, token, progress), token);
+            var available = retainExistingStems ? EnsureActive(stems.Where(stem => !stem.Spec.Demo).ToArray()) : [];
+            await InstallProjectAsync(track, available, [], ReadSettings(), true, token:token, progress:progress);
+            projectFile = null;
+            originalPath = path;
+            originalDemo = false;
+            evaluations.Clear();
+            song.Text = Path.GetFileNameWithoutExtension(path);
+            SetStatus($"{track.Name} を読み込みました。{MissingWarning()}");
+        });
     }
 
     private Task UseDemoAsync() => WorkAsync("デモを準備しています。", async () =>
@@ -291,13 +295,13 @@ internal sealed partial class EditorForm : Form
 
     private async Task InstallProjectAsync(AudioTrack nextOriginal, LoadedStem[] nextStems, ChartNote[] nextNotes,
         AppliedSettings settings, bool reset, int? selectId = null, string? focusId = null, bool recordAssistUndo = true,
-        bool prealigned = false, CancellationToken token = default, IProgress<string>? progress = null)
+        bool prealigned = false, CancellationToken token = default, IProgress<string>? progress = null, bool libraryEdit=false)
     {
         var sameGrid = original == nextOriginal;
         var result = await Task.Run(() =>
         {
             token.ThrowIfCancellationRequested();
-            var prepared = StemLibrary.Prepare(nextOriginal, prealigned || sameGrid ? nextStems : nextStems.Select(stem => stem with { Aligned = null }).ToArray());
+            var prepared = StemLibrary.Prepare(nextOriginal, prealigned || sameGrid ? nextStems : nextStems.Select(stem => stem with { Aligned = null }).ToArray(), token);
             progress?.Report("波形の表示データを作っています。");
             var start = System.Diagnostics.Stopwatch.GetTimestamp();
             var bands = WaveTimeline.BuildBands(nextOriginal, prepared);
@@ -311,7 +315,7 @@ internal sealed partial class EditorForm : Form
         }, token);
         token.ThrowIfCancellationRequested();
         if (prealigned) sectionCompute = (result.WaveMs, result.MixMs);
-        beforeEdit = !reset && mix is not null && sameGrid ? new(mix.Background, mix.Auto, CaptureProject(false)) : null;
+        beforeEdit = !libraryEdit && !reset && mix is not null && sameGrid ? new(mix.Background, mix.Auto, CaptureProject(false)) : null;
         if (reset)
         {
             gameLength = null;
@@ -320,7 +324,7 @@ internal sealed partial class EditorForm : Form
             assistUndo.Clear();
             assistRedo.Clear();
         }
-        else if (!nextStems.Select(stem => stem.Spec).SequenceEqual(stems.Select(stem => stem.Spec)) || applied != settings)
+        else if (!libraryEdit && (!nextStems.Select(stem => stem.Spec).SequenceEqual(stems.Select(stem => stem.Spec)) || applied != settings))
         {
             assistUndo.Clear();
             assistRedo.Clear();
@@ -334,6 +338,9 @@ internal sealed partial class EditorForm : Form
         lastComparison = null;
         measurementRange = null;
         (original, stems, notes, applied, mix) = (nextOriginal, result.Stems, nextNotes, settings, result.Mix);
+        previewMix = null;
+        adoptedPreview = null;
+        previewSourceId = null;
         workflow = StemWorkflow.RecordConversions(workflow, original, stems);
         if (reset) nextNoteId = notes.Length == 0 ? 1 : notes.Max(note => note.Id) + 1;
         settingsDirty = ReadSettings() != applied;
@@ -342,7 +349,7 @@ internal sealed partial class EditorForm : Form
         RefreshStemControls(focusId ?? FocusedStem?.Spec.Id);
         RefillNotes(selectId);
         metrics.Text = "選択範囲を測定できます。";
-        RefreshAssist();
+        if(!libraryEdit) RefreshAssist();
     }
 
     private string AlignmentText()
@@ -506,23 +513,40 @@ internal sealed partial class EditorForm : Form
 
     private async Task ChooseExportAsync(bool forPlayer = false)
     {
+        if (forPlayer && sectionProject is null && original is {} raw &&
+            WaveFiles.RecommendedLimitExceeded(new(raw.Rate, raw.Channels, gameLength?.Frames ?? raw.Frames)))
+        {
+            using var full = new FullSongDialog(this, SectionProject.FromLegacy(CaptureProject()));
+            full.ShowDialog(this);
+            return;
+        }
         if (sectionProject is { } sections && notes.Any(note => note.PlaybackStart < 0 || (long)note.PlaybackStart + note.Length > original!.Frames)
             && MessageBox.Show(this, $"「{sections.Find(sections.Active).Name}」の境界を越える発音があります。区間外の音は書き出し時に切れます。続けますか？",
                 "区間境界と余韻", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) != DialogResult.Yes) return;
+        if(forPlayer)
+        {
+            using var options=new WebExportDialog(song.Text);
+            if(options.ShowDialog(this)==DialogResult.OK) await DeliverSongAsync(options.Destination,options.Format);
+            return;
+        }
         using var picker = new FolderBrowserDialog { Description = "出力サブフォルダを作成する場所を選択", UseDescriptionForTitle = true };
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         await WorkAsync("WAVと譜面データを書き出しています。", async () =>
         {
-            var package = await ExportAsync(picker.SelectedPath, forPlayer);
-            if (forPlayer) { workflow = workflow.Advance(WorkflowStep.Exported); exportedVersion = CurrentVersion; }
+            var package = await ExportAsync(picker.SelectedPath);
             lastExport = package;
             lastPcm16 = package.Verification;
-            if (forPlayer && tutorial is not null) MarkTutorialExport(package.Path);
             SetStatus($"出力先　{package.Path}\n共通ゲイン {package.Gain:P1} ／ ノート {package.Notes} 件 ／ 曲外で省略 {package.OmittedNotes} 件");
         });
     }
 
     private Task<ExportResult> ExportAsync(string path, bool forPlayer = false)
+    {
+        var generate=PrepareExport(forPlayer);
+        return Task.Run(()=>generate(path,default));
+    }
+
+    private Func<string,CancellationToken,ExportResult> PrepareExport(bool forPlayer)
     {
         var title = song.Text.Trim();
         var tempo = bpm.Value;
@@ -533,9 +557,9 @@ internal sealed partial class EditorForm : Form
         var offset=SectionOffset;
         var snapshot=mix!;
         var sources=stems.Select(stem=>stem.Spec).ToArray();
-        return Task.Run(() => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo,
+        return (path,token) => ChartExport.Write(path, forPlayer || title.Length != 0 ? title : "無題", tempo,
             length?.Render(snapshot,offset)??snapshot, sources, forPlayer,
-            length!=null && section!=null ? length.Trim(section) : section));
+            length!=null && section!=null ? length.Trim(section) : section, token);
     }
 
     private async Task PlayAsync(PreviewMode mode)
@@ -566,7 +590,7 @@ internal sealed partial class EditorForm : Form
             candidatePlayback = new(assist.Candidates, stemId, selectedTrack.StemOffset, project.Rate,
                 selectedTrack.ProjectFrame(selection.Start, project.Rate));
         else if (selectedTrack is { Mode: PreviewMode.Adopted, ChartTransport: true })
-            candidatePlayback = CandidatePlayback.ForAdopted(mix, selection.Start);
+            candidatePlayback = CandidatePlayback.ForAdopted(AdoptedForSource(mix, selectedTrack.AdoptedSourceId), selection.Start);
         if (loop) verticalLoop = (mode, selection);
         SetStatus("音声出力を準備しています。");
         if (selectedTrack is not null) assistPanel?.ShowChartPlaying($"準備中　{selectedTrack.Label}");

@@ -1,0 +1,26 @@
+[
+  {
+    "file": "300-rhythm-full-4a7b38f5c3034afea00276778a6116e9.zip",
+    "items": 13,
+    "packed": 38540787,
+    "unpacked": 57612536,
+    "version": 3,
+    "notes": 1,
+    "duration": 14400000,
+    "frames": 14400000,
+    "manifest": "song.json",
+    "folderEqual": null
+  },
+  {
+    "file": "日本語の曲 テスト-rhythm-lab-20261227-090027-eb1a0d.zip",
+    "items": 359,
+    "packed": 62229768,
+    "unpacked": 60686585,
+    "version": 2,
+    "notes": 354,
+    "duration": 3703380,
+    "frames": 0,
+    "manifest": "song.json",
+    "folderEqual": true
+  }
+]

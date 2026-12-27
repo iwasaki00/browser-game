@@ -1,0 +1,18 @@
+✔ LAN advertises only listening private adapters with bound ports (1.5657ms)
+✔ loopback service reports actual state, never exposes WAV or project files (64.0176ms)
+✔ public URL excludes credentials, query and fragment; no localhost suggestion (0.6773ms)
+✔ free sequence uses the song clock and never consumes MISS or doubles a hit (1.9271ms)
+✔ range start, loop, backwards seek, OFF and correction (0.3824ms)
+✔ six keys and same-time layers (0.2771ms)
+✔ free voice limit, safe master, same slice, resume and restart (3.3974ms)
+✔ cropped songs keep the free sound before the first judgement on retry and seek (2.9175ms)
+✔ manual voices respect the game envelope without fading an on-time hit twice (0.5477ms)
+✔ initial keys cannot spoof a scored ID or reference missing audio (0.2396ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 273.2968

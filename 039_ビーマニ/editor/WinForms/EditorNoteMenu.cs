@@ -5,7 +5,7 @@ internal static class NoteHelp
     internal const string Output = "短いキー音が『プッ』としか聞こえない場合は、音声出力経路を確認してください。"
         + "HDMI経由でディスプレイのヘッドホン端子を使用すると、環境によっては音の冒頭が聞こえにくくなることがあります。"
         + "PC本体の音声端子へ直接接続するなど、別の出力方法でも比較してください。";
-    internal const string Sequence = "複数選択時は発音順に間隔を空けて鳴らします。曲のリズムで聴くには「採用ノートのみ再生」を使います。";
+    internal const string Sequence = "複数選択時は発音順に間隔を空けて鳴らします。曲のリズムで聴くには「全音源の採用ノートを聴く」を使います。";
     internal const string Audition = "選択しているノートのキー音だけを試聴します。ショートカット：F11\n"
         + Sequence + "\n\n" + Output;
 }

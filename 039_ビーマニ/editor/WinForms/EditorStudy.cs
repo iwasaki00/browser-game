@@ -5,10 +5,10 @@ namespace RhythmAudioLab.Editor;
 
 internal sealed partial class EditorForm
 {
-    private readonly Button openCompare = ButtonFor("A/B/C/D 比較"), saveProject = ButtonFor("プロジェクトを保存"), openProject = ButtonFor("開く");
+    private readonly Button openCompare = ButtonFor("音の抜き出し・復元を比較"), saveProject = ButtonFor("プロジェクトを保存"), openProject = ButtonFor("開く");
     private readonly Button estimateAlignment = ButtonFor("位置ずれを推定"), showTiming = ButtonFor("入力ログ・分布"), showWavReport = ButtonFor("直近のWAV検証");
     private readonly Label alignmentResult = Info("選択範囲から補正の候補を求めます。");
-    private readonly NumericUpDown cutStart = Number(0, 180000, 0, 3), noteRemoval = Number(0, 100, 100), manualOffset = Number(-300, 300, 0, 3);
+    private readonly NumericUpDown cutStart = Number(0, 20000000, 0, 3), noteRemoval = Number(0, 100, 100), manualOffset = Number(-300, 300, 0, 3);
     private readonly Stopwatch manualClock = new();
     private readonly List<ManualInput> manualInputs = [];
     private FrameRange manualRange;
@@ -72,6 +72,7 @@ internal sealed partial class EditorForm
         {
             var source = sections.DemoOriginal ? null : ResolveMedia(path, sections.OriginalPath, "原曲");
             var mediaList = sections.Media.Select(stem => stem.Demo ? stem : stem with { Path = ResolveMedia(path, stem.Path, $"分離音源 {Path.GetFileName(stem.Path)}") }).ToArray();
+            ConfirmLongAudio(mediaList.Where(m=>!m.Demo).Select(m=>m.Path!).Concat(source is null?[]:[source]));
             await WithSectionProgressAsync("区間プロジェクトを読み込む", (progress, token) =>
                 OpenSectionAsync(sections with { OriginalPath = source, Media = mediaList }, progress, token));
             return;
@@ -79,24 +80,27 @@ internal sealed partial class EditorForm
         var data = file.Single!;
         string? media = data.DemoOriginal ? null : ResolveMedia(path, data.OriginalPath, "原曲");
         var specs = data.Stems!.Select(spec => spec.Demo ? spec : spec with { Path = ResolveMedia(path, spec.Path, spec.Name) }).ToArray();
-        var (raw, loaded) = await Task.Run(() =>
+        await ImportAudioAsync(specs.Where(s=>!s.Demo).Select(s=>s.Path!).Concat(media is null ? [] : [media]), async (token,progress) =>
         {
-            var demo = data.DemoOriginal || specs.Any(spec => spec.Demo) ? DemoAudio.Create() : default;
-            var raw = data.DemoOriginal ? demo.Original : WaveFiles.Read(media!);
-            if (raw.Rate != data.Rate || raw.Frames != data.Frames || raw.Channels != data.Channels)
-                throw new InvalidDataException("保存時と原曲のサンプルグリッドが異なります。");
-            var list = new List<LoadedStem>();
-            long count = 0;
-            foreach (var spec in specs)
+            var (raw, loaded) = await Task.Run(() =>
             {
-                var track = spec.Demo ? demo.Target : WaveFiles.Read(spec.Path!);
-                count += track.Samples.LongLength;
-                if (count > 128_000_000) throw new InvalidDataException("音源がメモリ上限を超えます。");
-                list.Add(new(spec, track));
-            }
-            return (raw, list.ToArray());
+                var demo = data.DemoOriginal || specs.Any(spec => spec.Demo) ? DemoAudio.Create() : default;
+                var raw = data.DemoOriginal ? demo.Original : WaveFiles.Read(media!, token, progress);
+                if (raw.Rate != data.Rate || raw.Frames != data.Frames || raw.Channels != data.Channels)
+                    throw new InvalidDataException("保存時と原曲のサンプルグリッドが異なります。");
+                var list = new List<LoadedStem>();
+                long count = 0;
+                foreach (var spec in specs)
+                {
+                    var track = spec.Demo ? demo.Target : WaveFiles.Read(spec.Path!, token, progress);
+                    count += track.Samples.LongLength;
+                    if (count > 128_000_000) throw new InvalidDataException("音源がメモリ上限を超えます。");
+                    list.Add(new(spec, track));
+                }
+                return (raw, list.ToArray());
+            });
+            await RestoreSectionStateAsync(data with { OriginalPath = media }, raw, loaded, false, token, progress);
         });
-        await RestoreSectionStateAsync(data with { OriginalPath = media }, raw, loaded, false);
         sectionProject = null;
         sectionCache.Clear();
         ShowActiveSection();

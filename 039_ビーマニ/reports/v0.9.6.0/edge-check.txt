@@ -1,0 +1,68 @@
+[
+  {
+    width: 1920,
+    height: 1080,
+    dpr: 1,
+    canvas: [ 1064, 790 ],
+    pad: [ 175, 122 ],
+    bottom: 1011.8125,
+    fps: 59.9
+  },
+  {
+    width: 1366,
+    height: 768,
+    dpr: 1,
+    canvas: [ 1064, 512 ],
+    pad: [ 175, 92.15625 ],
+    bottom: 699.8125,
+    fps: 60
+  },
+  {
+    width: 844,
+    height: 390,
+    dpr: 2,
+    canvas: [ 832, 219 ],
+    pad: [ 136.328125, 64 ],
+    bottom: 343,
+    fps: 60
+  },
+  {
+    width: 667,
+    height: 375,
+    dpr: 2,
+    canvas: [ 655, 204 ],
+    pad: [ 106.828125, 64 ],
+    bottom: 328,
+    fps: 60
+  },
+  {
+    width: 932,
+    height: 430,
+    dpr: 3,
+    canvas: [ 920, 259 ],
+    pad: [ 151, 64 ],
+    bottom: 383,
+    fps: 60
+  }
+]
+300 · BPM 120 · 1 ノート 300.00 秒　1 ノート　KEY2　SCRATCH 0 件
+node : file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:29
+発生場所 行:6 文字:212
++ ... reference='Continue';node tests/browser-check.js --ux @z 2>&1 | Tee-O ...
++                          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (file:///C:/_wk/...ser-check.js:29:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  throw new Error(`待機タイムアウト · ${label}`);
+        ^
+
+Error: 待機タイムアウト · clock C:\_wk\github\browser-game\039_ビーマニ\editor\.artifacts\v946\fixture\editor\.artifacts\v954b\300-
+rhythm-full-4a7b38f5c3034afea00276778a6116e9.zip
+    at waitFor (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:29:9
+)
+    at async run (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/ux-browser.js:81:5)
+    at async runBrowser (file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-chec
+k.js:134:7)
+    at async file:///C:/_wk/github/browser-game/039_%E3%83%93%E3%83%BC%E3%83%9E%E3%83%8B/tests/browser-check.js:295:42
+
+Node.js v25.9.0

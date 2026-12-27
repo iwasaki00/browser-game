@@ -1,0 +1,4 @@
+Chrome Chrome/159.0.8154.113 300-rhythm-full-4a7b38f5c3034afea00276778a6116e9.zip 300 · BPM 120 · 1 ノート 300.00 秒 · 曲データ v3
+Chrome Chrome/159.0.8154.113 日本語の曲 テスト-rhythm-lab-20261227-090027-eb1a0d.zip 日本語の曲 テスト · BPM 120 · 354 ノート 83.98 秒 · 曲データ v2
+Edge Edg/159.0.4402.78 300-rhythm-full-4a7b38f5c3034afea00276778a6116e9.zip 300 · BPM 120 · 1 ノート 300.00 秒 · 曲データ v3
+Edge Edg/159.0.4402.78 日本語の曲 テスト-rhythm-lab-20261227-090027-eb1a0d.zip 日本語の曲 テスト · BPM 120 · 354 ノート 83.98 秒 · 曲データ v2

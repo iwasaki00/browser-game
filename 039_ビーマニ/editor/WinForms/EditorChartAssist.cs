@@ -13,7 +13,7 @@ internal sealed partial class EditorForm
     private int assistPanelHeight;
     private bool fittingAssistSplit;
     private bool assistOpen => assistPanel is not null && !candidateSplit.Panel2Collapsed;
-    private sealed record AssistEdit(AssistState State, ChartNote[] Notes, decimal Bpm, int[]? Selected = null, int? Focus = null, int? Standalone = null, GameLength? Length = null);
+    private sealed record AssistEdit(AssistState State, ChartNote[] Notes, decimal Bpm, int[]? Selected = null, int? Focus = null, int? Standalone = null, GameLength? Length = null, LibraryState? Library=null);
 
     private void BindAssistActions()
     {
@@ -177,11 +177,16 @@ internal sealed partial class EditorForm
         if (from.Count == 0) return;
         var previous = AssistSnapshot();
         var target = from[^1];
-        if (!notes.SequenceEqual(target.Notes))
+        if (target.Library is {} library)
+        {
+            previous=previous with { Library=CaptureLibrary() };
+            await ApplyLibraryAsync(target,library);
+        }
+        else if (!notes.SequenceEqual(target.Notes))
             await InstallProjectAsync(original!, stems, target.Notes, applied, false, recordAssistUndo: false);
         from.RemoveAt(from.Count - 1);
         PushEdit(backwards ? assistRedo : assistUndo, previous);
-        assist = ChartAssist.Record(target.State with { History = previous.State.History }, backwards ? "元に戻す" : "やり直す", []);
+        assist = target.Library is not null ? target.State : ChartAssist.Record(target.State with { History = previous.State.History }, backwards ? "元に戻す" : "やり直す", []);
         SetLength(target.Length);
         SetAssistTempo(target.Bpm);
         RefreshAssist();
@@ -207,11 +212,11 @@ internal sealed partial class EditorForm
         private readonly AudioOutput trial = new();
         private WaveTimeline waveform => editor.wave;
         private readonly ComboBox source = Choice(), division = Choice(), policy = Choice(), chosenLane = Choice(), editLane = Choice();
-        private readonly NumericUpDown from = Number(0, 180000, 0, 2), to = Number(0, 180000, 0, 2), sensitivity = Number(0, 100, 64),
+        private readonly NumericUpDown from = Number(0, 20000000, 0, 2), to = Number(0, 20000000, 0, 2), sensitivity = Number(0, 100, 64),
             gap = Number(10, 2000, 85), noise = Number(-90, -3, -45), pre = Number(0, 120, 8), tail = Number(0, 250, 22),
             maximum = Number(20, 2000, 340), fadeHead = Number(0, 100, 2), fadeTail = Number(0, 250, 14), tempo = Number(1, 999, 120, 2),
-            origin = Number(-180000, 180000, 0, 2), editStart = Number(0, 180000, 0, 3), editEnd = Number(0, 180000, 0, 3),
-            editJudge = Number(0, 180000, 0, 3), editFadeHead = Number(0, 100, 2, 3), editFadeTail = Number(0, 250, 14, 3);
+            origin = Number(-20000000, 20000000, 0, 2), editStart = Number(0, 20000000, 0, 3), editEnd = Number(0, 20000000, 0, 3),
+            editJudge = Number(0, 20000000, 0, 3), editFadeHead = Number(0, 100, 2, 3), editFadeTail = Number(0, 250, 14, 3);
         private readonly TextBox cycle = new() { Text = "1,2,3,4,5", Dock = DockStyle.Fill };
         private readonly CheckBox snap = new() { Text = "判定位置を吸着", AutoSize = true }, showGrid = new() { Text = "拍グリッド表示", AutoSize = true, Checked = true };
         private readonly Label feedback = new() { Dock = DockStyle.Fill, AutoEllipsis = true, TextAlign = ContentAlignment.MiddleLeft },
@@ -576,7 +581,7 @@ internal sealed partial class EditorForm
             feedback.Text = $"候補 #{item.Id} を更新しました。";
         });
 
-        private Task SetStateAsync(CandidateStatus status, Func<int, int, bool>? confirmRemoval = null) => GuardAsync(async () =>
+        private Task SetStateAsync(CandidateStatus status) => GuardAsync(async () =>
         {
             var ids = Selection();
             var changes = visibleCandidates.Values.Where(item => ids.Contains(item.Id) && item.Status != status).ToArray();
@@ -584,17 +589,20 @@ internal sealed partial class EditorForm
             if (changed.Count == 0) return;
             var linked = changes.Where(item => item.Status == CandidateStatus.Adopted && item.ChartNoteId.HasValue)
                 .Select(item => item.ChartNoteId!.Value).ToHashSet();
-            var removed = editor.notes.Count(note => linked.Contains(note.Id));
-            if (removed != 0 && !(confirmRemoval?.Invoke(changed.Count, removed) ?? (MessageBox.Show(editor,
-                $"候補{changed.Count}件を変更します。採用済みのノート{removed}件を譜面から取り除きます。続けますか？",
-                "採用済みノートの変更", MessageBoxButtons.YesNo, MessageBoxIcon.Warning, MessageBoxDefaultButton.Button2) == DialogResult.Yes)))
-                return;
+            var remaining = linked.Count == 0 ? null : editor.notes.Where(note => !linked.Contains(note.Id)).ToArray();
             var state = editor.assist with { Candidates = editor.assist.Candidates.Select(item => changed.Contains(item.Id)
                 ? item with { Status = status, ChartNoteId = null } : item).ToArray() };
             await editor.ApplyAssistAsync(ChartAssist.Record(state, status == CandidateStatus.Excluded ? "除外" : "未採用へ戻す", changed),
-                chart: removed == 0 ? null : editor.notes.Where(note => !linked.Contains(note.Id)).ToArray());
+                chart: remaining);
             Reload(Selected?.Id);
-            Report($"{changed.Count}件を{(status == CandidateStatus.Excluded ? "除外" : "未採用に変更")}しました。");
+            var sources = changes.Select(item => item.SourceId).Distinct().ToArray();
+            var name = sources.Length == 1
+                ? editor.stems.FirstOrDefault(s => s.Spec.Id == sources[0])?.Spec.Name ?? "統合譜面"
+                : $"{sources.Length}音源";
+            var verb = status == CandidateStatus.Excluded ? "除外" : "保留に";
+            var message = $"{name}：選択した{changed.Count}件を{verb}しました。Ctrl＋Zで戻せます。";
+            Report(message);
+            editor.SetStatus(message);
         });
 
         private Task AdoptAsync() => AdoptAsync(Selection());
@@ -609,7 +617,7 @@ internal sealed partial class EditorForm
             await editor.ApplyAssistAsync(next.State, chart: next.Notes, newId: next.NextId);
             editor.workflow = editor.workflow.Advance(WorkflowStep.Adopted);
             Reload(Selected?.Id);
-            feedback.Text = $"{count}件を採用しました。メイン画面のA/B/C/D比較で試聴できます。";
+            feedback.Text = $"{count}件を採用しました。「音の抜き出し・復元を比較」で試聴できます。";
         });
 
         internal AssistEdit Snapshot() => new(editor.assist,editor.notes,editor.bpm.Value,selection.ToArray(),focusedId,standaloneNote);
@@ -622,12 +630,19 @@ internal sealed partial class EditorForm
             if (!occupied && editor.assistOpen) { ReadGrid(); Reload(focusedId); }
         }
         internal Task TravelShortcutAsync(bool backwards) => TravelAsync(backwards);
-        private Task TravelAsync(bool backwards) => GuardAsync(async () =>
+        private Task TravelAsync(bool backwards)
         {
-            await editor.TravelAssistAsync(backwards);
-            ReadGrid();
-            Reload(focusedId);
-        });
+            var stack=backwards?editor.assistUndo:editor.assistRedo;
+            // Source changes must rebuild the picker even when the last column disappears.
+            if(stack.LastOrDefault()?.Library!=null)
+                return editor.WorkAsync("音源と譜面を復元しています。",()=>editor.TravelAssistAsync(backwards),saveDraft:false);
+            return GuardAsync(async () =>
+            {
+                await editor.TravelAssistAsync(backwards);
+                ReadGrid();
+                Reload(focusedId);
+            });
+        }
 
         private Task CompareDraftAsync() => GuardAsync(async () =>
         {

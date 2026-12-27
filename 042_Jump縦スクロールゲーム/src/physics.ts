@@ -1,10 +1,19 @@
-﻿import type { Kind } from "./catalog.ts";
+import type { Kind } from "./catalog.ts";
 export type { Kind } from "./catalog.ts";
 export const W = 360,
   H = 680,
   dt = 1 / 120;
 export const defaults = {
   gravity: 1200,
+  worlds: 1,
+  wind: 0,
+  actions: 1,
+  perfect: 20,
+  great: 48,
+  edge: 85,
+  threshold: 100,
+  duration: 8,
+  power: 1.2,
   jump: 720,
   speed: 260,
   accel: 1650,
@@ -38,6 +47,15 @@ export function reach(c: Config, t: number) {
   return (c.accel * a * a) / 2 + c.speed * (t - a);
 }
 export interface Platform {
+  gate?: number;
+  actor?: number;
+  isle?: number;
+  path?: number;
+  order?: number;
+  placed?: boolean;
+  row?: number;
+  decorated?: boolean;
+  bounce?: number;
   x: number;
   y: number;
   w: number;
@@ -74,10 +92,19 @@ export function future(p: Platform, c: Config, t: number) {
     y = p.base + 42 * Math.sin(angle);
   }
   if (p.kind === "balloon") y = Math.min(p.base + 80, y + t * 16);
+  if (p.actor === 0) x = wrap(p.origin + 55 * Math.sin((p.clock + t) * 0.8));
+  if (p.actor === 1) y = p.base + Math.min(125, 12 * (p.clock + t));
+  if (p.kind === "vine" || p.kind === "shoal")
+    x = wrap(
+      p.origin +
+        (p.kind === "vine" ? 34 : 51) * Math.sin(p.phase + (t * c.move) / 36),
+    );
+  if (p.kind === "mist") y = p.base + 14 * Math.sin((p.clock + t) * 2);
+  if (p.kind === "foam") y = p.base + Math.min(60, 20 * (p.clock + t));
   return { x, y };
 }
 export function body() {
-  return { x: 180, y: 0, vx: 0, vy: 0, ice: 0, impact: 0 };
+  return { x: 180, y: 0, vx: 0, vy: 0, ice: 0, impact: 0, contact: 0 };
 }
 export function advance(
   b: ReturnType<typeof body>,
@@ -85,6 +112,7 @@ export function advance(
   input: number,
   c: Config,
   ride = false,
+  freeze = false,
 ) {
   const x = b.x,
     y = b.y;
@@ -93,7 +121,7 @@ export function advance(
       clamp(input) * c.speed - b.vx,
       (input ? c.accel : c.brake) * dt * (b.ice > 0 ? 0.17 : 1),
     );
-    b.x = wrap(x + b.vx * dt);
+    b.x = wrap(x + (b.vx + c.wind) * dt);
     b.y += (b.vy - (c.gravity * dt) / 2) * dt;
     b.vy -= c.gravity * dt;
     b.ice = Math.max(0, b.ice - dt);
@@ -107,21 +135,24 @@ export function advance(
     }
     const old = p.x,
       oy = p.y;
-    p.clock += dt;
-    if (p.kind === "secret" && Math.hypot(diff(p.x - b.x), p.y - b.y) < 116)
-      p.visible = true;
-    if (p.kind === "grow") p.w = Math.min(136, p.w + c.growth * dt);
-    const pos = future(p, c, dt);
-    p.x = pos.x;
-    p.y = pos.y;
-    p.phase += (p.kind === "orbit" ? c.spin : c.move / 36) * dt;
+    if (!freeze) {
+      if (p.kind === "secret" && Math.hypot(diff(p.x - b.x), p.y - b.y) < 116)
+        p.visible = true;
+      if (p.kind === "grow") p.w = Math.min(136, p.w + c.growth * dt);
+      const pos = future(p, c, dt);
+      p.x = pos.x;
+      p.y = pos.y;
+      p.clock += dt;
+      p.phase += (p.kind === "orbit" ? c.spin : c.move / 36) * dt;
+    }
     if (ride || !active(p, c) || b.y >= y || y < oy || b.y > p.y) continue;
     const u = (y - oy) / (y - oy + p.y - b.y || 1);
     if (
       u < earliest &&
-      Math.abs(diff(x - old + u * (b.vx * dt - diff(p.x - old)))) <=
+      Math.abs(diff(x - old + u * ((b.vx + c.wind) * dt - diff(p.x - old)))) <=
         p.w / 2 + 11
     ) {
+      b.contact = diff(x - old + u * ((b.vx + c.wind) * dt - diff(p.x - old)));
       hit = p;
       earliest = u;
     }
@@ -140,7 +171,11 @@ export function advance(
           : k === "rebound"
             ? Math.min(1.85, 1 + b.impact / 1450)
             : 1);
-    if (k === "ice") b.ice = c.iceTime;
+    if (k === "ice" || k === "icicle") b.ice = c.iceTime;
+    if (k === "petal" || k === "foam" || k === "icicle") hit.age = 0;
+    if (k === "draft" || k === "foam" || k === "petal")
+      b.vy *= k === "draft" ? 1.44 : k === "foam" ? 1.27 : 1.13;
+
     if (k === "seesaw") b.vx = offset * c.speed;
     if (k === "crumble" || k === "split" || (k === "balloon" && hit.uses >= 2))
       hit.age = 0;

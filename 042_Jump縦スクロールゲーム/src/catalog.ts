@@ -20,6 +20,14 @@ export const book = {
   note: ["音符", "♪", "#ffcc43", 3, "順に踏んで演奏", "固定"],
   copy: ["コピー", "▣", "#5cceed", 16, "上に複製・最大3回", "空き位置"],
   roulette: ["ルーレット", "◆", "#ff85aa", 22, "音・反発・拡張の抽選", "固定"],
+  vine: ["ツタ", "J", "#58d677", 0, "左右に揺れる", "振り子"],
+  petal: ["花びら", "✿", "#ff9fc8", 0, "一度だけふわりと反発", "使用前"],
+  mist: ["雲", "☁", "#cfefff", 0, "沈んで再浮上", "上下動"],
+  draft: ["上昇気流", "⇑", "#7affec", 0, "気流に乗って上昇", "固定"],
+  icicle: ["氷柱", "▼", "#82cbff", 0, "滑って砕ける", "一度だけ"],
+  foam: ["シャボン玉", "◉", "#efbafb", 0, "浮かんで破裂", "上昇"],
+  shoal: ["魚群", "»", "#46dfe8", 0, "左右に泳ぐ", "周期移動"],
+  portal: ["次元", "◇", "#eebfff", 0, "次の世界へ", "着地で選択"],
 } as const;
 export type Kind = keyof typeof book;
 export const kinds = Object.keys(book) as Kind[];

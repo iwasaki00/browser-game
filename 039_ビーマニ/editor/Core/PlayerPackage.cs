@@ -7,7 +7,7 @@ public static class PlayerPackage
 {
     public const int MaxNotes = 2000;
     public const long MaxPcmBytes = 160L * 1024 * 1024;
-    private const long MaxZipEntryBytes = 40L * 1024 * 1024;
+    internal const long MaxZipEntryBytes = 40L * 1024 * 1024;
     private static readonly JsonSerializerOptions Json = new() { PropertyNamingPolicy = JsonNamingPolicy.CamelCase, WriteIndented = true };
     public sealed record KeySound(string Id, string File, int Frames);
     public sealed record BackgroundChunk(string File, int StartSample, int Frames);

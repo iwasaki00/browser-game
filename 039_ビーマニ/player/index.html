@@ -8,20 +8,27 @@
   <link rel="stylesheet" href="player.css">
   <script type="module" src="main.js"></script>
 </head>
-<body>
-  <main class="shell">
-    <header>
-      <div><h1>RHYTHM AUDIO LAB</h1><p class="song" id="song">曲を選択してください</p></div>
-      <div class="links"><span>PLAYER v0.9.4.6</span><button id="practice-open" type="button">初めて遊ぶ</button><a href="../phase0_rhythm_audio_test.html">波形検証版</a></div>
-    </header>
-    <section class="key-strip" aria-label="現在の操作キー">
-      <strong>現在のキー設定</strong>
-      <span id="current-keys"></span>
-      <small>Windows：判定ラインで対応キーを押す　／　タッチ：各レーン下のパッド、SCRATCHはスワイプ</small>
-    </section>
-    <div class="stage">
-      <aside class="panel">
-        <section class="practice-guide" id="practice-guide" hidden aria-labelledby="practice-title">
+<body data-page="home">
+<main class="shell">
+  <header class="home">
+    <h1><svg width="42" height="26" viewBox="0 0 42 26" aria-hidden="true"><path stroke="#50edff" stroke-width="4" stroke-linecap="round" d="M3 10v6m7-11v16m7-18v20m7-16v12m7-10v8"/><circle cx="39" cy="13" r="3" fill="#ff9447"/></svg> RHYTHM AUDIO LAB</h1>
+    <nav><button data-open="how">操作方法</button><button data-open="phone">iPhoneから遊ぶ</button><button data-open="prefs">設定</button></nav>
+  </header>
+  <section class="hero home">
+    <div class="sleeve" aria-hidden="true">
+      <div class="disc"></div><div class="arm"></div>
+      <div class="jacket"><b>RHYTHM<br>AUDIO<br>LAB<span>.</span></b><small>05 KEYS　+　01 SCRATCH</small></div>
+    </div>
+    <div class="pick">
+      <small>TRACK SELECT　 /　 01</small>
+      <h2>曲を選ぶ</h2>
+      <label class="file primary">曲ZIPを読み込む <span>↗</span><input id="zip" type="file" accept=".zip,application/zip"></label>
+      <label class="file">曲フォルダを読み込む <span>＋</span><input id="folder" type="file" webkitdirectory multiple></label>
+      <button id="demo">デモ曲で遊ぶ <span>▷</span></button>
+      <p>編集ツールから出力した曲ZIPをそのまま選べます。<br>ファイルはこの端末内で読み込みます。</p>
+    </div>
+  </section>
+  <div class="panel"><section class="practice-guide" id="practice-guide" hidden aria-labelledby="practice-title">
           <h2 id="practice-title"></h2>
           <p>落下ノートが下の判定ラインに重なるときに入力します。「開始」で音が鳴ります。</p>
           <p id="practice-keyboard"></p><p id="practice-touch"></p>
@@ -30,37 +37,21 @@
           <button id="practice-exit" type="button">練習を終了</button>
           <details><summary>判定・ゲージ・やり直し</summary>近いほど良い判定です。連続成功がコンボ、成功やミスで増減するのがグルーブゲージです。止めたいときは「一時停止」、もう一度試したいときは「リトライ」を押します。</details>
         </section>
-        <section class="free-settings" title="ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。">
-          <button id="free-keys" type="button" aria-pressed="true" aria-describedby="free-help">♪ アドリブ演奏 <strong id="free-state">ON</strong></button>
-          <small id="free-help">ノート以外でもキー音を鳴らせます</small>
-        </section>
-        <div class="hud">
+        </div>
+  <div class="track">
+    <div class="identity"><small id="badge">NO TRACK</small><h2 id="song">曲が選択されていません</h2><div id="meta"></div></div>
+    <div class="hud">
           <div><span>SCORE</span><strong id="score">0</strong></div>
           <div><span>COMBO</span><strong id="combo">0</strong></div>
           <div><span>最大COMBO</span><strong id="max-combo">0</strong></div>
           <div class="groove"><label for="gauge">GROOVE <b id="gauge-label">50%</b></label><progress id="gauge" value="50" max="100"></progress></div>
         </div>
-        <details id="setup" open>
-          <summary>曲・再生設定</summary>
-          <div class="settings">
-            <button id="demo" type="button">自作デモを読み込む</button>
-            <button id="quality-demo" type="button">演奏分析デモ（30秒）</button>
-            <button id="quality-zip" type="button">分析デモのZIPを保存</button>
-            <label class="file">曲フォルダを選ぶ<input id="folder" type="file" webkitdirectory multiple></label>
-            <label class="file">曲ファイルをまとめて選ぶ<input id="files" type="file" multiple accept=".json,.wav"></label>
-            <label class="file">曲ZIPを選ぶ<input id="zip" type="file" accept=".zip,application/zip"></label>
-            <label>再生モード<select id="mode"><option value="background">A 背景のみ</option><option value="auto">B オートプレイ</option><option value="manual" selected>C 手動プレイ</option></select></label>
-            <label class="repeat" title="開始位置から繰り返します。スコアとログは周回ごとにリセットします。"><input id="repeat" type="checkbox">ループ（周回ごとに採点）</label>
-            <label>音量 <input id="volume" type="range" min="0" max="1" value="0.75" step="0.01"></label>
-            <button id="verify" type="button" disabled>オートWAVとの誤差を測定</button>
-            <button id="timing-open" type="button">タイミング調整</button>
-            <button id="keys-open" type="button">キー設定</button>
-          </div>
-        </details>
-        <p class="feedback" id="feedback">原曲・譜面は曲フォルダから読み込みます。</p>
-        <p class="timing" id="timing"></p>
-      </aside>
-      <section class="playfield" aria-label="6レーンの演奏画面">
+
+    <button id="play" class="primary" disabled>プレイ開始</button>
+  </div>
+  <p id="status" role="status"></p>
+  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.6.0</small></div>
+  <section class="playfield" aria-label="6レーンの演奏画面">
         <div class="board">
           <canvas id="highway" aria-label="落下ノートと判定ライン"></canvas>
           <div id="free-flash" hidden aria-hidden="true"></div>
@@ -68,23 +59,73 @@
         </div>
         <div id="pads" class="pads" aria-label="5鍵とスクラッチ"></div>
       </section>
-    </div>
-    <footer>
-      <div class="transport">
-        <button id="play" class="primary" type="button" disabled>開始</button>
-        <button id="pause" type="button" disabled>一時停止</button>
-        <button id="stop" type="button" disabled>停止</button>
-        <button id="retry" type="button" disabled>リトライ</button>
-        <button id="save-log" type="button" disabled>入力ログを保存</button>
-        <button id="diagnostics-open" type="button">診断</button>
-        <output id="position" data-frame="0">0.00 / 0.00 秒</output>
-        <label id="seek-control" hidden>位置（秒） <input id="seek-seconds" type="number" min="0" step="0.1" value="0" inputmode="decimal"></label>
-        <button id="seek" type="button" hidden>位置へ移動</button>
-      </div>
-      <p id="status" role="status">自作デモか、Windows編集ツールで出力した曲を読み込んでください。スマートフォンは横画面を推奨します。</p>
-    </footer>
-  </main>
-  <dialog id="keys-dialog" aria-labelledby="keys-title">
+  <section class="results">
+    <small>PLAY RESULT</small><h2 id="result-title"></h2>
+    <div id="grades"></div>
+    <details><summary>詳細結果</summary><pre id="breakdown"></pre></details>
+  </section>
+  <div class="transport">
+    <button id="pause" type="button" disabled>一時停止</button>
+<button id="retry" type="button" disabled>リトライ</button>
+<button id="stop" type="button" disabled>停止</button>
+<button id="save-log" type="button" disabled>入力ログを保存</button>
+<output id="position" data-frame="0">0.00 / 0.00 秒</output>
+<label id="seek-control" hidden>位置（秒） <input id="seek-seconds" type="number" min="0" step="0.1" value="0" inputmode="decimal"></label>
+<button id="seek" type="button" hidden>位置へ移動</button>
+    <button id="more">詳細設定・診断</button>
+  </div>
+  <p class="rotate">横向きにすると6レーンを広く使えます。</p>
+</main>
+<dialog id="prefs">
+  <form method="dialog"><button class="close-dialog">閉じる</button></form><h2>設定</h2>
+  <section class="free-settings" title="ノートがない位置でも、KEYを押すと現在割り当てられている音を鳴らせます。次のノート位置に進むと音が切り替わります。">
+          <button id="free-keys" type="button" aria-pressed="true" aria-describedby="free-help">♪ アドリブ演奏 <strong id="free-state">ON</strong></button>
+          <small id="free-help">ノート以外でもキー音を鳴らせます</small>
+        </section>
+
+  <button id="keys-open" type="button">キー設定</button> <button id="timing-open" type="button">タイミング調整</button>
+  <details id="setup">
+          <summary>詳細設定・診断</summary>
+          <div class="settings">
+
+            <button id="quality-demo" type="button">演奏分析デモ（30秒）</button>
+            <button id="quality-zip" type="button">分析デモのZIPを保存</button>
+
+            <label class="file">曲ファイルをまとめて選ぶ<input id="files" type="file" multiple accept=".json,.wav"></label>
+
+            <label>再生モード<select id="mode"><option value="background">A 背景のみ</option><option value="auto">B オートプレイ</option><option value="manual" selected>C 手動プレイ</option></select></label>
+            <label class="repeat" title="開始位置から繰り返します。スコアとログは周回ごとにリセットします。"><input id="repeat" type="checkbox">ループ（周回ごとに採点）</label>
+            <label>音量 <input id="volume" type="range" min="0" max="1" value="0.75" step="0.01"></label>
+            <button id="verify" type="button" disabled>オートWAVとの誤差を測定</button>
+
+            <button id="diagnostics-open" type="button">診断</button>
+          </div>
+        </details>
+
+  <p id="feedback"></p><p id="timing"></p>
+</dialog>
+<dialog id="how">
+  <form method="dialog"><button class="close-dialog">閉じる</button></form><h2>操作方法</h2>
+  <p>ノートが下の判定ラインに重なる瞬間に入力します。連続成功でコンボが伸び、グルーブゲージが上がります。</p>
+  <h3>Windows</h3><p id="keymap"></p><p>複数のノートが並んだら同時に押します。キーは設定から変更できます。</p>
+  <h3>タッチ</h3><p>画面下のKEYをタップします。右端のSCRは指を滑らせてください。</p>
+  <p>「初めて遊ぶ」で1鍵から練習できます。演奏中は一時停止して再開するか、リトライでやり直せます。</p>
+</dialog>
+<dialog id="phone">
+  <form method="dialog"><button class="close-dialog">閉じる</button></form><h2>iPhoneから遊ぶ</h2>
+  <p id="connection" role="status"></p><div id="addresses"></div>
+  <ol>
+    <li>Windowsでゲームサーバーを起動</li>
+    <li>Windows PCとiPhoneを同じWi-Fiに接続</li>
+    <li>iPhoneのSafariで表示URLを開く</li>
+    <li>「曲ZIPを読み込む」をタップ</li>
+    <li>「ファイル」から転送済みの曲ZIPを選ぶ</li>
+    <li>横向きにして「プレイ開始」</li>
+    <li>KEYをタップ、SCRATCHをスワイプ</li>
+  </ol>
+  <details><summary>接続できないとき</summary>PCのサーバーが起動中か、Wi-Fiの端末間通信、ファイアウォールのプライベートネットワーク許可、ポート番号を確認してください。VPN利用時はWi-Fi側のURLを選んでください。信頼できるLANでだけご利用ください。</details>
+</dialog>
+<dialog id="keys-dialog" aria-labelledby="keys-title">
     <form method="dialog"><button class="close-dialog">閉じる</button></form>
     <h2 id="keys-title">キー設定</h2>
     <h3>現在のキー設定</h3>

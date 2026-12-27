@@ -295,7 +295,7 @@ internal static class StemWorkflowTests
         WaveFiles.WritePcm16(original, a, 1);
         WaveFiles.WritePcm16(stem, b, 1);
         var before = System.Security.Cryptography.SHA256.HashData(File.ReadAllBytes(original));
-        Reject<InvalidDataException>(() => WaveFiles.Read(original));
+        if (!WaveFiles.RecommendedLimitExceeded(WaveFiles.Inspect(original)) || WaveFiles.Read(original).Frames != a.Frames) throw new InvalidDataException("long WAV");
         var excerpt = ExperimentExcerpt.Write(root, original, [stem], 185.125m, 24);
         var result = WaveFiles.Read(excerpt.Original);
         var bass = WaveFiles.Read(excerpt.Stems.Single());

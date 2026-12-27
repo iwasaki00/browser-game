@@ -25,7 +25,7 @@ public static class StemLibrary
             throw new InvalidDataException("分離音源は最大12件で、音源IDは一意、各グループの採用音源は1件です。音源名・参照・設定を確認してください。");
     }
 
-    public static LoadedStem[] Prepare(AudioTrack original, IReadOnlyList<LoadedStem> stems)
+    public static LoadedStem[] Prepare(AudioTrack original, IReadOnlyList<LoadedStem> stems, CancellationToken token=default)
     {
         Validate(stems.Select(stem => stem.Spec).ToArray());
         if (stems.Sum(stem => (long)stem.Raw.Samples.Length) > 128_000_000 || stems.Sum(stem => NeedsBuffer(stem) ? original.Samples.LongLength : 0) > 128_000_000)
@@ -33,7 +33,7 @@ public static class StemLibrary
         return stems.Select(stem =>
         {
             var offset = original.FramesFromMs(stem.Spec.OffsetMs);
-            return stem.Aligned?.OffsetFrames == offset ? stem : stem with { Aligned = Alignment.Fit(original, stem.Raw, offset) };
+            return stem.Aligned?.OffsetFrames == offset ? stem : stem with { Aligned = Alignment.Fit(original, stem.Raw, offset, token) };
         }).ToArray();
 
         bool NeedsBuffer(LoadedStem stem) => original.FramesFromMs(stem.Spec.OffsetMs) != 0 || stem.Raw.Frames != original.Frames

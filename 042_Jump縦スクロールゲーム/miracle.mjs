@@ -1,6 +1,6 @@
-﻿import assert from "node:assert/strict";
+import assert from "node:assert/strict";
 import {
-  defaults as c,
+  defaults as base,
   advance,
   body,
   active,
@@ -9,6 +9,7 @@ import {
 } from "./src/physics.ts";
 import { Game, platform, Stage } from "./src/stage.ts";
 import { scale, kinds, stars, book, metrics } from "./src/catalog.ts";
+const c = { ...base, actions: 0 };
 const make = (k) => new Game(c, 42, k);
 function contact(k, dx = 0, v = 720) {
   const g = make(k),
@@ -154,7 +155,10 @@ for (let seed = 42; seed < 142; seed++) {
   for (const k of kinds) counts[k].cpu += g.stage.stats[k].cpu;
 }
 console.log({ success, dead, example });
-for (const k of kinds)
+// actions: 0 uses the original 20-type generator. World fixtures run in world-test.mjs.
+const legacyKinds = kinds.slice(0, 20);
+assert.equal(kinds[20], "vine");
+for (const k of legacyKinds)
   console.log(
     "|" +
       [
@@ -186,7 +190,7 @@ console.log({
   over: g.over,
 });
 assert(!g.over && maxPlatforms < 80 && g.score > 50000);
-for (const k of kinds) assert(ok[k] > 0, k);
+for (const k of legacyKinds) assert(ok[k] > 0, k);
 const bottom = make("rebound");
 bottom.cam = 200;
 bottom.b.y = 300;

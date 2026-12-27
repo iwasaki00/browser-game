@@ -1,0 +1,47 @@
+{
+  "rate": 44100,
+  "loops": 1,
+  "measurements": [
+    {
+      "label": "drums",
+      "notes": 214,
+      "start": 94662,
+      "frames": 3703380,
+      "nonzero": 3917168,
+      "exact": true
+    },
+    {
+      "label": "other",
+      "notes": 58,
+      "start": 65047,
+      "frames": 3703380,
+      "nonzero": 1479871,
+      "exact": true
+    },
+    {
+      "label": "all",
+      "notes": 354,
+      "start": 65047,
+      "frames": 3703380,
+      "nonzero": 5931368,
+      "exact": true
+    }
+  ],
+  "checks": [
+    "drums playback",
+    "drums PCM and timing",
+    "Drums loop",
+    "column switch stops previous preview and glow",
+    "other playback",
+    "other PCM and timing",
+    "Drums and Other differ",
+    "all playback",
+    "all PCM and timing",
+    "all sources differ from solos",
+    "stop and unchanged project mix",
+    "selected WAV",
+    "switch stops selected WAV",
+    "empty solo explains why, without falling back to other stems",
+    "undo restores the whole stem"
+  ]
+}

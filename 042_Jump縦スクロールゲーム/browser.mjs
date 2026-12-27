@@ -1,4 +1,4 @@
-﻿import { chromium, webkit } from "playwright";
+import { chromium, webkit } from "playwright";
 import { createServer } from "node:http";
 import { readFile } from "node:fs/promises";
 import assert from "node:assert/strict";
@@ -25,7 +25,9 @@ const server = createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 try {
-  for (const type of [chromium, webkit]) {
+  for (const type of process.argv.includes("--webkit")
+    ? [webkit]
+    : [chromium, webkit]) {
     const name = type.name();
     const browser = await type.launch();
     try {
@@ -37,10 +39,36 @@ try {
       });
       p.setDefaultTimeout(9000);
       const errors = [];
-      p.on("pageerror", (e) => errors.push(e.message));
+      p.on("pageerror", (e) => (console.log(e.stack), errors.push(e.message)));
       await p.addInitScript(() => {
         if (!localStorage.getItem("jump-infinity.best.1"))
           localStorage.setItem("jump-infinity.best.1", "777");
+        if (!localStorage.getItem("jump-infinity.v2"))
+          localStorage.setItem(
+            "jump-infinity.v2",
+            JSON.stringify({
+              version: 2,
+              previous: 100,
+              maxCombo: 27,
+              bonus: 400,
+              rise: 5,
+              saves: 4,
+              stars: { 1: "2026-10-01T00:00:00.000Z" },
+              settings: { volume: 28 },
+              mode: "keys",
+              reverse: false,
+              mute: false,
+              zero: 0,
+            }),
+          );
+        window.plays = 0;
+        if (window.AudioContext) {
+          const start = AudioContext.prototype.createOscillator;
+          AudioContext.prototype.createOscillator = function (...args) {
+            window.plays++;
+            return start.apply(this, args);
+          };
+        }
         Math.random = () => 2 / 4294967296;
         Object.defineProperty(window, "DeviceOrientationEvent", {
           value: { requestPermission: async () => "denied" },
@@ -60,12 +88,35 @@ try {
       await p.keyboard.down("ArrowRight");
       await p.waitForTimeout(500);
       await p.screenshot({ path: ".tmp-" + name + "-play.png" });
-      await p.waitForSelector("#again");
+      await p.waitForSelector("#again", { timeout: 15000 }).catch(async (e) => {
+        console.log(errors, await p.textContent("body"));
+        throw e;
+      });
       await p.keyboard.up("ArrowRight");
       const best = await p.evaluate(() =>
         Number(localStorage.getItem("jump-infinity.best.1")),
       );
       assert.equal(best, 777);
+      await p.locator("#game").screenshot({ path: "result-" + name + ".png" });
+      const plays = await p.evaluate(() => window.plays);
+      await p.click("#music");
+      await p.waitForTimeout(350);
+      if (await p.evaluate(() => !!window.AudioContext))
+        assert((await p.evaluate(() => window.plays)) > plays);
+      else console.log("No Web Audio API");
+      const saved = await p.evaluate(() => localStorage.getItem("ji3.profile"));
+      assert.equal(
+        await p.evaluate(
+          () => JSON.parse(localStorage.getItem("jump-infinity.v2")).maxCombo,
+        ),
+        27,
+      );
+      await p.locator("[data-clip]").first().click();
+      await p.waitForSelector("#again");
+      assert.equal(
+        await p.evaluate(() => localStorage.getItem("ji3.profile")),
+        saved,
+      );
       await p.click("#again");
       await p.click("#pause");
       await p.click("#exit");
@@ -87,6 +138,22 @@ try {
       await p.waitForFunction(() =>
         document.querySelector("#info").textContent.includes("復元"),
       );
+      await p.click("#action > summary");
+      await p.selectOption("#pair", "0");
+      await p.click("#fuse");
+      await p.waitForTimeout(230);
+      await p.locator("#game").screenshot({ path: "fusion-" + name + ".png" });
+      await p.click("#search");
+      await p.waitForFunction(
+        () => document.querySelector("#report").textContent.includes("反復"),
+        null,
+        { timeout: 30000 },
+      );
+      await p.click("#watch");
+      await p.waitForFunction(
+        () => document.querySelector("#hint").textContent === "",
+      );
+      await p.click("#action > summary");
       await p.click("#save");
       await p.waitForFunction(() =>
         document.querySelector("#stats").textContent.includes("着地 1"),
@@ -95,13 +162,17 @@ try {
         document.querySelector("#stats").textContent.includes("生還 1"),
       );
       await p.waitForTimeout(90);
-      await p.locator("#game").screenshot({ path: "save-" + name + ".png" });
+      await p
+        .locator("#game")
+        .screenshot({ path: ".tmp-save-" + name + ".png" });
       await p.click("#sequence");
       await p.waitForFunction(() =>
         document.querySelector("#stats").textContent.includes("着地 3"),
       );
       await p.waitForTimeout(220);
-      await p.locator("#game").screenshot({ path: "chain-" + name + ".png" });
+      await p
+        .locator("#game")
+        .screenshot({ path: ".tmp-chain-" + name + ".png" });
       console.log(await p.textContent("#stats"));
       await p.click("#stars");
       await p.click("#cpu");
@@ -111,7 +182,9 @@ try {
       await p.waitForFunction(() =>
         document.querySelector("#stats").textContent.includes("★ 1"),
       );
-      await p.locator("#game").screenshot({ path: "stars-" + name + ".png" });
+      await p
+        .locator("#game")
+        .screenshot({ path: ".tmp-stars-" + name + ".png" });
       await p.click("#cpu");
       for (const kind of ["normal", "moving", "crumble", "spring"]) {
         await p.click("[data-kind=" + kind + "]");
@@ -145,6 +218,10 @@ try {
       console.log("sample FPS, frame ms, physics ms", rate);
       await p.click("#exit");
       assert.equal(await p.textContent("#best"), String(best));
+      assert.equal(
+        await p.evaluate(() => localStorage.getItem("ji3.profile")),
+        saved,
+      );
       assert.deepEqual(errors, []);
       console.log(name, "OK", best);
     } finally {

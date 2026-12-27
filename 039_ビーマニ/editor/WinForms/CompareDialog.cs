@@ -53,21 +53,29 @@ internal sealed class CompareDialog : Form
         normalize.Checked = variantContext is not null;
         position = project.Range.Start;
 
-        Text = "音源比較と聴感評価";
-        ClientSize = new(870, 290);
+        bool compareNotes = variantContext is null;
+        Text = compareNotes ? "音の抜き出し・復元を比較" : "音源比較と聴感評価";
+        ClientSize = new(880, compareNotes ? (simple ? 390 : 450) : 290);
         MinimumSize = new(650, 275);
         StartPosition = FormStartPosition.CenterParent;
         AutoScaleMode = AutoScaleMode.Dpi;
         var layout = new TableLayoutPanel { Dock = DockStyle.Fill, ColumnCount = 1, Padding = new(12), AutoScroll = true };
+        layout.ColumnStyles.Add(new(SizeType.Percent, 100));
+        if (compareNotes)
+        {
+            var missing = !choices.Any(c => c.Name.StartsWith("D ", StringComparison.Ordinal));
+            layout.Controls.Add(ComparisonGuide(missing, variantCaption is not null));
+        }
         var list = new FlowLayoutPanel { Dock = DockStyle.Fill, AutoSize = true };
         for (var i = 0; i < choices.Count; i++)
         {
             var index = i;
-            var button = Button(choices[i].Name, () => Choose(index));
+            var button = Button(DisplayName(choices[i]), () => Choose(index));
             targets.Add(button);
             list.Controls.Add(button);
         }
-        layout.Controls.Add(new Label { Text = variantCaption ?? "同じ音声位置で切り替え・比較", AutoSize = true, MaximumSize = new(810, 0) });
+        if (variantCaption is not null)
+            layout.Controls.Add(new Label { Text = variantCaption, AutoSize = true, MaximumSize = new(810, 0) });
         layout.Controls.Add(list);
         layout.Controls.Add(positionLabel);
         layout.Controls.Add(seek);
@@ -80,9 +88,8 @@ internal sealed class CompareDialog : Form
                 catch (Exception error) { feedback.Text = $"診断を保存できません。{error.Message}"; }
             })]);
         layout.Controls.Add(actions);
-        var instruction = variantContext is null && choices.All(choice => !choice.Name.StartsWith("D", StringComparison.Ordinal))
-            ? "Dを聴くには、先に比較区間を最後まで手動再演奏します。\n" : "";
-        layout.Controls.Add(new Label { AutoSize = true, Text = instruction + "切り替えは15 msで重ね、切り替え指示はすでにキューに入っている音の後に反映します。" });
+        layout.Controls.Add(new Label { AutoSize = true, ForeColor = Color.FromArgb(67, 85, 110),
+            Text = "再生中に音を切り替えても、曲の位置はそのままです。最初から聴くには「区間先頭」を押します。" });
         layout.Controls.Add(feedback);
         Controls.Add(layout);
         play.Click += async (_, _) => await GuardAsync(async () =>
@@ -112,6 +119,39 @@ internal sealed class CompareDialog : Form
         };
         FormClosed += (_, _) => { preparation++; clock.Dispose(); output.Dispose(); };
         UpdateDisplay();
+    }
+
+    // Keep the original choice names in saved evaluation records and tutorial events.
+    private static string DisplayName(Audition choice) =>
+        choice.Name == "C オート・現在" ? "C オート再構成" : choice.Name;
+
+    private static Control ComparisonGuide(bool missing, bool specialRange)
+    {
+        var guide = new TableLayoutPanel { Dock = DockStyle.Fill, AutoSize = true, ColumnCount = 2, RowCount = 7,
+            BackColor = Color.White, ForeColor = Color.FromArgb(23, 48, 80), Margin = new(3, 2, 3, 8), Padding = new(8) };
+        guide.ColumnStyles.Add(new(SizeType.Percent, 52));
+        guide.ColumnStyles.Add(new(SizeType.Percent, 48));
+        void Line(int column, int row, string text, bool span = false, bool notice = false)
+        {
+            var label = new Label { AutoSize = true, Dock = DockStyle.Fill, Text = text, Padding = new(6, 3, 6, 3),
+                ForeColor = notice ? Color.FromArgb(125, 64, 0) : guide.ForeColor,
+                BackColor = notice ? Color.FromArgb(255, 243, 215) : row == 0 ? Color.FromArgb(218, 235, 255) : Color.White };
+            guide.Controls.Add(label, column, row);
+            if (span) guide.SetColumnSpan(label, 2);
+        }
+        Line(0, 0, "音の抜き出しと復元を耳で確認できます。自動譜面作成の A/B 試奏（配置案の比較）とは別の機能です。", span: true);
+        Line(0, 1, "A 原曲　　　　　比較の基準になる元の音です。");
+        Line(0, 2, "B 背景のみ　　　採用したノートの音を抜いた背景です。");
+        Line(0, 3, "C オート再構成　背景にキー音を自動で戻した音です。");
+        Line(0, 4, "D 手動再演奏　　キー入力の記録から再現した音です。");
+        Line(1, 1, "使い方　 1　聴きたい区間を選んでこの画面を開きます。");
+        Line(1, 2, "　　　　 2　A を選んで「再生」を押します。");
+        Line(1, 3, "　　　　 3　B で狙った音が抜けたか確認します。");
+        Line(1, 4, "　　　　 4　C で原曲に戻ったか聴き比べます。");
+        Line(1, 5, "　　　　 5　必要に応じて D で自分の演奏と比べます。");
+        if (missing && !specialRange)
+            Line(0, 6, "D は未記録です。この区間を手動再演奏すると比較できます。「詳細編集」で「手動再演奏」を最後まで流してください。", span: true, notice: true);
+        return guide;
     }
 
     private static Button Button(string text, Action action)
@@ -211,7 +251,7 @@ internal sealed class CompareDialog : Form
     {
         if (!dragging) seek.Value = Math.Clamp((int)Math.Round((position - project.Range.Start) * (double)seek.Maximum / Math.Max(1, project.Range.Length - 1)), 0, seek.Maximum);
         var state = preparing ? "音声を準備しています" : output.Paused ? "一時停止" : output.Started ? "再生中" : output.Active ? "再生できます" : "停止中";
-        positionLabel.Text = $"{state} · 選択 {choices[selected].Name} · 現在 {position / (double)project.Rate:F3} 秒"
+        positionLabel.Text = $"{state} · 選択 {DisplayName(choices[selected])} · 現在 {position / (double)project.Rate:F3} 秒"
             + $" ／ 比較範囲 {project.Range.Start / (double)project.Rate:F3}–{project.Range.End / (double)project.Rate:F3} 秒";
         play.Text = output.Paused ? "再開" : output.Active ? "一時停止" : "再生";
         play.Enabled = seek.Enabled = loop.Enabled = normalize.Enabled = !preparing;

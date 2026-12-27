@@ -5,7 +5,7 @@ internal sealed partial class EditorForm
     private (PreviewMode Mode, FrameRange Range)? verticalLoop;
     private bool verticalListening;
     internal sealed record TimelinePreview(PreviewMode Mode, AudioTrack Track, FrameRange Range, float Gain, int Offset, string Label, bool Loop,
-        string? StemId = null, int StemOffset = 0, bool ChartTransport = false)
+        string? StemId = null, int StemOffset = 0, bool ChartTransport = false, string? AdoptedSourceId = null)
     {
         internal int ProjectFrame(int frame, int rate) => PreviewAudio.MapFrame(frame, Track.Rate, rate) + Offset;
     }
@@ -13,6 +13,19 @@ internal sealed partial class EditorForm
     private CandidatePlayback? candidatePlayback;
     private Reconstruction? previewMix;
     private AudioTrack? adoptedPreview;
+    private string? previewSourceId;
+
+    // A group substitution or a full-mix extraction can point at a different WAV.
+    // Never include that audio in a solo audition of this source.
+    private static bool BelongsToStem(NoteClip clip, string id) =>
+        clip.HasAssignedAudio && clip.ResolvedSourceId == id && (clip.Note.SourceId is null || clip.Note.SourceId == id);
+
+    private static Reconstruction AdoptedForSource(Reconstruction mix, string? sourceId) =>
+        sourceId is null ? mix : mix with
+        {
+            Clips = mix.Clips.Where(c => BelongsToStem(c, sourceId)).ToArray()
+        };
+
     private bool normalAdoptedFocus;
     private static string AdoptedFocusFile => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
         "RhythmAudioLab", "adopted-focus.json");
@@ -68,7 +81,32 @@ internal sealed partial class EditorForm
             fromView = new() { Text = "表示先頭から", AutoSize = true }, byBars = new() { Text = "小節表示", AutoSize = true },
             alignedStem = new() { Text = "音源補正を適用", AutoSize = true };
         private readonly CheckBox adoptedFocus = new() { Text = "採用ノートのみ表示", AutoSize = true };
-        private readonly Button playAdopted = ButtonFor("採用ノートのみ再生");
+        private readonly Button playAdopted = ButtonFor("全音源の採用ノートを聴く"), playStemAdopted = ButtonFor("この音源の採用ノートだけ聴く");
+        private readonly Label stemSummary = new() { Width = 164, Height = 26, TextAlign = ContentAlignment.MiddleLeft, AutoEllipsis = true };
+        private string? playbackSourceId;
+        private LoadedStem? PlaybackStem => BySource ? source.SelectedItem as LoadedStem : editor.FocusedStem;
+
+        internal void RefreshStemTarget()
+        {
+            var stem = PlaybackStem;
+            if (playbackSourceId != stem?.Spec.Id && chartMode.SelectedIndex is 1 or 4)
+            {
+                if (editor.timelinePreview is { AdoptedSourceId: not null } or { Mode: PreviewMode.Stem }) StopChartPlayback();
+                else
+                {
+                    chartRequest++; // invalidate an in-flight mix before its audio output starts
+                    if (editor.timelinePreview is null) ShowChartPlaying("停止中");
+                }
+            }
+            playbackSourceId = stem?.Spec.Id;
+            var count = stem is null ? 0 : editor.mix?.Clips.Count(c => (c.Note.SourceId ?? c.ResolvedSourceId) == stem.Spec.Id) ?? 0;
+            var playable = stem is null ? 0 : editor.mix?.Clips.Count(c => BelongsToStem(c, stem.Spec.Id)) ?? 0;
+            var label = columns.FirstOrDefault(c => c.Id == stem?.Spec.Id)?.Label ?? stem?.Spec.Name;
+            var counts = playable == count ? $"採用{count}件" : $"採用{count}件・試聴{playable}件";
+            stemSummary.Text = stem is null ? "音源未選択" : $"{counts}　{label}";
+            editor.hints.SetToolTip(stemSummary, stem is null ? stemSummary.Text : $"{stem.Spec.Name}　{counts}");
+        }
+
         private readonly Button playChart = ButtonFor("再生／一時停止 F8"), stopChart = ButtonFor("停止 F9"),
             playMarked = ButtonFor("指定位置から再生 F10"), listenKeys = ButtonFor("選択ノートを試聴 F11");
         private readonly Label markerText = new() { Width = 155, Height = 22, AutoEllipsis = true };
@@ -116,11 +154,11 @@ internal sealed partial class EditorForm
             var track = current.Original;
             var mode = PreviewMode.Original;
             var label = "原曲";
-            string? stemId = null;
+            string? stemId = null, adoptedSourceId = null;
             var stemOffset = 0;
             if (chartMode.SelectedIndex == 1)
             {
-                if ((BySource ? source.SelectedItem as LoadedStem : editor.FocusedStem) is not { } stem) { Report("左の「登録音源」から再生するWAVを選んでください。"); return; }
+                if (PlaybackStem is not { } stem) { Report("左の「登録音源」から再生するWAVを選んでください。"); return; }
                 mode = PreviewMode.Stem;
                 var corrected = alignedStem.Checked && stem.Aligned is not null;
                 track = corrected ? stem.Aligned!.Track : stem.Raw;
@@ -148,24 +186,41 @@ internal sealed partial class EditorForm
                 else end = track.Frames;
                 label = $"選択音源：{stem.Spec.Name}（{(corrected ? "補正後" : "元WAV")}）";
             }
-            else if (chartMode.SelectedIndex == 2)
+            else if (chartMode.SelectedIndex is 2 or 4)
             {
-                if (editor.notes.Length == 0)
+                var stem = chartMode.SelectedIndex == 4 ? PlaybackStem : null;
+                if (chartMode.SelectedIndex == 4 && stem is null)
                 {
                     editor.StopPlayback();
-                    Report("採用ノートがありません");
-                    ShowChartPlaying("採用ノートがありません");
+                    Report("「登録音源」から聴きたい分離WAVを選んでください。");
+                    return;
+                }
+                adoptedSourceId = stem?.Spec.Id;
+                var audition = AdoptedForSource(current, adoptedSourceId);
+                if (audition.Clips.Count == 0)
+                {
+                    editor.StopPlayback();
+                    var hasOtherAssignment = stem != null && current.Clips.Any(c => c.Note.SourceId == adoptedSourceId);
+                    var message = stem is null ? "採用ノートがありません"
+                        : hasOtherAssignment
+                        ? $"{stem.Spec.Name} のキー音が別音源または未割当です。音源の採用・背景設定を確認してください。"
+                        : $"{stem.Spec.Name} に採用ノートがありません。候補を選び、F5で採用してください。";
+                    Report(message);
+                    editor.SetStatus(message);
+                    ShowChartPlaying(hasOtherAssignment ? "試聴できるキー音がありません" : "採用ノートがありません");
                     return;
                 }
                 mode = PreviewMode.Adopted;
-                label = "採用ノートのみ";
-                if (editor.previewMix != current)
+                label = $"採用{audition.Clips.Count}件 · {columns.FirstOrDefault(c => c.Id == adoptedSourceId)?.Label ?? stem?.Spec.Name ?? "全音源"}";
+                if (editor.previewMix != current || editor.previewSourceId != adoptedSourceId)
                 {
                     editor.StopPlayback();
                     ShowChartPlaying("採用ノートを合成しています…");
-                    var signal = await Task.Run(() => PreviewAudio.AdoptedOnly(current));
-                    if (editor.IsDisposed || editor.mix != current || revision != chartRequest || !editor.assistOpen) return;
+                    var signal = await Task.Run(() => PreviewAudio.AdoptedOnly(audition));
+                    if (editor.IsDisposed || editor.mix != current || revision != chartRequest || !editor.assistOpen ||
+                        (stem is not null && PlaybackStem?.Spec.Id != adoptedSourceId)) return;
                     editor.previewMix = current;
+                    editor.previewSourceId = adoptedSourceId;
                     editor.adoptedPreview = signal;
                 }
                 track = editor.adoptedPreview!;
@@ -175,7 +230,7 @@ internal sealed partial class EditorForm
             if (feedback.Text == "採用ノートがありません") feedback.Text = "";
             editor.StopPlayback();
             await editor.StartTimelinePreviewAsync(new(mode, track, new(start, end), sourceGain, offset, label, chartLoop.Checked, stemId, stemOffset,
-                ChartTransport: true), paused);
+                ChartTransport: true, AdoptedSourceId: adoptedSourceId), paused);
         }
         private readonly VScrollBar chartScroll = new() { Dock = DockStyle.Right };
         private readonly Panel trackSlot = new() { Dock = DockStyle.Fill, Height = 310 };
@@ -237,9 +292,10 @@ internal sealed partial class EditorForm
             go.Click += async (_, _) => await JumpToAsync();
             var toPlayhead = ButtonFor("再生位置へ");
             toPlayhead.Click += (_, _) => { if (lastPlayhead is int frame) SetVerticalWindow(frame - verticalSpan / 3); };
-            chartMode.Width = 137;
+            chartMode.Width = 175;
+            chartMode.DropDownWidth = 220;
             chartMode.AccessibleName = "再生する音";
-            chartMode.Items.AddRange(["A 原曲", "B 選択音源", "C 採用ノートのみ", "D オート再構成"]);
+            chartMode.Items.AddRange(["原曲を聴く", "選択音源のWAVを聴く", "全音源の採用ノートを聴く", "オート再構成を聴く", "この音源の採用ノートだけ聴く"]);
             chartMode.SelectedIndex = 0;
             chartMode.SelectedIndexChanged += (_, _) => { chartRequest++; if (editor.timelinePreview is not null) editor.StopPlayback(); };
             secondsView.Width = 48;
@@ -257,6 +313,7 @@ internal sealed partial class EditorForm
             followMode.AccessibleName = "再生中の譜面スクロール方式";
             MarkStart(null);
             playAdopted.Click += async (_, _) => await PlayChartAsync(2);
+            playStemAdopted.Click += async (_, _) => await PlayChartAsync(4);
             adoptedFocus.Checked = editor.tutorial?.Has("show-keys") ?? editor.normalAdoptedFocus;
             adoptedFocus.CheckedChanged += (_, _) =>
             {
@@ -284,7 +341,8 @@ internal sealed partial class EditorForm
             compactKeys = Buttons();
             var transport = Stack();
             AddRow(transport, transportKeys);
-            AddRow(transport, Buttons(chartMode, playAdopted));
+            AddRow(transport, Buttons(chartMode, stemSummary));
+            AddRow(transport, Buttons(playStemAdopted, playAdopted));
             chartVolume.Dock = DockStyle.None;
             AddRow(transport, Buttons(chartLoop, fromView, alignedStem));
             chartPlaying.Width = 174;
@@ -560,6 +618,7 @@ internal sealed partial class EditorForm
             marks = placed.OrderBy(item => item.Frame).ThenBy(item => item.CandidateId).ToArray();
             columns = BySource ? SourceColumn.Build(loadedStems.Select(s => s.Spec), editor.assist, editor.notes, sourceOrder) : [];
             var activeColumn = columns.FirstOrDefault(c => c.Id == (source.SelectedItem as LoadedStem)?.Spec.Id);
+            RefreshStemTarget();
             TintSelectors(activeColumn);
             vertical.ActiveCounts = activeColumn == null ? "" : Counts(SelectedSourceCandidates());
             vertical.SetSources(columns, (source.SelectedItem as LoadedStem)?.Spec.Id, animateSources.Checked);

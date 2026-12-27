@@ -1,13 +1,13 @@
 {
   "name": "jump-infinity",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
     "check": "tsc --noEmit",
     "build": "npm run check && vite build --base=./",
-    "test": "node test.mjs && node --expose-gc miracle.mjs",
+    "test": "node world-test.mjs && node action-test.mjs && node test.mjs && node --expose-gc miracle.mjs",
     "browser": "node browser.mjs"
   },
   "devDependencies": {

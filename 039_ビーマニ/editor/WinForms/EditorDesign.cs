@@ -309,7 +309,7 @@ internal sealed partial class EditorForm
             leftScroll.ClientSizeChanged += (_, _) => FitCommandButtons();
             positionLabel.AccessibleDescription = "現在位置と曲全体の長さを秒で表示します。";
             vertical.AccessibleDescription = "右クリックで編集・試聴。Ctrl＋クリックで追加・解除。空白からドラッグして範囲選択、Escで中止。左目盛りで再生位置を指定します。";
-            chartMode.AccessibleDescription = "F8で聴く音を選びます。採用ノートのみでは伴奏は鳴りません。";
+            chartMode.AccessibleDescription = "F8で聴く音を選びます。採用ノートの試聴では、選択中の音源と全音源を切り替えられます。伴奏は鳴りません。";
             chartLoop.AccessibleDescription = "譜面の表示範囲を繰り返します。";
             followMode.AccessibleDescription = "再生に合わせて譜面を動かす方法を選びます。";
             secondsView.AccessibleDescription = "縦に表示する時間を1〜30秒で調整します。";

@@ -261,8 +261,12 @@ internal sealed partial class EditorForm
             var prior = editor.stems;
             var count = Expected;
             state.Text = "分離WAVを読み込んでいます。";
-            var next = await Task.Run(() => StemWorkflow.ReadBatch(original, rawPath, paths, settings, prior, count));
-            staged = next;
+            await editor.ImportAudioAsync(paths, async (token,progress) =>
+            {
+                var next = await Task.Run(() => StemWorkflow.ReadBatch(original, rawPath, paths, settings, prior, count, token, progress), token);
+                token.ThrowIfCancellationRequested();
+                staged = next;
+            });
             review = null;
             PersistDetails();
             editor.workflow = editor.workflow.Advance(WorkflowStep.ResultsPrepared);

@@ -1,0 +1,6 @@
+PASS v2 browser export and reread retain separated judgment, playback and cut samples
+PASS browser export preflight rejects unassigned sound, invalid BPM and off-song notes
+PASS browser package reread rejects missing or outside WAV references
+PASS ZIP-only and dual export preserve the package and never overwrite
+PASS ZIP staging rejects missing sounds and inconsistent charts, cleans up on cancellation
+5/5 tests passed

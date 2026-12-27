@@ -1,3 +1,4 @@
+import { showAddresses } from './access.js';
 import { readFreeKeys, feedbackAlpha } from './feedback.js';
 import { AudioTransport, estimateInput, measureOffline } from './audio.js';
 import { demoSong, practiceComplete, practiceLessons, practiceSong, qualityDemo, qualityZip } from './demo.js';
@@ -61,11 +62,55 @@ function status(message, state) {
   $('status').dataset.state = state;
 }
 
+function showTrack() {
+  $('badge').textContent = 'TRACK READY';
+  const used = new Set(song.notes.map(n => n.lane));
+  const keys = LANES.slice(0,5).filter((_,i) => used.has(i));
+  $('meta').textContent = [(song.duration/song.rate).toFixed(2)+' 秒',song.notes.length+' ノート',
+    keys.join(' / ') || '鍵盤なし','SCRATCH '+song.notes.filter(n => n.lane===5).length+' 件',song.difficulty].filter(Boolean).join('　');
+}
+
+function showResult() {
+  const played = Object.values(game.counts).reduce((a,b)=>a+b,0) - game.counts.MISS;
+  $('result-title').textContent = $('mode').selectedOptions[0].textContent + '　演奏 ' + played + ' ノート';
+  $('grades').replaceChildren(...Object.entries(game.counts).map(([grade,n])=>{
+    const row = document.createElement('div');
+    const value = document.createElement('strong');
+    value.textContent = n;
+    row.append(grade,value);
+    return row;
+  }));
+  $('breakdown').textContent = 'MISS位置（秒）\n' +
+    (log.misses.map(m => (m.judgeSample/song.rate).toFixed(3)).join(' / ') || 'なし') +
+    '\n\n入力ログ\n' + log.inputs.map(i=>[i.lane,i.grade ?? (i.freeSounds?.length?'FREE':'—'),i.deltaMs==null?'':i.deltaMs.toFixed(1)+' ms'].join(' ')).join('\n');
+}
+
+function switchScreen(state) {
+  const page = state === 'ended' ? 'results' : state === 'ready' ? 'home' : 'game';
+  if (document.body.dataset.page !== page) window.scrollTo(0,0);
+  document.body.dataset.page = page;
+  document.body.dataset.state = state;
+  $('stop').textContent = '曲選択へ戻る';
+  $('retry').textContent = page === 'results' ? 'もう一度プレイ' : 'リトライ';
+  $('play').textContent = page === 'home' ? 'プレイ開始　▶' : '再開';
+  $('badge').textContent = loading ? 'LOADING…' : song ? $('mode').selectedOptions[0].textContent + ($('repeat').checked?' ・ ループ':'') : 'NO TRACK';
+  if (page==='results' && log && !$('repeat').checked) showResult();
+  if (page==='game' && $('prefs').open) $('prefs').close();
+}
+
+for(const button of document.querySelectorAll('[data-open]')) button.onclick = () => {
+  const id = button.dataset.open;
+  $(id).showModal();
+  if(id==='phone') showAddresses($('connection'),$('addresses'));
+};
+$('more').onclick = () => { $('setup').open=true; $('prefs').showModal(); };
+$('repeat').onchange = refresh;
+
 function refresh() {
   const state = transport?.state ?? 'ready';
   const available = Boolean(song) && !loading && !measuring;
   $('play').disabled = !available || ['starting', 'playing'].includes(state);
-  $('play').textContent = state === 'paused' || state === 'interrupted' ? '再開' : state === 'ended' ? 'もう一度' : '開始';
+  switchScreen(state);
   $('pause').disabled = !available || !['playing', 'starting'].includes(state);
   $('stop').disabled = !available || state === 'ready';
   $('retry').disabled = !available;
@@ -112,6 +157,9 @@ function install(next) {
   transport = null;
   previous?.dispose();
   song = next;
+  showTrack();
+  if (innerHeight < 600 || innerWidth < 600) requestAnimationFrame(()=>$('play').scrollIntoView({block:'center'}));
+  $('prefs').close();
   if (next.practiceStage == null) practiceReturn = null;
   practiceHits = new Set();
   if (next.practiceStage != null) $('mode').value = 'manual';
@@ -144,7 +192,7 @@ async function load(loader) {
     });
     if (token === settledLoad) install(next);
   } catch (error) {
-    if (token === settledLoad) status(error.message, 'error');
+    if (token === settledLoad) status(error.message + ' ファイルを確認して選び直してください。' + (song?' 現在の曲は変更していません。':''), 'error');
   } finally {
     if (token === settledLoad) { loading = false; refresh(); }
   }
@@ -226,6 +274,7 @@ function stop() {
   transport?.reset();
   if (song) { if (log) log.summary = summary(); game = new Game(song); }
   refreshNumbers();
+  refresh();
   $('judgment').textContent = '';
 }
 
@@ -423,7 +472,7 @@ function animate(rafMs) {
       } else $('feedback').textContent = `最高コンボ ${game.maxCombo} · MISS ${game.counts.MISS}`;
     }
   }
-  draw(frame, rafMs);
+  if (document.body.dataset.page==='game') draw(frame, rafMs);
   if (previousRaf != null && rafMs > previousRaf) {
     const rate = 1000 / (rafMs - previousRaf);
     fps = fps == null ? rate : fps * 0.9 + 0.1 * rate;
@@ -471,7 +520,7 @@ function showKeys() {
   pads.forEach((pad, index) => {
     pad.querySelector('small').textContent = keyLabel(bindings[index]) + (index === 5 ? ' / スワイプ' : '');
   });
-  $('current-keys').textContent = currentKeyText(bindings, LANES);
+  $('keymap').textContent = $('current-keys').textContent = currentKeyText(bindings, LANES);
 }
 showKeys();
 bindKeySettings({
@@ -576,10 +625,13 @@ for (const id of ['folder', 'files']) $(id).addEventListener('change', event => 
 $('zip').addEventListener('change', event => {
   const file = event.target.files[0];
   event.target.value = '';
-  if (file) load(async progress => importSong(await zipFiles(file), progress));
+  if (file) load(async progress => {
+    try { return await importSong(await zipFiles(file), progress); }
+    catch (error) { throw new Error(error.message+' ZIPと展開後は各165 MiB、1項目40 MiB、最大2,200項目です。'); }
+  });
 });
 $('mode').addEventListener('change', () => { if (transport?.state === 'ended') stop(); refresh(); });
-$('play').addEventListener('click', () => { if (matchMedia('(orientation: landscape) and (max-height: 520px)').matches) $('setup').open = false; start(); });
+$('play').addEventListener('click', () => start());
 $('pause').addEventListener('click', () => transport?.pause());
 $('stop').addEventListener('click', stop);
 $('retry').addEventListener('click', () => start(true));

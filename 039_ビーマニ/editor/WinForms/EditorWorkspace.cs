@@ -115,7 +115,7 @@ internal sealed partial class EditorForm
             FitInspector();
             secondsView.Value = Math.Clamp(settings.Seconds, 1, 30);
             followMode.SelectedIndex = Math.Clamp((int)settings.Follow, 0, 2);
-            chartMode.SelectedIndex = Math.Clamp(settings.AudioMode, 0, 3);
+            chartMode.SelectedIndex = Math.Clamp(settings.AudioMode, 0, chartMode.Items.Count - 1);
             chartVolume.Value = Math.Clamp(settings.Volume, 0, 100);
             filter.SelectedIndex = Math.Clamp(settings.CandidateFilter, 0, 3);
             SetAdoptedFocus(settings.AdoptedOnly);

@@ -11,8 +11,8 @@ internal sealed partial class EditorForm
     private readonly ComboBox sourceKind = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
     private readonly TextBox song = new() { MaxLength = 200, Dock = DockStyle.Fill };
     private readonly NumericUpDown bpm = Number(1, 999, 120, 2);
-    private readonly NumericUpDown rangeFrom = Number(0, 180000, 0, 3), rangeTo = Number(0, 180000, 0, 3);
-    private readonly NumericUpDown noteStart = Number(0, 180000, 0, 3), noteLength = Number(0.001m, 90000, 220, 3);
+    private readonly NumericUpDown rangeFrom = Number(0, 20000000, 0, 3), rangeTo = Number(0, 20000000, 0, 3);
+    private readonly NumericUpDown noteStart = Number(0, 20000000, 0, 3), noteLength = Number(0.001m, 90000, 220, 3);
     private readonly NumericUpDown fadeIn = Number(0, 10000, 3, 3), fadeOut = Number(0, 10000, 10, 3);
     private readonly NumericUpDown noteGain = Number(0, 100, 100), timing = Number(-1000, 1000, 0, 3), previewGain = Number(0, 100, 75);
     private readonly ComboBox lanes = new() { DropDownStyle = ComboBoxStyle.DropDownList, Dock = DockStyle.Fill };
@@ -126,7 +126,7 @@ internal sealed partial class EditorForm
         stemField.Dock = DockStyle.Top;
         tutorialStemField.Controls.Add(stemField);
         AddRow(pane, tutorialStemField);
-        var stemPlayback = ButtonFor("選択音源を再生");
+        var stemPlayback = ButtonFor("選択音源のWAVを聴く");
         stemPlayback.Click += async (_, _) =>
         {
             if (FocusedStem is null) { SetStatus("先に登録音源を選んでください。"); return; }

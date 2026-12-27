@@ -3,7 +3,7 @@ namespace RhythmAudioLab;
 public enum Proposal { Take, Wait, Skip }
 public sealed record BuilderOptions(string[] Sources,int Difficulty,int Policy,decimal Bpm)
 {
-    public int Scratch {get;init;}=1;
+    public int Scratch {get;init;} // Legacy JSON only.
     public int GapMs => new[]{260,165,95}[Difficulty];
     public int Chord => Difficulty+2;
     public int PerSecond => new[]{3,5,8}[Difficulty];
@@ -40,6 +40,7 @@ public static class ChartBuilder
         BuilderOptions options,CancellationToken token=default,Action<int>? step=null)
     {
         void Stage(int n){token.ThrowIfCancellationRequested();step?.Invoke(n);}
+        options = options with { Scratch = 0 };
         Stage(1);
         var sources=stems.Where(s=>options.Sources.Contains(s.Spec.Id)).ToDictionary(s=>s.Spec.Id);
         if(sources.Count==0 || sources.Count!=options.Sources.Length || options.Bpm<=0)
@@ -134,6 +135,7 @@ public static class ChartBuilder
             var c=byId[r.Id];
             void Reject(Proposal value,string code,string why)=>rows[r.Id]=r with{Choice=value,Code=code,Reason=why,
                 KeyReason=r.KeyReason+"（参考配置・未予約）"};
+            if(r.Pin==6){Reject(Proposal.Wait,"fixed","SCRATCH固定のため手動採用を待ちます");continue;}
             if(r.Rms<.001){Reject(Proposal.Wait,"quiet","極小音量のため試聴を推奨");continue;}
             var similar=taken.FirstOrDefault(t=>t.Source!=r.Source && Math.Abs(byId[t.Id].Onset-c.Onset)<=raw.Rate*.012 &&
                 Similar(features[t.Id],features[r.Id],kinds[t.Source].Kind==kinds[r.Source].Kind));
@@ -176,7 +178,7 @@ public static class ChartBuilder
             taken.Add(rows[r.Id]);used.Add((r.Frame,best));load[best]++;budget-=c.Cut.Length;
         }
         Stage(6);
-        SpecialScratch.Place(rows,features,drums,kinds,used,raw.Rate,options.Scratch,token);
+
         var result=new ChartDraft(state,notes,next,new(2,options,rows.Values.OrderBy(r=>r.Frame).ThenBy(r=>r.Id).ToArray(),""));
         Stage(7);
         return result;

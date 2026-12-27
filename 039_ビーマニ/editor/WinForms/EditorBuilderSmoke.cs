@@ -81,7 +81,7 @@ internal sealed partial class EditorForm
                     var ok=rows.Where(r=>r.Choice==Proposal.Take).ToArray();
                     var groups=ok.GroupBy(r=>(r.Source,r.Group));
                     var scratch=rows.Where(r=>r.ScratchEvidence!=null).Select(r=>new{r.Id,r.Tone,r.Frame,r.Lane,r.ScratchEvidence,r.KeyReason}).ToArray();
-                    Check(ok.Where(r=>r.Lane==6).All(r=>r.ScratchEvidence!=null && !r.Protected && r.Pin==0 && r.KeyCode=="scratch"),"SCR reasons "+d);
+                    Check(ok.All(r=>r.Lane is >=1 and <=5),"KEY only "+d);
                     var stats=new{difficulty=d,scratch,ms=sw.ElapsedMilliseconds,workingMiB=Environment.WorkingSet/1048576,
                         peakMiB=System.Diagnostics.Process.GetCurrentProcess().PeakWorkingSet64/1048576,
                         total=rows.Length,take=ok.Length,wait=rows.Count(r=>r.Choice==Proposal.Wait),skip=rows.Count(r=>r.Choice==Proposal.Skip),
@@ -101,7 +101,7 @@ internal sealed partial class EditorForm
                     foreach(var mode in new[]{0,2}){
                         var alt=await Task.Run(()=>ChartBuilder.Build(raw,tracks,draft.State,[],1,settings with{Scratch=mode}));
                         var scr=alt.Report.Rows.Where(r=>r.Lane==6 && r.Choice==Proposal.Take).ToArray();
-                        Check((mode!=0 || scr.Length==0) && alt.Report.Rows.Select(r=>(r.Id,r.Choice)).SequenceEqual(rows.Select(r=>(r.Id,r.Choice))),"policy "+mode+" SCR "+scr.Length+" stable IDs");
+                        Check(scr.Length==0 && alt.Report.Rows.Select(r=>(r.Id,r.Choice)).SequenceEqual(rows.Select(r=>(r.Id,r.Choice))),"policy "+mode+" SCR "+scr.Length+" stable IDs");
                         StudyJson.Save(Path.Combine(folder,$"scratch{mode}.json"),scr.Select(r=>new{r.Id,r.Frame,r.Tone,r.KeyReason}));
                     }
                     capture.Start();
@@ -172,7 +172,7 @@ internal sealed partial class EditorForm
         await OpenProjectFileAsync(saved);
         Check(notes.SequenceEqual(expected) && assist.Builder?.Rows.Length==904,"reload");
         Check(assist.Builder!.Signature==ChartBuilder.Signature(assist,notes,stems,bpm.Value),"signature");
-        Check(assist.Builder.Options.Scratch==1 && notes.Count(n=>n.Lane==6)>0,"SCR saved and restored");
+        Check(assist.Builder.Options.Scratch==0 && notes.All(n=>n.Lane!=6),"SCR saved and restored");
         var rerun=await Task.Run(()=>ChartBuilder.Build(raw,tracks,assist,expected,nextNoteId,settings));
         Check(ChartBuilder.Materialize(rerun,raw,tracks).Notes.SequenceEqual(expected),"no duplicates on reapply");
         var web=await ExportAsync(folder,true);

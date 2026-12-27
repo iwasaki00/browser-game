@@ -1,6 +1,14 @@
-﻿import assert from "node:assert/strict";
-import { advance, defaults as c, body, apex, wrap, dt } from "./src/physics.ts";
+import assert from "node:assert/strict";
+import {
+  advance,
+  defaults as base,
+  body,
+  apex,
+  wrap,
+  dt,
+} from "./src/physics.ts";
 import { Stage, Game, audit, platform } from "./src/stage.ts";
+const c = { ...base, actions: 0 };
 const b = body();
 b.vy = c.jump;
 for (let i = 0; i < 72; i++) advance(b, [platform(180, 100, 70)], 0, c);

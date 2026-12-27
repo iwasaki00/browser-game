@@ -1,0 +1,47 @@
+[
+  {
+    "seconds": 179,
+    "rate": 44100,
+    "ch": 1,
+    "ms": 211,
+    "reloadMs": 99,
+    "workingMiB": 140,
+    "peakMiB": 140
+  },
+  {
+    "seconds": 181,
+    "rate": 48000,
+    "ch": 2,
+    "ms": 309,
+    "reloadMs": 199,
+    "workingMiB": 275,
+    "peakMiB": 275
+  },
+  {
+    "seconds": 240,
+    "rate": 44100,
+    "ch": 2,
+    "ms": 216,
+    "reloadMs": 226,
+    "workingMiB": 374,
+    "peakMiB": 375
+  },
+  {
+    "seconds": 300,
+    "rate": 48000,
+    "ch": 2,
+    "ms": 278,
+    "reloadMs": 290,
+    "workingMiB": 600,
+    "peakMiB": 600
+  },
+  {
+    "seconds": 100,
+    "rate": 96000,
+    "ch": 2,
+    "ms": 187,
+    "reloadMs": 215,
+    "workingMiB": 381,
+    "peakMiB": 601
+  }
+]

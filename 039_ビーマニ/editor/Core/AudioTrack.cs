@@ -40,18 +40,25 @@ public sealed record AlignedTarget(AudioTrack Track, FrameRange Coverage, int Of
 
 public static class WaveFiles
 {
-    public static AudioTrack Read(string path)
+    public static bool RecommendedLimitExceeded(Header h) =>
+        h.Frames > (long)h.Rate * AudioTrack.MaxSeconds || h.Frames > AudioTrack.MaxSamples / h.Channels;
+
+    // Leave room for aligned stems, playback and reconstruction.
+    public static void CheckBuffer(long frames, int channels)
+    {
+        long budget = Math.Min(512L << 20, GC.GetGCMemoryInfo().TotalAvailableMemoryBytes / 16);
+        if (frames <= 0 || frames > Math.Min(Array.MaxLength, budget / sizeof(float)) / channels)
+            throw new InvalidDataException("編集用PCMのメモリ予算を超えます。区間一覧から必要な部分だけ開いてください。");
+    }
+
+    public static AudioTrack Read(string path) => Read(path, default);
+    public static AudioTrack Read(string path, CancellationToken token, IProgress<string>? progress = null)
     {
         using var reader = Open(path);
         var format = ValidateFormat(reader);
-        var native = reader.WaveFormat;
-        var channels = native.Channels;
-        var rate = native.SampleRate;
-        var frames = reader.Length / native.BlockAlign;
-        if (frames > rate * (long)AudioTrack.MaxSeconds || frames * channels > AudioTrack.MaxSamples)
-            throw new InvalidDataException("WAVが180秒または1,800万チャンネルサンプルの上限を超えています。「音源分離・作成ガイド → 15～30秒の実験区間を作る」を使ってください。");
-
-        return Decode(path, reader, format, 0, (int)frames, default);
+        var frames = reader.Length / format.BlockAlign;
+        CheckBuffer(frames, format.Channels);
+        return Decode(path, reader, format, 0, checked((int)frames), token, progress);
     }
 
     public sealed record Header(int Rate, int Channels, long Frames);
@@ -67,29 +74,35 @@ public static class WaveFiles
     {
         using var reader = Open(path);
         var format = ValidateFormat(reader);
-        if (first < 0 || frames <= 0 || (long)frames * format.Channels > AudioTrack.MaxSamples
+        if (first < 0 || frames <= 0
             || first > reader.Length / format.BlockAlign - frames)
             throw new InvalidDataException($"{Path.GetFileName(path)} の指定区間を読み込めません。WAVの長さを確認してください。");
+        CheckBuffer(frames, format.Channels);
         return Decode(path, reader, format, first, frames, token);
     }
 
-    private static AudioTrack Decode(string path, WaveFileReader reader, WaveFormat format, long first, int frames, CancellationToken token)
+    private static AudioTrack Decode(string path, WaveFileReader reader, WaveFormat format, long first, int frames, CancellationToken token, IProgress<string>? progress = null)
     {
+        token.ThrowIfCancellationRequested();
         reader.Position = first * format.BlockAlign;
         var channels = format.Channels;
         IWaveProvider bytes = new PcmWaveProvider(reader, format);
         var provider = bytes.ToSampleProvider();
-        var samples = new float[(int)frames * channels];
+        var samples = new float[checked(frames * channels)];
         var completed = 0;
+        long reported = -1;
         while (completed < samples.Length)
         {
             token.ThrowIfCancellationRequested();
             var read = provider.Read(samples, completed, Math.Min(samples.Length - completed, 8192));
             if (read <= 0) throw new EndOfStreamException("宣言された長さより前でWAVが途切れています。");
+            for (int i = completed; i < completed + read; i++)
+                if (!float.IsFinite(samples[i]) || Math.Abs(samples[i]) > 256) throw new InvalidDataException("WAVに無効な浮動小数点振幅が含まれています。");
             completed += read;
+            long percent = completed * 100L / samples.Length;
+            if (reported != percent) progress?.Report($"{percent}%　{Path.GetFileName(path)}");
+            reported = percent;
         }
-        foreach (var sample in samples)
-            if (!float.IsFinite(sample) || Math.Abs(sample) > 256) throw new InvalidDataException("WAVに無効な浮動小数点振幅が含まれています。");
         return new(Path.GetFileName(path), format.SampleRate, channels, samples);
     }
 
@@ -178,7 +191,7 @@ public static class Alignment
             return new(source, original.Extent, 0);
         var data = new float[original.Samples.Length];
         var first = Math.Clamp(offset, 0, original.Frames);
-        var resampledLength = (int)Math.Round(source.Frames * (double)original.Rate / source.Rate, MidpointRounding.AwayFromZero);
+        var resampledLength = (long)Math.Round(source.Frames * (double)original.Rate / source.Rate, MidpointRounding.AwayFromZero);
         var end = (int)Math.Clamp((long)offset + resampledLength, first, original.Frames);
         var coverage = new FrameRange(first, end);
         if (coverage.Length == 0) return new(original with { Name = source.Name, Samples = data }, coverage, offset);

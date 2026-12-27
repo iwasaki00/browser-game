@@ -1,0 +1,112 @@
+[
+  {
+    width: 1920,
+    height: 1080,
+    dpr: 1,
+    canvas: [ 1064, 790 ],
+    pad: [ 175, 122 ],
+    bottom: 1011.8125,
+    fps: 60
+  },
+  {
+    width: 1366,
+    height: 768,
+    dpr: 1,
+    canvas: [ 1064, 512 ],
+    pad: [ 175, 92.15625 ],
+    bottom: 699.8125,
+    fps: 59.9
+  },
+  {
+    width: 844,
+    height: 390,
+    dpr: 2,
+    canvas: [ 832, 219 ],
+    pad: [ 136.328125, 64 ],
+    bottom: 343,
+    fps: 60
+  },
+  {
+    width: 667,
+    height: 375,
+    dpr: 2,
+    canvas: [ 655, 204 ],
+    pad: [ 106.828125, 64 ],
+    bottom: 328,
+    fps: 60
+  },
+  {
+    width: 932,
+    height: 430,
+    dpr: 3,
+    canvas: [ 920, 259 ],
+    pad: [ 151, 64 ],
+    bottom: 383,
+    fps: 60
+  }
+]
+300 · BPM 120 · 1 ノート 300.00 秒　1 ノート　KEY2　SCRATCH 0 件
+[ false, 'playing', '再生中', '1.30 / 300.00 秒', true ]
+日本語の曲 テスト · BPM 120 · 354 ノート 83.98 秒　354 ノート　KEY1 / KEY2 / KEY3 / KEY4 / KEY5　SCRATCH 13 件
+[ false, 'playing', '再生中', '1.42 / 83.98 秒', true ]
+Chrome {
+  score: 3000,
+  maxCombo: 2,
+  counts: { PERFECT: 3, GREAT: 0, GOOD: 0, BAD: 0, MISS: 18 }
+}
+[
+  {
+    width: 1920,
+    height: 1080,
+    dpr: 1,
+    canvas: [ 1064, 790 ],
+    pad: [ 175, 122 ],
+    bottom: 1011.8125,
+    fps: 59.9
+  },
+  {
+    width: 1366,
+    height: 768,
+    dpr: 1,
+    canvas: [ 1064, 512 ],
+    pad: [ 175, 92.15625 ],
+    bottom: 699.8125,
+    fps: 60
+  },
+  {
+    width: 844,
+    height: 390,
+    dpr: 2,
+    canvas: [ 832, 219 ],
+    pad: [ 136.328125, 64 ],
+    bottom: 343,
+    fps: 60
+  },
+  {
+    width: 667,
+    height: 375,
+    dpr: 2,
+    canvas: [ 655, 204 ],
+    pad: [ 106.828125, 64 ],
+    bottom: 328,
+    fps: 59.9
+  },
+  {
+    width: 932,
+    height: 430,
+    dpr: 3,
+    canvas: [ 920, 259 ],
+    pad: [ 151, 64 ],
+    bottom: 383,
+    fps: 59.9
+  }
+]
+300 · BPM 120 · 1 ノート 300.00 秒　1 ノート　KEY2　SCRATCH 0 件
+[ false, 'playing', '再生中', '1.23 / 300.00 秒', true ]
+日本語の曲 テスト · BPM 120 · 354 ノート 83.98 秒　354 ノート　KEY1 / KEY2 / KEY3 / KEY4 / KEY5　SCRATCH 13 件
+[ false, 'playing', '再生中', '1.42 / 83.98 秒', true ]
+Edge {
+  score: 2800,
+  maxCombo: 2,
+  counts: { PERFECT: 2, GREAT: 1, GOOD: 0, BAD: 0, MISS: 18 }
+}

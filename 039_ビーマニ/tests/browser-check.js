@@ -49,7 +49,7 @@ async function runBrowser(name, executable, url) {
   const profile = await mkdtemp(join(tempRoot, 'rhythm-lab-cdp-'));
   const browser = spawn(executable, ['--headless=new', '--remote-debugging-port=0', '--no-first-run', '--mute-audio',
     '--disable-background-timer-throttling', '--disable-renderer-backgrounding', '--disable-backgrounding-occluded-windows',
-    ...(playerOnly || fullOnly || tutorialOnly ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
+    ...(playerOnly || fullOnly || tutorialOnly || process.argv[2] === '--ux' ? [] : ['--autoplay-policy=no-user-gesture-required']), `--user-data-dir=${profile}`, 'about:blank'], { stdio: 'ignore', windowsHide: true });
   let processError;
   browser.on('error', error => { processError = error; });
   let socket;
@@ -102,6 +102,39 @@ async function runBrowser(name, executable, url) {
     }`);
     const position = () => evaluate('parseFloat(document.querySelector("#position").textContent)');
     await send('Runtime.enable');
+    if (process.argv[2] === '--zip') {
+      const { writeFile } = await import('node:fs/promises');
+      assert.ok(playerPackage, 'Specify the editor-exported ZIP path(s)');
+      const page = new URL('player/', url).href;
+      await send('Page.navigate', { url: page });
+      await send('Emulation.setDeviceMetricsOverride', { width: 1160, height: 760, deviceScaleFactor: 1, mobile: false });
+      await wait('document.querySelectorAll(".pad").length === 6', 'プレイ画面の初期化');
+      for (const arg of process.argv.slice(3)) {
+        const file = await realpath(arg);
+        const { root } = await send('DOM.getDocument');
+        const { nodeId } = await send('DOM.querySelector', { nodeId: root.nodeId, selector: '#zip' });
+        await evaluate('document.querySelector("#feedback").textContent = ""');
+        await send('DOM.setFileInputFiles', { nodeId, files: [file] });
+        const text = await waitFor(async () => {
+          const info = await evaluate('document.querySelector("#feedback").textContent');
+          if (info.includes('曲データ v')) return info;
+          await delay(180);
+        }, '曲ZIPの読込 ' + basename(file));
+        const title = await evaluate('document.querySelector("#song").textContent');
+        assert.match(title, / · [1-9]\d* ノート/);
+        const screenshot = await send('Page.captureScreenshot', { format: 'png' });
+        await writeFile(join(dirname(file), name + '-' + basename(file) + '.png'), Buffer.from(screenshot.data, 'base64'), { flag: 'wx' });
+        console.log(name, version.Browser, basename(file), title, text);
+      }
+      assert.deepEqual(exceptions, []);
+      return;
+    }
+    if (process.argv[2] === '--ux') {
+      const { run } = await import('./ux-browser.js');
+      await run({send,evaluate,click,wait,name,url:new URL('player/',url).href});
+      assert.deepEqual(exceptions,[]);
+      return;
+    }
     if (inputFeedbackOnly) {
       await runInputFeedbackScenario({ send, evaluate, wait, click, value, url: new URL('player/', url).href, browser: name });
       assert.deepEqual(exceptions, []);

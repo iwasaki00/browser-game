@@ -1,0 +1,15 @@
+✔ free sequence uses the song clock and never consumes MISS or doubles a hit (4.1843ms)
+✔ range start, loop, backwards seek, OFF and correction (0.5915ms)
+✔ six keys and same-time layers (0.5211ms)
+✔ free voice limit, safe master, same slice, resume and restart (4.2418ms)
+✔ cropped songs keep the free sound before the first judgement on retry and seek (2.524ms)
+✔ manual voices respect the game envelope without fading an on-time hit twice (0.7837ms)
+✔ initial keys cannot spoof a scored ID or reference missing audio (0.4558ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 159.9744

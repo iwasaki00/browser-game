@@ -27,7 +27,7 @@ internal sealed partial class EditorForm
             var seconds = (project.GameLength?.Frames??project.Original.Frames) / (decimal)project.Original.Rate;
             position = Number(0, seconds, 0, 3);
             encoding.Items.AddRange(["単一PCM16 WAV（40 MiBまで）", "30秒チャンク（長時間曲）"]);
-            encoding.SelectedIndex = seconds > AudioTrack.MaxSeconds || seconds * project.Original.Rate * project.Original.Channels * 2 + 1024 > 40 * 1024 * 1024 ? 1 : 0;
+            encoding.SelectedIndex = seconds > AudioTrack.MaxSeconds || seconds * project.Original.Rate * project.Original.Channels > AudioTrack.MaxSamples || seconds * project.Original.Rate * project.Original.Channels * 2 + 1024 > 40 * 1024 * 1024 ? 1 : 0;
             foreach (var frame in project.Sections.Where(section => section.State.Notes.Length > 0)
                 .SelectMany(section => new[] { section.Start, section.End }).Select(f=>f-(project.GameLength?.Start??0)).Where(f=>f>=0 && f<=seconds*project.Original.Rate).Distinct().Order()) boundaries.Items.Add(frame / (decimal)project.Original.Rate);
             boundaries.SelectedIndexChanged += (_, _) => { if (boundaries.SelectedItem is decimal value) position.Value = value; };
@@ -68,14 +68,22 @@ internal sealed partial class EditorForm
 
         private async Task Export()
         {
-            using var picker = new FolderBrowserDialog { Description = "全曲パッケージの出力先" };
-            if (picker.ShowDialog(this) != DialogResult.OK) return;
+            using var options=new WebExportDialog(project.Title);
+            if (options.ShowDialog(this) != DialogResult.OK) return;
             var split = encoding.SelectedIndex == 1;
+            var format=options.Format;
+            var parent=options.Destination;
+            WebFiles? files=null;
             await editor.WithSectionProgressAsync("全曲の背景とキー音を書き出し", async (progress, token) =>
             {
-                var result = await Task.Run(() => FullSong.Write(picker.SelectedPath, project, editor.sectionCache, split, progress, token), token);
-                ShowResult(result);
+                var output = await Task.Run(() => WebOutput.Write(parent,format,dir=>
+                    FullSong.Write(dir, project, editor.sectionCache, split, progress, token),r=>r.Path,token), token);
+                files=output.Files;
+                ShowResult(output.Result with{Path=files.Package});
+                editor.OnDelivered(files);
             });
+            using var complete=editor.ExportComplete(files!);
+            complete.ShowDialog(this);
         }
 
         internal void ShowResult(FullSong.Result result)
@@ -117,14 +125,14 @@ internal sealed partial class EditorForm
 
         private async Task Compare()
         {
-            var path = folder ?? throw new InvalidOperationException("先に全曲を出力するか、出力済みの曲を開いてください。");
+            var package = folder ?? throw new InvalidOperationException("先に全曲を出力するか、出力済みの曲を開いてください。");
             var rate = project.Original.Rate;
             var center = (long)Math.Round(position.Value * rate);
             var half = (int)Math.Round(length.Value * rate / 2);
             var first = Math.Max(0, center - half);
             var frames = (int)(Math.Min(project.GameLength?.Frames??project.Original.Frames, center + half) - first);
             var take = logPath;
-            var window = await Task.Run(() =>
+            var window = await Task.Run(() => WebOutput.WithFolder(package,path=>
             {
                 var song = PlayerPackage.ReadAndValidate(path);
                 VerifyGrid(song);
@@ -139,14 +147,15 @@ internal sealed partial class EditorForm
                     manual = info.Take.Inputs.SelectMany(input => input.Sounds).ToDictionary(sound => sound.NoteId, sound => sound.ScheduledFrame);
                 }
                 return FullSong.ReadWindow(path, song, project.OriginalPath!, first, frames, manual, extras);
-            });
+            }));
             var raw = window.Original;
             var choices = new List<Audition> { new("A 原曲", raw), new("B 全曲背景", window.Background), new("C 全曲オート", window.Auto) };
             if (window.Manual is { } recorded) choices.Add(new("D 手動演奏ログ", recorded));
             var data = project.Bind(project.Find(project.Active)) with { Frames = frames, Range = raw.Extent, Notes = [], ChartAssist = null };
             var stats = new Reconstruction(raw, window.Background, window.Auto, [], 0, 0).Compare(raw.Extent);
             using var dialog = new CompareDialog(choices, data, stats, null, null, [], default, "全曲パッケージ", raw.Name,
-                variantCaption: $"ゲーム {first / (double)rate:F3}～{(first + frames) / (double)rate:F3} 秒。再生時刻はこの抜粋の相対位置です。");
+                variantCaption: $"ゲーム {first / (double)rate:F3}～{(first + frames) / (double)rate:F3} 秒。再生時刻はこの抜粋の相対位置です。"
+                    + (window.Manual is null ? "\nD は全曲編集画面の「手動ログを選ぶ」で、この区間を含むWeb演奏ログを指定すると比較できます。" : ""));
             dialog.ShowDialog(this);
         }
     }

@@ -112,7 +112,7 @@ export function parseSong(doc) {
   const initialKeys = initial.map(note => ({ ...parseNote(note), initial: true }));
   const notes = doc.notes.map(parseNote).sort((a, b) => a.judge - b.judge || a.id - b.id);
   requireValue([...files.values()].reduce((total, frames) => total + frames * channels * 2, 0) <= MAX_TOTAL_BYTES, 'PCM16の合計サイズが上限を超えています。');
-  return { version: doc.version, title: doc.title, bpm: doc.bpm, rate, channels, duration, shift, background, backgroundChunks, autoReference, original, notes, files, initialKeys, gameLength: game && { ...game, origin: doc.section?.startSample ?? game.start },
+  return { version: doc.version, difficulty: ['string', 'number'].includes(typeof doc.difficulty) ? String(doc.difficulty) : null, title: doc.title, bpm: doc.bpm, rate, channels, duration, shift, background, backgroundChunks, autoReference, original, notes, files, initialKeys, gameLength: game && { ...game, origin: doc.section?.startSample ?? game.start },
     omittedNotes: integer(doc.omittedNotes ?? 0, '省略ノート件数', 0, MAX_NOTES) };
 }
 

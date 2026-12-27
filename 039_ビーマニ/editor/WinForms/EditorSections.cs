@@ -72,7 +72,7 @@ internal sealed partial class EditorForm
             return EvaluationLocation.Read(entry, audio, originalPath);
         if (!entry.TryGetProperty("project", out var state) || state.ValueKind != JsonValueKind.Object
             || !state.TryGetProperty("Frames", out var length) || length.ValueKind != JsonValueKind.Number || !length.TryGetInt32(out var frames)
-            || frames < 1 || frames > AudioTrack.MaxSamples / audio.Channels || prior < 0 || prior > sections.Original.Frames - frames)
+            || frames < 1 || frames > Array.MaxLength / audio.Channels || prior < 0 || prior > sections.Original.Frames - frames)
             return null;
         var adjusted = EvaluationLocation.Read(entry, audio, originalPath, frames);
         if (adjusted is not { } match) return null;
@@ -88,6 +88,7 @@ internal sealed partial class EditorForm
         await WorkAsync("分離音源を追加しています。", () => WithSectionProgressAsync("共通の分離音源を追加する", async (progress, token) =>
         {
             if (settingsDirty) throw new InvalidOperationException("「処理設定を反映」を押してから音源を追加してください。");
+            ConfirmLongAudio(picker.FileNames);
             var current = sectionProject!.Capture(CaptureProject());
             var initial = await Task.Run(() => SectionProject.Create(current.OriginalPath
                 ?? throw new InvalidOperationException("デモにWAVを追加するには、まず通常のWAVで区間プロジェクトを作成してください。"),
@@ -104,7 +105,7 @@ internal sealed partial class EditorForm
 
     private async Task WithSectionProgressAsync(string title, Func<IProgress<string>, CancellationToken, Task> run)
     {
-        using var wait = new Form { Text = title, Width = 560, Height = 145, StartPosition = FormStartPosition.CenterParent };
+        using var wait = new Form { Text = title, Width = 560, Height = 195, StartPosition = FormStartPosition.CenterParent };
         using var cancellation = new CancellationTokenSource();
         var steps = Info("準備しています。", 505);
         var cancel = ButtonFor("キャンセル");
@@ -233,6 +234,7 @@ internal sealed partial class EditorForm
             if (raw.ShowDialog(this) != DialogResult.OK) return;
             using var tracks = new OpenFileDialog { Title = "共通の分離WAVを選ぶ（原曲のみの場合はキャンセル）", Filter = "WAV (*.wav)|*.wav", Multiselect = true };
             var paths = tracks.ShowDialog(this) == DialogResult.OK ? tracks.FileNames : [];
+            editor.ConfirmLongAudio(paths.Prepend(raw.FileName));
             var project = await Task.Run(() => SectionProject.Create(raw.FileName, paths));
             using var range = new SectionRangeDialog(project, null);
             if (range.ShowDialog(this) == DialogResult.OK) { await Open(project.Add(range.SectionName, range.First, range.Last)); editor.projectFile=null; }

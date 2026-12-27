@@ -12,7 +12,17 @@ const launchIdentity = createHash('sha256').update(process.platform === 'win32' 
 const entry = 'phase0_rhythm_audio_test.html';
 const mime = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css' };
 
-export function labServer() {
+export function playerAddresses(listeners) {
+  const urls = new Set();
+  for (const listener of listeners) {
+    const socket = listener.address();
+    if (listener.listening && socket?.family === 'IPv4' && /^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(socket.address))
+      urls.add('http://' + socket.address + ':' + socket.port + '/player/');
+  }
+  return [...urls];
+}
+
+export function labServer(listeners = []) {
   return createServer(async (request, response) => {
     try {
       if (!['GET', 'HEAD'].includes(request.method)) { response.writeHead(405, { Allow: 'GET, HEAD' }).end(); return; }
@@ -23,11 +33,16 @@ export function labServer() {
         response.end(request.method === 'HEAD' ? undefined : JSON.stringify({ app: 'rhythm-audio-lab', project: launchIdentity, pid: process.pid }));
         return;
       }
+      if (pathname === 'player/access.json') {
+        response.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' });
+        response.end(request.method === 'HEAD' ? undefined : JSON.stringify({ urls: playerAddresses(listeners) }));
+        return;
+      }
       if (pathname === 'player') { response.writeHead(308, { Location: '/player/' }).end(); return; }
       const path = resolve(root, pathname === 'player/' ? 'player/index.html' : pathname || entry);
       const route = relative(root, path);
       const type = mime[extname(path)];
-      if (!type || isAbsolute(route) || (route !== entry && !route.startsWith(`src${sep}`) && !route.startsWith(`player${sep}`)) || !(await stat(path)).isFile()) {
+      if ((request.socket.remoteAddress !== '127.0.0.1' && !route.startsWith(`player${sep}`)) || !type || isAbsolute(route) || (route !== entry && !route.startsWith(`src${sep}`) && !route.startsWith(`player${sep}`)) || !(await stat(path)).isFile()) {
         response.writeHead(404).end();
         return;
       }
@@ -52,9 +67,11 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
   if (adapter && !local.includes(adapter)) throw new Error('現在のPCに割り当てられたプライベートIPv4アドレスを指定してください。');
   const hosts = new Set(['127.0.0.1', ...(adapter ? [adapter] : lan ? local : [])]);
   if (lan && hosts.size === 1) console.log('プライベートIPv4アドレスが見つからないため、localhostで待ち受けます。');
+  const listeners = [];
   for (const host of hosts) {
-    const server = labServer();
+    const server = labServer(listeners);
+    listeners.push(server);
     server.on('error', error => { console.error(`${host} · ${error.message}`); process.exitCode = 1; });
-    server.listen(port, host, () => console.log(`http://${host}:${server.address().port}/${route}`));
+    server.listen(port, host, () => console.log(`http://${host}:${server.address().port}/${host === '127.0.0.1' ? route : 'player/'}`));
   }
 }

@@ -237,7 +237,8 @@ public sealed record SectionProject(int SchemaVersion, string Title, string? Ori
     private void CheckRange(string name, long start, long end)
     {
         if (string.IsNullOrWhiteSpace(name) || name.Length > 80 || start < 0 || end <= start || end > Original.Frames
-            || end - start > Math.Min((long)Original.Rate * AudioTrack.MaxSeconds, AudioTrack.MaxSamples / Original.Channels))
-            throw new InvalidDataException("原曲内で、開始が終了より前になる区間を指定してください。区間は180秒と1,800万チャンネルサンプルの両方が上限です。");
+            || end - start > int.MaxValue)
+            throw new InvalidDataException("原曲内で、開始が終了より前になる区間を指定してください。");
+        WaveFiles.CheckBuffer(end-start, Original.Channels);
     }
 }
