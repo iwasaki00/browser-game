@@ -1,3 +1,4 @@
+import {adventurer, encounter} from "./fox.ts"
 import {
   atmosphere,
   physics,
@@ -153,6 +154,7 @@ export class Stage {
 }
 export class Game {
   sky = atmosphere();
+ fox=adventurer();
   get live() {
     return !!(this.c.worlds && this.c.actions && !this.fixtures);
   }
@@ -487,13 +489,15 @@ export class Game {
     this.time += dt;
     if (this.live) updateWorld(this);
     const b = this.b,
-      c = physics(this),
+      c = this.fox.personal ? {...physics(this)}:physics(this),
       s = this.stage;
     this.sky.wind = c.wind;
     this.sky.gravity = c.gravity / this.c.gravity;
     if (c.actions) before(this);
     const e = this.a.effects;
-    const motion = e.wing
+    if(this.fox.personal&&this.fox.id===3&&b.vy<0)c.gravity*=.97;
+ if(this.fox.personal&&this.fox.id===4&&b.ice>0)c.brake*=1.12;
+ const motion = e.wing
       ? {
           ...c,
           speed: c.speed * (this.a.fusion === 2 ? 1.6 : 1.3),
@@ -519,7 +523,13 @@ export class Game {
       }
     }
     if (b.y < this.cam - 18 && b.vy <= 0) this.danger = true;
-    if (h) this.land(h);
+    if(h){
+ this.land(h);
+ const id=this.fox.personal?this.fox.id:0
+ if(id===1&&["grow","vine"].includes(h.kind)||id===2&&h.kind==="draft"||id===5&&(h.kind==="foam"||h.actor===1))b.vy*=1.03
+ if(h.uses===1&&(id===6&&h.kind==="note"||id===7&&h.star!==undefined))award(this,5)
+}
+if(this.live)encounter(this);
     const stat = s.stats[this.kind],
       gain = b.y - this.launch;
     if (this.landings && gain > this.high) {

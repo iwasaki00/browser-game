@@ -117,6 +117,7 @@ type RecordEntry = {
 const collection: Record<string, RecordEntry> = read("museum") || {};
 let active: Game | undefined,
   cursor = 0;
+export function discoveries(){return Object.fromEntries(Object.entries(collection).map(([k,d])=>[k,d.at]))}
 export function register(g: Game) {
   if (active !== g) {
     active = g;
@@ -136,7 +137,7 @@ export function register(g: Game) {
         height: e.h,
         count: 0,
         seed: g.a.seed,
-        version: "0.4.0",
+        version: "0.5.0",
         highlight:
           e.key === "title/relay" ? d.name : g.a.events.at(-1)?.name || d.name,
         notes: g.a.music.slice(-8),

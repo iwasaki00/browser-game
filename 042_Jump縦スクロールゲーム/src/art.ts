@@ -1,3 +1,4 @@
+import {hero,paintFox} from "./sprites.ts"
 import { scenery, feature, overlaySky, rendering } from "./scenery.ts";
 import { colors, fevers, grades, keys, items, techs } from "./action.ts";
 export const standard = {
@@ -71,62 +72,6 @@ function sprite(
       if (palette[v]) box(x + j * size, y + i * size, size, size, palette[v]);
     }),
   );
-}
-const fox = [
-  "..##......##..",
-  "..#o#....#o#..",
-  "..#wo####ow#..",
-  "..#oooooyyo#..",
-  ".#ooooooooyo#.",
-  ".#ooo#ooo#oo#.",
-  ".#oow#www#wo#.",
-  "..#www##www#..",
-  "...########...",
-  "...#rrrrrr#...",
-  "...#obbwbo#...",
-  "...#obbbbo#...",
-  "....######....",
-];
-function hero(
-  x: number,
-  y: number,
-  t: number,
-  dir: number,
-  fall: boolean,
-  land: number,
-  speed = 0,
-) {
-  ctx.save();
-  ctx.translate(Math.round(x), Math.round(y));
-  const squash = Math.max(0, 1 - land * 7) * fx.squash;
-  ctx.scale(dir * (1 + squash * 0.22), 1 - squash * 0.27 + (fall ? 0.04 : 0));
-  const pal = {
-    "#": ink,
-    o: "#ff852d",
-    w: "#fff5d4",
-    r: "#ff3958",
-    y: "#ffbf39",
-    b: "#348fc8",
-  };
-  const length = Math.round(Math.abs(speed) * 0.085);
-  box(-26 - length, -19 + Math.sin(t * 19) * 3, 17 + length, 5, pal.r);
-  const wave = Math.round(Math.sin(t * 15) * 3);
-  sprite(
-    ["###....", "#ww##..", "#wwoo#.", ".#ooo##", "..#ooo#", "...###."],
-    -33,
-    -20 + wave,
-    3,
-    pal,
-  );
-  box(-28, -19 + wave, 19, 6, ink);
-  box(-27, -18 + wave, 18, 3, pal.r);
-  sprite(fox, -21, -44, 3, pal);
-  for (const side of [-1, 1]) {
-    box(side * 7 - 5, -6, 10, 6, ink);
-    box(side * (fall ? 17 : 13) - 4, fall ? -20 : -12, 8, 8, ink);
-    box(side * (fall ? 17 : 13) - 2, fall ? -18 : -10, 4, 4, pal.o);
-  }
-  ctx.restore();
 }
 function island(p: Platform, x: number, y: number, large = false) {
   const w = Math.round(p.w),
@@ -305,7 +250,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     ctx.save();
     ctx.translate(180, 402 - Math.abs(Math.sin(t * 2)) * 63);
     ctx.scale(1.55, 1.55);
-    hero(0, 0, t, 1, Math.sin(t * 4) < 0, Math.abs(Math.sin(t * 2)) * 0.5);
+    paintFox(ctx,g.fox.id,Math.sin(t*4)<0?7:5,t,0,0,3,1,g.fox.gear);
     ctx.restore();
     return;
   }
@@ -446,11 +391,17 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         box(sim.x, Y(sim.y), 4, 4, ink);
     }
   }
-  if (Math.abs(b.vx) > 10) facing = Math.sign(b.vx);
+  if(g.fox.lost){
+const l=g.fox.lost, y=Y(l.y);
+for(const x of [l.x-360,l.x,l.x+360]){
+paintFox(ctx,l.id,15,t,x,y,1.65);
+badge(x,y-38,"救出","#ffdf73",11)
+}}
+if (Math.abs(b.vx) > 10) facing = Math.sign(b.vx);
   const a = g.time - g.last;
   for (const x of [b.x - W, b.x, b.x + W]) {
     if (x < -75 || x > 435) continue;
-    hero(x, Y(b.y), t, facing, b.vy < 0, a, b.vx);
+    hero(ctx,g,t,x,Y(b.y),facing);
     if (flags.includes("hit")) box(x - 11, Y(b.y) - 2, 22, 3, "red");
   }
   if (g.live) overlaySky(ctx, g, Y, badge);
