@@ -1,3 +1,9 @@
+# JUMP INFINITY　全体仕様 v0.5.2
+
+通常プレイは詳細計測を無効にする。冒険は120 Hz固定、画質変更は判定、入力、足場生成と乱数を変更しない。各フレーム内でCanvasのsaveとrestoreを対応させる。画面外の除外と専用描画の分岐も検査する。LABでの負荷再現や仮の記録をプレイヤーの保存に反映させない。
+
+[計測手順と上限](PERFORMANCE_LAB_GUIDE.md) ・ [原因調査](PERFORMANCE_ROOT_CAUSE.md) ・ [測定値](PERFORMANCE_REPORT.md)
+
 # JUMP INFINITY　全体仕様 v0.5.1
 
 ## LIVING VILLAGE EVOLUTION

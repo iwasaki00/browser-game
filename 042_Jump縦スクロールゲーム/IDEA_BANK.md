@@ -1,3 +1,28 @@
+# 発想ノート v0.5.2
+
+案 | 用途 | 状態
+---|---|---
+PERFORMANCE LAB|処理別計測、画質と機能の比較|実装
+OBJECT MONITOR|保持数・出入り・画面外と最長観測秒数|実装
+MEMORY WATCH|JSヒープと保存文字数。ネイティブメモリは対象外|試作
+FRAME ANALYZER|長い描画間隔と処理を60件まで保存|実装
+BATTERY SAVER|ECOを土台に実機で電力測定後に調整|候補
+PERFORMANCE REPLAY|同じ入力で画質・機能を切り替え、状態を照合|実装
+STRESS LAB|足場、敵、コイン、演出、連続遷移の試験|試作
+VERSION BENCHMARK|保存版との同一条件での自動計測|実装・開発用
+HEALTH MONITOR|フレーム末のCanvas保存残数や予約の異常を検知|試験に導入。常時監視は候補
+GAME DIAGNOSTICS|選んだ項目だけで不具合記録を共有|候補
+ASSET MONITOR|背景タイルとスプライトのキャッシュ数。容量表示は今後|試作
+PLANET HOP|重力の異なる小さな星々を渡る|候補
+GIANT CLIMB|移動する巨大生物の背を登る|候補
+GRAVITY SLING|引力を利用して軌道を曲げる|候補
+SKY CIVILIZATION|各世界に残る建造物と住人の物語|候補
+FOX EXPEDITION|複数の住人が協力する遠征|候補
+WORLD RELICS|世界の遺物から博物館展示を作る|候補
+INFINITY GENERATOR|世界の組合せを再現可能なシードで生成|候補
+
+追加案として背景・足場・キャラクターの描画関数ごとに保存と復元の差を検査する。早期returnやcontinueで残数が増えた場所を特定しやすくなる。
+
 # 発想ノート v0.5.1
 
 ## 村と生活

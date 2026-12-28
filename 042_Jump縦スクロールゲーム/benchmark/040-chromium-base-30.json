@@ -1,0 +1,49 @@
+{
+  "rev": "040",
+  "seconds": "30",
+  "mode": "base",
+  "engine": "chromium",
+  "browser": "148.0.7778.96",
+  "start": "2026-12-28T06:10:33.225Z",
+  "gcStart": 2244200,
+  "errors": [],
+  "rows": [
+    {
+      "balance": 5210,
+      "n": 1800,
+      "dt": 30017.100000023842,
+      "fps": 59.97,
+      "p50": 16.7,
+      "p95": 18,
+      "p99": 18.4,
+      "slow": 1,
+      "ms": 1.11,
+      "heap": 3826885,
+      "live": 3,
+      "peak": 8,
+      "total": 245,
+      "max": 1,
+      "height": "412 m",
+      "stats": "60 FPS　処理 0.90 ms　物理 0.30 ms\nXY 23, 4123　速度 34, 170\n最高跳躍 216.0 px　生成 88　着地 30\n0 CHAIN　+3249 pt　生還 0　★ 3",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.739032
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.086179
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 2.036412
+        },
+        {
+          "name": "TaskDuration",
+          "value": 11.554858
+        }
+      ]
+    }
+  ],
+  "gcEnd": 2828200
+}

@@ -331,6 +331,43 @@
           "value": 329.065077
         }
       ]
+    },
+    {
+      "balance": 100423,
+      "n": 3384,
+      "dt": 60038.39999997616,
+      "fps": 56.36,
+      "p50": 16.9,
+      "p95": 25.1,
+      "p99": 33,
+      "slow": 172,
+      "ms": 1.081,
+      "heap": 7628619,
+      "live": 2,
+      "peak": 18,
+      "total": 4558,
+      "max": 1,
+      "height": "8884 m",
+      "stats": "56 FPS　処理 0.70 ms　物理 0.10 ms\nXY 53, 88827　速度 231, 569\n最高跳躍 216.0 px　生成 1573　着地 543\n0 CHAIN　+58459 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 3.347801
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.448493
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 36.136409
+        },
+        {
+          "name": "TaskDuration",
+          "value": 382.55059
+        }
+      ]
     }
-  ]
+  ],
+  "gcEnd": 3343736
 }
