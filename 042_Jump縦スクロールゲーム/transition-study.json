@@ -3,9 +3,9 @@
   "samples": [
     {
       "cycles": 0,
-      "heap": 3081348,
+      "heap": 3009540,
       "documents": 1,
-      "nodes": 138,
+      "nodes": 137,
       "jsEventListeners": 61,
       "pending": 1,
       "peak": 1,
@@ -14,9 +14,9 @@
     },
     {
       "cycles": 1,
-      "heap": 3023908,
+      "heap": 3010164,
       "documents": 1,
-      "nodes": 141,
+      "nodes": 139,
       "jsEventListeners": 61,
       "pending": 1,
       "peak": 1,
@@ -25,9 +25,9 @@
     },
     {
       "cycles": 10,
-      "heap": 3180744,
+      "heap": 3191832,
       "documents": 1,
-      "nodes": 141,
+      "nodes": 139,
       "jsEventListeners": 61,
       "pending": 1,
       "peak": 1,
@@ -36,9 +36,9 @@
     },
     {
       "cycles": 20,
-      "heap": 3331292,
+      "heap": 3304516,
       "documents": 1,
-      "nodes": 141,
+      "nodes": 140,
       "jsEventListeners": 61,
       "pending": 1,
       "peak": 1,
@@ -47,7 +47,7 @@
     },
     {
       "cycles": 30,
-      "heap": 3348420,
+      "heap": 3383632,
       "documents": 1,
       "nodes": 141,
       "jsEventListeners": 61,

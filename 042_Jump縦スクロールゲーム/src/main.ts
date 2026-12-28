@@ -1,3 +1,15 @@
+import { beginFrame, mark, probe } from "./probe.ts";
+import {
+  simulateRecords,
+  performancePanel,
+  bindPerformance,
+  stopProbe,
+  finishFrame,
+  beforeStep,
+  afterStep,
+  repeat,
+  stressTick,
+} from "./diagnostics.ts";
 import { village } from "./village.ts";
 import { equip, rank } from "./fox.ts";
 import { startAt, worlds } from "./world.ts";
@@ -45,6 +57,7 @@ function watch(clip?: Clip) {
   paused = true;
   overlay.hidden = true;
   stopPlayback();
+  stopProbe();
   playback = { game: Game.restore(clip.state), clip, i: 0 };
   acc = 0;
   last = performance.now();
@@ -183,6 +196,9 @@ let flags: string[] = [],
   fps = 60;
 $("game").oncontextmenu = (e) => e.preventDefault();
 function title() {
+  stopProbe(true);
+  Reflect.deleteProperty(window, "perfTest");
+  Reflect.deleteProperty(window, "perfRead");
   training = -1;
   silence();
   restore();
@@ -208,6 +224,7 @@ function title() {
   control.clear();
 }
 function start(fixture?: Kind | Kind[]) {
+  stopProbe();
   unlock();
   stopPlayback();
   rec = new Recorder();
@@ -290,15 +307,30 @@ function tick() {
   g.policy = lab
     ? Number(($("policy") as HTMLSelectElement).value) || Number(special)
     : 0;
-  rec.begin(g);
-  const input = auto ? g.cpu() : control.read(g.b.x, c),
+  if (probe.enabled) {
+    probe.steps++;
+    if (probe.mode === "stress") stressTick(g);
+  }
+  const capture = probe.mode !== "no-snapshot";
+  mark("highlight");
+  if (capture) rec.begin(g);
+  mark(auto ? "cpu" : "input");
+  const command = probe.enabled
+    ? beforeStep(g, auto, () => (auto ? g.cpu() : control.read(g.b.x, c)))
+    : undefined;
+  const input = command?.u ?? (auto ? g.cpu() : control.read(g.b.x, c)),
     index = g.a.audioIndex;
-  const hit = g.step(input, auto);
+  mark("physics");
+  const hit = g.step(input, command?.cpu ?? auto);
+  mark("discovery");
   if (!lab && training < 0) register(g, trip.log);
-  rec.end(g, input);
-  sounds(g, index);
+  else if (probe.enabled) simulateRecords(g);
+  mark("highlight");
+  if (capture && probe.mode !== "no-highlight") rec.end(g, input);
+  mark("audio");
+  if (probe.mode !== "no-audio") sounds(g, index);
   if (lab) g.stage.stats[g.kind].ms += performance.now() - t0;
-  const v = muted ? 0 : c.volume;
+  const v = muted || probe.mode === "no-audio" ? 0 : c.volume;
   if (hit) sound(g, v, fx.pitch);
   if (g.sky.stageTime === g.time)
     tone(330 + g.sky.id * 70, v, 0.54, 840 + g.sky.id * 95);
@@ -309,7 +341,8 @@ function tick() {
     for (const id of g.found) recordData.stars[id] ??= new Date().toISOString();
     persist();
   }
-  if (lab && hit) {
+  mark("ui");
+  if (lab && hit && probe.mode !== "no-ui") {
     const position = (x: number, y: number) =>
       Math.round(x) + "," + Math.round(y);
     $("info").textContent =
@@ -335,6 +368,18 @@ function tick() {
     if (p) {
       g.intro.push(p.kind);
       g.say(book[p.kind][0] + "　" + book[p.kind][4]);
+    }
+  }
+  if (probe.enabled) {
+    if (afterStep(g)) {
+      paused = true;
+      return;
+    }
+    const reset = repeat(g);
+    if (reset) {
+      g = reset;
+      rec = new Recorder();
+      return;
     }
   }
   if (!g.over) return;
@@ -503,11 +548,12 @@ function settings(inGame = false) {
   };
 }
 function labScreen() {
+  stopProbe(true);
   special = false;
   panel.hidden = false;
   panel.innerHTML = `<h2>DEBUG LAB</h2>
  <button id="stop">停止</button><button id="step">1 コマ</button><button id="slow">×1</button><button id="cpu">CPU OFF</button>
- <pre id="stats"></pre>
+ <pre id="stats"></pre>${performancePanel}
  <input id="seed" type="number" value="42" aria-label="シード"><button id="reset">シード再生成</button>
  <button id="exit">終了</button><output hidden id="bench"></output>${worldPanel()}${actionLab()}
  <details><summary>物理・生成（間隔は新規生成分）</summary>
@@ -661,6 +707,18 @@ function labScreen() {
       rec.serial = g.a.serial;
     }
   };
+  bindPerformance(
+    () => g,
+    (copy) => {
+      g = copy;
+      rec = new Recorder();
+      rec.serial = g.a.serial;
+      paused = false;
+      acc = 0;
+      last = performance.now();
+    },
+    start,
+  );
   bindWorld(() => g, start);
   bindAction(
     () => g,
@@ -716,11 +774,14 @@ window.addEventListener("keydown", (e) => {
     paused ? resume() : pause();
 });
 function loop(now: number) {
+  if (probe.enabled) beginFrame();
   const startTime = performance.now(),
     elapsed = Math.max(0, now - last);
   last = now;
   fps = 0.94 * fps + 0.06 * (1000 / Math.max(elapsed, 1));
+  mark("input");
   control.watch();
+  mark("ui");
   if (villageScreen.active) {
     if (!document.hidden) villageScreen.draw(Math.min(0.1, elapsed / 1000));
     requestAnimationFrame(loop);
@@ -774,8 +835,11 @@ function loop(now: number) {
   }
   const drawAt = performance.now();
   adapt(elapsed, now);
-  if (!paused && !muted) music(g, volume);
+  mark("audio");
+  if (!paused && !muted && probe.mode !== "no-audio") music(g, volume);
+  mark("background");
   draw(g, home.hidden ? g.time : now / 1000, !home.hidden, flags);
+  mark("ui");
   timing.draw = performance.now() - drawAt;
   timing.frame = elapsed;
   if ($("score").textContent !== g.score + " m")
@@ -797,7 +861,7 @@ function loop(now: number) {
             : "";
     if ($("hint").textContent !== hint) $("hint").textContent = hint;
   }
-  if (lab) {
+  if (lab && probe.mode !== "no-ui") {
     if ($("stop").textContent !== (paused ? "再開" : "停止"))
       $("stop").textContent = paused ? "再開" : "停止";
     if (Math.floor(now / 200) !== Math.floor((now - elapsed) / 200)) {
@@ -850,6 +914,7 @@ function loop(now: number) {
       rendering.level,
       g.score,
     ].join(",");
+  if (probe.enabled) finishFrame(g, rec, elapsed, acc, town.routes.length);
   requestAnimationFrame(loop);
 }
 title();

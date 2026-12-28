@@ -1,3 +1,4 @@
+import { mark, probe } from "./probe.ts";
 import { hero, paintFox } from "./sprites.ts";
 import { creature, dna } from "./ecology.ts";
 import { scenery, feature, overlaySky, rendering } from "./scenery.ts";
@@ -229,7 +230,9 @@ function logo(word: string, y: number, s: number) {
 }
 let facing = 1;
 export function draw(g: Game, t: number, home: boolean, flags: string[]) {
-  if (home || !g.live) sky(t, home ? 0 : g.cam);
+  mark("background");
+  if (probe.mode === "no-bg") ctx.clearRect(0, 0, W, H);
+  else if (home || !g.live) sky(t, home ? 0 : g.cam);
   else {
     scenery(ctx, g, t);
     const variant = dna(g.a.seed, g.sky.id);
@@ -251,6 +254,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         "#fffacf99",
       );
   }
+  mark("effects");
   const objStart = performance.now();
   if (home) {
     logo("JUMP", 92, 12);
@@ -293,16 +297,23 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   ctx.save();
   if (t - g.last < 0.14 && fx.shake)
     ctx.translate(0, fx.shake * Math.sin(t * 90));
-  if (F >= 0) {
+  if (F >= 0 && probe.mode !== "no-fx") {
+    if (probe.enabled)
+      probe.particles +=
+        probe.mode === "stress" ? 400 : Math.ceil(fx.sparks * fx.fever);
     const bg = ctx.createLinearGradient(0, 0, 0, H);
     bg.addColorStop(0, F === 6 ? "#120743ed" : "#30155cc9");
     bg.addColorStop(1, colors[F] + "42");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, W, H);
-    for (let i = 0; i < fx.sparks * fx.fever; i++)
+    for (
+      let i = 0;
+      i < (probe.mode === "stress" ? 400 : fx.sparks * fx.fever);
+      i++
+    )
       box((i * 57) % W, (i * 103 + t * 86) % H, 3, 3, colors[(F + i) % 7]);
   }
-  if (g.rocketLeft || b.vy > 850)
+  if (probe.mode !== "no-fx" && (g.rocketLeft || b.vy > 850))
     for (let i = 0; i < 16; i++)
       box(i * 23, (i * 76 + t * 630) % H, 2, 48, "#ffffff94");
   for (const v of ac.groups)
@@ -317,7 +328,11 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   for (const p of ac.drops)
     badge(p.x, Y(p.y), items[p.id][1], colors[keys.indexOf(p.id) % 7], 19);
   for (const p of ac.hazards) badge(p.x, Y(p.y), "✹", "#ff6971", 22);
-  if (fx.trail && (g.combo > 1 || F >= 0 || ac.effects.rainbow)) {
+  if (
+    probe.mode !== "no-fx" &&
+    fx.trail &&
+    (g.combo > 1 || F >= 0 || ac.effects.rainbow)
+  ) {
     const tail = ac.trail.slice(
       -Math.max(1, Math.min(fx.trail, F >= 0 ? 12 : g.combo + 1)),
     );
@@ -361,11 +376,13 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     }
     ctx.stroke();
   }
+  mark("platforms");
   for (const p of g.stage.ps)
     for (const x of [p.x - W, p.x, p.x + W]) {
       if (x < -90 || x > 450) continue;
       const y = Y(p.y),
         k = p.kind;
+      if (y < -120 || y > 710) continue;
       if (!active(p, c) && p.age < 0) {
         badge(x, y, k === "secret" ? "?" : "···", "#d4d3fb", 12);
         continue;
@@ -379,7 +396,10 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         ctx.globalAlpha = 0.38;
       if (p.wave && t - p.wave < 0.48)
         box(x - p.w / 2 - 4, y - 5, p.w + 8, 33, "#fff990");
-      if (y < -120 || y > 710 || feature(ctx, p, x, y, t, badge)) continue;
+      if (feature(ctx, p, x, y, t, badge)) {
+        ctx.restore();
+        continue;
+      }
       island(p, x, y + fx.sink * Math.max(0, 1 - (t - (p.bounce ?? -1)) * 6));
       if (kinds.indexOf(k) > 3 && p.age < 0) {
         if (k === "balloon") {
@@ -442,6 +462,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
       badge(x, y - 38, "救出", "#ffdf73", 11);
     }
   }
+  mark("character");
   if (Math.abs(b.vx) > 10) facing = Math.sign(b.vx);
   const a = g.time - g.last;
   for (const x of [b.x - W, b.x, b.x + W]) {
@@ -461,6 +482,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     hero(ctx, g, t, x, Y(b.y), facing);
     if (flags.includes("hit")) box(x - 11, Y(b.y) - 2, 22, 3, "red");
   }
+  mark("effects");
   if (g.live) overlaySky(ctx, g, Y, badge);
   rendering.objects = performance.now() - objStart;
   if (g.points.length && (g.points.length < 3 || t - g.starAt < 2.4)) {
@@ -475,6 +497,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     });
   }
   ctx.restore();
+  if (probe.mode === "no-fx") return;
   const rank = ["C", "B", "A", "S", "SS", "SSS", "MIRACLE"][
     [3, 5, 8, 12, 18, 25].filter((n) => g.combo >= n).length
   ];

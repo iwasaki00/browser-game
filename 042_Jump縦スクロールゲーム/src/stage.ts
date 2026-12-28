@@ -24,6 +24,7 @@ import {
 } from "./physics.ts";
 import type { Config, Kind, Platform } from "./physics.ts";
 import { book, kinds, metrics, patterns, scale, stars } from "./catalog.ts";
+import {probe,mark} from "./probe.ts";
 export function platform(
   x: number,
   y: number,
@@ -270,8 +271,10 @@ export class Game {
     let pick: Platform | undefined,
       best = -Infinity;
     for (const p of this.stage.ps) {
+ if(probe.enabled)probe.candidates++
       if (p.age >= 0 || (!special && !p.route) || p.y > max + 0.0001) continue;
-      const t = flight(c, p.y - y, vy),
+      if(probe.enabled)probe.predictions++;
+ const t = flight(c, p.y - y, vy),
         goal = future(p, c, t);
       if (
         !Number.isFinite(t) ||
@@ -487,7 +490,7 @@ export class Game {
     if (this.over) return;
     this.usedCPU = cpu;
     this.time += dt;
-    if (this.live) updateWorld(this);
+    mark("events");if (this.live) updateWorld(this);mark("physics");
     const b = this.b,
       c = this.fox.personal ? {...physics(this)}:physics(this),
       s = this.stage;
@@ -504,7 +507,7 @@ export class Game {
           accel: c.accel * 1.45,
         }
       : c;
-    const h = advance(
+    mark("contact");const h = advance(
       b,
       s.ps,
       input,
@@ -512,7 +515,7 @@ export class Game {
       this.rocketLeft > 0 || this.sky.ride > 0,
       !!e.stop,
     );
-    if (this.sky.ride > 0) carry(this, input);
+    mark("physics");if (this.sky.ride > 0) carry(this, input);
     if (this.rocketLeft > 0) {
       const dy = Math.min(this.rocketLeft, 900 * dt);
       this.rocketLeft -= dy;
@@ -557,10 +560,10 @@ if(this.live)encounter(this);
       Math.max(0, b.y + 100 - H * (1 - c.line / 100) - this.cam) *
       (1 - Math.exp(-c.follow * dt));
     const n = s.rows;
-    s.fill({ ...c, gravity: this.c.gravity }, this.cam);
-    if (s.rows !== n && this.live) decorate(this);
+    mark("generation");s.fill({ ...c, gravity: this.c.gravity }, this.cam);
+    mark("world");if (s.rows !== n && this.live) decorate(this);
     if (c.actions && !this.fixtures && s.rows !== n) populate(this);
-    this.over = b.y + 140 < this.cam;
+    mark("physics");this.over = b.y + 140 < this.cam;
     if (c.actions) after(this);
     if (this.over) stat.falls++;
     return h;

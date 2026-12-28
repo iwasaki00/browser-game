@@ -458,10 +458,13 @@ export function before(g: Game) {
     }
   }
 }
+import { mark as phase } from "./probe.ts";
 export function after(g: Game) {
   const a = g.a,
     b = g.b;
+  phase("items");
   collect(g);
+  phase("physics");
   if (g.saveAt === g.time) {
     mark(g, "MIRACLE SAVE", 6);
     earn(g, 4, 26);

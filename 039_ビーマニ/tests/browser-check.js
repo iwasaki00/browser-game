@@ -133,7 +133,8 @@ async function runBrowser(name, executable, url) {
           await delay(180);
         }, '曲ZIPの読込 ' + basename(file));
         const title = await evaluate('document.querySelector("#song").textContent');
-        assert.match(title, / · [1-9]\d* ノート/);
+        assert.ok(title);
+        assert.match(await evaluate('document.querySelector("#meta").textContent'), /[1-9]\d* ノート/);
         const screenshot = await send('Page.captureScreenshot', { format: 'png' });
         await writeFile(join(dirname(file), name + '-' + basename(file) + '.png'), Buffer.from(screenshot.data, 'base64'), { flag: 'wx' });
         console.log(name, version.Browser, basename(file), title, text);

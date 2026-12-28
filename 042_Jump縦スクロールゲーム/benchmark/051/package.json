@@ -1,0 +1,24 @@
+{
+  "name": "jump-infinity",
+  "version": "0.5.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "check": "tsc --noEmit",
+    "build": "npm run check && vite build --base=./",
+    "test": "node village-test.mjs && node world-test.mjs && node action-test.mjs && node test.mjs && node --expose-gc miracle.mjs",
+    "browser": "node browser.mjs",
+    "browser:village": "node village-browser.mjs",
+    "test:living": "node village-test.mjs && node living-test.mjs && node archive-test.mjs",
+    "browser:living": "node living-browser.mjs",
+    "test:transitions": "node transition-test.mjs",
+    "movie:living": "node living-browser.mjs --movie"
+  },
+  "devDependencies": {
+    "playwright": "^1.60.0",
+    "prettier": "^3.10.3",
+    "typescript": "^5.9.3",
+    "vite": "^7.3.8"
+  }
+}

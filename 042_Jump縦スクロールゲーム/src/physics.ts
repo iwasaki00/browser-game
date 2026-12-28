@@ -106,6 +106,7 @@ export function future(p: Platform, c: Config, t: number) {
 export function body() {
   return { x: 180, y: 0, vx: 0, vy: 0, ice: 0, impact: 0, contact: 0 };
 }
+import { probe } from "./probe.ts";
 export function advance(
   b: ReturnType<typeof body>,
   ps: Platform[],
@@ -129,6 +130,7 @@ export function advance(
   let earliest = 2,
     hit: Platform | undefined;
   for (const p of ps) {
+    if (probe.enabled && probe.phase === "contact") probe.checks++;
     if (p.age >= 0) {
       p.age += dt;
       continue;
@@ -146,6 +148,7 @@ export function advance(
       p.phase += (p.kind === "orbit" ? c.spin : c.move / 36) * dt;
     }
     if (ride || !active(p, c) || b.y >= y || y < oy || b.y > p.y) continue;
+    if (probe.enabled && probe.phase === "contact") probe.crossings++;
     const u = (y - oy) / (y - oy + p.y - b.y || 1);
     if (
       u < earliest &&

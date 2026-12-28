@@ -18,6 +18,12 @@ export function listen(notes: SoundEvent[], v: number) {
 }
 import { kinds } from "./catalog.ts";
 import type { Game } from "./stage.ts";
+export const soundCounts = () => ({
+  voices: voices.length,
+  bgm: activeMusic.size,
+  connectedPairs,
+});
+let connectedPairs = 0;
 const voices: OscillatorNode[] = [];
 export function tone(hz: number, v: number, d = 0.34, end = hz) {
   if (!audio || !v) return;
@@ -28,7 +34,9 @@ export function tone(hz: number, v: number, d = 0.34, end = hz) {
   if (voices.length >= 6) voices.shift()!.stop();
   voices.push(o);
   maxVoices = Math.max(maxVoices, voices.length);
+  connectedPairs++;
   o.onended = () => {
+    connectedPairs--;
     const i = voices.indexOf(o);
     if (i >= 0) voices.splice(i, 1);
     o.disconnect();
@@ -105,7 +113,9 @@ export function music(g: Game, volume: number) {
       );
       v.gain.exponentialRampToValueAtTime(0.00001, t + d);
       activeMusic.add(o);
+      connectedPairs++;
       o.onended = () => {
+        connectedPairs--;
         o.disconnect();
         v.disconnect();
         activeMusic.delete(o);

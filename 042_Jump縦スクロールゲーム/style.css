@@ -582,3 +582,17 @@ pre {
 #vBody:has(#era) #view {
   width: 65%;
 }
+#perf {
+  margin: 10px 0;
+  border-radius: 10px;
+  background: #111a37;
+  border: 1px solid #5573a4;
+  padding: 9px;
+  text-align: left;
+}
+#perf summary {font-weight: 800; letter-spacing: .07em; color: #ffdc60; cursor: pointer}
+#perf[open] summary {margin-bottom: 8px}
+#perfState {display:block; padding: 6px;color:#8affde}
+#perfView {font: 12px/1.55 Consolas,monospace; color:#e1edff; margin:4px; user-select:text}
+#perfTabs button {background:#344d7a;color:white;font-size:11px;box-shadow:none}
+#perfTabs button[aria-pressed="true"], #measure {background:#78f2d2;color:#152348}

@@ -128,6 +128,18 @@ export function register(g: Game, log?: (key: string, h: number) => void) {
     cursor = 0;
   }
   if (cursor === g.sky.serial) return;
+  collectEntries(g, cursor, collection, log);
+  cursor = g.sky.serial;
+  put("museum", collection);
+  if (g.sky.history.length)
+    put("branches", { seed: g.a.seed, list: g.sky.history });
+}
+export function collectEntries(
+  g: Game,
+  cursor: number,
+  collection: Record<string, RecordEntry>,
+  log?: (key: string, h: number) => void,
+) {
   for (const e of g.sky.log)
     if (e.n > cursor) {
       const d = catalog.find((o) => o.id === e.key);
@@ -142,17 +154,13 @@ export function register(g: Game, log?: (key: string, h: number) => void) {
         height: e.h,
         count: 0,
         seed: g.a.seed,
-        version: "0.5.1",
+        version: "0.5.2",
         highlight:
           e.key === "title/relay" ? d.name : g.a.events.at(-1)?.name || d.name,
         notes: g.a.music.slice(-8),
       });
       m.count++;
     }
-  cursor = g.sky.serial;
-  put("museum", collection);
-  if (g.sky.history.length)
-    put("branches", { seed: g.a.seed, list: g.sky.history });
 }
 export function museum(
   root: HTMLElement,

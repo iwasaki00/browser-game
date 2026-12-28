@@ -161,7 +161,6 @@ body:not([data-page=home]) .home,body:not([data-page=results]) .results,body:not
   .hero {flex-direction:column;gap:18px}
   .sleeve {width:min(230px,65%)}
   .pick,#play {width:100%}
-  .rotate {display:block;color:#ffb67c;font-size:13px;margin:4px}
   nav {gap:4px;flex-wrap:wrap}
   nav button {padding:.38rem}
 }
@@ -179,4 +178,90 @@ body:not([data-page=home]) .home,body:not([data-page=results]) .results,body:not
   .hud strong {font-size:18px}
   .groove progress {display:block}
   [data-page=game] #play {width:auto;min-width:70px}
+}
+
+/* Portrait-first player deck. Keep hit boxes aligned with the six canvas lanes. */
+body {background:radial-gradient(ellipse at 25% 0%,#133148,transparent 65%),#070e1b;min-height:100vh;min-height:100dvh}
+button,.file {touch-action:manipulation}
+button:enabled:active,.file:active {filter:brightness(1.28)}
+.primary:enabled,#retry:enabled {background:linear-gradient(110deg,#76faff,#29dafa);box-shadow:0 4px 24px #13e5ff24}
+[data-page=home] :is(#position,#pause) {display:none}
+[data-page=home] .track {background:linear-gradient(105deg,#123346,#101c30)}
+.pick .library-row[aria-pressed=true] {border-color:var(--mint);background:#094459}
+.library-row[aria-pressed=true] b {background:transparent;color:var(--mint)}
+.local-tracks .file:first-child {border-color:#4a9db8;background:#15394c}
+#meta {line-height:1.65;color:#bed5e6;margin-top:5px;font-size:.92rem}
+[data-page=game] .shell {max-width:760px;padding-block:max(8px,env(safe-area-inset-top)) max(10px,env(safe-area-inset-bottom))}
+[data-page=game] .track {display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px 12px;border:0;background:#101f32;padding:6px 12px 10px}
+[data-page=game] #song {margin:0}
+[data-page=game] #badge,[data-page=game] .hud>div:nth-child(3),
+:is([data-state=playing],[data-state=starting]) .transport {display:none}
+[data-page=game] .hud {grid-row:2;grid-column:1/-1;display:grid;grid-template-columns:1fr .8fr 1.35fr;gap:8px}
+.hud strong {font-size:clamp(24px,4vw,32px);line-height:1.1}
+.groove {width:100%;min-width:0}
+.groove label {display:flex;justify-content:space-between}
+#gauge {display:block;height:12px;margin-top:6px}
+#position {color:#a3bfd6;font:12px monospace}
+#pause {width:46px;height:44px;color:#ffb26e;font:bold 19px monospace}
+[data-page=game] #play {min-width:84px;width:auto;min-height:44px}
+[data-page=game] .transport {order:1;max-height:26dvh;overflow:auto}
+.playfield {border-radius:12px;border:1px solid #33506c;background:#08101d}
+.pads {background:#050b16;padding:6px 1px 2px;gap:3px}
+.pad {
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  height:clamp(90px,16dvh,148px);min-height:0;border:1px solid #799bb6;
+  background:linear-gradient(#f4fbff,#bdd5e8 80%,#f6fcff);color:#13273d;
+  border-radius:6px 6px 10px 10px;box-shadow:inset 0 -6px #638198;
+  -webkit-tap-highlight-color:transparent;font:bold clamp(13px,3.6vw,18px) monospace;
+}
+.pad:nth-child(even) {color:#e3f3ff;background:linear-gradient(#3e5672,#132336 80%,#314458);box-shadow:inset 0 -6px #071321;border-color:#45637d}
+.pad:not(:last-child)::before {content:"";width:62%;height:4px;background:#00b4d2;border-radius:4px;margin-bottom:8px}
+.pad:last-child {color:#ffc18a;background:linear-gradient(#482b21,#161823);border-color:#ff954e}
+.pad:last-child::before {
+  content:"";width:min(82%,7dvh);aspect-ratio:1;border:2px solid #ff9954;border-radius:50%;
+  background:radial-gradient(circle,#fff 4%,#ff8027 5% 26%,transparent 27%),
+    repeating-radial-gradient(circle,#0006 0 1px,transparent 1px 3px),
+    conic-gradient(#06111f,#8798a9,#142639 30%,#030911,#6f859b,#09131f 75%);
+  box-shadow:0 0 10px #ff96483d;
+}
+.pads .pad[data-active=true] {background:var(--mint);color:#001b29;box-shadow:inset 0 0 16px white,0 0 20px #10dfff;padding-top:9px}
+.pads .pad:last-child[data-active=true] {background:#ff9945;box-shadow:inset 0 0 12px #ffe4c8,0 0 18px #ff9945}
+.pad[data-active=true]::before {filter:brightness(1.6);transform:rotate(0deg) scale(.92)}
+.pad:last-child[data-active=true]::before {transform:rotate(45deg)}
+[data-page=results] .shell {max-width:724px;padding-top:max(4dvh,env(safe-area-inset-top))}
+[data-page=results] .track {flex-direction:column;border:0;background:transparent;text-align:center;padding:10px}
+[data-page=results] :is(#meta,#badge,.hud>div:nth-child(2),.groove) {display:none}
+[data-page=results] .hud {justify-content:space-evenly;width:100%;align-items:baseline}
+[data-page=results] #score {font-size:clamp(34px,7vw,62px);text-shadow:0 0 26px #50edff55}
+[data-page=results] #max-combo {font-size:clamp(28px,6vw,48px);color:#ffac68}
+.results {margin:16px auto}
+#grades {display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font:bold clamp(11px,2.9vw,16px) monospace}
+#grades>div:first-child strong {color:var(--mint)}
+#grades>div:last-child strong {color:#ff8888}
+[data-page=results] .transport {display:grid;grid-template-columns:repeat(2,1fr)}
+[data-page=results] .transport button {min-height:48px}
+@media(max-width:650px){
+  [data-page=home] .shell {display:flex;flex-direction:column}
+  [data-page=home] header {display:contents}
+  nav {order:2;justify-content:center;gap:8px}
+  nav button,#practice-open {min-height:44px;font-size:14px}
+  body:not([data-page=game]) .shell {padding-inline:14px}
+  h1 {font-size:18px;margin:0}
+  [data-page=home] .hero {padding-block:18px}
+  .hero .pick {gap:8px}
+  .hero .local-tracks {display:grid;grid-template-columns:1fr 1fr;padding-top:10px}
+  .local-tracks .file:first-child {grid-column:1/-1}
+  .hero .pick .local-tracks :is(button,label) {min-height:48px;padding:6px;font-size:14px}
+  #meta .lane-summary {display:none}
+  .pick>p,#current-keys {display:none}
+  [data-page=home] .track {padding:14px;gap:12px}
+  [data-page=home] #play {min-height:54px;width:100%;font-size:18px}
+  .lower {padding:12px 0}
+  [data-page=game] .track {gap:4px 7px;padding:4px 8px 9px}
+  [data-page=game] #song {font-size:15px}
+  @media (pointer:coarse) { .pad small {display:none} }
+  @media (pointer:coarse) { .pad:last-child::after {content:"スワイプ";font:11px sans-serif} }
+  .results {padding:16px 10px}
+  #result-title {font-size:17px}
+  #grades {padding-block:18px}
 }

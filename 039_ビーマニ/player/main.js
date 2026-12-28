@@ -64,15 +64,17 @@ function status(message, state) {
 
 function showTrack() {
   $('badge').textContent = 'TRACK READY';
-  const used = new Set(song.notes.map(n => n.lane));
-  const keys = LANES.slice(0,5).filter((_,i) => used.has(i));
-  $('meta').textContent = [(song.duration/song.rate).toFixed(2)+' 秒',song.notes.length+' ノート',
-    keys.join(' / ') || '鍵盤なし','SCRATCH '+song.notes.filter(n => n.lane===5).length+' 件',song.difficulty].filter(Boolean).join('　');
+  $('meta').textContent = ['BPM '+song.bpm,(song.duration/song.rate).toFixed(2)+' 秒',song.notes.length+' ノート',
+    song.difficulty].filter(Boolean).join('　');
+  const lanes = document.createElement('span');
+  lanes.className = 'lane-summary';
+  lanes.textContent = '　SCRATCH ' + song.notes.filter(n => n.lane === 5).length + ' 件';
+  $('meta').append(lanes);
 }
 
 function showResult() {
   const played = Object.values(game.counts).reduce((a,b)=>a+b,0) - game.counts.MISS;
-  $('result-title').textContent = $('mode').selectedOptions[0].textContent + '　演奏 ' + played + ' ノート';
+  $('result-title').textContent = $('mode').selectedOptions[0].textContent + '　演奏 ' + played + ' / ' + song.notes.length + ' ノート';
   $('grades').replaceChildren(...Object.entries(game.counts).map(([grade,n])=>{
     const row = document.createElement('div');
     const value = document.createElement('strong');
@@ -169,7 +171,8 @@ function install(next) {
   log = null;
   refreshPosition(0);
   drawSample = lastFeedback = observedOutput = null;
-  $('song').textContent = `${song.title} · BPM ${song.bpm} · ${song.notes.length} ノート`;
+  $('song').textContent = song.title;
+  library.markSelected(song.release);
   $('seek-seconds').max = Math.max(0, Math.floor((song.duration - 1) * 10 / song.rate) / 10);
   $('seek-seconds').value = 0;
   $('feedback').textContent = `${(song.duration / song.rate).toFixed(2)} 秒 · 曲データ v${song.version}`
@@ -425,8 +428,11 @@ function draw(frame, rafMs) {
     paint.fillStyle = '#364757';
     paint.fillRect(Math.floor(lane * step), 0, 1, height);
   }
-  paint.fillStyle = '#a5ebcc';
+  paint.save();
+  paint.shadowColor = paint.fillStyle = '#56f6ff';
+  paint.shadowBlur = 8 * ratio;
   paint.fillRect(0, line, width, 2 * ratio);
+  paint.restore();
   if (!song || mode() === 'background') return;
   const displayFrame = shiftFrame(frame, timing().displayMs, song.rate);
   const [start, end] = drawWindow(song.notes, displayFrame, song.rate);
@@ -541,7 +547,7 @@ function keyboardHelp() {
 
 function showKeys() {
   pads.forEach((pad, index) => {
-    pad.querySelector('small').textContent = keyLabel(bindings[index]) + (index === 5 ? ' / スワイプ' : '');
+    pad.querySelector('small').textContent = keyLabel(bindings[index]);
   });
   $('keymap').textContent = $('current-keys').textContent = currentKeyText(bindings, LANES);
 }

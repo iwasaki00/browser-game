@@ -45,6 +45,7 @@ export const digest = (g: Game) =>
     g.sky.history,
     g.sky.serial,
   ]);
+import { mark, probe } from "./probe.ts";
 export class Recorder {
   frames: { state: string; inputs: number[] }[] = [];
   clips: Clip[] = [];
@@ -52,7 +53,11 @@ export class Recorder {
   serial = 0;
   begin(g: Game) {
     if (!this.frames.length || this.frames.at(-1)!.inputs.length >= 60) {
-      this.frames.push({ state: g.snapshot(), inputs: [] });
+      mark("snapshot");
+      const state = g.snapshot();
+      if (probe.enabled) probe.bytes += state.length;
+      mark("highlight");
+      this.frames.push({ state, inputs: [] });
       if (this.frames.length > 5) this.frames.shift();
     }
   }

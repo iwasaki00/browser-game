@@ -11,6 +11,7 @@ export const rendering = {
   slow: 0,
   fast: 0,
 };
+export const tileCount=()=>cache.size;
 const cache = new Map<number, HTMLCanvasElement>();
 export function adapt(ms: number, t: number) {
   const r = rendering;

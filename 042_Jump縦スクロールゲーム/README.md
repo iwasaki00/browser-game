@@ -1,6 +1,6 @@
 # JUMP INFINITY v0.5.1　LIVING VILLAGE EVOLUTION
 
-[ゲームを起動](index.html) ・ [開発結果](LIVING_REPORT.md) ・ [村の遊び方](VILLAGE_SPEC.md) ・ [動画 66秒](living-media/living.mp4) ・ [全員の動作 4秒](living-media/gallery.mp4)
+[ゲームを起動](index.html) ・ [動画・画面・性能グラフ](living-media/index.html) ・ [開発結果](LIVING_REPORT.md) ・ [村の遊び方](VILLAGE_SPEC.md) ・ [動画 66秒](living-media/living.mp4) ・ [全員の動作 4秒](living-media/gallery.mp4)
 
 冒険の操作は左右移動だけ。キーボードの矢印や A / D、スマートフォンでは画面の左右を長押しする。「プレイ」で出発し、「もう一度」で再挑戦できる。「村へ → くらし」から次の機能を開く。
 

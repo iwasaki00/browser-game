@@ -28,7 +28,7 @@ async function sample(fixture) {
 }
 
 export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) {
-  const dir='reports/v0.9.6.2';
+  const dir='reports/v0.9.7.0';
   await mkdir(dir,{recursive:true});
   const {catalog,bytes}=await sample(fixture);
   const track=catalog.songs[0], prefix='/example/日本語/';
@@ -85,6 +85,9 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     assert.equal(await evaluate('document.querySelector(".library-row strong").textContent'),track.title);
     assert.equal(calls,0);
     await shot('library');
+    await size(320,568,true);
+    await size(390,844,true);
+    await shot('mobile-library');
     for(const [error,expected] of [['404','404'],['broken','ZIPが不正'],['offline','通信']]) {
       fail=error;
       await click(selected);
@@ -99,7 +102,7 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('document.querySelector("#library-info").textContent.includes("キャンセル")','cancel');
     assert.ok(await evaluate('document.querySelector("#play").disabled'));
     await size(390,844,true);
-    await shot('mobile-library');
+
     hold=true;
     await touch(selected);
     await wait('document.querySelector("#library-meter").value>0','touch to download');
@@ -113,7 +116,7 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('!document.querySelector("#play").disabled','cache');
     assert.equal(calls,downloaded);
     await shot('ready');
-    await size(844,390,true);
+
     await send("Page.bringToFront");
     await wait("!document.hidden","visible player");
     await touch('#play');
@@ -121,6 +124,25 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('Number(document.querySelector("#position").dataset.frame)>21600','audio clock');
     await touch('.pad');
     await shot('play');
+    const points=await evaluate('[...document.querySelectorAll(".pad")].map((e,id)=>{const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,id:id+1}})');
+    assert.equal(points.length,6);
+    await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
+    points[5].y-=30;
+    await send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:points});
+    await wait('document.querySelectorAll(".pad[data-active=true]").length===6','six simultaneous inputs');
+    await shot('pressed');
+    await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+    await wait('!document.querySelector(".pad[data-active=true]")','released');
+    await touch('#pause');
+    await wait('document.body.dataset.state==="paused"','pause');
+    await touch('#play');
+    await wait('document.body.dataset.state==="playing"','resume');
+    await size(1366,768,false);
+    await send('Input.dispatchKeyEvent',{type:'keyDown',code:'KeyA',key:'a'});
+    await wait('document.querySelector(".pad").dataset.active==="true"','keyboard press');
+    await shot('pc-play');
+    await send('Input.dispatchKeyEvent',{type:'keyUp',code:'KeyA',key:'a'});
+    await wait('document.querySelector(".pad").dataset.active==="false"','keyboard release');
     // A fresh headless Edge profile may move this tab into the background.
     // Only recover a verified visibility interruption, using the normal resume button.
     let resumed = false;
@@ -145,6 +167,15 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('document.body.dataset.page==="results"','results');
     assert.ok(await evaluate('!document.querySelector("#save-log").disabled'));
     await shot('results');
+    await size(390,844,true);
+    await shot('mobile-results');
+    await touch('#retry');
+    await wait('document.body.dataset.state==="playing"','retry');
+    await touch('#pause');
+    await touch('#stop');
+    await wait('document.body.dataset.page==="home"','back to library');
+    assert.ok(await evaluate('document.querySelector(".library-row").getAttribute("aria-pressed")==="true"'));
+    assert.ok(await evaluate('["zip","folder"].every(id=>document.getElementById(id).getBoundingClientRect().height>=44)'));
     console.log(name,JSON.stringify(track),'no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK');
   } finally {
     server.close();

@@ -529,6 +529,7 @@ export function startAt(g: Game, id: number, m: number, fixed = true) {
   st.fill(g.c, g.cam);
   decorate(g);
 }
+import { mark as phase } from "./probe.ts";
 export function updateWorld(g: Game) {
   const s = g.sky,
     b = g.b,
@@ -580,6 +581,7 @@ export function updateWorld(g: Game) {
     }
   }
   const e = g.a.effects;
+  phase("enemies");
   for (const enemy of s.enemies) {
     if (!e.stop) enemy.age += dt;
     const i = enemy.id,

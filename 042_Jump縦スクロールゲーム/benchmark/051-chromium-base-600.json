@@ -1,0 +1,336 @@
+{
+  "rev": "051",
+  "seconds": "600",
+  "mode": "base",
+  "engine": "chromium",
+  "browser": "148.0.7778.96",
+  "start": "2026-12-28T05:56:35.352Z",
+  "gcStart": 2573592,
+  "errors": [],
+  "rows": [
+    {
+      "balance": 8669,
+      "n": 3601,
+      "dt": 60017.700000047684,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.3,
+      "slow": 1,
+      "ms": 0.987,
+      "heap": 7542739,
+      "live": 2,
+      "peak": 11,
+      "total": 507,
+      "max": 1,
+      "height": "788 m",
+      "stats": "60 FPS　処理 0.50 ms　物理 0.10 ms\nXY 359, 7844　速度 -63, 811\n最高跳躍 216.0 px　生成 147　着地 59\n0 CHAIN　+6451 pt　生還 0　★ 4",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.336058
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.043227
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 3.643214
+        },
+        {
+          "name": "TaskDuration",
+          "value": 21.061871
+        }
+      ]
+    },
+    {
+      "balance": 18298,
+      "n": 3601,
+      "dt": 60017.39999997616,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.4,
+      "slow": 0,
+      "ms": 1.045,
+      "heap": 8648355,
+      "live": 3,
+      "peak": 11,
+      "total": 982,
+      "max": 1,
+      "height": "1829 m",
+      "stats": "60 FPS　処理 0.70 ms　物理 0.20 ms\nXY 292, 18261　速度 -145, 616\n最高跳躍 216.0 px　生成 327　着地 111\n0 CHAIN　+11058 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.698848
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.091997
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 7.474415
+        },
+        {
+          "name": "TaskDuration",
+          "value": 47.28652
+        }
+      ]
+    },
+    {
+      "balance": 27910,
+      "n": 3602,
+      "dt": 60031.89999997616,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.5,
+      "slow": 2,
+      "ms": 0.996,
+      "heap": 7160170,
+      "live": 4,
+      "peak": 18,
+      "total": 1444,
+      "max": 1,
+      "height": "2577 m",
+      "stats": "60 FPS　処理 1.30 ms　物理 0.20 ms\nXY 349, 25702　速度 -59, 691\n最高跳躍 216.0 px　生成 458　着地 163\n0 CHAIN　+16922 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 1.009493
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.132903
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 11.125771
+        },
+        {
+          "name": "TaskDuration",
+          "value": 76.995544
+        }
+      ]
+    },
+    {
+      "balance": 39181,
+      "n": 3600,
+      "dt": 60032.5,
+      "fps": 59.97,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.6,
+      "slow": 4,
+      "ms": 0.986,
+      "heap": 6083233,
+      "live": 2,
+      "peak": 18,
+      "total": 1848,
+      "max": 1,
+      "height": "3480 m",
+      "stats": "60 FPS　処理 1.80 ms　物理 0.10 ms\nXY 32, 34794　速度 37, 154\n最高跳躍 216.0 px　生成 614　着地 218\n0 CHAIN　+23084 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 1.332584
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.176446
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 14.738883
+        },
+        {
+          "name": "TaskDuration",
+          "value": 109.160407
+        }
+      ]
+    },
+    {
+      "balance": 50728,
+      "n": 3594,
+      "dt": 60032.40000009537,
+      "fps": 59.87,
+      "p50": 16.7,
+      "p95": 18,
+      "p99": 20.5,
+      "slow": 6,
+      "ms": 1.061,
+      "heap": 6387751,
+      "live": 4,
+      "peak": 18,
+      "total": 2262,
+      "max": 1,
+      "height": "4522 m",
+      "stats": "60 FPS　処理 1.00 ms　物理 0.10 ms\nXY 260, 45227　速度 -260, 494\n最高跳躍 216.0 px　生成 805　着地 264\n0 CHAIN　+29145 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 1.680786
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.222885
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 18.616105
+        },
+        {
+          "name": "TaskDuration",
+          "value": 146.74642
+        }
+      ]
+    },
+    {
+      "balance": 60301,
+      "n": 3580,
+      "dt": 60023.09999990463,
+      "fps": 59.64,
+      "p50": 16.7,
+      "p95": 18.8,
+      "p99": 23.3,
+      "slow": 18,
+      "ms": 0.952,
+      "heap": 8280898,
+      "live": 3,
+      "peak": 18,
+      "total": 2713,
+      "max": 1,
+      "height": "5299 m",
+      "stats": "60 FPS　処理 0.60 ms　物理 0.10 ms\nXY 274, 52987　速度 192, 581\n最高跳躍 216.0 px　生成 943　着地 322\n0 CHAIN　+34732 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 2.000669
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.264999
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 22.078329
+        },
+        {
+          "name": "TaskDuration",
+          "value": 187.609094
+        }
+      ]
+    },
+    {
+      "balance": 71896,
+      "n": 3573,
+      "dt": 60015,
+      "fps": 59.54,
+      "p50": 16.7,
+      "p95": 19.2,
+      "p99": 23.6,
+      "slow": 13,
+      "ms": 0.931,
+      "heap": 4715061,
+      "live": 3,
+      "peak": 18,
+      "total": 3191,
+      "max": 1,
+      "height": "6308 m",
+      "stats": "60 FPS　処理 0.80 ms　物理 0.10 ms\nXY 118, 63079　速度 24, -70\n最高跳躍 216.0 px　生成 1124　着地 373\n0 CHAIN　+41647 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 2.323053
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.309094
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 25.468191
+        },
+        {
+          "name": "TaskDuration",
+          "value": 229.933423
+        }
+      ]
+    },
+    {
+      "balance": 80215,
+      "n": 3510,
+      "dt": 60018,
+      "fps": 58.48,
+      "p50": 16.7,
+      "p95": 22,
+      "p99": 27.1,
+      "slow": 86,
+      "ms": 0.972,
+      "heap": 5372573,
+      "live": 2,
+      "peak": 18,
+      "total": 3619,
+      "max": 1,
+      "height": "7179 m",
+      "stats": "58 FPS　処理 0.90 ms　物理 0.10 ms\nXY 176, 71782　速度 -4, -131\n最高跳躍 216.0 px　生成 1266　着地 427\n0 CHAIN　+44895 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 2.648821
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.354956
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 28.937896
+        },
+        {
+          "name": "TaskDuration",
+          "value": 277.899798
+        }
+      ]
+    },
+    {
+      "balance": 90276,
+      "n": 3490,
+      "dt": 60037.300000071526,
+      "fps": 58.13,
+      "p50": 16.7,
+      "p95": 22.6,
+      "p99": 27.9,
+      "slow": 87,
+      "ms": 0.977,
+      "heap": 6225662,
+      "live": 2,
+      "peak": 18,
+      "total": 4085,
+      "max": 1,
+      "height": "7991 m",
+      "stats": "59 FPS　処理 1.20 ms　物理 0.20 ms\nXY 289, 79886　速度 -5, -260\n最高跳躍 216.0 px　生成 1418　着地 487\n0 CHAIN　+51123 pt　生還 0　★ 5",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 2.990386
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.400512
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 32.410271
+        },
+        {
+          "name": "TaskDuration",
+          "value": 329.065077
+        }
+      ]
+    }
+  ]
+}

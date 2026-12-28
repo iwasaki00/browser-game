@@ -71,6 +71,7 @@ const extras = [
   ["#efffff", "#fa7ec0", "#46d8bf"],
   ["#deffff", "#ffbf17", "#55fcff"],
 ];
+export const spriteCount=()=>atlas.size;
 const atlas = new Map<string, HTMLCanvasElement>();
 export function stamp(
   c: C,

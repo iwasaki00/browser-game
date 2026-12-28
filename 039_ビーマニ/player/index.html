@@ -13,7 +13,7 @@
 <main class="shell">
   <header class="home">
     <h1><svg width="42" height="26" viewBox="0 0 42 26" aria-hidden="true"><path stroke="#50edff" stroke-width="4" stroke-linecap="round" d="M3 10v6m7-11v16m7-18v20m7-16v12m7-10v8"/><circle cx="39" cy="13" r="3" fill="#ff9447"/></svg> RHYTHM AUDIO LAB</h1>
-    <nav><button data-open="how">操作方法</button><button data-open="phone">iPhoneから遊ぶ</button><button data-open="prefs">設定</button></nav>
+    <nav><button data-open="how">操作方法</button><button data-open="phone">iPhone接続</button><button data-open="prefs">設定</button></nav>
   </header>
   <section class="hero home">
     <div class="sleeve" aria-hidden="true">
@@ -21,8 +21,8 @@
       <div class="jacket"><b>RHYTHM<br>AUDIO<br>LAB<span>.</span></b><small>05 KEYS　+　01 SCRATCH</small></div>
     </div>
     <div class="pick">
-      <small>TRACK SELECT　 /　 LIBRARY</small>
-      <div class="library-title"><h2 id="library-title">公開曲を選ぶ</h2><button id="library-update">↻ 再読み込み</button></div>
+      <small>PUBLIC LIBRARY　 /　 公開曲</small>
+      <div class="library-title"><h2 id="library-title">曲を選ぶ</h2><button id="library-update">↻ 再読み込み</button></div>
       <div id="library-list" role="group" aria-labelledby="library-title"></div>
       <div class="library-message">
         <p id="library-info" role="status"></p>
@@ -31,7 +31,7 @@
       <progress id="library-meter" aria-label="公開曲の読み込み" max="1" hidden></progress>
       <div class="local-tracks">
         <label class="file">曲ZIPを読み込む <span>↗</span><input id="zip" type="file" accept=".zip,application/zip"></label>
-        <label class="file">曲フォルダを読み込む <span>＋</span><input id="folder" type="file" webkitdirectory multiple></label>
+        <label class="file">曲フォルダ <span>＋</span><input id="folder" type="file" webkitdirectory multiple></label>
         <button id="demo">デモ曲で遊ぶ <span>▷</span></button>
       </div>
       <p>選んだ公開曲だけをダウンロードします。手元のZIPやフォルダは端末内で読み込みます。</p>
@@ -48,18 +48,20 @@
         </section>
         </div>
   <div class="track">
-    <div class="identity"><small id="badge">NO TRACK</small><h2 id="song">曲が選択されていません</h2><div id="meta"></div></div>
+    <div class="identity"><small id="badge">SELECT TRACK</small><h2 id="song">曲が選択されていません</h2><div id="meta"></div></div>
     <div class="hud">
           <div><span>SCORE</span><strong id="score">0</strong></div>
           <div><span>COMBO</span><strong id="combo">0</strong></div>
-          <div><span>最大COMBO</span><strong id="max-combo">0</strong></div>
+          <div><span>MAX COMBO</span><strong id="max-combo">0</strong></div>
           <div class="groove"><label for="gauge">GROOVE <b id="gauge-label">50%</b></label><progress id="gauge" value="50" max="100"></progress></div>
         </div>
 
+    <output id="position" data-frame="0">0.00 / 0.00 秒</output>
+    <button id="pause" type="button" aria-label="一時停止" title="一時停止" disabled>Ⅱ</button>
     <button id="play" class="primary" disabled>プレイ開始</button>
   </div>
   <p id="status" role="status"></p>
-  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.6.2</small></div>
+  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.7.0</small></div>
   <section class="playfield" aria-label="6レーンの演奏画面">
         <div class="board">
           <canvas id="highway" aria-label="落下ノートと判定ライン"></canvas>
@@ -74,16 +76,14 @@
     <details><summary>詳細結果</summary><pre id="breakdown"></pre></details>
   </section>
   <div class="transport">
-    <button id="pause" type="button" disabled>一時停止</button>
 <button id="retry" type="button" disabled>リトライ</button>
 <button id="stop" type="button" disabled>停止</button>
 <button id="save-log" type="button" disabled>入力ログを保存</button>
-<output id="position" data-frame="0">0.00 / 0.00 秒</output>
+
 <label id="seek-control" hidden>位置（秒） <input id="seek-seconds" type="number" min="0" step="0.1" value="0" inputmode="decimal"></label>
 <button id="seek" type="button" hidden>位置へ移動</button>
     <button id="more">詳細設定・診断</button>
   </div>
-  <p class="rotate">横向きにすると6レーンを広く使えます。</p>
 </main>
 <dialog id="prefs">
   <form method="dialog"><button class="close-dialog">閉じる</button></form><h2>設定</h2>
@@ -127,7 +127,7 @@
   <ol>
     <li>Safariでプレイヤーを開く。公開サイトにはPCの起動やZIPの転送は不要です。</li>
     <li>「公開曲を選ぶ」で曲をタップ。手元のファイルを使う場合は「曲ZIPを読み込む」を選びます。</li>
-    <li>横向きにして「プレイ開始」</li>
+    <li>縦画面で「プレイ開始」</li>
     <li>KEYをタップ、SCRATCHをスワイプ</li>
   </ol>
   <details><summary>PCのLANサーバーに接続できないとき</summary>Windows PCとiPhoneを同じWi-Fiに接続し、PCのサーバーが起動中か、Wi-Fiの端末間通信、ファイアウォールのプライベートネットワーク許可、ポート番号を確認してください。VPN利用時はWi-Fi側のURLを選んでください。信頼できるLANでだけご利用ください。</details>

@@ -90,7 +90,12 @@ export function mountLibrary(select) {
   const $ = id => document.getElementById(id);
   const list = $('library-list'), info = $('library-info'), update = $('library-update');
   const meter = $('library-meter'), cancel = $('library-cancel');
-  let active;
+  let active, selectedUrl;
+  function markRow(row) {
+    const selected = row.dataset.url === selectedUrl;
+    row.setAttribute('aria-pressed', String(selected));
+    row.querySelector('b').textContent = selected ? '選択中' : '選ぶ';
+  }
   async function refresh() {
     update.disabled = true;
     list.replaceChildren();
@@ -116,6 +121,8 @@ export function mountLibrary(select) {
         const action = document.createElement('b');
         action.textContent = '選ぶ';
         row.append(number, name, detail, action);
+        row.dataset.url = entry.url;
+        markRow(row);
         row.onclick = () => select(entry);
         list.append(row);
       }
@@ -130,6 +137,11 @@ export function mountLibrary(select) {
   update.onclick = refresh;
   refresh();
   return {
+    markSelected(entry) {
+      selectedUrl = entry?.url;
+      for (const row of list.children) markRow(row);
+      if (!entry && !active && list.children.length) info.textContent = '';
+    },
     begin(entry, controller) {
       active = controller;
       meter.removeAttribute('value');
