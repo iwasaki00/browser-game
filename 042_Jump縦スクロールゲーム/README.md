@@ -1,3 +1,23 @@
+# JUMP INFINITY v0.6.0　WORLD EXPANSION & SKY ADVENTURE
+
+[ゲームを起動](index.html) ・ [動画と性能グラフ](adventure-media/index.html) ・ [実装と検証](SKY_ADVENTURE_REPORT.md)
+
+「プレイ」は地上からの冒険。「空の冒険」は6世界のミッションを自由に選べる。左右キーか A / D、スマホは画面の左右を長押し。自動ジャンプで印の付いた足場を狙う。直接挑戦では秘宝だけが村に残り、最高高度や通常の冒険回数には含まれない。
+
+秘宝を手に入れたら「村へ → くらし → キツネの冒険隊」で隊長と行き先を指定して派遣する。村で帰還を待つと測量が完了。秘宝と測量が揃った世界では光が舞い、村に灯りが増える。
+
+起動は同梱の index.html。再ビルドは npm.cmd run build。対象試験は node adventure-test.mjs、node adventure-ui.mjs、node sky-expansion.mjs final、node adventure-lab.mjs。
+
+# JUMP INFINITY v0.5.2　PERFORMANCE RECOVERY & DIAGNOSTICS
+
+[ゲームを起動](index.html) ・ [実測グラフ](benchmark/index.html) ・ [調査報告](PERFORMANCE_ROOT_CAUSE.md) ・ [PERFORMANCE LABの手順](PERFORMANCE_LAB_GUIDE.md)
+
+足場描画で保存したCanvas状態が復元されず、フレームをまたいで積み重なる問題を修正した。物理は120 Hzのまま。操作や村のセーブ形式に変更はない。
+
+タイトルから DEBUG LAB → PERFORMANCE LAB を開き「計測開始」を押す。「入力録画」と「再生」で同じ冒険を見比べられる。「JSON」は調査用の出力で、村のバックアップはこれまでどおり「村へ → くらし → 記録の管理」から行う。
+
+[検証した範囲](TEST_REPORT.md)　[未確認事項](KNOWN_ISSUES.md)　[計測の条件](PERFORMANCE_REPORT.md)
+
 # JUMP INFINITY v0.5.1　LIVING VILLAGE EVOLUTION
 
 [ゲームを起動](index.html) ・ [動画・画面・性能グラフ](living-media/index.html) ・ [開発結果](LIVING_REPORT.md) ・ [村の遊び方](VILLAGE_SPEC.md) ・ [動画 66秒](living-media/living.mp4) ・ [全員の動作 4秒](living-media/gallery.mp4)

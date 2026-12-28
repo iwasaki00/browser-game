@@ -255,7 +255,9 @@ export class Game {
   static restore(data: string) {
     const dataObj = JSON.parse(data),
       g = Object.assign(new Game(dataObj.c, 1), dataObj) as Game;
+    g.sky.quest??=atmosphere().quest
     g.stage = Object.assign(new Stage(1), dataObj.stage);
+    g.stage.stats={...metrics(),...g.stage.stats}
     g.stage.top =
       g.stage.ps.find((p) => p.route && p.base === g.stage.top.base) ??
       g.stage.top;

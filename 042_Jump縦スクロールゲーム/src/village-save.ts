@@ -17,6 +17,7 @@ import {
   snapshot,
 } from "./chronicle.ts";
 import { dna } from "./ecology.ts";
+import { bringHome } from "./adventure.ts";
 import { worlds, beasts, islands, festivals } from "./world.ts";
 import { pairs, techs } from "./action.ts";
 
@@ -58,6 +59,8 @@ export function loadTown(
     const data = JSON.parse(raw || "null");
     if (data?.version === 5) old = data;
   } catch {}
+  v.relics = count(old.relics ?? 0, 63);
+  v.surveyed = count(old.surveyed ?? 0, 63);
   v.best = Math.max(count(old.best ?? 0), count(best));
   v.coins = Math.max(count(old.coins ?? 0), count(coins));
   v.runs = count(old.runs ?? 0);
@@ -79,7 +82,7 @@ export function loadTown(
           (s: any) =>
             typeof s?.world === "string" &&
             typeof s.key === "string" &&
-            /^world\/[0-5]$/.test(s.key) &&
+            /^world\/(?:[0-9]|1[01])$/.test(s.key) &&
             (!s.finds ||
               (Array.isArray(s.finds) &&
                 s.finds.every((f: unknown) => typeof f === "string"))) &&
@@ -126,7 +129,7 @@ export function loadTown(
       Object.entries(all).filter(
         ([k, d]) =>
           date(d) &&
-          /^(?:world\/[0-5]|actor\/[01]|island\/[012]|tech\/[0-5]|fusion\/[0-4]|star\/[0-4]|title\/relay)$/.test(
+          /^(?:world\/(?:[0-9]|1[01])|actor\/[01]|island\/[012]|tech\/[0-5]|fusion\/[0-4]|star\/[0-4]|title\/relay)$/.test(
             k,
           ),
       ),
@@ -211,6 +214,7 @@ function validLife(l: Town["life"]) {
       (r) =>
         r &&
         fox(r.id) &&
+        (r.partner === undefined || (fox(r.partner) && r.partner !== r.id)) &&
         Number.isInteger(r.zone) &&
         r.zone >= 0 &&
         r.zone < worlds.length &&
@@ -308,10 +312,11 @@ export function journey(g: Game) {
   function finish(v: Town, entries: Record<string, string>) {
     const old = state(v);
     const changes = complete(v, g, entries);
+    changes.push(...bringHome(v, g));
     changes.push(...grow(v, [...visits], true), ...stock(v, g.fox.observed));
     v.routes.unshift({
       seed: g.a.seed,
-      version: "0.5.2",
+      version: "0.6.0",
       height: g.score,
       hero: g.fox.id,
       personal: g.fox.personal,

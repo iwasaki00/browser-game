@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="ja">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>空の冒険｜JUMP INFINITY v0.6.0</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      background: #10152e;
+      color: #eff6ff;
+      font:
+        16px/1.7 system-ui,
+        sans-serif;
+      margin: 0 auto;
+      padding: 0 4vw 70px;
+      max-width: 1120px;
+    }
+    nav,
+    header,
+    .keys,
+    .row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    nav {
+      padding: 22px 0;
+      border-bottom: 1px solid #3c4270;
+      letter-spacing: 0.09em;
+      font-weight: 800;
+      font-size: 14px;
+      color: #ffe07b;
+    }
+    a {
+      color: #83f5de;
+      text-underline-offset: 5px;
+    }
+    header {
+      padding: 28px 0;
+      gap: 4%;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 58px);
+      margin: 0;
+      letter-spacing: 0.08em;
+    }
+    h2 {
+      margin: 38px 0 14px;
+      font-size: 23px;
+    }
+    h3 {
+      margin: 0;
+    }
+    p {
+      color: #c0cceb;
+      margin: 8px 0 18px;
+    }
+    strong {
+      color: #ffda6a;
+    }
+    article {
+      width: 58%;
+    }
+    video {
+      width: 34%;
+      max-height: 68vh;
+      background: #090c22;
+      border-radius: 15px;
+    }
+    #chapters {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    button,
+    select {
+      font: inherit;
+      font-size: 14px;
+      padding: 10px;
+      border: 1px solid #4e5a88;
+      background: #242e56;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    button:hover,
+    button.active {
+      background: #88f5da;
+      color: #121932;
+    }
+    button small {
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+    section {
+      background: #1b2345;
+      padding: 20px;
+      border-radius: 14px;
+    }
+    .keys {
+      font-size: 14px;
+      margin: 10px 0;
+      justify-content: start;
+      gap: 20px;
+      font-weight: 700;
+    }
+    #plot {
+      display: block;
+      width: 100%;
+      height: 220px;
+    }
+    input {
+      width: 100%;
+      accent-color: #74ffe1;
+    }
+    output {
+      display: block;
+      text-align: center;
+      font-size: 14px;
+      font-variant-numeric: tabular-nums;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    img {
+      width: 100%;
+      border-radius: 10px;
+      display: block;
+      image-rendering: pixelated;
+    }
+    figure {
+      margin: 0;
+    }
+    figcaption {
+      font-size: 14px;
+      padding: 8px 0;
+    }
+    @media (max-width: 660px) {
+      header {
+        flex-direction: column;
+      }
+      video {
+        width: 70%;
+        margin-top: 20px;
+      }
+      article {
+        width: 100%;
+      }
+      .gallery {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+      }
+      section {
+        padding: 12px;
+      }
+      button {
+        padding: 8px 3px;
+      }
+      nav {
+        font-size: 12px;
+      }
+      output {
+        font-size: 12px;
+      }
+    }
+  </style>
+  <nav>JUMP INFINITY　v0.6.0<a href="../index.html">ゲームを起動 ▶</a></nav>
+  <header>
+    <article>
+      <strong>WORLD EXPANSION &amp; SKY ADVENTURE</strong>
+      <h1>空の冒険</h1>
+      <p>
+        夕焼けの風車から浮遊城まで、6つの秘宝を集める旅。タイトルの「空の冒険」から好きな世界に直接挑戦できます。
+      </p>
+      <h3>動作確認動画</h3>
+      <p>
+        見たい場面を選ぶと、そこから再生します。左右キーの自動入力で実際に獲得した記録です。音声はありません。
+      </p>
+      <div id="chapters"></div>
+    </article>
+    <video
+      playsinline
+      preload="metadata"
+      controls
+      poster="map.png"
+      src="sky-adventure.mp4"
+      aria-label="全6ミッションと復元の操作記録"
+    ></video>
+  </header>
+  <h2>10分間の性能比較</h2>
+  <p>
+    Windows・Chromium 148、画質 STANDARD
+    固定。シード42の安全CPUで地上から開始。各版1回ずつの実測で、通過する世界とPCの負荷は異なります。
+  </p>
+  <section>
+    <div class="row">
+      <b>毎分の実測値</b
+      ><select id="metric" aria-label="比較する数値"></select>
+    </div>
+    <div class="keys">
+      <span style="color: #ffce58">● v0.5.2</span
+      ><span style="color: #73ffe4">◆ v0.6.0</span>
+    </div>
+    <svg id="plot" role="img" aria-label="1分目から10分目の推移"></svg>
+    <input
+      type="range"
+      min="1"
+      max="10"
+      value="10"
+      aria-label="参照する分"
+    /><output></output>
+  </section>
+  <p id="summary"></p>
+  <a href="performance.csv">毎分のCSV</a
+  >　<a href="../SKY_ADVENTURE_REPORT.md">試験条件と制約</a>
+  <h2>実機能の画面</h2>
+  <p>
+    各画像を選ぶと全体を拡大できます。世界の画面は WORLD LAB
+    の高度指定で撮影しました。
+  </p>
+  <div class="gallery"></div>
+  <h2>診断画面</h2>
+  <div class="gallery"></div>
+  <p>
+    <a href="lab.json">切り替え試験</a>　<a href="memory.json">メモリ比較</a
+    >　<a href="webkit-study.json">Windows WebKitの調査</a>
+  </p>
+  <script src="performance.js"></script>
+  <script>
+    const el = (s) => document.querySelector(s),
+      v = el("video"),
+      names = [
+        "夕焼けの世界",
+        "天空遺跡",
+        "虹の世界",
+        "雷雲地帯",
+        "天空機械都市",
+        "浮遊城",
+        "冒険隊と世界復元",
+      ];
+    const times = [60, 417, 958, 1583, 1995, 2641, 3101].map((x) => x / 30);
+    names.forEach((s, i) => {
+      const btn = document.createElement("button"),
+        at = times[i];
+      btn.innerHTML =
+        s +
+        "<small>▶ " +
+        Math.floor(at / 60) +
+        "：" +
+        String(Math.floor(at % 60)).padStart(2, "0") +
+        "</small>";
+      btn.onclick = () => {
+        v.currentTime = at;
+        v.play();
+        if (innerWidth < 660) v.scrollIntoView({ block: "center" });
+      };
+      el("#chapters").append(btn);
+    });
+    v.ontimeupdate = () =>
+      document
+        .querySelectorAll("button")
+        .forEach((b, j) =>
+          b.classList.toggle(
+            "active",
+            times.findLastIndex((x) => x <= v.currentTime) === j,
+          ),
+        );
+    const gallery = (i, files, captions) =>
+      (document.querySelectorAll(".gallery")[i].innerHTML = files
+        .map(
+          (f, j) =>
+            '<figure><a href="' +
+            f +
+            '.png"><img loading="lazy" alt="' +
+            captions[j] +
+            '" src="' +
+            f +
+            '.png"></a><figcaption>' +
+            captions[j] +
+            "</figcaption></figure>",
+        )
+        .join(""));
+    gallery(
+      0,
+      [
+        "final6",
+        "final7",
+        "final8",
+        "final9",
+        "final10",
+        "final11",
+        "victory",
+        "returned",
+        "restored",
+      ],
+      [...names.slice(0, 6), "巨神撃破", "冒険隊の帰還", "世界復元"],
+    );
+    gallery(
+      1,
+      ["panel0", "panel1", "panel2"],
+      ["PERFORMANCE LAB", "OBJECT MONITOR", "FRAME ANALYZER"],
+    );
+    const metric = el("select"),
+      pick = el("input"),
+      svg = el("svg");
+    const labels = {
+      fps: "FPS",
+      p95: "P95 (ms)",
+      p99: "P99 (ms)",
+      slow: "25 ms超 (回)",
+      balance: "未復元 (件)",
+      js: "JS平均 (ms)",
+      task: "処理時間 (秒)",
+      heap: "JSヒープ (MB)",
+      osc: "稼働中の発振器",
+      height: "高度 (m)",
+    };
+    for (const [k, l] of Object.entries(labels)) metric.add(new Option(l, k));
+    const colors = ["#ffce58", "#73ffe4"];
+    function draw() {
+      const key = metric.value,
+        i = +pick.value - 1,
+        w = svg.clientWidth,
+        values = measurements.flatMap((a) => a.rows.map((r) => r[key]));
+      const lo =
+          key === "fps" ? Math.min(55, Math.floor(Math.min(...values))) : 0,
+        hi = Math.max(
+          1,
+          Math.ceil(Math.max(...values)),
+          key === "fps" ? 61 : 0,
+        );
+      const x = (j) => 54 + ((w - 70) * j) / 9,
+        y = (n) => 188 - ((n - lo) * 168) / (hi - lo);
+      let html = "";
+      for (let j = 0; j < 5; j++) {
+        const n = lo + (j * (hi - lo)) / 4;
+        html +=
+          '<path stroke="#38466c" d="M54 ' +
+          y(n) +
+          "H" +
+          (w - 12) +
+          '"/><text x="47" y="' +
+          (y(n) + 4) +
+          '" fill="#c6d7ef" font-size="11" text-anchor="end">' +
+          +n.toFixed(2) +
+          "</text>";
+      }
+      html +=
+        '<path stroke="#aec5e3" stroke-dasharray="4 5" d="M' +
+        x(i) +
+        ' 12 V190"/>';
+      for (let j = 0; j < 10; j++)
+        html +=
+          '<text x="' +
+          x(j) +
+          '" y="210" font-size="11" fill="white" text-anchor="middle">' +
+          (j + 1) +
+          "</text>";
+      measurements.forEach((a, k) => {
+        html +=
+          '<polyline fill="none" stroke="' +
+          colors[k] +
+          '" stroke-width="2" points="' +
+          a.rows.map((r, j) => x(j) + "," + y(r[key])).join(" ") +
+          '"/>';
+        a.rows.forEach(
+          (r, j) =>
+            (html +=
+              '<g transform="translate(' +
+              x(j) +
+              " " +
+              y(r[key]) +
+              ')" fill="' +
+              colors[k] +
+              '">' +
+              (k
+                ? '<rect width="6" height="6" x="-3" y="-3" transform="rotate(45)"/>'
+                : '<circle r="5"/>') +
+              "</g>"),
+        );
+      });
+      svg.innerHTML = html;
+      el("output").textContent =
+        pick.value +
+        "分目　" +
+        measurements.map((a) => a.version + "　" + a.rows[i][key]).join(" ／ ");
+    }
+    el("#summary").textContent =
+      measurements
+        .map(
+          (a) =>
+            a.version +
+            " は平均 " +
+            a.avg +
+            " FPS、最後の1分は " +
+            a.rows[9].fps +
+            " FPS",
+        )
+        .join("。") + "。FPSの縦軸は55から表示します。";
+    metric.onchange = pick.oninput = window.onresize = draw;
+    draw();
+  </script>
+</html>

@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JUMP INFINITY ｜ 10分間の性能比較</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#101730;color:#f1f5ff;font:16px/1.7 system-ui,sans-serif;color-scheme:dark}
+main{max-width:1050px;padding:20px clamp(14px,4vw,48px);margin:auto}
+header,nav,.labels{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid #34416b;padding-bottom:18px;letter-spacing:.1em}
+header b,small{font-weight:800;color:#ffda56}
+a{color:#7fead7;text-underline-offset:4px}
+h1,h2{margin:0;letter-spacing:.03em}
+h1{font-size:clamp(25px,4vw,38px);margin-top:26px}
+p{color:#c3d0ee;margin:8px 0 20px}
+article{border-radius:16px;background:#192446;border:1px solid #364871;padding:clamp(12px,3vw,24px);margin:20px 0}
+select{font:inherit;color:#fff;background:#263661;padding:9px;border:1px solid #5e78a8;border-radius:9px;max-width:100%}
+svg{width:100%;display:block;margin:22px 0 4px;touch-action:pan-y}
+input{width:100%;accent-color:#7ef1d4}
+#legend{display:flex;gap:24px;flex-wrap:wrap}
+#legend b{border-left:5px solid currentColor;padding-left:9px}
+#reading{font-variant-numeric:tabular-nums;background:#0e1937;padding:10px;text-align:center;border-radius:8px;margin:8px 0}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(3,minmax(0,1fr));margin:20px 0}
+figure{margin:0}img{display:block;width:100%;border-radius:12px}figcaption{margin:6px;color:#b8c9f5;text-align:center;font-size:.88rem}
+table{width:100%;border-collapse:collapse;text-align:right;font-variant-numeric:tabular-nums}th,td{padding:9px;border-bottom:1px solid #3a4970;white-space:nowrap}th:first-child,td:first-child{text-align:left}
+.scroll{overflow:auto}nav{margin:16px 0 24px}#caption{font-size:.9rem}footer{padding:18px 0}
+@media(max-width:670px){.grid{grid-template-columns:1fr}figure{max-width:355px;margin:auto}#legend{gap:10px;font-size:.85rem}#reading{font-size:14px}table{font-size:14px}}
+@media(max-width:480px){
+  table{font-size:clamp(11px,3.6vw,14px)}
+  th,td{padding:10px 2px}
+  th span{display:none}
+}
+</style>
+</head>
+<body>
+<main>
+<header><b>JUMP INFINITY　v0.5.2</b><a href="../index.html">ゲームを起動 ▶</a></header>
+<h1>冒険の10分間を比較</h1>
+<p>Windows・Chromium 148 ／ STANDARD固定 ／ シード42 ／ 安全CPU ／ 内部360 × 680 px</p>
+<div class="scroll"><table><thead><tr><th>版</th><th>最初<span>の1分</span></th><th>平均FPS</th><th>最後<span>の1分</span></th><th>低下率</th><th>判定</th></tr></thead><tbody id="summary"></tbody></table></div>
+<article>
+<div class="labels"><h2 id="name">実測値</h2><select aria-label="比較する指標" id="metric"></select></div>
+<div id="legend"></div>
+<svg id="plot" viewBox="0 0 800 305" role="img" aria-label="1分ごとの性能推移"></svg>
+<input type="range" id="minute" aria-label="詳細を読む分" min="1" max="10" value="10">
+<div id="reading" aria-live="polite"></div>
+<p id="caption"></p>
+</article>
+<p>目標は全体平均と最終1分がともに55 FPS以上、最初から最後への低下率が5%以内。毎分の点を選択するか、スライダーで数値を読めます。旧報告のAUTO画質・3画面並行の結果は、このグラフから除外しています。</p>
+<nav><a href="../PERFORMANCE_ROOT_CAUSE.md">原因と判断</a><a href="../PERFORMANCE_REPORT.md">試験条件</a><a href="../BENCHMARK_RESULTS.csv" download>CSV</a><a href="../BENCHMARK_RESULTS.json" download>JSON</a></nav>
+<h2>PERFORMANCE LAB</h2>
+<p>タイトルの DEBUG LAB から開きます。画像は動作確認中の実画面です。右端の分析例は検出試験で約48 msの待ちを意図的に入れています。</p>
+<div class="grid">
+<figure><a href="panel-0.png"><img src="panel-0.png" alt="処理別計測"></a><figcaption>処理時間とフレーム間隔</figcaption></figure>
+<figure><a href="panel-1.png"><img src="panel-1.png" alt="オブジェクト監視"></a><figcaption>生成・破棄と保持数</figcaption></figure>
+<figure><a href="panel-2.png"><img src="panel-2.png" alt="長時間フレーム"></a><figcaption>長いフレームの分析</figcaption></figure>
+</div>
+<footer><a href="../PERFORMANCE_LAB_GUIDE.md">計測と入力再生の手順</a></footer>
+</main>
+<script src="measurements.js"></script>
+<script>
+const el=id=>document.getElementById(id),colors=["#ffd565","#70f4d4"];
+const metrics={
+ fps:["FPS","FPS","各1分のコールバック回数を実経過秒で割った値。差を見やすくするため縦軸を拡大しています。"],
+ balance:["Canvasの未復元数","件","メインCanvasのsaveとrestoreの累積差。ブラウザのメモリ量とは異なります。"],
+ task:["メインスレッドのタスク時間","秒","CDPのTaskDurationの1分ごとの増分。描画のほか、スクリプト等も含みます。"],
+ p95:["フレーム間隔 P95","ms","各1分のフレーム間隔の95パーセンタイル。"],
+ p99:["フレーム間隔 P99","ms","各1分のフレーム間隔の99パーセンタイル。"],
+ slow:["25 ms超の間隔","回","25 msを超えた間隔の数です。"],
+ ms:["ゲームのJS処理","ms","描画コールバック1回あたりの平均。GPUが描画を終えるまでの時間は含みません。"],
+ heap:["JSヒープ","MB","毎分の末尾で採取した強制GC前の値です。"],
+ live:["発音中の音源","個","各分末のOscillatorNodeのうち終了イベントがまだ来ていない数です。"],
+ height:["到達高度","m","実時間の各分末の最高高度。フレーム進行により測定時点の差があります。"]
+}
+for(const [k,v] of Object.entries(metrics))el("metric").add(new Option(v[0],k))
+const fmt=n=>n.toLocaleString("ja-JP",{maximumFractionDigits:3})
+for(const r of runs){
+ el("summary").insertAdjacentHTML("beforeend","<tr><td>"+r.version+"</td><td>"+r.first.toFixed(2)+"</td><td>"+r.avg.toFixed(2)+"</td><td>"+r.last.toFixed(2)+"</td><td>"+r.loss.toFixed(2)+"%</td><td>"+(r.pass?"達成":"未達")+"</td></tr>")
+}
+function draw(){
+ const key=el("metric").value,[name,unit,note]=metrics[key],i=el("minute").value-1
+ const v=runs.flatMap(r=>r.rows.map(x=>x[key]))
+ const lo=key==="fps"?Math.floor(Math.min(54,...v)):0
+ const hi=key==="fps"?Math.ceil(Math.max(61,...v)):Math.max(1,Math.ceil(Math.max(...v)*1.08))
+ const X=i=>96+i*75,Y=n=>252-220*(n-lo)/(hi-lo)
+ el("name").textContent=name;el("caption").textContent=note
+ el("legend").innerHTML=runs.map((r,k)=>'<b style="color:'+colors[k]+'">'+r.version+'　'+fmt(r.rows[0][key])+' → '+fmt(r.rows[9][key])+'</b>').join("")
+ let s=""
+ for(let j=0;j<5;j++){let value=lo+j*(hi-lo)/4;s+='<path d="M90 '+Y(value)+'H782" stroke="#425782"/><text fill="#cddaf4" text-anchor="end" x="81" y="'+(Y(value)+6)+'">'+fmt(value)+'</text>'}
+ s+='<path d="M'+X(i)+' 18V258" stroke="#bbbdec" stroke-dasharray="4 4"/>'
+ for(let j=0;j<10;j++)s+='<text fill="#e0eeff" text-anchor="middle" x="'+X(j)+'" y="284">'+(j+1)+'分</text>'
+ runs.forEach((r,k)=>{
+ s+='<polyline fill="none" stroke="'+colors[k]+'" stroke-width="3" stroke-dasharray="'+(k?"none":"8 4")+'" points="'+r.rows.map((a,j)=>X(j)+","+Y(a[key])).join(" ")+'"/>'
+ r.rows.forEach((a,j)=>s+='<circle cx="'+X(j)+'" cy="'+Y(a[key])+'" r="'+((i===j?8:5)-k*2)+'" fill="'+colors[k]+'"><title>'+r.version+' '+fmt(a[key])+' '+unit+'</title></circle>')
+ })
+ el("plot").innerHTML='<g font-size="19">'+s+'</g>'
+ el("reading").textContent=(i+1)+"分目　"+runs.map(r=>r.version+"　"+fmt(r.rows[i][key])+" "+unit).join(" ／ ")
+}
+el("plot").onclick=e=>{const box=el("plot").getBoundingClientRect();el("minute").value=1+Math.round(((e.clientX-box.left)*800/box.width-96)/75);draw()}
+el("metric").onchange=el("minute").oninput=draw;draw()
+</script>
+</body>
+</html>

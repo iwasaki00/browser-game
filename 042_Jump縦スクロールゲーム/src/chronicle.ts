@@ -26,6 +26,7 @@ export type Story = {
   seed?: number;
 };
 export type Report = {
+  partner?: number;
   seed: number;
   id: number;
   zone: number;

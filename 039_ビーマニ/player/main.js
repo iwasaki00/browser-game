@@ -1,3 +1,4 @@
+import { stageController } from './visuals.js';
 import { showAddresses } from './access.js';
 import { readFreeKeys, feedbackAlpha } from './feedback.js';
 import { AudioTransport, estimateInput, measureOffline } from './audio.js';
@@ -10,6 +11,7 @@ import { mountLibrary, fetchSong, importZip } from './library.js';
 
 const $ = id => document.getElementById(id);
 const canvas = $('highway');
+const stage = stageController(document.querySelector('#stage canvas'), $('visual-cue'), $('speed'));
 const paint = canvas.getContext('2d');
 const pads = [];
 let bindings = loadBindings({ getItem: key => localStorage.getItem(key) });
@@ -23,7 +25,10 @@ const freeBox = $('free-keys');
 let freePreference = readFreeKeys({ getItem: key => localStorage.getItem(key) });
 const freeEnabled = () => mode() === 'manual' && freePreference;
 const laneGrades = Array(6).fill(null);
-function markGrade(lane, grade) { laneGrades[lane] = { grade, at: performance.now() }; }
+function markGrade(lane, grade) {
+  laneGrades[lane] = { grade, at: performance.now() };
+  if (grade === 'BAD' || grade === 'MISS') stage.grade(song, transport.frame, grade);
+}
 let freeFlashTimer;
 freeBox.addEventListener('click', () => {
   if (freeBox.disabled) return;
@@ -225,6 +230,8 @@ async function load(loader, entry, controller) {
 }
 
 function newRun(startFrame = 0) {
+  stage.reset();
+  laneGrades.fill(null);
   practiceHits.clear();
   refreshPractice();
   game = new Game(song, startFrame);
@@ -391,6 +398,7 @@ function inputState(lane, kind, id, state, event = null) {
 }
 
 function clearInputs() {
+  stage.brake();
   for (const [id, pointer] of pointerStarts) inputState(pointer.index, pointer.kind, id, 'cancel');
   for (const [code, lane] of pressedKeys) inputState(lane, 'keyboard', code, 'cancel');
   pointerStarts.clear();
@@ -411,19 +419,21 @@ function draw(frame, rafMs) {
   const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
   const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
   if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
-  const step = width / 6;
+  stage.render(song, frame, platter, rafMs, [...pointerStarts.values()].some(p=>p.index===5));
+  const step = width / 6.8;
+  const laneWidth = lane => lane===5 ? step*1.8 : step;
   const line = Math.round(height * 0.88);
   for (let lane = 0; lane < 6; lane++) {
     paint.fillStyle = lane === 5 ? '#282421' : lane % 2 ? '#172130' : '#101923';
-    paint.fillRect(lane * step, 0, Math.ceil(step), height);
+    paint.fillRect(lane * step, 0, Math.ceil(laneWidth(lane)), height);
     const started = lanePressStarted[lane];
     if (started !== null) {
       const flash = reduceMotion.matches ? 0 : Math.max(0, 1 - Math.max(0, rafMs - started) / laneFlashMs);
       const color = lane === 5 ? '255, 168, 91' : '90, 193, 255';
       paint.fillStyle = `rgba(${color}, ${0.16 + flash * 0.19})`;
-      paint.fillRect(lane * step, 0, Math.ceil(step), height);
+      paint.fillRect(lane * step, 0, Math.ceil(laneWidth(lane)), height);
       paint.fillStyle = `rgba(${color}, ${0.19 + flash * 0.12})`;
-      paint.fillRect(lane * step, line, Math.ceil(step), height - line);
+      paint.fillRect(lane * step, line, Math.ceil(laneWidth(lane)), height - line);
     }
     paint.fillStyle = '#364757';
     paint.fillRect(Math.floor(lane * step), 0, 1, height);
@@ -435,15 +445,16 @@ function draw(frame, rafMs) {
   paint.restore();
   if (!song || mode() === 'background') return;
   const displayFrame = shiftFrame(frame, timing().displayMs, song.rate);
-  const [start, end] = drawWindow(song.notes, displayFrame, song.rate);
+  const speed = Number($('speed').value);
+  const [start, end] = drawWindow(song.notes, displayFrame, song.rate / speed);
   for (let i = start; i < end; i++) {
     const note = song.notes[i];
     if (game.used.has(note.id)) continue;
-    const y = noteY(note.judge, displayFrame, song.rate, line);
-    if (y < -14 || y >= height) continue;
+    const y = noteY(note.judge, displayFrame, song.rate, line, 1.7 / speed);
+    if (y < -14 || y > line) continue;
     paint.fillStyle = note.lane === 5 ? '#ffcb87' : note.lane % 2 ? '#8cbcff' : '#cde8f6';
     const inset = Math.max(2, step * 0.09);
-    paint.fillRect(note.lane * step + inset, y - 4 * ratio, step - inset * 2, 8 * ratio);
+    paint.fillRect(note.lane * step + inset, y - 4 * ratio, laneWidth(note.lane) - inset * 2, 8 * ratio);
   }
   // The strip below the judgment line is outside the incoming notes.
   for (let lane = 0; lane < 6; lane++) {
@@ -453,16 +464,16 @@ function draw(frame, rafMs) {
     if (!alpha) { laneGrades[lane] = null; continue; }
     const h = Math.min(height - line - 3 * ratio, 26 * ratio);
     if (h < 5 * ratio) continue;
-    const cx = step * (lane + .5), y = line + 3 * ratio;
+    const cx = step * lane + laneWidth(lane)/2, y = line + 3 * ratio;
     paint.save();
-    paint.globalAlpha = alpha;
+    paint.globalAlpha = alpha * (mark.grade === 'FREE' ? .58 : mark.grade === 'GOOD' ? .8 : 1);
     paint.fillStyle = mark.grade === 'FREE' ? '#6846a6' : ['MISS', 'BAD'].includes(mark.grade) ? '#973541' : '#0c646d';
-    paint.fillRect(lane * step + 1, y, step - 2, h);
-    paint.fillStyle = 'white';
+    paint.fillRect(lane * step + 1, y, laneWidth(lane) - 2, h);
+    paint.fillStyle = ['PERFECT','GREAT'].includes(mark.grade) ? '#87ffff' : 'white';
     paint.font = 'bold ' + Math.round(h * .63) + 'px system-ui';
     paint.textAlign = 'center';
     paint.textBaseline = 'middle';
-    paint.fillText(mark.grade === 'FREE' ? '♪ FREE' : mark.grade, cx, y + h / 2, Math.max(1, step - 5 * ratio));
+    paint.fillText(mark.grade === 'FREE' ? '♪ FREE' : mark.grade, cx, y + h / 2, Math.max(1, laneWidth(lane) - 5 * ratio));
     paint.restore();
   }
 }
@@ -501,7 +512,7 @@ function animate(rafMs) {
       } else $('feedback').textContent = `最高コンボ ${game.maxCombo} · MISS ${game.counts.MISS}`;
     }
   }
-  if (document.body.dataset.page==='game') draw(frame, rafMs);
+  if (document.body.dataset.page==='game') draw(transport?.frame ?? frame, rafMs);
   if (previousRaf != null && rafMs > previousRaf) {
     const rate = 1000 / (rafMs - previousRaf);
     fps = fps == null ? rate : fps * 0.9 + 0.1 * rate;
@@ -516,12 +527,18 @@ function animate(rafMs) {
   requestAnimationFrame(animate);
 }
 
+const platter = document.createElement('span');
+platter.className = 'platter';
 LANES.forEach((lane, index) => {
   const pad = document.createElement('button');
   pad.type = 'button';
   pad.className = 'pad';
   const hint = document.createElement('small');
-  pad.append(index === 5 ? 'SCR' : lane, hint);
+  const cap = document.createElement('span');
+  cap.className = index === 5 ? 'caption' : 'cap';
+  cap.append(index === 5 ? 'SCR' : lane, hint);
+  if (index === 5) pad.append(platter);
+  pad.append(cap);
   pad.setAttribute('aria-label', index === 5 ? 'スクラッチ、スワイプ' : lane);
   pad.addEventListener('pointerdown', event => {
     if (event.button !== 0 || !transport?.started || mode() !== 'manual' || document.querySelector('dialog[open]')) return;
@@ -561,6 +578,7 @@ bindKeySettings({
 
 document.addEventListener('pointermove', event => {
   const start = pointerStarts.get(event.pointerId);
+  if (start?.index === 5) stage.drag(start, event);
   if (!start || start.triggered || !scratchDistance(start, { x: event.clientX, y: event.clientY })) return;
   start.triggered = true;
   const dx = event.clientX - start.x, dy = event.clientY - start.y;
@@ -572,6 +590,7 @@ for (const name of ['pointerup', 'pointercancel', 'lostpointercapture']) documen
   const pointer = pointerStarts.get(event.pointerId);
   if (!pointer) return;
   inputState(pointer.index, pointer.kind, event.pointerId, name === 'pointerup' ? 'up' : 'cancel', event);
+  if (pointer.index === 5 && name === 'pointercancel') stage.brake();
   pointerStarts.delete(event.pointerId);
   refreshLaneInput(pointer.index);
 }, true);

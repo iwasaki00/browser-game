@@ -1,0 +1,653 @@
+{
+  "rev": "060",
+  "seconds": "600",
+  "mode": "base",
+  "engine": "chromium",
+  "browser": "148.0.7778.96",
+  "start": "2026-12-28T18:31:05.819Z",
+  "gcStart": 2439872,
+  "errors": [],
+  "rows": [
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60017.5,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.4,
+      "slow": 1,
+      "ms": 1.101,
+      "heap": 8882908,
+      "live": 3,
+      "peak": 11,
+      "total": 505,
+      "max": 1,
+      "height": "780 m",
+      "stats": "60 FPS　処理 1.10 ms　物理 0.10 ms\nXY 1, 7796　速度 37, 811\n最高跳躍 216.0 px　生成 145　着地 59\n0 CHAIN　+6451 pt　生還 0　★ 4",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 780,
+        "state": "[{\"x\":0.7548271886728344,\"y\":7809.628312238549,\"vx\":8.764812767023797,\"vy\":810.5833333333334,\"ice\":0,\"impact\":466.4999999999999,\"contact\":-0.4399566824197336},7809.628312238549,6451,1165622149,59,118,[0,0,0,0,0,0],[0,0,0,0,0],1,47,2,[],21]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.350361
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.046482
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 4.038211
+        },
+        {
+          "name": "TaskDuration",
+          "value": 17.990386
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3603,
+      "dt": 60036.300000071526,
+      "fps": 60.01,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.5,
+      "slow": 5,
+      "ms": 1.082,
+      "heap": 8383870,
+      "live": 2,
+      "peak": 11,
+      "total": 980,
+      "max": 1,
+      "height": "1762 m",
+      "stats": "60 FPS　処理 1.10 ms　物理 0.20 ms\nXY 345, 17623　速度 26, -27\n最高跳躍 216.0 px　生成 315　着地 114\n1 CHAIN　+12141 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 1762,
+        "state": "[{\"x\":346.62664672068286,\"y\":17618.15681406725,\"vx\":26.25,\"vy\":-104.50000000000054,\"ice\":0,\"impact\":463.40000000000015,\"contact\":-0.02390017230095509},17622.845564067255,12141,3597583063,114,211,[0,0,0,0,0,0],[0,0,0,0,0],6,81,6,[],43]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.707488
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.095331
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 8.003072
+        },
+        {
+          "name": "TaskDuration",
+          "value": 35.435885
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60020.60000002384,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.7,
+      "p99": 18.4,
+      "slow": 2,
+      "ms": 1.084,
+      "heap": 8106648,
+      "live": 2,
+      "peak": 12,
+      "total": 1529,
+      "max": 1,
+      "height": "2525 m",
+      "stats": "60 FPS　処理 0.80 ms　物理 0.10 ms\nXY 53, 25257　速度 -260, 540\n最高跳躍 216.0 px　生成 449　着地 172\n0 CHAIN　+19429 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 2525,
+        "state": "[{\"x\":52.62086702329913,\"y\":25256.533171992618,\"vx\":-260,\"vy\":539.5,\"ice\":0,\"impact\":477,\"contact\":0.21155957709913764},25256.533171992618,19429,2090083718,172,345,[0,0,0,0,0,0],[0,0,0,0,0],-1,123,7,[],77]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 1.056308
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.14115
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 11.980172
+        },
+        {
+          "name": "TaskDuration",
+          "value": 52.803809
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60014.39999997616,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.7,
+      "p99": 18.3,
+      "slow": 1,
+      "ms": 1.016,
+      "heap": 8353753,
+      "live": 5,
+      "peak": 12,
+      "total": 1983,
+      "max": 1,
+      "height": "3387 m",
+      "stats": "60 FPS　処理 1.40 ms　物理 0.20 ms\nXY 265, 33776　速度 53, 702\n最高跳躍 216.0 px　生成 597　着地 226\n0 CHAIN　+25452 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 3387,
+        "state": "[{\"x\":265.9083469746713,\"y\":33787.46395537767,\"vx\":92.48287647124125,\"vy\":684.0666666666666,\"ice\":0,\"impact\":483.2295138888088,\"contact\":0.8402344180365162},33870.30487994537,25452,1656273707,226,432,[0,0,0,0,0,0],[0,0,0,0,1],6,167,5,[],108]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 1.388984
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.18626
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 15.702741
+        },
+        {
+          "name": "TaskDuration",
+          "value": 69.397851
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3602,
+      "dt": 60025.299999952316,
+      "fps": 60.01,
+      "p50": 16.7,
+      "p95": 17.7,
+      "p99": 18.1,
+      "slow": 0,
+      "ms": 1.111,
+      "heap": 8535383,
+      "live": 1,
+      "peak": 12,
+      "total": 2387,
+      "max": 1,
+      "height": "4283 m",
+      "stats": "60 FPS　処理 0.80 ms　物理 0.10 ms\nXY 268, 42789　速度 0, -312\n最高跳躍 216.0 px　生成 761　着地 273\n1 CHAIN　+33356 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 4283,
+        "state": "[{\"x\":267.6835255640001,\"y\":42772.46210097778,\"vx\":0.0182216899698453,\"vy\":-368.0999999999997,\"ice\":0,\"impact\":488.99999999999983,\"contact\":0.7377871612035278},42833.162100977774,33356,995521493,273,545,[0,0,0,0,0,0],[0,0,0,0,2],1,214,8,[],134]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 1.730114
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.232501
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 19.767652
+        },
+        {
+          "name": "TaskDuration",
+          "value": 87.315513
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60021.800000071526,
+      "fps": 59.99,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.3,
+      "slow": 1,
+      "ms": 0.962,
+      "heap": 6617940,
+      "live": 2,
+      "peak": 12,
+      "total": 2910,
+      "max": 1,
+      "height": "5056 m",
+      "stats": "60 FPS　処理 0.70 ms　物理 0.20 ms\nXY 168, 50555　速度 -42, 122\n最高跳躍 216.0 px　生成 909　着地 330\n1 CHAIN　+39548 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 5056,
+        "state": "[{\"x\":165.1844450993858,\"y\":50560.32702751087,\"vx\":-36.08488134537481,\"vy\":43.80000000000054,\"ice\":0,\"impact\":455.99999999999983,\"contact\":0.7479369750836895},50560.32702751087,39548,976488488,330,665,[0,0,0,0,0,0],[0,0,0,0,2],1,248,9,[],178]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 2.067339
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.276392
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 23.299584
+        },
+        {
+          "name": "TaskDuration",
+          "value": 103.73129
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60022.299999952316,
+      "fps": 59.99,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.3,
+      "slow": 1,
+      "ms": 0.904,
+      "heap": 7841587,
+      "live": 2,
+      "peak": 12,
+      "total": 3394,
+      "max": 1,
+      "height": "5877 m",
+      "stats": "60 FPS　処理 1.00 ms　物理 0.00 ms\nXY 315, 58774　速度 113, 210\n最高跳躍 216.0 px　生成 1045　着地 390\n0 CHAIN　+46427 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 5877,
+        "state": "[{\"x\":316.33969174214553,\"y\":58776.984819680714,\"vx\":113.17595281361946,\"vy\":190.80000000000058,\"ice\":0,\"impact\":436.3999999999998,\"contact\":-0.7463997017828206},58776.984819680714,46427,3399613133,390,783,[0,0,0,0,0,0],[0,0,0,0,2],-1,291,9,[],212]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 2.390873
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.319718
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 26.617393
+        },
+        {
+          "name": "TaskDuration",
+          "value": 121.204857
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60018.10000002384,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.7,
+      "p99": 18.2,
+      "slow": 2,
+      "ms": 0.968,
+      "heap": 4829068,
+      "live": 3,
+      "peak": 12,
+      "total": 3899,
+      "max": 1,
+      "height": "6678 m",
+      "stats": "60 FPS　処理 1.20 ms　物理 0.10 ms\nXY 53, 66782　速度 82, 116\n最高跳躍 216.0 px　生成 1178　着地 450\n0 CHAIN　+52973 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 6678,
+        "state": "[{\"x\":55.50324657693102,\"y\":66785.15496979654,\"vx\":54.754404155156294,\"vy\":76.50000000000094,\"ice\":0,\"impact\":467.9999999999987,\"contact\":-0.6246083638025084},66785.15496979654,52973,4068748224,450,911,[0,0,0,0,0,0],[0,0,0,0,2],6,331,10,[],249]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 2.721402
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.362884
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 30.163203
+        },
+        {
+          "name": "TaskDuration",
+          "value": 138.680083
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60017.699999928474,
+      "fps": 60,
+      "p50": 16.7,
+      "p95": 17.7,
+      "p99": 18.3,
+      "slow": 0,
+      "ms": 0.916,
+      "heap": 5171938,
+      "live": 3,
+      "peak": 12,
+      "total": 4363,
+      "max": 1,
+      "height": "7491 m",
+      "stats": "60 FPS　処理 0.80 ms　物理 0.10 ms\nXY 129, 74895　速度 -260, 334\n最高跳躍 216.0 px　生成 1323　着地 511\n0 CHAIN　+59246 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 7491,
+        "state": "[{\"x\":117.91463806691394,\"y\":74910.06909360793,\"vx\":-191.25,\"vy\":274.500000000001,\"ice\":0,\"impact\":458.0999999999987,\"contact\":1.0639088318688437},74910.06909360793,59246,533510853,511,1017,[0,0,0,0,0,0],[0,0,0,0,2],1,363,10,[],280]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 3.048983
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.40644
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 33.524047
+        },
+        {
+          "name": "TaskDuration",
+          "value": 155.548897
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60011.40000009537,
+      "fps": 60.01,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.3,
+      "slow": 0,
+      "ms": 0.991,
+      "heap": 6061063,
+      "live": 3,
+      "peak": 12,
+      "total": 4881,
+      "max": 1,
+      "height": "8309 m",
+      "stats": "60 FPS　処理 1.10 ms　物理 0.30 ms\nXY 62, 83094　速度 39, -60\n最高跳躍 216.0 px　生成 1459　着地 570\n1 CHAIN　+65785 pt　生還 0　★ 5",
+      "diag": {
+        "stats": {
+          "frames": 0,
+          "steps": 0,
+          "elapsed": 0,
+          "total": 0,
+          "max": 0,
+          "missed": 0,
+          "long": 0,
+          "catchUp": 0,
+          "checks": 0,
+          "crossings": 0,
+          "candidates": 0,
+          "predictions": 0,
+          "snapshotChars": 0,
+          "peak": 0,
+          "costs": {},
+          "objects": {},
+          "audioPeak": 0
+        },
+        "current": {},
+        "status": "",
+        "recording": false,
+        "cursor": -1,
+        "height": 8309,
+        "state": "[{\"x\":64.13458003488529,\"y\":83087.41707496875,\"vx\":11.808525854579415,\"vy\":-135.399999999999,\"ice\":0,\"impact\":483.1999999999985,\"contact\":-0.13361785370364032},83095.53707496874,65785,3811510523,570,1161,[0,0,0,0,0,0],[0,0,0,0,2],-1,402,11,[],314]",
+        "inputs": 0
+      },
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 3.410516
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.453714
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 37.160486
+        },
+        {
+          "name": "TaskDuration",
+          "value": 173.354902
+        }
+      ]
+    }
+  ],
+  "gcEnd": 3580332
+}

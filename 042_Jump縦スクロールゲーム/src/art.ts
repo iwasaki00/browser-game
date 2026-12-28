@@ -1,6 +1,7 @@
 import { mark, probe } from "./probe.ts";
 import { hero, paintFox } from "./sprites.ts";
 import { creature, dna } from "./ecology.ts";
+import {skyEffects} from "./sky-art.ts"
 import { scenery, feature, overlaySky, rendering } from "./scenery.ts";
 import { colors, fevers, grades, keys, items, techs } from "./action.ts";
 export const standard = {
@@ -259,7 +260,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   if (home) {
     logo("JUMP", 92, 12);
     logo("INFINITY", 196, 7);
-    island({ ...g.stage.ps[0], w: 130 }, 180, 402, true);
+    island({ ...g.stage.ps[0], w: 130 }, 180, 372, true);
     for (const [x, y, w] of [
       [23, 327, 72],
       [337, 281, 66],
@@ -268,12 +269,12 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     ])
       island({ ...g.stage.ps[0], w }, x, y);
     for (const x of [136, 213, 225]) {
-      box(x, 390, 3, 12, "#208653");
-      box(x - 3, 387, 9, 6, "white");
-      box(x, 388, 3, 4, "#ffad00");
+      box(x, 360, 3, 12, "#208653");
+      box(x - 3, 357, 9, 6, "white");
+      box(x, 358, 3, 4, "#ffad00");
     }
     ctx.save();
-    ctx.translate(180, 402 - Math.abs(Math.sin(t * 2)) * 63);
+    ctx.translate(180, 372 - Math.abs(Math.sin(t * 2)) * 63);
     ctx.scale(1.55, 1.55);
     paintFox(
       ctx,
@@ -376,6 +377,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     }
     ctx.stroke();
   }
+  if(g.live&&g.sky.id>=6)skyEffects(ctx,g)
   mark("platforms");
   for (const p of g.stage.ps)
     for (const x of [p.x - W, p.x, p.x + W]) {

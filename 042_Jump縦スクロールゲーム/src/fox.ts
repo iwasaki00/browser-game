@@ -107,7 +107,7 @@ export function encounter(g: Game) {
   if (f.lost && (f.lost.y < g.cam - 80 || g.score > f.lost.y / 10 + 42))
     f.lost = null;
   if (!f.lost && g.score >= f.next) {
-    const id = [1, 1, 2, 3, 4, 5][g.sky.id];
+    const id = [1, 1, 2, 3, 4, 5, 2, 1, 3, 4, 5, 2][g.sky.id] ?? 1;
     const p = g.stage.ps.find((p) => p.route && p.y > g.peak + 155);
     if (p) {
       f.next = g.score + 125;
@@ -167,6 +167,8 @@ export type Letter = { id: string; text: string; read: boolean; fav: boolean };
 export function fresh() {
   return {
     version: 5,
+    relics: 0,
+    surveyed: 0,
     life: blankLife(),
     seen: {} as Record<string, string>,
     rescued: [] as number[],

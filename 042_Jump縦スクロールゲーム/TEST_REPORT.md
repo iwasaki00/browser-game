@@ -1,3 +1,32 @@
+# v0.6.0　対象試験
+
+[試験結果・画像・範囲](SKY_ADVENTURE_REPORT.md) ・ [動画](adventure-media/sky-adventure.mp4)
+
+- npm.cmd run build、node world-test.mjs、node living-test.mjs、node archive-test.mjs が成功。世界数と足場数の期待値を12と35に更新した。
+- node adventure-test.mjs で入力再生、分岐、旧保存、同行者、古代文字、避雷針、巨神の照射、旗と復元を確認。node adventure-ui.mjs で6世界の出入りを確認。
+- node adventure-play.mjs --movie はFFmpegを使用。実際の配布JSにシード1とキー入力を与え、一定のフレーム間隔でCanvasを保存。診断用にゲーム状態を直接書き換える操作はしていない。
+- node sky-expansion.mjs final と node sky-expansion.mjs webkit は各世界のCPU走行。node adventure-lab.mjs、node adventure-memory.mjs、node adventure-webkit.mjs で追加検証。
+- node benchmark/run.mjs 060 600 が実時間の10分試験。node adventure-report.mjs で比較データを生成し、node adventure-review.mjs でグラフ、ファイルリンク、幅360と1100のレイアウトを検査する。
+
+# v0.5.2　変更範囲の検証
+
+Windows / Node.js 25.9.0。検証用ブラウザの一時プロファイルを使用。目的は冒険画面でのCanvas状態、ゲーム進行、記録と計測の分離。前版の100日生活試験と全152動作の画像検査は繰り返していない。
+
+|検査|結果|
+|---|---|
+|npm.cmd run build|成功。tsc --noEmit、Vite 7.3.8、dist/game.js 167.46 kB、gzip 73.92 kB|
+|node benchmark/compat.mjs|v0.5.1のコミット30dc30cと保存した配布JSの一致を確認。旧版・新版とも72,000回のCPU入力、1秒ごとの状態全体600回、ハイライト4件が一致。双方8,923 m|
+|node benchmark/browser-match.mjs|Chromiumで両版の配布JSを同じ人工時計で比較。60ステップごとの1,200標本で時刻ステップ・高度・座標・ステージ乱数・世界が一致、どちらも8,882 m。[結果](benchmark/browser-match.json)|
+|node benchmark/physics.mjs|13方式でCPU判断を記録、同じ入力だけを渡した実行と終了時のdigestが一致。安全は72,000ステップ、他は各3,600。安全では録画処理を外した場合も一致。[結果](benchmark/physics.json)|
+|node benchmark/check.mjs|Chromium 148.0.7778.96、WebKit 26.4で入力再生、描画予約内の保存・復元差ゼロ、負荷試験、区間反復、模擬記録、4画質の切替、退出後の計測停止、localStorageの不変を確認。JSON取得と上限の確認はChromiumのみ。分析画面の撮影では意図的に約48 msだけ処理を止めた。[Chromium](benchmark/check-chromium.json) ・ [WebKit](benchmark/check-webkit.json)|
+|node archive-test.mjs|模擬ストレージにある保存形式の復元・不正データ拒否を確認。既存の検査用にこの単独ケース内で8人100日と60遠征のデータを生成。130,714バイトのバックアップで生活と親密度が一致|
+|node transition-test.mjs|ハイライト後に村と冒険を30往復。確認時点で描画予約1、タイマー0、発音中0、リスナー61。強制GC後3.01 → 3.38 MB。単独でリーク判定はしない。[測定値](transition-study.json)|
+|node benchmark/run.mjs 052 20 profile webkit|Windows WebKitの短時間試験。22.13 FPS、間隔P95 74 ms、ページ例外0、保存残数0。[結果](benchmark/052-webkit-profile-20.json)|
+
+**再現性の境界**　NodeとChromiumを横断した標本比較ではステップ10,260で横座標に約3×10⁻¹² pxの差が見られ、13,680でステージ乱数の違いを確認した。差の起源は特定していない。同じエンジン内で旧版と新版を比較する。CPU専用の物理補正は行っていない。
+
+[10分間の実測と機能別比較](PERFORMANCE_REPORT.md) ・ [既知の問題](KNOWN_ISSUES.md) ・ [判断と次の対応](PERFORMANCE_ROOT_CAUSE.md)
+
 # v0.5.1 検証記録　2026年12月28日
 
 Windows、Node.js 25.9.0。変更した村・保存・冒険との境界に範囲を絞った。テスト用セーブと独立したブラウザコンテキストを使用。[開発報告](LIVING_REPORT.md) ・ [録画と実画面](living-media/index.html) ・ [10分計測](PERFORMANCE_REPORT.md)

@@ -140,7 +140,47 @@ try {
     if (data.mode in modes && data.mode !== "tilt") control.mode = data.mode;
   }
 } catch {}
+import { quests, bringHome } from "./adventure.ts";
+import { postcardSky } from "./scenery.ts";
+let challenge = false;
 let training = -1;
+function expeditionMenu() {
+  title();
+  const count = (n: number) => quests.filter((_, i) => n & (1 << i)).length;
+  dialog(
+    `<h2>✦ 空の冒険</h2><div class="skyProgress">秘宝 ${count(town.relics)} / 6　復元 ${count(town.relics & town.surveyed)} / 6</div><div id="skyMap">${quests
+      .map(([name], i) => {
+        const w = worlds[6 + i],
+          bit = 1 << i;
+        return `<button data-sky="${i + 6}"><canvas width="120" height="55"></canvas><b>${w.name}</b><small>${town.relics & bit ? (town.surveyed & bit ? "✦ 復元済み" : "◆ " + name) : w.m.toLocaleString("ja-JP") + " m"}</small></button>`;
+      })
+      .join(
+        "",
+      )}</div><p>秘宝を手に入れたら、村の「くらし」からキツネの冒険隊を送り、世界を復元しよう。</p><button id="skyVillage">村へ</button><button id="skyBack">戻る</button>`,
+  );
+  $("skyBack").onclick = title;
+  $("skyVillage").onclick = enterVillage;
+  card
+    .querySelectorAll<HTMLButtonElement>("[data-sky]")
+    .forEach((button, i) => {
+      const ctx = button.querySelector("canvas")!.getContext("2d")!;
+      ctx.setTransform(1 / 3, 0, 0, 1 / 3, 0, [-37, -5, -3, -8, -15, -4][i]);
+      postcardSky(ctx, i + 6);
+      button.onclick = () => {
+        const w = worlds[i + 6];
+        dialog(
+          `<h2>${w.name}</h2><h3>◆ ${quests[i][0]}</h3><p>${quests[i][1]}</p><p>ジャンプは自動。左右に移動して着地。<br>この旅は最高高度・通常記録の対象外です。</p><button id="fly" class="gold">出発</button><button id="returnMap">地図へ</button>`,
+        );
+        $("returnMap").onclick = expeditionMenu;
+        $("fly").onclick = () => {
+          challenge = true;
+          training = i + 6;
+          start();
+        };
+      };
+    });
+}
+$("adventure").onclick = expeditionMenu;
 const rawTown = readVillage();
 const town = loadTown(
   rawTown,
@@ -200,6 +240,7 @@ function title() {
   Reflect.deleteProperty(window, "perfTest");
   Reflect.deleteProperty(window, "perfRead");
   training = -1;
+  challenge = false;
   silence();
   restore();
   playback = null;
@@ -241,6 +282,7 @@ function start(fixture?: Kind | Kind[]) {
   );
   if (!lab) {
     equip(g, town);
+    g.sky.quest.restored = town.relics & town.surveyed;
     if (training >= 0) {
       startAt(g, training, worlds[training].m);
       populate(g);
@@ -283,8 +325,8 @@ function pause() {
     '<h2>一時停止</h2><button class="gold" id="resume">続ける</button><button id="edit">操作・サウンド設定</button><button id="exit">タイトルへ</button>',
   );
   if (training >= 0) {
-    $("exit").textContent = "村へ戻る";
-    $("exit").onclick = enterVillage;
+    $("exit").textContent = challenge ? "空の地図へ" : "村へ戻る";
+    $("exit").onclick = challenge ? expeditionMenu : enterVillage;
     $("resume").onclick = resume;
     $("edit").hidden = true;
     return;
@@ -381,6 +423,17 @@ function tick() {
       rec = new Recorder();
       return;
     }
+  }
+  if (challenge && (g.over || g.sky.quest.won)) {
+    const won = !!g.sky.quest.won;
+    const drops = bringHome(town, g);
+    const saved = !won || saveTown(town);
+    dialog(
+      `<h2>${won ? "◆ 秘宝獲得！" : "もう一歩！"}</h2><h3>${worlds[training].name}</h3><p>${won ? drops.join(" ・ ") || quests[training - 6][0] + " は寄贈済み" : quests[training - 6][1]}</p><p>${saved ? "" : "保存できません。"} 上昇 ${g.score - worlds[training].m} m</p><button class="gold" id="nextSky">${won ? "空の地図へ" : "再挑戦"}</button><button id="skyExit">${won ? "村へ" : "地図へ"}</button>`,
+    );
+    $("nextSky").onclick = won ? expeditionMenu : () => start();
+    $("skyExit").onclick = won ? enterVillage : expeditionMenu;
+    return;
   }
   if (!g.over) return;
   paused = true;
@@ -770,7 +823,13 @@ window.addEventListener("keydown", (e) => {
     villageScreen.back();
     return;
   }
-  if (e.code === "Escape" && !e.repeat && home.hidden && !g.over)
+  if (
+    e.code === "Escape" &&
+    !e.repeat &&
+    home.hidden &&
+    !g.over &&
+    !(challenge && g.sky.quest.won)
+  )
     paused ? resume() : pause();
 });
 function loop(now: number) {
@@ -847,7 +906,9 @@ function loop(now: number) {
   if (!lab && home.hidden) {
     const hint =
       training >= 0
-        ? "練習旅行・記録対象外"
+        ? challenge
+          ? ""
+          : "練習旅行・記録対象外"
         : control.status.includes("不可")
           ? "傾き取得不可・左右タッチ"
           : g.time < 3

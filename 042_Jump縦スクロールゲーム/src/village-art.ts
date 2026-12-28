@@ -126,6 +126,23 @@ export function landscape(
   c.fillStyle = grad;
   c.fillRect(0, 0, 360, 680);
   const night = phase === 3;
+  // Each restored world adds one lantern along the skyline.
+  for (let i = 0; i < 6; i++)
+    if (v.relics & v.surveyed & (1 << i)) {
+      const x = 56 + i * 40,
+        y = 106 + Math.abs(2.5 - i) * 8;
+      b(x - 1, y - 25, 2, 26, "#40375a");
+      b(x - 8, y - 2, 16, 22, "#352952");
+      b(
+        x - 6,
+        y,
+        12,
+        16,
+        ["#ffa652", "#66ffe9", "#fc90ef", "#f8ef74", "#56dbff", "#c99bff"][i],
+      );
+      b(x - 2, y + 3, 4, 10, "#fffdd7");
+      b(x - 1, y + 20, 3, 7, "#ffbf54");
+    }
   for (let i = 0; i < 56; i++)
     b(dna(32, i) % 360, dna(60, i) % 670, 2, i % 4 ? 2 : 5, "#ffffffa0");
   for (let i = 0; i < 9; i++) {

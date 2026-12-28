@@ -4,7 +4,7 @@ import { type Recorder, digest, policies } from "./replay.ts";
 import { rendering, tileCount } from "./scenery.ts";
 import { spriteCount } from "./sprites.ts";
 import { soundCounts } from "./sound.ts";
-import { change, beast } from "./world.ts";
+import { change, beast, worlds } from "./world.ts";
 import { mark as event } from "./action.ts";
 import { journey } from "./village-save.ts";
 import { collectEntries } from "./world-lab.ts";
@@ -282,7 +282,7 @@ export function stress(g: Game) {
 }
 export function stressTick(g: Game) {
   if (g.a.tick % 60 === 0 && g.a.tick <= 1200) {
-    change(g, (g.sky.id + 1) % 6);
+    change(g, (g.sky.id + 1) % worlds.length);
     event(g, "STRESS", 5);
   }
 }
@@ -362,7 +362,7 @@ export function finishFrame(
       ),
     ),
     frameMs: rounded(Object.values(probe.costs).reduce((a, b) => a + b, 0)),
-    version: "0.5.2",
+    version: "0.6.0",
     at: new Date().toISOString(),
     time: rounded(g.time),
     seed: g.a.seed,
@@ -407,6 +407,7 @@ export function finishFrame(
     log: s.log.length,
     chars,
     tiles: tileCount(),
+    tileBytes: tileCount() * 360 * 680 * 4,
     sprites: spriteCount(),
     heap:
       (performance as Performance & { memory?: { usedJSHeapSize: number } })
@@ -476,7 +477,7 @@ ${Object.entries(m.objects)
 効果 ${row.effects}　火花 ${row.particles}　出来事 ${row.events}
 録画 ${row.clips}　状態 ${row.snapshots}　入力 ${row.inputs}
 演奏 ${row.music}　旅 ${routes}　世界 ${row.worldHistory}
-背景 ${row.tiles}　画像 ${row.sprites}　音キャッシュ 0
+背景 ${row.tiles} (${(row.tileBytes / 1048576).toFixed(1)} MiB)　画像 ${row.sprites}　音キャッシュ 0
 音源＋Gain ${audio.connectedPairs * 2}  保存 ${chars ?? "—"} 字
 JS heap ${row.heap ? fmt(row.heap / 1e6) + " MB" : "取得不可"}`,
     `FRAME ANALYZER   ≥25 ms  ${spikes.length}/60

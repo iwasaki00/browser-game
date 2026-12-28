@@ -1,6 +1,8 @@
 import type { Game } from "./stage.ts";
 import { worlds, climates, times, festivals, islands } from "./world.ts";
 import type { Platform } from "./physics.ts";
+import { skyTile, specialArt, skyEffects } from "./sky-art.ts";
+import { objective } from "./adventure.ts";
 type C = CanvasRenderingContext2D;
 export const rendering = {
   quality: 3,
@@ -11,7 +13,7 @@ export const rendering = {
   slow: 0,
   fast: 0,
 };
-export const tileCount=()=>cache.size;
+export const tileCount = () => cache.size;
 const cache = new Map<number, HTMLCanvasElement>();
 export function adapt(ms: number, t: number) {
   const r = rendering;
@@ -61,7 +63,12 @@ function fish(c: C, x: number, y: number, k: number, col: string) {
 }
 function tile(id: number, l: number) {
   const key = id * 3 + l;
-  if (cache.has(key)) return cache.get(key)!;
+  const hit = cache.get(key);
+  if (hit) {
+    cache.delete(key);
+    cache.set(key, hit);
+    return hit;
+  }
   if (cache.size >= 6) cache.delete(cache.keys().next().value!);
   const canvas = document.createElement("canvas");
   canvas.width = 360;
@@ -75,9 +82,78 @@ function tile(id: number, l: number) {
     p.slice(0, 3).forEach((v, i) => g.addColorStop(i / 2, v));
     c.fillStyle = g;
     c.fillRect(0, 0, 360, 680);
-    oval(c, 275, 180, 47, 47, "#fffcd475");
+    if (id === 6) {
+      for (let j = 70; j >= 0; j -= 10)
+        oval(c, 252, 214, j + 6, j + 6, "#ffdd5830");
+      oval(c, 252, 214, 54, 54, "#fff9ab");
+      for (let j = 0; j < 6; j++)
+        b(174, 225 + j * 8, 150, 2 + j / 2, "#ff946e");
+    } else oval(c, 275, 180, 47, 47, "#fffcd475");
     for (let i = 0; i < 18; i++)
       b((i * 73) % 360, 20 + ((i * 119) % 640), 3, 3, "#ffffff88");
+  } else if (id >= 8) {
+    skyTile(c, id, l, p);
+  } else if (id === 6) {
+    for (let i = 0; i < 4; i++) {
+      const x = i % 2 ? 313 : 34,
+        y = 70 + 165 * i;
+      if (l === 1) {
+        cloud(c, x - 42, y, 1.9, "#fc9b70");
+        cloud(c, x - 31, y + 12, 1.8, "#b94e67");
+        for (let j = 0; j < 9; j++)
+          b(x - 16 + j * 11, y + 38 + (j % 3) * 4, 39, 3, "#ffe490");
+      } else {
+        for (let j = 0; j < 16; j++)
+          b(x - 64 + j * 4, y + j * 4, 128 - j * 8, 4, p[4]);
+        b(x - 62, y - 4, 124, 5, "#ffb358");
+        b(x - 6, y - 49, 12, 47, "#593058");
+        for (let k = 0; k < 4; k++)
+          for (let j = 0; j < 10; j++)
+            b(
+              x + j * 3 * Math.cos(0.5 + k * 1.57),
+              y - 46 + j * 3 * Math.sin(0.5 + k * 1.57),
+              6,
+              6,
+              "#562651",
+            );
+        b(x - 2, y - 47, 6, 6, "#fff5a3");
+      }
+    }
+  } else if (id === 7) {
+    for (let i = 0; i < 3; i++) {
+      const x = l === 1 ? 78 + (i % 2) * 130 : i % 2 ? 292 : -14,
+        y = i * 222 + 22;
+      if (l === 1) cloud(c, x - 42, y + 154, 1.85, "#acdadd");
+      for (const dx of [0, 63]) {
+        for (let j = 0; j < 8; j++) {
+          b(x + dx, y + 22 + j * 16, 21, 15, p[4]);
+          b(x + dx + 2, y + 22 + j * 16, 11, 15, p[3]);
+          b(x + dx + 2, y + 22 + j * 16, 3, 15, "#f8df9b");
+        }
+        b(x + dx - 5, y + 12, 31, 12, p[4]);
+        b(x + dx - 4, y + 12, 30, 4, "#fcd488");
+      }
+      for (let j = 0; j < 7; j++)
+        b(
+          x - 15 + j * 7,
+          y + 12 - j * 5,
+          113 - j * 14,
+          6,
+          j === 0 ? "#ffe28c" : p[4],
+        );
+      b(x - 11, y + 150, 106, 13, p[4]);
+      b(x - 11, y + 149, 106, 5, p[3]);
+      for (let j = 0; j < 10; j++)
+        b(
+          x + 43 - Math.min(j, 9 - j) * 2,
+          y + 55 + j * 4,
+          4 + 4 * Math.min(j, 9 - j),
+          4,
+          "#72fff0",
+        );
+      for (let j = 0; j < 5; j++)
+        b(x + 6 * j, y + 160, 4, 9 + ((j * 17) % 35), "#217479");
+    }
   } else if (id === 1) {
     for (const x of l === 1 ? [64, 230] : [-32, 305]) {
       b(x, 0, 88, 680, l === 1 ? "#437b69" : "#633c42");
@@ -209,6 +285,18 @@ export function scenery(c: C, g: Game, t: number) {
       r.layers[l] += performance.now() - start;
     }
     c.globalAlpha = alpha;
+    if (id === 6)
+      for (const p of g.stage.ps)
+        if (p.route && p.y >= g.cam && p.y < g.cam + 680)
+          for (let j = 0; j < 9; j++)
+            rect(
+              c,
+              p.x - p.w / 2 - j * 5,
+              580 + g.cam - p.y + j * 4,
+              p.w,
+              4,
+              "#4b214856",
+            );
     if (id === 5 || id === 3)
       for (let i = 0; i < 6; i++)
         for (let j = 0; j < 65; j++)
@@ -283,6 +371,7 @@ export function feature(
   t: number,
   badge: Badge,
 ) {
+  if (specialArt(c, p, x, y, badge)) return true;
   if (p.actor === 0) {
     const flap = Math.sin(t * 4) * 6;
     for (let j = 0; j < 9; j++)
@@ -362,6 +451,14 @@ export function overlaySky(
   badge: Badge,
 ) {
   const s = g.sky;
+  if (s.id >= 6)
+    badge(
+      180,
+      643,
+      objective(g),
+      s.quest.restored & (1 << (s.id - 6)) ? "#fff792" : "#b5fff2",
+      13,
+    );
   for (const e of s.enemies) {
     const x = e.x,
       y = Y(e.y),

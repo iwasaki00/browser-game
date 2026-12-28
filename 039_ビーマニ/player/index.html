@@ -61,7 +61,8 @@
     <button id="play" class="primary" disabled>プレイ開始</button>
   </div>
   <p id="status" role="status"></p>
-  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.7.0</small></div>
+  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.7.1</small></div>
+  <div id="stage"><canvas width="960" height="240" aria-hidden="true"></canvas><span>VISUAL STAGE</span></div>
   <section class="playfield" aria-label="6レーンの演奏画面">
         <div class="board">
           <canvas id="highway" aria-label="落下ノートと判定ライン"></canvas>
@@ -92,6 +93,10 @@
           <small id="free-help">ノート以外でもキー音を鳴らせます</small>
         </section>
 
+  <div class="visual-settings">
+    <label>ノート速度 <select id="speed"><option value="1">1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option><option value="2.5">2.5×</option><option value="3">3.0×</option><option value="3.5">3.5×</option><option value="4">4.0×</option><option value="4.5">4.5×</option><option value="5">5.0×</option><option value="5.5">5.5×</option><option value="6">6.0×</option></select></label>
+    <label><input id="visual-cue" type="checkbox" checked> BAD・MISS画像</label>
+  </div>
   <button id="keys-open" type="button">キー設定</button> <button id="timing-open" type="button">タイミング調整</button>
   <details id="setup">
           <summary>詳細設定・診断</summary>

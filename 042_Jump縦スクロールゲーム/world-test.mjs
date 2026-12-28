@@ -18,7 +18,7 @@ import {
   trail,
   paths,
 } from "./src/world.ts";
-assert.equal(new Set(worlds.map((w) => w.id)).size, 6);
+assert.equal(new Set(worlds.map((w) => w.id)).size, 12);
 for (let i = 0; i < 1000000; i += 37) assert(worlds[zone(i)]);
 for (const [i, w] of worlds.entries()) {
   assert.equal(zone(w.m), i);

@@ -51,7 +51,7 @@ export async function zipFiles(file) {
     offset = next;
     total += length;
     valid(total <= byteLimit && length <= 40 * MiB);
-    if (folder || !/\.(json|wav)$/i.test(path)) continue;
+    if (folder || !/\.(json|wav|png)$/i.test(path)) continue;
     const arrayBuffer = async () => {
       const local = new DataView(await file.slice(localOffset, localOffset + 30).arrayBuffer());
       const dataAt = localOffset + 30 + local.getUint16(26, true) + local.getUint16(28, true);
@@ -64,7 +64,7 @@ export async function zipFiles(file) {
       valid(result.byteLength === length && fingerprint(result) === crc);
       return result;
     };
-    items.push({ name: path.split('/').at(-1), webkitRelativePath: path, size: length, arrayBuffer });
+    items.push({ name: path.split('/').at(-1), webkitRelativePath: path, size: length, packed, arrayBuffer });
   }
   valid(offset === size);
   return items;

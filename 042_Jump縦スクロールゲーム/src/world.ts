@@ -1,3 +1,4 @@
+import { skyQuest, skyLand, skyTick, enterSky, crest } from "./adventure.ts";
 import {
   dt,
   diff,
@@ -31,6 +32,12 @@ export const songs = [
   "白い航路",
   "雪のプリズム",
   "潮のゆりかご",
+  "茜の風見鶏",
+  "石の記憶",
+  "七色の輪",
+  "稲妻の鼓動",
+  "真鍮の翼",
+  "雲上の凱旋",
 ];
 export const gates = [3, 4, 5];
 export const paths: Kind[][] = [
@@ -217,13 +224,131 @@ export const worlds: World[] = [
     beat: 0.62,
     density: 22,
   },
+  upper(
+    "sunset",
+    "夕焼けの世界",
+    1600,
+    "影をたどって進もう",
+    ["ember", "spring"],
+    ["#552767", "#f56861", "#ffdc76", "#d25b53", "#642e58"],
+    0.97,
+    7,
+    [2],
+    [0, 2],
+    [2, 4, 3, 1, 0, 2, 1, 3],
+  ),
+  upper(
+    "ruins",
+    "天空遺跡",
+    2000,
+    "石碑を渡り光の橋へ",
+    ["rune", "bridge"],
+    ["#14285d", "#478eaf", "#ffdd96", "#70bbaf", "#324470"],
+    0.95,
+    -3,
+    [0, 1],
+    [0, 1],
+    [0, 4, 1, 3, 2, 1, 4, 0],
+  ),
+  upper(
+    "rainbow",
+    "虹の世界",
+    4000,
+    "赤・黄・青の順につなごう",
+    ["prism", "petal"],
+    ["#4b4bc9", "#49d5fe", "#fff2a5", "#cf9df2", "#614a99"],
+    0.93,
+    4,
+    [1],
+    [0],
+    [1, 2, 4, 3, 2, 4, 5, 3],
+  ),
+  upper(
+    "storm",
+    "雷雲地帯",
+    5000,
+    "光る帯を避けて避雷針へ",
+    ["rod", "draft"],
+    ["#19153b", "#544983", "#df76b1", "#424675", "#292954"],
+    0.98,
+    -8,
+    [3],
+    [4, 2],
+    [3, 1, 0, 2, 0, 4, 1, 0],
+  ),
+  upper(
+    "brass",
+    "天空機械都市",
+    6500,
+    "電磁足場で巨神に反撃",
+    ["coil", "moving"],
+    ["#103351", "#297f91", "#f8ad68", "#336175", "#162e4e"],
+    0.99,
+    2,
+    [1, 2],
+    [0, 1],
+    [4, 1, 3, 0, 1, 4, 2, 0],
+  ),
+  upper(
+    "castle",
+    "浮遊城",
+    8000,
+    "跳ね橋で王冠を取り戻そう",
+    ["drawbridge", "note"],
+    ["#36358a", "#9675dc", "#ffceb2", "#86549d", "#413575"],
+    0.94,
+    6,
+    [0, 1],
+    [0, 5],
+    [2, 0, 3, 4, 5, 4, 1, 3],
+  ),
 ];
+function upper(
+  id: string,
+  name: string,
+  m: number,
+  desc: string,
+  kinds: Kind[],
+  palette: string[],
+  gravity: number,
+  wind: number,
+  days: number[],
+  weather: number[],
+  notes: number[],
+): World {
+  return {
+    id,
+    name,
+    m,
+    desc,
+    kinds,
+    palette,
+    gravity,
+    wind,
+    days,
+    weather,
+    notes,
+    accel: 1,
+    brake: 1,
+    move: 1,
+    lift: 0,
+    pull: 0,
+    item: 4,
+    enemy: 1,
+    every: 13,
+    events: [0, 1, 2, 5],
+    animal: [],
+    beat: 0.32 + 0.025 * notes[0],
+    density: 16,
+  };
+}
+const altitudeOrder = worlds
+  .map((_, i) => i)
+  .sort((a, b) => worlds[a].m - worlds[b].m);
 export function zone(m: number) {
-  if (m < 1600) return worlds.findLastIndex((w) => m >= w.m);
-  if (m >= 3000 && m < 4000) return 5;
-  return [2, 3, 1, 4, 5, 0][
-    Math.floor((m < 3000 ? m - 1600 : m - 4000) / 400) % 6
-  ];
+  if (m >= 10000)
+    return altitudeOrder[Math.floor((m - 10000) / 500) % worlds.length];
+  return altitudeOrder.findLast((i) => worlds[i].m <= m) ?? 0;
 }
 export type Enemy = {
   id: number;
@@ -237,6 +362,7 @@ export type Enemy = {
 };
 export function atmosphere() {
   return {
+    quest: skyQuest(),
     id: 0,
     from: 0,
     mix: 1,
@@ -311,6 +437,7 @@ function climate(g: Game) {
 export function change(g: Game, id: number, instant = false) {
   const s = g.sky;
   s.from = instant ? id : s.id;
+  if (s.id !== id || instant) enterSky(g, id);
   s.id = id;
   s.mix = instant ? 1 : 0;
   s.stageTime = g.time;
@@ -325,7 +452,7 @@ export function change(g: Game, id: number, instant = false) {
   if (!instant) {
     message(g, worlds[id].name + "　" + worlds[id].desc, 2.8);
     mark(g, worlds[id].name, 5);
-    playEvent(g, scale[id], 0.5);
+    playEvent(g, scale[id % scale.length], 0.5);
   }
 }
 export function nowWorld(g: Game) {
@@ -451,6 +578,7 @@ export function decorate(g: Game) {
     p.placed = true;
     const n = p.row ?? 0;
     if (!n) continue;
+    crest(g, p, n);
     const block = Math.floor(n / 37),
       r = n % 37,
       path = (block + g.a.seed) % 6,
@@ -536,6 +664,7 @@ export function updateWorld(g: Game) {
     t = g.time;
   const id = nowWorld(g);
   if (id !== s.id) change(g, id);
+  if (s.id >= 6) skyTick(g);
   s.mix = Math.min(1, s.mix + dt / s.mixTime);
   if (
     s.fixed < 0 &&
@@ -624,6 +753,7 @@ export function updateWorld(g: Game) {
 }
 export function touch(g: Game, p: Platform) {
   const s = g.sky;
+  if (s.id >= 6 && p.uses === 1) skyLand(g, p);
   if (p.kind !== "normal") found(g, "platform/" + p.kind);
   if (p.gate !== undefined && !s.history.some((v) => v.at === p.base)) {
     s.fixed = -1;

@@ -206,28 +206,68 @@ button:enabled:active,.file:active {filter:brightness(1.28)}
 [data-page=game] #play {min-width:84px;width:auto;min-height:44px}
 [data-page=game] .transport {order:1;max-height:26dvh;overflow:auto}
 .playfield {border-radius:12px;border:1px solid #33506c;background:#08101d}
-.pads {background:#050b16;padding:6px 1px 2px;gap:3px}
-.pad {
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;
-  height:clamp(90px,16dvh,148px);min-height:0;border:1px solid #799bb6;
-  background:linear-gradient(#f4fbff,#bdd5e8 80%,#f6fcff);color:#13273d;
-  border-radius:6px 6px 10px 10px;box-shadow:inset 0 -6px #638198;
-  -webkit-tap-highlight-color:transparent;font:bold clamp(13px,3.6vw,18px) monospace;
+/* Stage and controller share the available portrait viewport with the highway. */
+#stage {display:none}
+[data-page=game] #stage {
+  display:block; flex:0 1 clamp(70px,14dvh,150px); min-height:0; position:relative;
+  overflow:hidden; border:1px solid #26526c; border-radius:10px;
+  background:linear-gradient(#16324b55 1px,transparent 1px),linear-gradient(90deg,#16324b55 1px,transparent 1px),radial-gradient(ellipse at center,#0d4054,#050d1c 80%);
+  background-size:24px 24px,24px 24px,auto;
 }
-.pad:nth-child(even) {color:#e3f3ff;background:linear-gradient(#3e5672,#132336 80%,#314458);box-shadow:inset 0 -6px #071321;border-color:#45637d}
-.pad:not(:last-child)::before {content:"";width:62%;height:4px;background:#00b4d2;border-radius:4px;margin-bottom:8px}
-.pad:last-child {color:#ffc18a;background:linear-gradient(#482b21,#161823);border-color:#ff954e}
-.pad:last-child::before {
-  content:"";width:min(82%,7dvh);aspect-ratio:1;border:2px solid #ff9954;border-radius:50%;
-  background:radial-gradient(circle,#fff 4%,#ff8027 5% 26%,transparent 27%),
-    repeating-radial-gradient(circle,#0006 0 1px,transparent 1px 3px),
-    conic-gradient(#06111f,#8798a9,#142639 30%,#030911,#6f859b,#09131f 75%);
-  box-shadow:0 0 10px #ff96483d;
+#stage canvas {width:100%;height:100%;position:absolute;inset:0}
+#stage span {position:absolute;top:5px;left:7px;font:700 10px monospace;letter-spacing:.13em;color:#c8f9ff;background:#061724aa;padding:3px 6px;border-radius:3px}
+[data-page=game]:is([data-state=paused],[data-state=interrupted]) #stage {flex-basis:8dvh}
+@media(max-height:630px){[data-page=game] #stage {flex-basis:9dvh}}
+@media(max-height:495px){[data-page=game] #stage {display:none}}
+.visual-settings {display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 0}
+.pads {background:#050b16;padding:4px 0;grid-template-columns:repeat(5,minmax(0,1fr)) 1.8fr;gap:0;isolation:isolate}
+.pads .pad {
+  height:clamp(94px,15dvh,140px);position:relative;min-height:0;min-width:0;
+  border:0;padding:0;display:flex;align-items:center;justify-content:center;
+  font:bold clamp(12px,3.4vw,17px) monospace;background:transparent;
+  -webkit-tap-highlight-color:transparent;box-shadow:none;animation:none;
 }
-.pads .pad[data-active=true] {background:var(--mint);color:#001b29;box-shadow:inset 0 0 16px white,0 0 20px #10dfff;padding-top:9px}
-.pads .pad:last-child[data-active=true] {background:#ff9945;box-shadow:inset 0 0 12px #ffe4c8,0 0 18px #ff9945}
-.pad[data-active=true]::before {filter:brightness(1.6);transform:rotate(0deg) scale(.92)}
-.pad:last-child[data-active=true]::before {transform:rotate(45deg)}
+.pad .cap {
+  position:absolute;inset:0 1px;display:flex;align-items:center;justify-content:flex-end;
+  flex-direction:column;gap:3px;padding-bottom:14px;pointer-events:none;
+  border-radius:3px 3px 7px 7px;color:#142a41;background:linear-gradient(#8b9eac,#eef3ed 30%,#fffffa 85%,#d4e3e9);
+  box-shadow:inset 0 -6px #8499ac,inset 0 -8px white;
+}
+.pad .cap::before {content:"";width:50%;height:3px;background:#2399af;border-radius:4px;margin-bottom:6px}
+.pad:nth-child(even) .cap {
+  inset:0 7% 22%;color:white;z-index:1;padding-bottom:12px;
+  background:linear-gradient(100deg,#09111f,#24374b 14%,#081322 84%,#2f4150);
+  box-shadow:inset 0 -6px #03080f,inset 0 -8px #516576,0 6px 6px #00101abb;
+}
+.pad:nth-child(even):not(:last-child)::before {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(90deg,#c4d1dc,#566776 46%,#071322 46% 54%,#566776 54%,#c4d1dc);
+  border-bottom:6px solid #708293;
+}
+.pad[data-active=true] .cap {transform:translateY(3px);background:#55f3ff;color:#042439;box-shadow:inset 0 -4px #228faf,inset 0 0 15px white,0 0 12px #00d9ff}
+.pad:last-child {flex-direction:column;gap:2px;color:#ffbc80;background:radial-gradient(#733615,#1b1f2b 72%);border-radius:9px}
+.platter {
+  pointer-events:none;position:relative;width:min(94%,10dvh,108px);aspect-ratio:1;
+  border:3px solid #b8c2cf;border-radius:50%;box-shadow:0 0 0 2px #48536a,0 0 8px #ff984966;
+  background:radial-gradient(circle,#fff 3%,#141825 4% 6%,#ff812c 7% 29%,#ffc077 30%,transparent 31%),
+    repeating-radial-gradient(circle,#0007 0 1px,transparent 1px 3px),
+    conic-gradient(#06111f,#8194ae,#142639 30%,#030911,#6f859b,#09131f 75%);
+}
+.platter::before {content:"";position:absolute;left:47%;top:1%;width:6%;height:20%;border-radius:4px;background:#ffaf4a;box-shadow:0 0 4px #ff7533}
+.pad:last-child[data-active=true] .platter {border-color:#ff9d3c;box-shadow:0 0 15px #ff812c,inset 0 0 10px #ff812c}
+.pad:last-child .caption {display:flex;gap:4px;pointer-events:none;font-size:13px}
+#free-flash,#judgment {display:none}
+@media (prefers-reduced-motion:reduce) {
+  .pad[data-active=true] .cap {transform:none}
+}
+@media (pointer:coarse) {
+  .pad small {display:none}
+  .caption::after {content:"スワイプ";font:11px sans-serif}
+}
+@media (max-height:630px){
+  .pad .cap {font-size:12px}
+  .pad:nth-child(even) .cap {inset-block-end:18%}
+}
 [data-page=results] .shell {max-width:724px;padding-top:max(4dvh,env(safe-area-inset-top))}
 [data-page=results] .track {flex-direction:column;border:0;background:transparent;text-align:center;padding:10px}
 [data-page=results] :is(#meta,#badge,.hud>div:nth-child(2),.groove) {display:none}
@@ -259,8 +299,8 @@ button:enabled:active,.file:active {filter:brightness(1.28)}
   .lower {padding:12px 0}
   [data-page=game] .track {gap:4px 7px;padding:4px 8px 9px}
   [data-page=game] #song {font-size:15px}
-  @media (pointer:coarse) { .pad small {display:none} }
-  @media (pointer:coarse) { .pad:last-child::after {content:"スワイプ";font:11px sans-serif} }
+
+
   .results {padding:16px 10px}
   #result-title {font-size:17px}
   #grades {padding-block:18px}

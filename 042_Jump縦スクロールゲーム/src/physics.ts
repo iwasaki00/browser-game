@@ -47,6 +47,7 @@ export function reach(c: Config, t: number) {
   return (c.accel * a * a) / 2 + c.speed * (t - a);
 }
 export interface Platform {
+  crest?:number;
   gate?: number;
   actor?: number;
   isle?: number;

@@ -1,0 +1,78 @@
+{
+  "results": [
+    {
+      "id": 6,
+      "frames": 234,
+      "start": 135,
+      "height": "1736 m",
+      "relics": 1,
+      "best": null
+    },
+    {
+      "id": 7,
+      "frames": 418,
+      "start": 492,
+      "height": "2276 m",
+      "relics": 3,
+      "best": null
+    },
+    {
+      "id": 8,
+      "frames": 502,
+      "start": 1033,
+      "height": "4436 m",
+      "relics": 7,
+      "best": null
+    },
+    {
+      "id": 9,
+      "frames": 289,
+      "start": 1658,
+      "height": "5250 m",
+      "relics": 15,
+      "best": null
+    },
+    {
+      "id": 10,
+      "frames": 523,
+      "start": 2070,
+      "height": "6898 m",
+      "relics": 31,
+      "best": null
+    },
+    {
+      "id": 11,
+      "frames": 385,
+      "start": 2716,
+      "height": "8157 m",
+      "relics": 63,
+      "best": null
+    }
+  ],
+  "record": true,
+  "count": 3452,
+  "errors": [],
+  "restored": 16,
+  "report": {
+    "id": 0,
+    "seed": 2059750048,
+    "zone": 10,
+    "policy": 12,
+    "height": 6804,
+    "worlds": [
+      "天空機械都市",
+      "雲"
+    ],
+    "actors": [],
+    "isles": [],
+    "highlights": [
+      "リワインド",
+      "PERFECT FEVER",
+      "雲",
+      "5 CHAIN",
+      "急上昇",
+      "coil/roulette/seesaw"
+    ],
+    "prize": "旅人キツネ・天空機械都市の旗 ・ 世界復元！"
+  }
+}

@@ -1,3 +1,4 @@
+import { readVisuals } from './visuals.js';
 import { fingerprint } from './zip.js';
 
 const MAX_NOTES = 2000;
@@ -192,5 +193,5 @@ export async function importSong(fileList, progress = () => {}) {
     const { file, frames } = sources.get(path);
     return pcm16(await file.arrayBuffer(), song.rate, song.channels, frames);
   };
-  return { ...song, audio, readChunk, identity: { id: `crc32-${manifestCrc32}`, manifest: manifest.name, manifestCrc32, waves } };
+  return { ...song, visuals: await readVisuals(byPath, root), audio, readChunk, identity: { id: `crc32-${manifestCrc32}`, manifest: manifest.name, manifestCrc32, waves } };
 }

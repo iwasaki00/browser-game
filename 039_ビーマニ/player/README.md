@@ -1,6 +1,6 @@
-# RHYTHM AUDIO LAB PLAYER v0.9.7.0 — MOBILE UI REDESIGN
+# RHYTHM AUDIO LAB PLAYER v0.9.7.1 — VISUAL PERFORMANCE & CONTROLLER REDESIGN
 
-[限定試験・画面例](../reports/v0.9.7.0/README.md)
+[限定試験・画面例](../reports/v0.9.7.1/README.md)
 
 ## 公開曲を選んで演奏する
 
@@ -128,3 +128,31 @@ iPhone Safariでは、最初のタップでの発音、Filesからのフォル�
 3. 現在のローカル再生にHTTPSは不要です。LANのHTTP接続は暗号化されません。将来、安全なコンテキストが必要なAPIを使う場合は、iPhoneが信頼する証明書でLAN内にHTTPSを用意するか、アクセス制限したHTTPSテスト環境にプレイヤーの静的ファイルを配置します。
 
 音声クロックと予約時刻については [Web Audio API仕様](https://www.w3.org/TR/webaudio/) を参照してください。
+
+## VISUAL STAGE
+
+「設定」でノート速度（1.0～6.0倍、0.5刻み）とBAD・MISS画像の有無を変更できます。端末のブラウザに保存します。速度は落下表示専用です。OSで動きを減らすと内蔵波形が静止し、円盤回転、判定画像、鍵盤の沈み込みを抑えます。
+
+曲ZIPまたはフォルダの song.json と同じ階層に任意の visuals.json を置きます。元の曲ZIPを残し、コピーで作業してください。公開曲はZIPの更新時に公開バージョンも更新します。
+
+```json
+{
+  "version": 1,
+  "cover": "visuals/cover.png",
+  "scenes": [
+    { "time": 0, "image": "visuals/day.png" },
+    { "time": 10, "image": "visuals/night.png" }
+  ],
+  "judgments": {
+    "bad": "visuals/bad.png",
+    "miss": "visuals/miss.png",
+    "durationMs": 500
+  }
+}
+```
+
+- time はゲーム曲頭からの秒数。0以上、昇順、最大128場面。先頭場面までは cover、指定がなければ内蔵波形を表示。該当する判定画像だけを100～1500ms（既定500ms）表示します。
+- visuals/ 直下の静止PNGのみ。拡張子前は文字・数字・空白・ハイフン・下線の1～100文字。外部URLや親フォルダ参照は不可。横長を推奨し、重要な絵柄は中央に置きます。
+- 設定64KiB、画像16枚、各辺2048px、合計8,388,608画素まで。PNGは各4MiB以内（ZIP圧縮時と展開時）、展開後合計16MiBまで。ZIP全体は従来どおり圧縮前後各165MiB、各40MiB、2200項目まで。
+- 画像セットが読めない場合は内蔵波形に戻ります。ZIP自体の不正パスや容量超過は従来どおり曲の読み込みを拒否します。
+- 将来のEditor連携では曲尺確定後の時間軸上に画像マーカーを置き、公開用ZIPの作成時に画像と設定を同梱する設計を想定しています。

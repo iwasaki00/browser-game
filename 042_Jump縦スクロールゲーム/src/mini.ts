@@ -67,14 +67,25 @@ export function reward(v: Town, r: Report) {
   const l = v.life,
     key = names[r.id] + "・" + worlds[r.zone].name + "の旗";
   if (l.reports.some((m) => m.seed === r.seed && m.id === r.id)) return false;
+  const survey = r.zone >= 6 ? 1 << (r.zone - 6) : 0;
+  const first = survey && !(v.surveyed & survey);
+  v.surveyed |= survey;
   r.prize = l.prizes.includes(key) ? "旗は入手済み" : key;
   if (!l.prizes.includes(key)) l.prizes.push(key);
+  if (first) r.prize += v.relics & survey ? " ・ 世界復元！" : " ・ 測量完了";
+  if (r.partner !== undefined) {
+    const flag = names[r.partner] + "・" + worlds[r.zone].name + "の旗";
+    if (!l.prizes.includes(flag)) {
+      l.prizes.push(flag);
+      r.prize += " ・ " + flag;
+    }
+  }
   l.reports.unshift(r);
   l.reports.splice(12);
   record(
     v,
     "遠征",
-    [r.id],
+    r.partner === undefined ? [r.id] : [r.id, r.partner],
     0,
     "trip/" + r.seed,
     names[r.id] + "が" + r.worlds.join("・") + "から帰還（" + r.height + " m）",
@@ -86,12 +97,23 @@ export function reward(v: Town, r: Report) {
 export class Mini {
   active?: ReturnType<typeof expedition>;
   replay = false;
-  start(v: Town, people: Citizen[], past?: Report) {
+  start(
+    v: Town,
+    people: Citizen[],
+    past?: Report,
+    destination?: number,
+    leader?: number,
+  ) {
     if (this.active) return;
     const l = v.life,
       n = l.tripNo;
-    const p = people[n % people.length];
+    const p = people.find((a) => a.id === leader) ?? people[n % people.length];
+    const mate =
+      leader === undefined
+        ? undefined
+        : people.find((a) => !a.away && a.id !== leader);
     if (!past) {
+      if (mate) mate.away = true;
       p.away = true;
       l.tripNo++;
       l.nextTrip = l.time + 108;
@@ -110,6 +132,7 @@ export class Mini {
     );
     const zone =
       past?.zone ??
+      destination ??
       zones[
         ((n % people.length) + Math.floor(n / people.length)) % zones.length
       ];
@@ -119,6 +142,7 @@ export class Mini {
       past?.seed ?? dna(5701, n),
       past?.policy ?? [2, 0, p.id === 5 ? 9 : 8, 0, 5, n % 2 ? 9 : 12][p.trait],
     );
+    this.active.report.partner = past?.partner ?? mate?.id;
   }
   tick(v: Town, people: Citizen[], seconds: number) {
     const l = v.life;
@@ -127,12 +151,12 @@ export class Mini {
     const trip = this.active;
     if (!trip || !trip.advance(seconds)) return false;
     if (!this.replay) {
-      const p = people.find((p) => p.away);
-      if (p) {
-        p.away = false;
-        p.chat = 2;
-        p.speech = "ただいま！";
-      }
+      for (const p of people)
+        if (p.away) {
+          p.away = false;
+          p.chat = 2;
+          p.speech = "ただいま！";
+        }
       reward(v, trip.report);
       l.nextTrip = l.time + 90;
     }

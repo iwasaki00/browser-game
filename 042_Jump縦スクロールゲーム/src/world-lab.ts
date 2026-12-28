@@ -154,7 +154,7 @@ export function collectEntries(
         height: e.h,
         count: 0,
         seed: g.a.seed,
-        version: "0.5.2",
+        version: "0.6.0",
         highlight:
           e.key === "title/relay" ? d.name : g.a.events.at(-1)?.name || d.name,
         notes: g.a.music.slice(-8),

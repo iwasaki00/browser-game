@@ -209,6 +209,8 @@ export function village(
     if (mini.active && !mini.replay) {
       const p = people.find((q) => q.id === mini.active!.report.id);
       if (p) p.away = true;
+      const mate = people.find((q) => q.id === mini.active!.report.partner);
+      if (mate) mate.away = true;
     }
     lots = openLots(v);
     level = rank(v);
@@ -509,7 +511,7 @@ export function village(
       "相関図",
       "キツネの日記",
       "村の新聞",
-      "小さな冒険",
+      "キツネの冒険隊",
       "発展の記録",
       "空の地図",
       "動作図鑑",
@@ -664,25 +666,56 @@ export function village(
     }
     if (i === 16) {
       const trip = mini.active;
+      const targets = worlds.flatMap((_, j) =>
+        j === 0 ||
+        v.seen["world/" + j] ||
+        (j >= 6 && !!(v.relics & (1 << (j - 6))))
+          ? [j]
+          : [],
+      );
+      const roster = people.map((a) => a.id);
       panel(
         (trip
           ? "<p>" +
             names[trip.report.id] +
+            (trip.report.partner === undefined
+              ? ""
+              : " ＋ " + names[trip.report.partner]) +
             "　" +
             policies[trip.report.policy] +
             "　#" +
             trip.report.seed +
             "</p>" +
             view(360, 680)
-          : btn("depart", "冒険を見送る")) +
+          : "<p>隊長と行き先を選択。仲間がいれば1匹同行して旗を集めます。新世界を測量し、秘宝と合わせて空を復元しよう。</p>" +
+            select(
+              "leader",
+              "隊長",
+              roster.map((k) => names[k]),
+              0,
+            ) +
+            select(
+              "destination",
+              "行き先",
+              targets.map(
+                (k) =>
+                  worlds[k].name +
+                  (k >= 6 && v.surveyed & (1 << (k - 6)) ? " ✓" : ""),
+              ),
+              targets.length - 1,
+            ) +
+            btn("depart", "冒険を見送る")) +
           "<h3>村の旗　" +
           l.prizes.length +
-          "/48</h3>" +
+          "/" +
+          worlds.length * names.length +
+          "</h3>" +
           l.reports
             .map(
               (r, j) =>
                 '<section class="letter">' +
                 names[r.id] +
+                (r.partner === undefined ? "" : " ＋ " + names[r.partner]) +
                 "　" +
                 policies[r.policy] +
                 "　#" +
@@ -720,7 +753,14 @@ export function village(
         };
       } else {
         $("depart").onclick = () => {
-          mini.start(v, people);
+          mini.start(
+            v,
+            people,
+            undefined,
+            targets[($("destination") as HTMLSelectElement).selectedIndex],
+            roster[($("leader") as HTMLSelectElement).selectedIndex],
+          );
+          store();
           show(i);
         };
         l.reports.forEach(
@@ -1082,7 +1122,13 @@ export function village(
         .filter(([k]) => v.seen[k])
         .map(([, name]) => name);
       panel(
-        `<h3>${tiers[level - 1]}　${points(v)} pt</h3><p>${next ? "次のレベルまで " + (next - points(v)) + " pt" : "最高レベル"}<br>冒険、初発見、救出で村が育ちます。</p><p>冒険 ${v.runs} 回　救出 ${v.rescued.length} 匹<br>最高 ${v.best} m　コイン ${v.coins} 枚</p><h3>村の宝物</h3>${awards.join(" ・ ") || "新しい世界を探しに行こう"}<h3>最近の出来事</h3>${v.growth.map(esc).join("<br>") || "まだ記録はありません"}`,
+        `<h3>${tiers[level - 1]}　${points(v)} pt</h3><p>${next ? "次のレベルまで " + (next - points(v)) + " pt" : "最高レベル"}<br>冒険、初発見、救出で村が育ちます。</p><p>冒険 ${v.runs} 回　救出 ${v.rescued.length} 匹<br>最高 ${v.best} m　コイン ${v.coins} 枚</p><h3>復元した空</h3>${
+          worlds
+            .slice(6)
+            .filter((_, i) => v.relics & v.surveyed & (1 << i))
+            .map((w) => w.name)
+            .join(" ・ ") || "秘宝を集めて冒険隊を送ろう"
+        }<h3>村の宝物</h3>${awards.join(" ・ ") || "新しい世界を探しに行こう"}<h3>最近の出来事</h3>${v.growth.map(esc).join("<br>") || "まだ記録はありません"}`,
       );
     }
     if (i === 2) {
