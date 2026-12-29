@@ -108,7 +108,7 @@ history.finish(v, seen);
 const load = (data) => loadTown(JSON.stringify(data), {}, 0, 0, {});
 const restored = load(v);
 assert.equal(restored.surveyed & restored.relics, 63);
-assert.equal(restored.routes[0].steps.length, 12);
+assert.equal(restored.routes[0].steps.length, 20);
 assert.equal(restored.life.reports.length, 6);
 assert.equal(restored.life.reports[0].partner, 0);
 const legacy = fresh();
@@ -119,7 +119,7 @@ legacy.seen["world/5"] = at;
 assert.equal(load(legacy).best, 1386);
 assert.equal(load(legacy).seen["world/5"], at);
 assert.equal(load(legacy).relics, 0);
-assert.equal(load({ ...legacy, relics: -1, surveyed: 123 }).surveyed, 0);
+assert.equal(load({ ...legacy, relics: -1, surveyed: 16384 }).surveyed, 0);
 const full = new Game({ ...defaults }, 42),
   rec = new Recorder(),
   visits = [],
@@ -168,6 +168,6 @@ assert(!full.over);
 assert.equal(new Set(visits.map((a) => a.id)).size, 12);
 assert(peak.events <= 48 && peak.clips <= 4 && peak.frames <= 5);
 writeFileSync(
-  "adventure-media/simulation.json",
+  "final-media/old-missions.json",
   JSON.stringify({ missions, run }, null, 2),
 );

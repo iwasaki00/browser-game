@@ -3,7 +3,7 @@ import { pathToFileURL } from "node:url";
 import assert from "node:assert/strict";
 import { writeFileSync, readFileSync } from "node:fs";
 const b = await chromium.launch({ args: ["--enable-precise-memory-info"] });
-const out = "adventure-media/";
+const full=process.argv.includes("--final"),out=full?"final-media/":"adventure-media/";
 try {
   const p = await b.newPage({ viewport: { width: 1280, height: 980 } });
   const errors = [];
@@ -76,16 +76,16 @@ try {
   }
   const before = await p.evaluate(() => JSON.stringify(localStorage));
   for (let i = 0; i < 5; i++) {
-    await p.evaluate(async () => {
-      for (let n = 0; n < 24; n++) {
+    await p.evaluate(async (size) => {
+      for (let n = 0; n < size*2; n++) {
         const z = document.querySelector("#zone");
-        z.value = String(1 + (n % 12));
+        z.value = String(1 + (n % size));
         document.querySelector("#transition").click();
         await new Promise((r) =>
           requestAnimationFrame(() => requestAnimationFrame(r)),
         );
       }
-    });
+    },full?20:12);
     await p.waitForTimeout(1050);
     const row = await p.evaluate(() => ({
       bad: unbalanced,
@@ -96,7 +96,7 @@ try {
       height: perfRead().height,
       held: perfRead().current.held,
     }));
-    memory.push({ ...row, switches: (i + 1) * 24, memory: await heap() });
+    memory.push({ ...row, switches: (i + 1) * (full?40:24), memory: await heap() });
     assert.equal(row.bad, 0);
     assert.equal(row.min, 0);
     assert.equal(row.total, 0);

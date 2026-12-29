@@ -50,7 +50,7 @@ const lists: Record<string, string[]> = {
   tech: techs,
   fusion: pairs.map((v) => v[2]),
   song: songs,
-  title: ["彗星リレー"],
+  title: ["彗星リレー", "無限の旅人"],
 };
 const groups = [
   "世界",
@@ -85,7 +85,15 @@ const catalog = Object.entries(lists).flatMap(([type, names], j) =>
     const k = kinds[i + 1];
     return {
       id:
-        type + "/" + (type === "platform" ? k : type === "title" ? "relay" : i),
+        type +
+        "/" +
+        (type === "platform"
+          ? k
+          : type === "title"
+            ? i
+              ? "infinity"
+              : "relay"
+            : i),
       name,
       group: groups[j],
       desc:
@@ -154,7 +162,7 @@ export function collectEntries(
         height: e.h,
         count: 0,
         seed: g.a.seed,
-        version: "0.6.0",
+        version: "0.7.0",
         highlight:
           e.key === "title/relay" ? d.name : g.a.events.at(-1)?.name || d.name,
         notes: g.a.music.slice(-8),

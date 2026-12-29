@@ -1,3 +1,4 @@
+import { names, sequence, slotAt, paintScene } from './collection.js';
 // Only static PNGs from the package. Bound both container bytes and decoded RGBA.
 const MiB = 1024 * 1024;
 export async function readVisuals(files, root) {
@@ -62,26 +63,69 @@ export function stageController(canvas, toggle, speed) {
       localStorage.setItem('ral.visualCue',toggle.checked?'on':'off');
     } catch { /* session only */ }
   };
+  const panel = canvas.ownerDocument?.getElementById('visual-options');
+  const controls = panel?.querySelectorAll('select') ?? [];
+  const prefs={display:'on',mode:'auto',beats:'16',motion:'os'};
+  let order, failed;
+  function shuffle(seed=Math.floor(Math.random()*4294967296)){
+    order=sequence(seed);
+    failed=false;
+    cue=previous=null;
+  }
+  shuffle();
+  function apply(){
+    for(const field of controls) prefs[field.name]=field.value;
+    if(panel) canvas.parentElement.hidden=prefs.display==='off';
+    previous=cue=null;
+  }
+  for(const field of controls){
+    try {
+      const saved=localStorage.getItem('ral.stage.'+field.name);
+      if([...field.options].some(o=>o.value===saved)) field.value=saved;
+    } catch { /* session only */ }
+    field.onchange=()=>{
+      apply();
+      try { localStorage.setItem('ral.stage.'+field.name,field.value); } catch {}
+    };
+  }
+  apply();
+  const less=()=>prefs.motion==='on'||(prefs.motion==='os'&&reduced.matches);
   function draw(song, frame) {
-    const width = Math.max(1,Math.round(canvas.clientWidth*240/(canvas.clientHeight || 240)));
-    if (width !== canvas.width && width <= 2400) { canvas.width=width; previous=null; }
-    const time = frame/song.rate;
-    const path = visualAt(song.visuals,time,reduced.matches ? null : cue);
-    const beat = reduced.matches ? 0 : Math.floor(time*(song.bpm || 120)/60*12);
-    const key = path || beat;
-    if (previous === key) return;
-    previous = key;
-    canvas.dataset.scene = path || 'pulse';
+    if(prefs.display==='off'||!canvas.clientHeight) return;
+    const width = Math.min(1920,Math.max(1,Math.round(canvas.clientWidth*240/canvas.clientHeight)));
+    if(width!==canvas.width){canvas.width=width;previous=null}
+    const time=frame/song.rate;
+    const motion=!less();
+    const reaction=motion && cue && time>=cue.start && time<cue.end ? cue : null;
+    const path=prefs.mode==='wave'?null:visualAt(song.visuals,time,reaction);
+    const bpm=Number.isFinite(song.bpm)&&song.bpm>=20&&song.bpm<=400?song.bpm:120;
+    const tick=motion?Math.floor(time*(canvas.clientWidth<350?15:24)):0;
+    const beat=motion?tick*bpm/(60*(canvas.clientWidth<350?15:24)):0;
+    const slot=slotAt(time,song.bpm,Number(prefs.beats));
+    const auto=!path && !failed && prefs.mode!=='wave' && !(prefs.mode==='song' && song.visuals);
+    const index=auto?order(slot):-1;
+    const scene=path || names[index] || 'pulse';
+    const key=path || scene+':'+tick+':'+(reaction?.start??'');
+    if(previous===key) return;
+    previous=key;
+    if(canvas.dataset.scene!==scene) canvas.dataset.scene=scene;
+    const kind=reaction?.kind || '';
+    if(canvas.dataset.reaction!==kind) canvas.dataset.reaction=kind;
     const w=canvas.width, h=canvas.height;
     ctx.clearRect(0,0,w,h);
-    if (path) {
-      const image = song.visuals.images.get(path);
-      const scale = Math.max(w/image.width,h/image.height);
+    if(path){
+      const image=song.visuals.images.get(path);
+      const scale=Math.max(w/image.width,h/image.height);
       ctx.drawImage(image,(w-image.width*scale)/2,(h-image.height*scale)/2,image.width*scale,image.height*scale);
       return;
     }
+    if(auto){
+      const amount=reaction?(reaction.end-time)/(reaction.end-reaction.start):0;
+      try { paintScene(ctx,index,beat,kind,amount); return; }
+      catch { failed=true; previous=null; canvas.dataset.scene='pulse'; }
+    }
     // Twin spectrum reflected around the centre line.
-    const phase = beat*Math.PI/6;
+    const phase = beat*2*Math.PI;
     const grad=ctx.createLinearGradient(0,0,w,0);
     grad.addColorStop(0,'#0795c9'); grad.addColorStop(.48,'#73ffff'); grad.addColorStop(.75,'#ffaf5a'); grad.addColorStop(1,'#fc6834');
     ctx.fillStyle=grad;
@@ -93,12 +137,14 @@ export function stageController(canvas, toggle, speed) {
     }
   }
   return {
+    shuffle,
     reset(){ cue=null; previous=null; velocity=rotation=0; },
     grade(song, frame, grade){
       const kind=grade.toLowerCase();
-      if (toggle.checked && !reduced.matches && ['bad','miss'].includes(kind) && song.visuals?.[kind]) {
+      if (toggle.checked && prefs.display==='on' && prefs.mode!=='wave' && !less() && ['bad','miss'].includes(kind)) {
         const start=frame/song.rate;
-        cue={kind,start,end:start+song.visuals.seconds};
+        const duration=song.visuals?.[kind]?song.visuals.seconds:(kind==='bad'?.3:.5);
+        cue={kind,start,end:start+duration};
       }
     },
     drag(pointer,event){
@@ -112,7 +158,7 @@ export function stageController(canvas, toggle, speed) {
     },
     brake(){ velocity=0; },
     render(song, frame, disc, now, touching){
-      draw(song,frame);
+      try { draw(song,frame); } catch { failed=true; }
       if (!touching && velocity && !reduced.matches) {
         const dt=Math.max(0,Math.min(50,now-last));
         rotation+=velocity*dt;

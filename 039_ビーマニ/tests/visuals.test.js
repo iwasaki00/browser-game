@@ -61,3 +61,62 @@ test('groove updates by grade and clamps at zero',()=>{
   for(let i=0;i<10;i++) game.add([{id:20+i}],'MISS',0,-6);
   assert.equal(game.gauge,0);
 });
+
+import {sequence,slotAt,names} from '../player/collection.js';
+
+test('seeded 100 bags, no repeats across boundaries, reverse seek and retry',()=>{
+  const next=sequence(42), replay=sequence(42);
+  const slots=Array.from({length:1000},(_,i)=>next(i));
+  for(let i=0;i<slots.length;i+=10){
+    assert.equal(new Set(slots.slice(i,i+10)).size,10);
+    assert.notEqual(slots[i-1],slots[i]);
+  }
+  for(let i=999;i>=0;i--) assert.equal(replay(i),slots[i]);
+  assert.notEqual(sequence(9)(1),sequence(29)(1));
+});
+test('clock boundaries at 8/16/32 beats and fallback',()=>{
+  for(const beats of [8,16,32]){
+    assert.equal(slotAt(beats/2-.001,120,beats),0);
+    assert.equal(slotAt(beats/2,120,beats),1);
+  }
+  for(const bpm of [0,NaN,undefined,-3,Infinity]){
+    assert.equal(slotAt(7.99,bpm,8),0);
+    assert.equal(slotAt(8,bpm,32),1);
+  }
+});
+test('clock, pause, repeated cues, reduced motion, storage restoration and OFF',()=>{
+  const prefs=new Map();
+  globalThis.localStorage={getItem:k=>prefs.get(k),setItem:(k,v)=>prefs.set(k,v)};
+  const os={matches:false};
+  globalThis.matchMedia=()=>os;
+  const fields=[['display','on','off'],['mode','auto','wave'],['beats','16','8'],['motion','os','on']].map(([name,value,alt])=>({name,value,options:[{value},{value:alt}]}));
+  const canvas={width:800,height:240,clientWidth:800,clientHeight:240,dataset:{},parentElement:{},
+    ownerDocument:{getElementById:()=>({querySelectorAll:()=>fields})}};
+  let draws=0;
+  const gradient={addColorStop(){}};
+  const ctx=new Proxy({canvas,clearRect(){draws++},createLinearGradient:()=>gradient},{get:(o,key)=>o[key]??(()=>{})});
+  canvas.getContext=()=>ctx;
+  const song={rate:1000,bpm:120};
+  const toggle={};
+  let stage=stageController(canvas,toggle,{});
+  stage.shuffle(7);
+  const show=f=>{stage.render(song,f,{style:{}},0,false);return canvas.dataset.scene};
+  const initial=show(0);
+  assert.ok(names.includes(initial));
+  assert.equal(show(0),initial);assert.equal(draws,1);
+  assert.notEqual(show(8000),initial);
+  stage.reset();assert.equal(show(0),initial);
+  stage.grade(song,0,'BAD');show(299);assert.equal(canvas.dataset.reaction,'bad');
+  show(300);assert.equal(canvas.dataset.reaction,'');
+  for(let i=0;i<500;i++) stage.grade(song,400+i,'MISS');
+  show(1398);assert.equal(canvas.dataset.reaction,'miss');
+  show(1399);assert.equal(canvas.dataset.reaction,'');
+  os.matches=true;show(1500);
+  const fixed=draws;show(1800);assert.equal(draws,fixed);
+  fields[1].value='wave';fields[1].onchange();fields[1].value='auto';
+  stage=stageController(canvas,toggle,{});
+  assert.equal(show(3000),'pulse');
+  fields[0].value='off';fields[0].onchange();
+  const stopped=draws;show(9000);assert.equal(draws,stopped);
+  assert.ok(canvas.parentElement.hidden);
+});

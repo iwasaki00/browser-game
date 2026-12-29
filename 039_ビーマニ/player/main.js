@@ -160,6 +160,7 @@ function stateChanged(state, reason) {
 }
 
 function install(next) {
+  stage.shuffle();
   const previous = transport;
   transport = null;
   previous?.dispose();

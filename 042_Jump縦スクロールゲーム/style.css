@@ -108,11 +108,25 @@ button:active {
 .best span {
   color: white;
 }
+.launch{display:grid;grid-template-columns:1fr 1fr;gap:2.7cqw 2cqw;margin-top:3.4cqw}
+.menu .launch button,.menu #adventure{margin:0;padding:.55em .1em;white-space:nowrap;font-size:3.7cqw}
+.links{margin-top:3.2cqw;display:flex;align-items:center;justify-content:space-between}
+.links button{padding:1cqw;color:#ecf6ff;font:bold 3.1cqw system-ui;background:#151e4ccc;border:1px solid #627892;box-shadow:none}
+.links small{font-size:3cqw;color:#e6ecff}
+#card .trial{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:3.4cqw}
+.trial small{letter-spacing:0;color:#195984;font-size:3cqw}
+#card input[type=number]{max-width:55%}
+#card #display{width:60%}
+#hint{padding:3px 12px}
+.watchClean>*{visibility:hidden}
+#souvenir{position:static;width:65%;height:auto;display:block;margin:8px auto;animation:arrive 1.2s ease-out}
+#downloadSky{color:#92ffdc;text-decoration:underline}
+@keyframes arrive{from{opacity:.1;transform:scale(.72)}to{opacity:1;transform:scale(1)}}
 .menu {
   position: absolute;
   bottom: 3%;
-  left: 12%;
-  width: 76%;
+  left: 9%;
+  width: 82%;
   text-align: center;
   font-size: 4cqw;
 }
@@ -157,7 +171,7 @@ small {
 }
 #hint {
   top: auto;
-  bottom: 6%;
+  bottom: 0.5%;
   font: bold 3.7cqw system-ui;
 }
 #hint:empty {

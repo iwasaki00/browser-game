@@ -1,0 +1,128 @@
+{
+  "rev": "070",
+  "seconds": "180",
+  "mode": "spectate",
+  "engine": "chromium",
+  "browser": "148.0.7778.96",
+  "start": "2026-12-28T23:54:31.215Z",
+  "gcStart": 2390984,
+  "errors": [],
+  "rows": [
+    {
+      "balance": 0,
+      "n": 3598,
+      "dt": 60007.299999952316,
+      "fps": 59.96,
+      "p50": 16.7,
+      "p95": 17.8,
+      "p99": 18.4,
+      "slow": 2,
+      "ms": 1.047,
+      "heap": 5863164,
+      "live": 8,
+      "peak": 8,
+      "total": 489,
+      "max": 1,
+      "height": "100739 m",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.195394
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.10166
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 3.862291
+        },
+        {
+          "name": "TaskDuration",
+          "value": 20.093468
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3602,
+      "dt": 60020.10000002384,
+      "fps": 60.01,
+      "p50": 16.7,
+      "p95": 17.7,
+      "p99": 18.2,
+      "slow": 0,
+      "ms": 0.889,
+      "heap": 7086866,
+      "live": 3,
+      "peak": 9,
+      "total": 927,
+      "max": 1,
+      "height": "101463 m",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.35472
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.190182
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 7.148323
+        },
+        {
+          "name": "TaskDuration",
+          "value": 34.859415
+        }
+      ]
+    },
+    {
+      "balance": 0,
+      "n": 3601,
+      "dt": 60025.10000002384,
+      "fps": 59.99,
+      "p50": 16.7,
+      "p95": 17.9,
+      "p99": 19.6,
+      "slow": 0,
+      "ms": 0.93,
+      "heap": 7119818,
+      "live": 4,
+      "peak": 9,
+      "total": 1360,
+      "max": 1,
+      "height": "102169 m",
+      "cpu": [
+        {
+          "name": "LayoutDuration",
+          "value": 0.518401
+        },
+        {
+          "name": "RecalcStyleDuration",
+          "value": 0.280633
+        },
+        {
+          "name": "ScriptDuration",
+          "value": 10.587589
+        },
+        {
+          "name": "TaskDuration",
+          "value": 50.221448
+        }
+      ]
+    }
+  ],
+  "summary": "AUTO PLAY安全　#42　再開 0回最高 102169 m　無限次元観戦を続けるUIを隠して観戦観戦終了画面表示 SIMPLESTANDARDDETAILハイライト▶ 星座完成▶ 星座完成▶ 星座完成▶ 星座完成177秒　星座完成176秒　PERFECT FEVER175秒　サンダー173秒　AIR LINK ×5171秒　AIR LINK ×5167秒　星座完成",
+  "afterExit": {
+    "voices": 0,
+    "pending": 1,
+    "storage": [
+      "jump-infinity.v2",
+      "ji4.options"
+    ],
+    "title": true
+  },
+  "gcEnd": 3429524
+}

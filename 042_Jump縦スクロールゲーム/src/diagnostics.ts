@@ -362,7 +362,7 @@ export function finishFrame(
       ),
     ),
     frameMs: rounded(Object.values(probe.costs).reduce((a, b) => a + b, 0)),
-    version: "0.6.0",
+    version: "0.7.0",
     at: new Date().toISOString(),
     time: rounded(g.time),
     seed: g.a.seed,

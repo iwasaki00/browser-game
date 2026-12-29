@@ -1,0 +1,1464 @@
+{
+  "results": [
+    {
+      "seed": 42,
+      "id": 12,
+      "height": 10301,
+      "seen": [
+        11,
+        12
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 12,
+      "height": 10534,
+      "seen": [
+        11,
+        12
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 12,
+      "height": 10344,
+      "seen": [
+        11,
+        12
+      ],
+      "over": false
+    },
+    {
+      "seed": 42,
+      "id": 13,
+      "height": 15318,
+      "seen": [
+        12,
+        13
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 13,
+      "height": 15558,
+      "seen": [
+        12,
+        13
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 13,
+      "height": 15410,
+      "seen": [
+        12,
+        13
+      ],
+      "over": false
+    },
+    {
+      "seed": 42,
+      "id": 14,
+      "height": 20568,
+      "seen": [
+        13,
+        14
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 14,
+      "height": 21079,
+      "seen": [
+        13,
+        14
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 14,
+      "height": 20625,
+      "seen": [
+        13,
+        14
+      ],
+      "over": false
+    },
+    {
+      "seed": 42,
+      "id": 15,
+      "height": 25330,
+      "seen": [
+        14,
+        15
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 15,
+      "height": 25589,
+      "seen": [
+        14,
+        15
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 15,
+      "height": 25385,
+      "seen": [
+        14,
+        15
+      ],
+      "over": false
+    },
+    {
+      "seed": 42,
+      "id": 16,
+      "height": 35358,
+      "seen": [
+        15,
+        16
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 16,
+      "height": 35408,
+      "seen": [
+        15,
+        16
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 16,
+      "height": 35407,
+      "seen": [
+        15,
+        16
+      ],
+      "over": false
+    },
+    {
+      "seed": 42,
+      "id": 17,
+      "height": 50303,
+      "seen": [
+        16,
+        17
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 17,
+      "height": 50558,
+      "seen": [
+        16,
+        17
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 17,
+      "height": 50321,
+      "seen": [
+        16,
+        17
+      ],
+      "over": false
+    },
+    {
+      "seed": 42,
+      "id": 18,
+      "height": 75321,
+      "seen": [
+        17,
+        18
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 18,
+      "height": 75437,
+      "seen": [
+        17,
+        18
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 18,
+      "height": 75411,
+      "seen": [
+        17,
+        18
+      ],
+      "over": false
+    },
+    {
+      "seed": 42,
+      "id": 19,
+      "height": 100288,
+      "seen": [
+        18,
+        19
+      ],
+      "over": false
+    },
+    {
+      "seed": 1,
+      "id": 19,
+      "height": 100267,
+      "seen": [
+        18,
+        19
+      ],
+      "over": false
+    },
+    {
+      "seed": 77,
+      "id": 19,
+      "height": 100381,
+      "seen": [
+        18,
+        19
+      ],
+      "over": false
+    }
+  ],
+  "labs": [
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 377,
+        "checks": 105,
+        "crossings": 0,
+        "candidates": 105,
+        "predictions": 21,
+        "snapshotChars": 0,
+        "drawMs": 3,
+        "frameMs": 4,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:06.466Z",
+        "time": 3.142,
+        "seed": 42,
+        "startHeight": 10000,
+        "height": 10050,
+        "world": 12,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "タイムストップ",
+        "fps": 20.827,
+        "interval": 56,
+        "mean": 48.015,
+        "max": 94,
+        "p50": 47,
+        "p95": 75,
+        "p99": 94,
+        "steps": 7,
+        "backlog": 1.333,
+        "discarded": 0,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 1,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 0,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "background": 1,
+          "effects": 0,
+          "platforms": 1,
+          "character": 1
+        },
+        "held": 46,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 19,
+        "objects": {
+          "足場": {
+            "live": 15,
+            "inside": 10,
+            "oldest": 3,
+            "born": 16,
+            "gone": 1,
+            "peak": 15,
+            "addRate": 1.942,
+            "dropRate": 0.971
+          },
+          "敵": {
+            "live": 1,
+            "inside": 1,
+            "oldest": 3,
+            "born": 1,
+            "gone": 0,
+            "peak": 1,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 1,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0.971,
+            "dropRate": 0
+          },
+          "コイン": {
+            "live": 17,
+            "inside": 12,
+            "oldest": 3,
+            "born": 19,
+            "gone": 2,
+            "peak": 17,
+            "addRate": 4.854,
+            "dropRate": 0
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 94,
+            "gone": 82,
+            "peak": 12,
+            "addRate": 30.097,
+            "dropRate": 30.097
+          }
+        },
+        "effects": 1,
+        "particles": 0,
+        "events": 1,
+        "clips": 0,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1062,
+        "music": 8,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 4,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    },
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 367,
+        "checks": 150,
+        "crossings": 0,
+        "candidates": 150,
+        "predictions": 30,
+        "snapshotChars": 12910,
+        "drawMs": 1,
+        "frameMs": 2,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:10.093Z",
+        "time": 3.058,
+        "seed": 42,
+        "startHeight": 15000,
+        "height": 15049,
+        "world": 13,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "サンダー",
+        "fps": 20.508,
+        "interval": 86,
+        "mean": 48.762,
+        "max": 86,
+        "p50": 48,
+        "p95": 76,
+        "p99": 86,
+        "steps": 10,
+        "backlog": 2.667,
+        "discarded": 6,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 0,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 0,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "snapshot": 1,
+          "background": 1,
+          "effects": 0,
+          "platforms": 0,
+          "character": 0
+        },
+        "held": 46,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 21,
+        "objects": {
+          "足場": {
+            "live": 15,
+            "inside": 10,
+            "oldest": 3,
+            "born": 16,
+            "gone": 1,
+            "peak": 16,
+            "addRate": 1.986,
+            "dropRate": 0.993
+          },
+          "敵": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 1,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0.993,
+            "dropRate": 0
+          },
+          "コイン": {
+            "live": 18,
+            "inside": 13,
+            "oldest": 3,
+            "born": 19,
+            "gone": 1,
+            "peak": 18,
+            "addRate": 4.965,
+            "dropRate": 0
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 91,
+            "gone": 79,
+            "peak": 12,
+            "addRate": 29.791,
+            "dropRate": 29.791
+          }
+        },
+        "effects": 1,
+        "particles": 0,
+        "events": 1,
+        "clips": 0,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1002,
+        "music": 7,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 3,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    },
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 369,
+        "checks": 90,
+        "crossings": 0,
+        "candidates": 90,
+        "predictions": 18,
+        "snapshotChars": 0,
+        "drawMs": 2,
+        "frameMs": 2,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:13.894Z",
+        "time": 3.075,
+        "seed": 42,
+        "startHeight": 20000,
+        "height": 20084,
+        "world": 14,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "マグネット",
+        "fps": 18.188,
+        "interval": 53,
+        "mean": 54.982,
+        "max": 102,
+        "p50": 57,
+        "p95": 88,
+        "p99": 102,
+        "steps": 6,
+        "backlog": 8,
+        "discarded": 0,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 0,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 0,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "background": 0.999999999998181,
+          "effects": 0,
+          "platforms": 1,
+          "character": 0
+        },
+        "held": 40,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 26,
+        "objects": {
+          "足場": {
+            "live": 15,
+            "inside": 10,
+            "oldest": 3,
+            "born": 22,
+            "gone": 7,
+            "peak": 17,
+            "addRate": 4.726,
+            "dropRate": 3.781
+          },
+          "敵": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 1,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 2,
+            "peak": 1,
+            "addRate": 0,
+            "dropRate": 0.945
+          },
+          "コイン": {
+            "live": 13,
+            "inside": 8,
+            "oldest": 3,
+            "born": 24,
+            "gone": 11,
+            "peak": 16,
+            "addRate": 4.726,
+            "dropRate": 6.616
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 92,
+            "gone": 80,
+            "peak": 12,
+            "addRate": 28.355,
+            "dropRate": 28.355
+          }
+        },
+        "effects": 2,
+        "particles": 0,
+        "events": 2,
+        "clips": 1,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1176,
+        "music": 15,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 3,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    },
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 370,
+        "checks": 64,
+        "crossings": 0,
+        "candidates": 64,
+        "predictions": 12,
+        "snapshotChars": 0,
+        "drawMs": 1,
+        "frameMs": 1,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:17.539Z",
+        "time": 3.083,
+        "seed": 42,
+        "startHeight": 25000,
+        "height": 25051,
+        "world": 15,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "タイムストップ",
+        "fps": 24.943,
+        "interval": 34,
+        "mean": 40.091,
+        "max": 67,
+        "p50": 41,
+        "p95": 61,
+        "p99": 67,
+        "steps": 4,
+        "backlog": 3.667,
+        "discarded": 0,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 0,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 0,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "background": 0,
+          "effects": 0,
+          "platforms": 1,
+          "character": 0
+        },
+        "held": 44,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 21,
+        "objects": {
+          "足場": {
+            "live": 16,
+            "inside": 11,
+            "oldest": 3,
+            "born": 17,
+            "gone": 1,
+            "peak": 16,
+            "addRate": 1.984,
+            "dropRate": 0.992
+          },
+          "敵": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 1,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0.992,
+            "dropRate": 0.992
+          },
+          "コイン": {
+            "live": 15,
+            "inside": 10,
+            "oldest": 3,
+            "born": 19,
+            "gone": 4,
+            "peak": 15,
+            "addRate": 4.96,
+            "dropRate": 0.992
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 92,
+            "gone": 80,
+            "peak": 12,
+            "addRate": 30.754,
+            "dropRate": 30.754
+          }
+        },
+        "effects": 1,
+        "particles": 0,
+        "events": 1,
+        "clips": 0,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1020,
+        "music": 10,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 3,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    },
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 378,
+        "checks": 115,
+        "crossings": 0,
+        "candidates": 115,
+        "predictions": 24,
+        "snapshotChars": 0,
+        "drawMs": 1,
+        "frameMs": 3,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:21.444Z",
+        "time": 3.15,
+        "seed": 42,
+        "startHeight": 35000,
+        "height": 35053,
+        "world": 16,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "タイムストップ",
+        "fps": 19.981,
+        "interval": 65,
+        "mean": 50.048,
+        "max": 76,
+        "p50": 51,
+        "p95": 66,
+        "p99": 76,
+        "steps": 8,
+        "backlog": 3,
+        "discarded": 0,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 1,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 1,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "background": 0,
+          "effects": 0,
+          "platforms": 1,
+          "character": 0
+        },
+        "held": 42,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 19,
+        "objects": {
+          "足場": {
+            "live": 14,
+            "inside": 11,
+            "oldest": 3,
+            "born": 16,
+            "gone": 2,
+            "peak": 16,
+            "addRate": 1.883,
+            "dropRate": 1.883
+          },
+          "敵": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 1,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0.942,
+            "dropRate": 0.942
+          },
+          "コイン": {
+            "live": 15,
+            "inside": 10,
+            "oldest": 3,
+            "born": 19,
+            "gone": 4,
+            "peak": 17,
+            "addRate": 4.708,
+            "dropRate": 1.883
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 94,
+            "gone": 82,
+            "peak": 12,
+            "addRate": 30.132,
+            "dropRate": 30.132
+          }
+        },
+        "effects": 1,
+        "particles": 0,
+        "events": 1,
+        "clips": 0,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1068,
+        "music": 10,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 3,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    },
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 371,
+        "checks": 98,
+        "crossings": 0,
+        "candidates": 98,
+        "predictions": 21,
+        "snapshotChars": 0,
+        "drawMs": 2,
+        "frameMs": 2,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:25.176Z",
+        "time": 3.092,
+        "seed": 42,
+        "startHeight": 50000,
+        "height": 50049,
+        "world": 17,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "マグネット",
+        "fps": 21.606,
+        "interval": 57,
+        "mean": 46.284,
+        "max": 82,
+        "p50": 46,
+        "p95": 79,
+        "p99": 82,
+        "steps": 7,
+        "backlog": 6.333,
+        "discarded": 0,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 0,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 0,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "background": 0,
+          "effects": 2,
+          "platforms": 0,
+          "character": 0
+        },
+        "held": 41,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 19,
+        "objects": {
+          "足場": {
+            "live": 14,
+            "inside": 10,
+            "oldest": 3,
+            "born": 15,
+            "gone": 1,
+            "peak": 14,
+            "addRate": 1.908,
+            "dropRate": 0.954
+          },
+          "敵": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 1,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0.954,
+            "dropRate": 0
+          },
+          "コイン": {
+            "live": 14,
+            "inside": 9,
+            "oldest": 3,
+            "born": 19,
+            "gone": 5,
+            "peak": 17,
+            "addRate": 4.771,
+            "dropRate": 3.817
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 92,
+            "gone": 80,
+            "peak": 12,
+            "addRate": 29.58,
+            "dropRate": 29.58
+          }
+        },
+        "effects": 1,
+        "particles": 0,
+        "events": 1,
+        "clips": 0,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1026,
+        "music": 11,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 3,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    },
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 369,
+        "checks": 90,
+        "crossings": 0,
+        "candidates": 90,
+        "predictions": 18,
+        "snapshotChars": 0,
+        "drawMs": 1,
+        "frameMs": 1,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:29.071Z",
+        "time": 3.075,
+        "seed": 42,
+        "startHeight": 75000,
+        "height": 75052,
+        "world": 18,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "サンダー",
+        "fps": 23.397,
+        "interval": 46,
+        "mean": 42.74,
+        "max": 123,
+        "p50": 42,
+        "p95": 64,
+        "p99": 123,
+        "steps": 6,
+        "backlog": 2,
+        "discarded": 0,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 0,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 0,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "background": 0,
+          "effects": 0,
+          "platforms": 0,
+          "character": 1
+        },
+        "held": 45,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 21,
+        "objects": {
+          "足場": {
+            "live": 15,
+            "inside": 10,
+            "oldest": 3,
+            "born": 16,
+            "gone": 1,
+            "peak": 15,
+            "addRate": 1.94,
+            "dropRate": 0.97
+          },
+          "敵": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 1,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0.97,
+            "dropRate": 0.97
+          },
+          "コイン": {
+            "live": 17,
+            "inside": 12,
+            "oldest": 3,
+            "born": 19,
+            "gone": 2,
+            "peak": 17,
+            "addRate": 4.85,
+            "dropRate": 0.97
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 92,
+            "gone": 80,
+            "peak": 12,
+            "addRate": 29.098,
+            "dropRate": 29.098
+          }
+        },
+        "effects": 1,
+        "particles": 0,
+        "events": 1,
+        "clips": 0,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1014,
+        "music": 8,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 3,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    },
+    {
+      "bad": 0,
+      "current": {
+        "stepCount": 367,
+        "checks": 75,
+        "crossings": 0,
+        "candidates": 75,
+        "predictions": 15,
+        "snapshotChars": 0,
+        "drawMs": 1,
+        "frameMs": 1,
+        "version": "0.7.0",
+        "at": "2026-12-28T23:54:32.761Z",
+        "time": 3.058,
+        "seed": 42,
+        "startHeight": 100000,
+        "height": 100051,
+        "world": 19,
+        "policy": 0,
+        "mode": "profile",
+        "quality": 1,
+        "level": 1,
+        "event": -1,
+        "action": "タイムストップ",
+        "fps": 22.476,
+        "interval": 41,
+        "mean": 44.493,
+        "max": 86,
+        "p50": 45,
+        "p95": 68,
+        "p99": 86,
+        "steps": 5,
+        "backlog": 1.667,
+        "discarded": 0,
+        "costs": {
+          "other": 0,
+          "input": 0,
+          "ui": 0,
+          "highlight": 0,
+          "cpu": 0,
+          "physics": 0,
+          "events": 0,
+          "enemies": 0,
+          "contact": 0,
+          "generation": 0,
+          "world": 0,
+          "items": 0,
+          "discovery": 0,
+          "audio": 0,
+          "background": 0,
+          "effects": 1,
+          "platforms": 0,
+          "character": 0
+        },
+        "held": 45,
+        "audio": {
+          "voices": 0,
+          "bgm": 0,
+          "connectedPairs": 0
+        },
+        "platforms": 20,
+        "objects": {
+          "足場": {
+            "live": 15,
+            "inside": 10,
+            "oldest": 3,
+            "born": 16,
+            "gone": 1,
+            "peak": 16,
+            "addRate": 1.923,
+            "dropRate": 0.962
+          },
+          "敵": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "アイテム": {
+            "live": 1,
+            "inside": 0,
+            "oldest": 0,
+            "born": 2,
+            "gone": 1,
+            "peak": 1,
+            "addRate": 0.962,
+            "dropRate": 0.962
+          },
+          "コイン": {
+            "live": 17,
+            "inside": 12,
+            "oldest": 3,
+            "born": 20,
+            "gone": 3,
+            "peak": 17,
+            "addRate": 4.808,
+            "dropRate": 0
+          },
+          "巨大生物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "障害物": {
+            "live": 0,
+            "inside": 0,
+            "oldest": 0,
+            "born": 0,
+            "gone": 0,
+            "peak": 0,
+            "addRate": 0,
+            "dropRate": 0
+          },
+          "残像": {
+            "live": 12,
+            "inside": 12,
+            "oldest": 0,
+            "born": 91,
+            "gone": 79,
+            "peak": 12,
+            "addRate": 29.808,
+            "dropRate": 29.808
+          }
+        },
+        "effects": 1,
+        "particles": 0,
+        "events": 1,
+        "clips": 0,
+        "snapshots": 5,
+        "pending": true,
+        "inputs": 1002,
+        "music": 8,
+        "notes": 0,
+        "routes": 0,
+        "worldHistory": 0,
+        "log": 3,
+        "chars": 0,
+        "tiles": 6,
+        "tileBytes": 5875200,
+        "sprites": 7,
+        "heap": null
+      }
+    }
+  ],
+  "errors": []
+}

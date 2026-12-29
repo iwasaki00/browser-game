@@ -1,0 +1,195 @@
+{
+  "missions": [
+    {
+      "id": 6,
+      "seed": 42,
+      "height": 1744,
+      "steps": 1212,
+      "won": 1
+    },
+    {
+      "id": 6,
+      "seed": 1,
+      "height": 1783,
+      "steps": 1280,
+      "won": 1
+    },
+    {
+      "id": 6,
+      "seed": 77,
+      "height": 1743,
+      "steps": 852,
+      "won": 1
+    },
+    {
+      "id": 7,
+      "seed": 42,
+      "height": 2315,
+      "steps": 2875,
+      "won": 2
+    },
+    {
+      "id": 7,
+      "seed": 1,
+      "height": 2399,
+      "steps": 2262,
+      "won": 2
+    },
+    {
+      "id": 7,
+      "seed": 77,
+      "height": 2437,
+      "steps": 3359,
+      "won": 2
+    },
+    {
+      "id": 8,
+      "seed": 42,
+      "height": 4120,
+      "steps": 1023,
+      "won": 4
+    },
+    {
+      "id": 8,
+      "seed": 1,
+      "height": 4436,
+      "steps": 2080,
+      "won": 4
+    },
+    {
+      "id": 8,
+      "seed": 77,
+      "height": 4197,
+      "steps": 1418,
+      "won": 4
+    },
+    {
+      "id": 9,
+      "seed": 42,
+      "height": 5142,
+      "steps": 1154,
+      "won": 8
+    },
+    {
+      "id": 9,
+      "seed": 1,
+      "height": 5264,
+      "steps": 1154,
+      "won": 8
+    },
+    {
+      "id": 9,
+      "seed": 77,
+      "height": 5129,
+      "steps": 1154,
+      "won": 8
+    },
+    {
+      "id": 10,
+      "seed": 42,
+      "height": 6735,
+      "steps": 2015,
+      "won": 16
+    },
+    {
+      "id": 10,
+      "seed": 1,
+      "height": 6898,
+      "steps": 2090,
+      "won": 16
+    },
+    {
+      "id": 10,
+      "seed": 77,
+      "height": 6775,
+      "steps": 2062,
+      "won": 16
+    },
+    {
+      "id": 11,
+      "seed": 42,
+      "height": 8156,
+      "steps": 1393,
+      "won": 32
+    },
+    {
+      "id": 11,
+      "seed": 1,
+      "height": 8157,
+      "steps": 1537,
+      "won": 32
+    },
+    {
+      "id": 11,
+      "seed": 77,
+      "height": 8319,
+      "steps": 2019,
+      "won": 32
+    }
+  ],
+  "run": {
+    "height": 8285,
+    "over": false,
+    "visits": [
+      {
+        "id": 0,
+        "h": 0
+      },
+      {
+        "id": 1,
+        "h": 500
+      },
+      {
+        "id": 2,
+        "h": 700
+      },
+      {
+        "id": 3,
+        "h": 1000
+      },
+      {
+        "id": 4,
+        "h": 1200
+      },
+      {
+        "id": 6,
+        "h": 1600
+      },
+      {
+        "id": 7,
+        "h": 2000
+      },
+      {
+        "id": 5,
+        "h": 3000
+      },
+      {
+        "id": 8,
+        "h": 4000
+      },
+      {
+        "id": 9,
+        "h": 5000
+      },
+      {
+        "id": 10,
+        "h": 6500
+      },
+      {
+        "id": 11,
+        "h": 8000
+      }
+    ],
+    "peak": {
+      "platforms": 21,
+      "items": 3,
+      "coins": 26,
+      "enemies": 1,
+      "events": 48,
+      "clips": 4,
+      "frames": 5,
+      "snapshotBytes": 28839
+    },
+    "won": 63
+  }
+}

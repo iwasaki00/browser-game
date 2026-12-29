@@ -181,7 +181,7 @@ export function populate(g: Game) {
     if (!q) continue;
     p.decorated = true;
     const n = p.row ?? 0;
-    if (n % 2 === 0) {
+    if (g.c.mode === 3 || n % 2 === 0) {
       let type = (Math.floor(n / 2) + a.seed) % 7;
       const from = ps.find(
         (o) => !o.route && o.kind !== "normal" && o.base === p.base,
@@ -201,7 +201,11 @@ export function populate(g: Game) {
         ).coins,
       });
     }
-    if (n % (g.live ? worlds[g.sky.id].item : 4) === 2) {
+    if (
+      g.c.mode === 2
+        ? n % 2 === 0
+        : n % (g.live ? worlds[g.sky.id].item : 4) === 2
+    ) {
       const pool = keys.filter((k) =>
         items[k][3] < 0 ? g.live && p.y >= 1500 : items[k][3] * 10 <= p.y,
       );

@@ -4,3 +4,4 @@
 [1228/021556.159:ERROR:gpu\ipc\client\command_buffer_proxy_impl.cc:285] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.
 [1228/021600.722:WARNING:services\audio\sync_reader.cc:154] ASR: No room in socket buffer.: パイプを閉じています。 (0xE8)
 [1228/021604.132:WARNING:services\audio\sync_reader.cc:154] ASR: No room in socket buffer.: パイプを閉じています。 (0xE8)
+[1229/084558.544:ERROR:gpu\ipc\client\command_buffer_proxy_impl.cc:285] ContextResult::kTransientFailure: Failed to send GpuControl.CreateCommandBuffer.

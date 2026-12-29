@@ -35,7 +35,7 @@ export const defaults = {
   growth: 16,
   frequency: 76,
 };
-export type Config = typeof defaults;
+export type Config = typeof defaults & { mode?: number };
 export const wrap = (x: number) => ((x % W) + W) % W;
 export const diff = (x: number) => wrap(x + W / 2) - W / 2;
 export const clamp = (x: number, m = 1) => Math.min(m, Math.max(-m, x));
@@ -47,7 +47,7 @@ export function reach(c: Config, t: number) {
   return (c.accel * a * a) / 2 + c.speed * (t - a);
 }
 export interface Platform {
-  crest?:number;
+  crest?: number;
   gate?: number;
   actor?: number;
   isle?: number;

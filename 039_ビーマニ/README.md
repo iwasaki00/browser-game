@@ -1,6 +1,6 @@
 # RHYTHM AUDIO LAB
 
-[Windows Editor v0.9.5.6](reports/v0.9.5.6/README.md) ／ [Web Player v0.9.7.1](reports/v0.9.7.1/README.md)
+[Windows Editor v0.9.5.6](reports/v0.9.5.6/README.md) ／ [Web Player v0.9.7.2](reports/v0.9.7.2/README.md)
 
 「ゲームを起動.cmd」から一覧の「WinForms 連携デモ」を選び、読み込み後に「プレイ開始」を押します。「音源・譜面編集を起動.cmd」では、Web用ZIPの出力完了画面から公開曲を登録できます。公開時は配信権のある音源だけをお使いください。
 

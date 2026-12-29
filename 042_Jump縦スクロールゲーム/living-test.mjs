@@ -36,7 +36,7 @@ assert.deepEqual(
     equipment.reduce((n, e) => n + e.length - 1, 0),
     poses.length,
   ],
-  [12, 35, 12, 13, 30, 19],
+  [20, 35, 12, 13, 30, 19],
 );
 assert(frames.every((n) => n >= 3));
 function fixture() {

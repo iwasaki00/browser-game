@@ -1,7 +1,8 @@
 import { mark, probe } from "./probe.ts";
 import { hero, paintFox } from "./sprites.ts";
 import { creature, dna } from "./ecology.ts";
-import {skyEffects} from "./sky-art.ts"
+import { view } from "./modes.ts";
+import { skyEffects } from "./sky-art.ts";
 import { scenery, feature, overlaySky, rendering } from "./scenery.ts";
 import { colors, fevers, grades, keys, items, techs } from "./action.ts";
 export const standard = {
@@ -377,7 +378,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
     }
     ctx.stroke();
   }
-  if(g.live&&g.sky.id>=6)skyEffects(ctx,g)
+  if (g.live && g.sky.id >= 6 && g.c.mode !== 5) skyEffects(ctx, g);
   mark("platforms");
   for (const p of g.stage.ps)
     for (const x of [p.x - W, p.x, p.x + W]) {
@@ -487,7 +488,12 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   mark("effects");
   if (g.live) overlaySky(ctx, g, Y, badge);
   rendering.objects = performance.now() - objStart;
-  if (g.points.length && (g.points.length < 3 || t - g.starAt < 2.4)) {
+  if (
+    !view.clean &&
+    view.level > 0 &&
+    g.points.length &&
+    (g.points.length < 3 || t - g.starAt < 2.4)
+  ) {
     const path = patterns[g.group % patterns.length];
     box(12, 68, 56, 57, "#202659dd");
     path.forEach((dx, i) => {
@@ -503,7 +509,15 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
   const rank = ["C", "B", "A", "S", "SS", "SSS", "MIRACLE"][
     [3, 5, 8, 12, 18, 25].filter((n) => g.combo >= n).length
   ];
-  if (g.combo > 1) {
+  if (view.level === 2 && !view.clean)
+    badge(
+      180,
+      526,
+      "+" + g.bonus + " pt　着地 " + g.landings + "　FEVER " + ac.activations,
+      "#e0edff",
+      11,
+    );
+  if (!view.clean && view.level > 0 && g.combo > 1) {
     badge(180, 43, rank + "  " + g.combo + " CHAIN", "#ffdb47", 12);
     for (let i = 0; i < 6 * fx.combo; i++)
       box(
@@ -525,30 +539,32 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         9,
         i % 2 ? "#ffdd45" : "#fff",
       );
-  box(84, 67, 192, 10, ink);
-  box(
-    86,
-    69,
-    Math.round(
-      188 *
-        clamp01(
-          F >= 0 ? (ac.finish - t) / c.duration : ac.charge / c.threshold,
-        ),
-    ),
-    6,
-    F >= 0 ? colors[F] : "#ffb532",
-  );
-  badge(
-    180,
-    86,
-    F >= 0
-      ? fevers[F] + " FEVER"
-      : "FEVER  " + Math.floor((ac.charge / c.threshold) * 100) + "%",
-    "#fff8d6",
-    11,
-  );
-  badge(310, 82, "● " + ac.coins, "#ffdd49", 12);
-  if (t - ac.glowAt < 1.3) {
+  if (!view.clean) {
+    box(84, 67, 192, 10, ink);
+    box(
+      86,
+      69,
+      Math.round(
+        188 *
+          clamp01(
+            F >= 0 ? (ac.finish - t) / c.duration : ac.charge / c.threshold,
+          ),
+      ),
+      6,
+      F >= 0 ? colors[F] : "#ffb532",
+    );
+    badge(
+      180,
+      86,
+      F >= 0
+        ? fevers[F] + " FEVER"
+        : "FEVER  " + Math.floor((ac.charge / c.threshold) * 100) + "%",
+      "#fff8d6",
+      11,
+    );
+    if (view.level > 0) badge(310, 82, "● " + ac.coins, "#ffdd49", 12);
+  }
+  if (!view.clean && t - ac.glowAt < 1.3) {
     const technique = techs.indexOf(ac.glow);
     badge(
       180,
@@ -570,8 +586,9 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
         );
       }
     }
-  } else if (t < g.until) badge(180, 116, g.message, "#fff0a6", 13);
-  if (ac.grade >= 0 && fx.labels && a < 0.55)
+  } else if (!view.clean && t < g.until)
+    badge(180, 116, g.message, "#fff0a6", 13);
+  if (!view.clean && view.level > 0 && ac.grade >= 0 && fx.labels && a < 0.55)
     badge(
       Math.max(62, Math.min(298, g.fx)),
       Math.min(630, Y(g.fy) - 42 - 42 * a),
@@ -579,7 +596,7 @@ export function draw(g: Game, t: number, home: boolean, flags: string[]) {
       colors[ac.grade + 1],
       13,
     );
-  if (t - ac.coinAt < 0.48)
+  if (!view.clean && view.level > 0 && t - ac.coinAt < 0.48)
     badge(180, 602, "AIR LINK ×" + ac.link, "#ffe675", 12);
   const buffs = keys
     .filter((k) => ac.effects[k])

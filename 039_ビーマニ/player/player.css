@@ -305,3 +305,11 @@ button:enabled:active,.file:active {filter:brightness(1.28)}
   #result-title {font-size:17px}
   #grades {padding-block:18px}
 }
+
+#stage {pointer-events:none}
+[data-page=game] #stage[hidden] {display:none}
+#visual-options {margin:8px 0 14px;border:1px solid var(--line);border-radius:8px;padding:10px}
+#visual-options summary {color:var(--mint);cursor:pointer;font-weight:700}
+#visual-options label {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
+#visual-options small {display:block;margin:8px 0;color:#bdcede}
+#visual-options select {min-height:44px;font-size:16px}

@@ -115,11 +115,12 @@ export class Stage {
       const options = kinds.filter(
         (k) =>
           kinds.indexOf(k) < 20 &&
+          (c.mode!==5||["spring","note","grow","chain"].includes(k)) &&
           k !== "normal" &&
           k !== this.previous &&
           book[k][3] <= row,
       );
-      const k = this.phrase
+      const k = c.mode===4||this.phrase
         ? "note"
         : options[Math.floor(options.length * r())];
       if (this.phrase) this.phrase--;
@@ -567,6 +568,7 @@ if(this.live)encounter(this);
     if (c.actions && !this.fixtures && s.rows !== n) populate(this);
     mark("physics");this.over = b.y + 140 < this.cam;
     if (c.actions) after(this);
+    if(this.c.mode===1&&this.a.tick>=7200)this.over=true;
     if (this.over) stat.falls++;
     return h;
   }

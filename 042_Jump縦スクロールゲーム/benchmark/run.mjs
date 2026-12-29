@@ -69,11 +69,20 @@ try {
     pathToFileURL(rev === "040" ? ".tmp-040/index.html" : rev === "051" ? "benchmark/051/index.html" : "index.html")
       .href,
   );
+  if(mode==="spectate"){
+    await p.click("#settings")
+    await p.selectOption("#quality","1",{force:true})
+    await p.click("#done")
+    await p.click("#spectate")
+    await p.selectOption("#origin",{index:19})
+    await p.click("#goAuto")
+  }else{
   await p.click("#lab");
   await p.selectOption("#quality", "1", { force: true });
   await p.click("#cpu");
   await p.click("#reset");
   if (mode !== "base") await p.evaluate((mode) => window.perfTest(mode), mode);
+  }
   const cd = engine === "chromium" ? await p.context().newCDPSession(p) : null;
   const mem = async () => {
     if (cd) {
@@ -130,7 +139,7 @@ try {
         total: r.total,
         max: r.max,
         height: document.querySelector("#score").textContent,
-        stats: document.querySelector("#stats").textContent,
+        stats: document.querySelector("#stats")?.textContent,
         diag: window.perfRead?.(),
       };
       r.js = [];
@@ -150,6 +159,13 @@ try {
     out.rows.push(row);
     save();
     console.log(rev, mode, row.height, row.fps, row.ms, row.p95);
+  }
+  if(mode==="spectate"){
+    await p.click("#pause")
+    out.summary=await p.textContent("#card")
+    await p.click("#exit")
+    await p.waitForTimeout(1500)
+    out.afterExit=await p.evaluate(()=>({voices:result.live,pending:result.pending,storage:Object.keys(localStorage),title:!document.querySelector("#home").hidden}))
   }
   out.gcEnd = await mem();
   save();

@@ -38,6 +38,14 @@ export const songs = [
   "稲妻の鼓動",
   "真鍮の翼",
   "雲上の凱旋",
+  "雲海鉄道",
+  "翠のカノン",
+  "地球の夜明け",
+  "軌道信号",
+  "衛星の庭",
+  "光の淵",
+  "流星の糸",
+  "めぐる空",
 ];
 export const gates = [3, 4, 5];
 export const paths: Kind[][] = [
@@ -302,6 +310,158 @@ export const worlds: World[] = [
     [0, 5],
     [2, 0, 3, 4, 5, 4, 1, 3],
   ),
+  {
+    ...upper(
+      "strato",
+      "成層圏",
+      10000,
+      "列車を追って風に乗ろう",
+      ["balloon", "draft", "vine"],
+      ["#154186", "#51b6ed", "#ffecc4", "#436390", "#375576"],
+      0.92,
+      17,
+      [1],
+      [0],
+      [1, 4, 2, 3, 2, 4, 1, 5],
+    ),
+    pull: 0,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
+  {
+    ...upper(
+      "aurora",
+      "オーロラ",
+      15000,
+      "光と旋律をつなごう",
+      ["bridge", "note", "mist"],
+      ["#121748", "#264478", "#55cabb", "#207577", "#132965"],
+      0.95,
+      -4,
+      [1],
+      [0],
+      [0, 4, 1, 3, 2, 5, 4, 2],
+    ),
+    pull: 0,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
+  {
+    ...upper(
+      "space",
+      "宇宙空間",
+      20000,
+      "低重力で大きく跳ぼう",
+      ["orbit", "foam", "rebound"],
+      ["#050d27", "#10205d", "#515992", "#262653", "#283358"],
+      0.72,
+      1,
+      [1],
+      [0],
+      [0, 2, 4, 5, 1, 3, 2, 0],
+    ),
+    pull: 0,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
+  {
+    ...upper(
+      "station",
+      "宇宙ステーション",
+      25000,
+      "回転する衛星軌道へ",
+      ["orbit", "moving", "coil"],
+      ["#10193b", "#1c4770", "#52778d", "#335377", "#282956"],
+      0.88,
+      3,
+      [1],
+      [0],
+      [3, 0, 2, 1, 5, 4, 1, 2],
+    ),
+    pull: 0,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
+  {
+    ...upper(
+      "planets",
+      "惑星群",
+      35000,
+      "惑星の引力に乗ろう",
+      ["balloon", "orbit", "trampoline"],
+      ["#24145a", "#7e4595", "#ed8660", "#874c82", "#3f2649"],
+      0.82,
+      0,
+      [1],
+      [0],
+      [2, 1, 5, 0, 4, 1, 3, 2],
+    ),
+    pull: -24,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
+  {
+    ...upper(
+      "hole",
+      "ブラックホール",
+      50000,
+      "中心に引き寄せられる",
+      ["bridge", "vanish", "draft"],
+      ["#070820", "#261549", "#421a50", "#4d1953", "#121530"],
+      0.94,
+      0,
+      [1],
+      [0],
+      [0, 1, 4, 0, 3, 2, 1, 0],
+    ),
+    pull: 32,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
+  {
+    ...upper(
+      "galaxy",
+      "銀河",
+      75000,
+      "流星と星座を結ぼう",
+      ["note", "bridge", "copy"],
+      ["#170d45", "#412372", "#202c75", "#482a60", "#19133d"],
+      0.86,
+      6,
+      [1],
+      [0],
+      [4, 1, 3, 2, 0, 5, 2, 4],
+    ),
+    pull: 0,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
+  {
+    ...upper(
+      "infinity",
+      "無限次元",
+      100000,
+      "いくつもの空が重なる",
+      ["draft", "note", "grow", "bridge", "petal", "shoal"],
+      ["#092661", "#8751a8", "#ffab82", "#341257", "#235178"],
+      0.9,
+      4,
+      [1],
+      [0],
+      [5, 0, 2, 3, 4, 1, 3, 2],
+    ),
+    pull: 6,
+    events: [0, 1, 2, 6],
+    enemy: 2,
+    every: 19,
+  },
 ];
 function upper(
   id: string,
@@ -346,8 +506,6 @@ const altitudeOrder = worlds
   .map((_, i) => i)
   .sort((a, b) => worlds[a].m - worlds[b].m);
 export function zone(m: number) {
-  if (m >= 10000)
-    return altitudeOrder[Math.floor((m - 10000) / 500) % worlds.length];
   return altitudeOrder.findLast((i) => worlds[i].m <= m) ?? 0;
 }
 export type Enemy = {
@@ -457,7 +615,13 @@ export function change(g: Game, id: number, instant = false) {
 }
 export function nowWorld(g: Game) {
   const s = g.sky;
-  return s.fixed >= 0 ? s.fixed : g.score < s.until ? s.branch : zone(g.score);
+  return s.fixed >= 0
+    ? s.fixed
+    : g.score >= 100000 && g.score < 100040
+      ? 19
+      : g.score < s.until
+        ? s.branch
+        : zone(g.score);
 }
 export function event(g: Game, id: number) {
   const s = g.sky;
@@ -593,6 +757,18 @@ export function decorate(g: Game) {
     function clear() {
       st.ps = st.ps.filter((q) => !old.includes(q));
     }
+    if (g.c.mode === 5) {
+      clear();
+      if (n % 3 === 0)
+        st.add(platform(wrap(p.x + 155), p.y, 95, "note", false));
+      continue;
+    }
+    if (g.c.mode === 4 && n % 6 < 5) {
+      g.stage.stats[p.kind].seen--;
+      p.kind = "note";
+      p.tone = (n + g.a.seed) % scale.length;
+      st.stats.note.seen++;
+    }
     if (p.y >= s.portalAt && p.y >= 9200 && s.fixed < 0) {
       clear();
       gateRow(g, p);
@@ -616,8 +792,16 @@ export function decorate(g: Game) {
     } else if (s.event === 5 || (n % 4 === 1 && n > 4)) {
       clear();
       const kind =
-        s.event === 5 ? "spring" : w.kinds[Math.floor(n / 4) % w.kinds.length];
-      st.add(platform(wrap(p.x + 156), p.y, 68, kind, false));
+        s.event === 5
+          ? "spring"
+          : s.id === 19
+            ? worlds[
+                (Math.imul(g.a.seed + Math.floor(n / 8), 2654435761) >>> 0) % 19
+              ].kinds[0]
+            : w.kinds[Math.floor(n / 4) % w.kinds.length];
+      const extra = platform(wrap(p.x + 156), p.y, 68, kind, false);
+      if (kind === "orbit") st.special(extra, g.c);
+      else st.add(extra);
     }
     if (
       n % w.every === 6 &&
@@ -664,7 +848,7 @@ export function updateWorld(g: Game) {
     t = g.time;
   const id = nowWorld(g);
   if (id !== s.id) change(g, id);
-  if (s.id >= 6) skyTick(g);
+  if (s.id >= 6 && g.c.mode !== 5) skyTick(g);
   s.mix = Math.min(1, s.mix + dt / s.mixTime);
   if (
     s.fixed < 0 &&
@@ -682,7 +866,14 @@ export function updateWorld(g: Game) {
   if (t >= s.weatherTime) climate(g);
   const w = worlds[s.id];
   if (t >= s.next && s.forecast < 0 && s.event < 0)
-    event(g, w.events[(s.cycles + g.a.seed) % w.events.length]);
+    event(
+      g,
+      g.c.mode === 4
+        ? 6
+        : g.c.mode === 3
+          ? 2
+          : w.events[(s.cycles + g.a.seed) % w.events.length],
+    );
   if (s.forecast >= 0 && t >= s.start) {
     s.event = s.forecast;
     s.forecast = -1;
@@ -753,7 +944,7 @@ export function updateWorld(g: Game) {
 }
 export function touch(g: Game, p: Platform) {
   const s = g.sky;
-  if (s.id >= 6 && p.uses === 1) skyLand(g, p);
+  if (s.id >= 6 && g.c.mode !== 5 && p.uses === 1) skyLand(g, p);
   if (p.kind !== "normal") found(g, "platform/" + p.kind);
   if (p.gate !== undefined && !s.history.some((v) => v.at === p.base)) {
     s.fixed = -1;

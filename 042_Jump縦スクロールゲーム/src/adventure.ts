@@ -10,8 +10,16 @@ export const quests = [
   ["雷鳥の羽", "予告の帯から逃げるか、避雷針で吸収。3回成功で達成。"],
   ["巨神の心臓", "電磁足場を踏んで5回反撃。照準の中にいると敵が1回復。"],
   ["雲の王冠", "跳ね橋を4回開く。開いた先の広い足場に移ろう。"],
+  ["雲の切符", "風に乗り主経路の島に8回着地"],
+  ["光の織布", "光の橋を利用して主経路に9回着地"],
+  ["蒼い雫", "浮遊しながら主経路に7回着地"],
+  ["星港の鍵", "回転装置を横切り主経路に10回着地"],
+  ["環のかけら", "引力を読み主経路に9回着地"],
+  ["事象の砂", "引力の中で主経路に10回着地"],
+  ["星図の針", "光の橋を巡り主経路に11回着地"],
+  ["無限の環", "変化する空で主経路に16回着地"],
 ];
-export const goals = [3, 3, 3, 3, 5, 4];
+export const goals = [3, 3, 3, 3, 5, 4, 8, 9, 7, 10, 9, 10, 11, 16];
 export const crestKinds: Kind[] = [
   "ember",
   "rune",
@@ -43,7 +51,8 @@ export function enterSky(g: Game, id: number) {
 }
 export function crest(g: Game, p: Platform, n: number) {
   const i = g.sky.id - 6;
-  if (i < 0 || p.kind !== "normal" || n % (i === 2 ? 2 : 3) !== 0) return;
+  if (i < 0 || i >= 6 || p.kind !== "normal" || n % (i === 2 ? 2 : 3) !== 0)
+    return;
   g.stage.stats.normal.seen--;
   p.kind = crestKinds[i];
   g.stage.stats[p.kind].seen++;
@@ -81,6 +90,7 @@ function extend(g: Game, p: Platform) {
 export function skyLand(g: Game, p: Platform) {
   const i = g.sky.id - 6,
     q = g.sky.quest;
+  if (i >= 6 && p.route) advance(g);
   if (p.kind === "bridge") {
     extend(g, p);
     return;
@@ -155,6 +165,7 @@ export function objective(g: Game) {
     bit = 1 << i;
   if (q.won & bit) return "◆ " + quests[i][0] + " 獲得";
   const n = q.progress;
+  if (i >= 6) return "主経路の島に着地　" + n + " / " + goals[i];
   return (
     [
       "☀ を灯す",

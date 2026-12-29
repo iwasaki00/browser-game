@@ -59,8 +59,9 @@ export function loadTown(
     const data = JSON.parse(raw || "null");
     if (data?.version === 5) old = data;
   } catch {}
-  v.relics = count(old.relics ?? 0, 63);
-  v.surveyed = count(old.surveyed ?? 0, 63);
+  v.infinity = date(old.infinity ?? "") ? old.infinity! : "";
+  v.relics = count(old.relics ?? 0, 16383);
+  v.surveyed = count(old.surveyed ?? 0, 16383);
   v.best = Math.max(count(old.best ?? 0), count(best));
   v.coins = Math.max(count(old.coins ?? 0), count(coins));
   v.runs = count(old.runs ?? 0);
@@ -82,7 +83,7 @@ export function loadTown(
           (s: any) =>
             typeof s?.world === "string" &&
             typeof s.key === "string" &&
-            /^world\/(?:[0-9]|1[01])$/.test(s.key) &&
+            /^world\/(?:[0-9]|1[0-9])$/.test(s.key) &&
             (!s.finds ||
               (Array.isArray(s.finds) &&
                 s.finds.every((f: unknown) => typeof f === "string"))) &&
@@ -129,7 +130,7 @@ export function loadTown(
       Object.entries(all).filter(
         ([k, d]) =>
           date(d) &&
-          /^(?:world\/(?:[0-9]|1[01])|actor\/[01]|island\/[012]|tech\/[0-5]|fusion\/[0-4]|star\/[0-4]|title\/relay)$/.test(
+          /^(?:world\/(?:[0-9]|1[0-9])|actor\/[01]|island\/[012]|tech\/[0-5]|fusion\/[0-4]|star\/[0-4]|title\/relay)$/.test(
             k,
           ),
       ),
@@ -316,7 +317,7 @@ export function journey(g: Game) {
     changes.push(...grow(v, [...visits], true), ...stock(v, g.fox.observed));
     v.routes.unshift({
       seed: g.a.seed,
-      version: "0.6.0",
+      version: "0.7.0",
       height: g.score,
       hero: g.fox.id,
       personal: g.fox.personal,

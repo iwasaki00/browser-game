@@ -33,7 +33,7 @@ async function sample(fixture) {
 }
 
 export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) {
-  const dir='reports/v0.9.7.1';
+  const dir='reports/v0.9.7.2';
   await mkdir(dir,{recursive:true});
   const {catalog,bytes}=await sample(fixture);
   const track=catalog.songs[0], prefix='/example/日本語/';
@@ -77,6 +77,11 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await writeFile(dir+'/'+name+'-'+id+'.png',Buffer.from(data,'base64'));
   }
   async function touch(selector){
+    if(await evaluate('document.hidden')){
+      console.log(name,'restore foreground before',selector);
+      await send('Page.bringToFront');
+      await wait('!document.hidden','foreground touch');
+    }
     const point=await evaluate(`(()=>{const e=document.querySelector('${selector}');e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return{x:r.left+r.width*.5,y:r.top+r.height*.5}})()`);
     await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[point]});
     await send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
@@ -129,7 +134,7 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('Number(document.querySelector("#position").dataset.frame)>21600','audio clock');
     await touch('.pad');
     await shot('play');
-    assert.equal(await evaluate('document.querySelector("#stage canvas").dataset.scene'),'pulse');
+    assert.ok(names.includes(await evaluate('document.querySelector("#stage canvas").dataset.scene')));
     const points=await evaluate('[...document.querySelectorAll(".pad")].map((e,id)=>{const r=e.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height/2,id:id+1}})');
     assert.equal(points.length,6);
     await send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:points});
@@ -155,15 +160,15 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('document.querySelector(".pad").dataset.active==="false"','keyboard release');
     // A fresh headless Edge profile may move this tab into the background.
     // Only recover a verified visibility interruption, using the normal resume button.
-    let resumed = false;
+    let resumes = 0;
     for(let i=0; i<=track.durationSeconds + 2; i+=.5) {
-      if (!resumed && await evaluate('document.hidden && document.body.dataset.state==="interrupted"')) {
+      if (resumes < 4 && await evaluate('document.hidden && document.body.dataset.state==="interrupted"')) {
         console.log(name, 'hidden / interrupted at frame', await evaluate('document.querySelector("#position").dataset.frame'));
         await send('Page.bringToFront');
         await wait('!document.hidden', 'visible after interruption');
         await click('#play');
         await wait('["playing","ended"].includes(document.body.dataset.state)', 'resume after tab activation');
-        resumed = true;
+        resumes++;
       }
       if(await evaluate('document.body.dataset.page==="results"')) break;
       await delay(500);
@@ -177,6 +182,7 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('document.body.dataset.page==="results"','results');
     assert.ok(await evaluate('!document.querySelector("#save-log").disabled'));
     await shot('results');
+    await send('Page.bringToFront');
     await size(390,844,true);
     await shot('mobile-results');
     await touch('#retry');
@@ -186,6 +192,7 @@ export async function checkLibrary({send,evaluate,click,wait,name,url,fixture}) 
     await wait('document.body.dataset.page==="home"','back to library');
     assert.ok(await evaluate('document.querySelector(".library-row").getAttribute("aria-pressed")==="true"'));
     assert.ok(await evaluate('["zip","folder"].every(id=>document.getElementById(id).getBoundingClientRect().height>=44)'));
+    if(track.id==="demo-ja") await collectionTest({send,evaluate,wait,shot,touch,name,dir});
     if(track.id==="demo-ja") await stageTest({send,evaluate,wait,shot,size,touch,name,dir,bytes});
     console.log(name,JSON.stringify(track),'no prefetch; 404 / bad ZIP / offline / cancel; verified reuse; touch, play, result and log button OK');
   } finally {
@@ -301,4 +308,101 @@ async function stageTest({send,evaluate,wait,shot,size,touch,name,dir,bytes}) {
     }
   }
   console.log(name,'visual ZIP, scene progression, miss, swipe reversal and cancel OK');
+}
+
+import { names } from "../player/collection.js";
+async function collectionTest({send,evaluate,wait,shot,touch,name,dir}) {
+  const scene='document.querySelector("#stage canvas").dataset.scene';
+  const settings=async(field,value)=>evaluate(`(()=>{
+    const s=document.querySelector('#visual-options select[name="${field}"]');
+    s.value="${value}";s.dispatchEvent(new Event("change"));
+    return localStorage.getItem('ral.stage.'+s.name);
+  })()`);
+  await touch('[data-open=prefs]');
+  await touch('#visual-options summary');
+  await shot('settings');
+  assert.equal(await settings('beats','8'),'8');
+  await touch('#prefs button.close-dialog');
+  const atlas=await evaluate(`(async()=>{
+    const {names,paintScene}=await import('./collection.js');
+    const grid=document.createElement('canvas');grid.width=1600;grid.height=1390;
+    const g=grid.getContext('2d');g.fillStyle='#050d19';g.fillRect(0,0,1600,1390);
+    const c=document.createElement('canvas');c.width=800;c.height=240;
+    const ctx=c.getContext('2d');
+    const times=[];
+    for(let i=0;i<10;i++){
+      const x=i%2*800,y=Math.floor(i/2)*278;
+      const start=performance.now();
+      paintScene(ctx,i,.33,'',0);
+      times.push(performance.now()-start);
+      const before=c.toDataURL();
+      paintScene(ctx,i,.7,'',0);
+      if(c.toDataURL()===before) throw Error(names[i]+' did not move');
+      g.drawImage(c,x+4,y,792,238);
+      g.fillStyle='#93faff';g.font='bold 21px monospace';g.fillText(names[i],x+16,y+265);
+    }
+    return {png:grid.toDataURL().split(',')[1],times};
+  })()`);
+  await writeFile(dir+'/'+name+'-collection.png',Buffer.from(atlas.png,'base64'));
+  const metrics={firstDrawMs:atlas.times};
+  for(const state of ['off','on']){
+    await settings('display',state);
+    await send('Page.bringToFront');
+    await touch('#play');
+    await wait('document.body.dataset.state==="playing"','benchmark');
+    assert.equal(await evaluate('!!document.querySelector("#stage").offsetHeight'),state==='on');
+    metrics[state]=await evaluate(`new Promise(resolve=>{
+      const times=[],canvas=document.querySelector('#stage canvas');
+      let prior,first,scene,change;
+      function measure(now){
+        if(!first) first=now;
+        if(prior) times.push(now-prior);
+        if(scene && scene!==canvas.dataset.scene) change=now-prior;
+        scene=canvas.dataset.scene;
+        prior=now;
+        if(now-first<4450) requestAnimationFrame(measure);
+        else resolve({fps:times.length*1000/(now-first),meanMs:(now-first)/times.length,p95Ms:times.sort((a,b)=>a-b)[Math.floor(times.length*.95)],change,playing:document.body.dataset.state});
+      }
+      requestAnimationFrame(measure);
+    })`);
+    metrics[state].heap=(await send('Runtime.getHeapUsage')).usedSize;
+    assert.equal(metrics[state].playing,'playing');
+    if(state==='on') assert.ok(metrics[state].change);
+    await touch('#pause');
+    await touch('#stop');
+  }
+  console.log(name,JSON.stringify(metrics));
+  await writeFile(dir+'/'+name+'-performance.json',JSON.stringify(metrics,null,2));
+  if(name==='Chrome' && process.env.LAB_RECORD_AUTO==='1'){
+    const tmp=await mkdtemp(join(tmpdir(),'ral-auto-'));
+    await touch('#play');
+    await wait('document.body.dataset.state==="playing"','record');
+    const before=await evaluate(scene);
+    await evaluate(`new Promise(resolve=>{
+      function attempt(){
+        if(Number(document.querySelector('#position').dataset.frame)<.384*48000) return requestAnimationFrame(attempt);
+        for(const type of ['keydown','keyup']) document.dispatchEvent(new KeyboardEvent(type,{key:'a',code:'KeyA'}));
+        resolve(true);
+      } attempt();
+    })`);
+    await wait('document.querySelector("#stage canvas").dataset.reaction==="bad"','auto BAD');
+    await shot('auto-bad');
+    await wait('document.querySelector("#stage canvas").dataset.reaction==="miss"','auto MISS');
+    await shot('auto-miss');
+    await touch('#pause');
+    await touch('#retry');
+    await wait('document.body.dataset.state==="playing"','record restart');
+    assert.equal(await evaluate(scene),before);
+    let n=0;
+    const start=Date.now();
+    while(Date.now()-start<6800 && await evaluate('document.body.dataset.state==="playing"')){
+      const {data}=await send('Page.captureScreenshot',{format:'jpeg',quality:86});
+      await writeFile(join(tmp,n+'.jpg'),Buffer.from(data,'base64'));n++;
+    }
+    assert.notEqual(await evaluate(scene),before);
+    const fps=n*1000/(Date.now()-start);
+    await touch('#pause');await touch('#stop');
+    execFileSync('ffmpeg',['-loglevel','error','-y','-framerate',String(fps),'-i',join(tmp,'%d.jpg'),'-pix_fmt','yuv420p','-c:v','libx264','-movflags','+faststart',join(dir,'auto.mp4')]);
+  }
+  await settings('beats','16');
 }

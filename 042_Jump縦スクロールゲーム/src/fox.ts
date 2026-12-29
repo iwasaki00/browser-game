@@ -167,6 +167,7 @@ export type Letter = { id: string; text: string; read: boolean; fav: boolean };
 export function fresh() {
   return {
     version: 5,
+    infinity: "",
     relics: 0,
     surveyed: 0,
     life: blankLife(),

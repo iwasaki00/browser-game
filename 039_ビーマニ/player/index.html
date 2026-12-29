@@ -61,7 +61,7 @@
     <button id="play" class="primary" disabled>プレイ開始</button>
   </div>
   <p id="status" role="status"></p>
-  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.7.1</small></div>
+  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.7.2</small></div>
   <div id="stage"><canvas width="960" height="240" aria-hidden="true"></canvas><span>VISUAL STAGE</span></div>
   <section class="playfield" aria-label="6レーンの演奏画面">
         <div class="board">
@@ -95,8 +95,17 @@
 
   <div class="visual-settings">
     <label>ノート速度 <select id="speed"><option value="1">1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option><option value="2.5">2.5×</option><option value="3">3.0×</option><option value="3.5">3.5×</option><option value="4">4.0×</option><option value="4.5">4.5×</option><option value="5">5.0×</option><option value="5.5">5.5×</option><option value="6">6.0×</option></select></label>
-    <label><input id="visual-cue" type="checkbox" checked> BAD・MISS画像</label>
   </div>
+  <details id="visual-options">
+    <summary>VISUAL STAGE 設定</summary>
+    <label>ビジュアル表示<select name="display"><option value="on">ON</option><option value="off">OFF</option></select></label>
+    <label>表示方式<select name="mode"><option value="auto">自動ランダム</option><option value="song">曲指定の画像を優先</option><option value="wave">標準波形のみ</option></select></label>
+    <small>曲指定の画像がある間はそちらを表示します。画像のない区間は自動なら内蔵演出、画像優先なら波形です。画像のない曲はどちらも内蔵演出です。</small>
+    <label>切替間隔<select name="beats"><option>8</option><option selected>16</option><option>32</option></select>拍</label>
+    <small>曲頭とBPMからの目安です。BPM不明時は8秒ごと。曲を読み直すと順番が変わります。</small>
+    <label>BAD・MISS演出<input id="visual-cue" type="checkbox" checked></label>
+    <label>動きを減らす<select name="motion"><option value="os">OS設定に合わせる</option><option value="on">ON</option><option value="off">OFF</option></select></label>
+  </details>
   <button id="keys-open" type="button">キー設定</button> <button id="timing-open" type="button">タイミング調整</button>
   <details id="setup">
           <summary>詳細設定・診断</summary>

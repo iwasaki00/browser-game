@@ -1,0 +1,501 @@
+{
+  "log": [
+    {
+      "id": 0,
+      "step": 1,
+      "height": 0
+    },
+    {
+      "id": 1,
+      "step": 4542,
+      "height": 500
+    },
+    {
+      "id": 2,
+      "step": 6481,
+      "height": 700
+    },
+    {
+      "id": 3,
+      "step": 7783,
+      "height": 1000
+    },
+    {
+      "id": 4,
+      "step": 9353,
+      "height": 1200
+    },
+    {
+      "id": 6,
+      "step": 12925,
+      "height": 1600
+    },
+    {
+      "id": 7,
+      "step": 16757,
+      "height": 2000
+    },
+    {
+      "id": 5,
+      "step": 25991,
+      "height": 3000
+    },
+    {
+      "id": 8,
+      "step": 33643,
+      "height": 4000
+    },
+    {
+      "id": 9,
+      "step": 42715,
+      "height": 5000
+    },
+    {
+      "id": 10,
+      "step": 56207,
+      "height": 6500
+    },
+    {
+      "id": 11,
+      "step": 69410,
+      "height": 8000
+    },
+    {
+      "id": 12,
+      "step": 88276,
+      "height": 10000
+    },
+    {
+      "id": 13,
+      "step": 136841,
+      "height": 15000
+    },
+    {
+      "id": 14,
+      "step": 183325,
+      "height": 20000
+    },
+    {
+      "id": 15,
+      "step": 208263,
+      "height": 25000
+    },
+    {
+      "id": 16,
+      "step": 307449,
+      "height": 35000
+    },
+    {
+      "id": 17,
+      "step": 425049,
+      "height": 50000
+    },
+    {
+      "id": 18,
+      "step": 661060,
+      "height": 75000
+    },
+    {
+      "id": 19,
+      "step": 909460,
+      "height": 100000
+    }
+  ],
+  "bounds": [
+    {
+      "id": 0,
+      "entered": true,
+      "height": 218
+    },
+    {
+      "id": 1,
+      "entered": true,
+      "height": 658
+    },
+    {
+      "id": 2,
+      "entered": true,
+      "height": 1107
+    },
+    {
+      "id": 3,
+      "entered": true,
+      "height": 1148
+    },
+    {
+      "id": 4,
+      "entered": true,
+      "height": 1360
+    },
+    {
+      "id": 5,
+      "entered": true,
+      "height": 3250
+    },
+    {
+      "id": 6,
+      "entered": true,
+      "height": 1758
+    },
+    {
+      "id": 7,
+      "entered": true,
+      "height": 2161
+    },
+    {
+      "id": 8,
+      "entered": true,
+      "height": 4146
+    },
+    {
+      "id": 9,
+      "entered": true,
+      "height": 5161
+    },
+    {
+      "id": 10,
+      "entered": true,
+      "height": 6663
+    },
+    {
+      "id": 11,
+      "entered": true,
+      "height": 8161
+    },
+    {
+      "id": 12,
+      "entered": true,
+      "height": 10146
+    },
+    {
+      "id": 13,
+      "entered": true,
+      "height": 15154
+    },
+    {
+      "id": 14,
+      "entered": true,
+      "height": 20261
+    },
+    {
+      "id": 15,
+      "entered": true,
+      "height": 25200
+    },
+    {
+      "id": 16,
+      "entered": true,
+      "height": 35186
+    },
+    {
+      "id": 17,
+      "entered": true,
+      "height": 50148
+    },
+    {
+      "id": 18,
+      "entered": true,
+      "height": 75163
+    },
+    {
+      "id": 19,
+      "entered": true,
+      "height": 100139
+    }
+  ],
+  "peak": 22,
+  "height": 101000,
+  "ticks": 919307,
+  "missions": [
+    {
+      "id": 12,
+      "seed": 42,
+      "steps": 1167,
+      "height": 10131,
+      "gravity": 1104,
+      "minWind": 17,
+      "maxWind": 17
+    },
+    {
+      "id": 12,
+      "seed": 1,
+      "steps": 1522,
+      "height": 10300,
+      "gravity": 1104,
+      "minWind": 17,
+      "maxWind": 17
+    },
+    {
+      "id": 12,
+      "seed": 77,
+      "steps": 1123,
+      "height": 10118,
+      "gravity": 1104,
+      "minWind": 17,
+      "maxWind": 17
+    },
+    {
+      "id": 13,
+      "seed": 42,
+      "steps": 1246,
+      "height": 15144,
+      "gravity": 1140,
+      "minWind": -4,
+      "maxWind": -4
+    },
+    {
+      "id": 13,
+      "seed": 1,
+      "steps": 1653,
+      "height": 15346,
+      "gravity": 1140,
+      "minWind": -4,
+      "maxWind": -4
+    },
+    {
+      "id": 13,
+      "seed": 77,
+      "steps": 1214,
+      "height": 15130,
+      "gravity": 1140,
+      "minWind": -4,
+      "maxWind": -4
+    },
+    {
+      "id": 14,
+      "seed": 42,
+      "steps": 937,
+      "height": 20190,
+      "gravity": 864,
+      "minWind": 1,
+      "maxWind": 1
+    },
+    {
+      "id": 14,
+      "seed": 1,
+      "steps": 1825,
+      "height": 20739,
+      "gravity": 864,
+      "minWind": 1,
+      "maxWind": 1
+    },
+    {
+      "id": 14,
+      "seed": 77,
+      "steps": 1087,
+      "height": 20272,
+      "gravity": 864,
+      "minWind": 1,
+      "maxWind": 1
+    },
+    {
+      "id": 15,
+      "seed": 42,
+      "steps": 1506,
+      "height": 25159,
+      "gravity": 1056,
+      "minWind": 3,
+      "maxWind": 3
+    },
+    {
+      "id": 15,
+      "seed": 1,
+      "steps": 1787,
+      "height": 25346,
+      "gravity": 1056,
+      "minWind": 3,
+      "maxWind": 3
+    },
+    {
+      "id": 15,
+      "seed": 77,
+      "steps": 1703,
+      "height": 25213,
+      "gravity": 1056,
+      "minWind": 3,
+      "maxWind": 3
+    },
+    {
+      "id": 16,
+      "seed": 42,
+      "steps": 1251,
+      "height": 35147,
+      "gravity": 983.9999999999999,
+      "minWind": -21.027728408081025,
+      "maxWind": 23.999713181307754
+    },
+    {
+      "id": 16,
+      "seed": 1,
+      "steps": 1399,
+      "height": 35161,
+      "gravity": 983.9999999999999,
+      "minWind": -23.999948698169348,
+      "maxWind": 23.999998971587683
+    },
+    {
+      "id": 16,
+      "seed": 77,
+      "steps": 1745,
+      "height": 35281,
+      "gravity": 983.9999999999999,
+      "minWind": -23.999974730842784,
+      "maxWind": 23.999998426144366
+    },
+    {
+      "id": 17,
+      "seed": 42,
+      "steps": 1265,
+      "height": 50143,
+      "gravity": 1128,
+      "minWind": -31.999633309535955,
+      "maxWind": 31.999809176611585
+    },
+    {
+      "id": 17,
+      "seed": 1,
+      "steps": 1603,
+      "height": 50276,
+      "gravity": 1128,
+      "minWind": -31.99999894318276,
+      "maxWind": 31.999944585465816
+    },
+    {
+      "id": 17,
+      "seed": 77,
+      "steps": 1547,
+      "height": 50211,
+      "gravity": 1128,
+      "minWind": -31.9999996214268,
+      "maxWind": 31.99996524538409
+    },
+    {
+      "id": 18,
+      "seed": 42,
+      "steps": 1725,
+      "height": 75211,
+      "gravity": 1032,
+      "minWind": 6,
+      "maxWind": 6
+    },
+    {
+      "id": 18,
+      "seed": 1,
+      "steps": 2246,
+      "height": 75308,
+      "gravity": 1032,
+      "minWind": 6,
+      "maxWind": 6
+    },
+    {
+      "id": 18,
+      "seed": 77,
+      "steps": 1760,
+      "height": 75226,
+      "gravity": 1032,
+      "minWind": 6,
+      "maxWind": 6
+    },
+    {
+      "id": 19,
+      "seed": 42,
+      "steps": 2267,
+      "height": 100240,
+      "gravity": 1080,
+      "minWind": -1.9999999976759009,
+      "maxWind": 9.999974466190377
+    },
+    {
+      "id": 19,
+      "seed": 1,
+      "steps": 2367,
+      "height": 100225,
+      "gravity": 1080,
+      "minWind": -1.9999921248880437,
+      "maxWind": 9.99995673781299
+    },
+    {
+      "id": 19,
+      "seed": 77,
+      "steps": 2399,
+      "height": 100293,
+      "gravity": 1080,
+      "minWind": -1.9999946875765557,
+      "maxWind": 9.999974906095511
+    }
+  ],
+  "modes": [
+    {
+      "mode": 1,
+      "seed": 42,
+      "steps": 7200,
+      "score": 777,
+      "height": 777,
+      "coins": 118,
+      "notes": 0,
+      "fevers": 5,
+      "longest": 961,
+      "enemies": 1
+    },
+    {
+      "mode": 2,
+      "seed": 42,
+      "steps": 9000,
+      "score": 7,
+      "height": 1255,
+      "coins": 235,
+      "notes": 0,
+      "fevers": 7,
+      "longest": 961,
+      "enemies": 1
+    },
+    {
+      "mode": 3,
+      "seed": 42,
+      "steps": 9000,
+      "score": 346,
+      "height": 1163,
+      "coins": 346,
+      "notes": 0,
+      "fevers": 6,
+      "longest": 961,
+      "enemies": 1
+    },
+    {
+      "mode": 4,
+      "seed": 42,
+      "steps": 9000,
+      "score": 59,
+      "height": 1127,
+      "coins": 142,
+      "notes": 11,
+      "fevers": 6,
+      "longest": 961,
+      "enemies": 1
+    },
+    {
+      "mode": 5,
+      "seed": 42,
+      "steps": 9000,
+      "score": 1559,
+      "height": 1559,
+      "coins": 290,
+      "notes": 0,
+      "fevers": 5,
+      "longest": 961,
+      "enemies": 0
+    },
+    {
+      "mode": 6,
+      "seed": 720261229,
+      "steps": 9000,
+      "score": 1322,
+      "height": 1322,
+      "coins": 77,
+      "notes": 0,
+      "fevers": 5,
+      "longest": 961,
+      "enemies": 1
+    }
+  ]
+}

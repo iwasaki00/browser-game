@@ -116,6 +116,8 @@ let special = false,
 const saveKey = "jump-infinity.v2";
 const recordData = {
   version: 2,
+  display: 1,
+  records: {} as Record<string, number>,
   previous: 0,
   maxCombo: 0,
   bonus: 0,
@@ -132,7 +134,15 @@ try {
   const data = JSON.parse(localStorage.getItem(saveKey) || "null");
   if (data?.version === 2) {
     Object.assign(recordData, data);
-    Object.assign(normal, data.settings);
+    if (
+      !recordData.records ||
+      typeof recordData.records !== "object" ||
+      Array.isArray(recordData.records)
+    )
+      recordData.records = {};
+    const prefs = data.settings || {};
+    for (const k of ["volume", "sensitivity", "dead", "smooth"] as const)
+      if (Number.isFinite(prefs[k])) normal[k] = prefs[k];
     muted = recordData.mute;
     control.reverse = recordData.reverse;
     control.zero = Number.isFinite(data.zero) ? data.zero : 0;
@@ -142,13 +152,301 @@ try {
 } catch {}
 import { quests, bringHome } from "./adventure.ts";
 import { postcardSky } from "./scenery.ts";
+import {
+  challenges,
+  dayJST,
+  dailySeed,
+  rules,
+  scoreOf,
+  statusOf,
+  strategies,
+  view,
+  displayNames,
+  displaySelect,
+} from "./modes.ts";
+import { policies } from "./replay.ts";
+import { record as recordVillage } from "./chronicle.ts";
+import { found } from "./world.ts";
+import { mark as announce } from "./action.ts";
+let mode = 0,
+  day = "",
+  watching = false,
+  watchBest = 0,
+  watchSeed = 42,
+  originWorld = 0,
+  strategy = 0,
+  policy = 0,
+  restarts = 0,
+  looping = true,
+  celebrated = false;
+let recent: Clip[] = [];
+view.level = [0, 1, 2].includes(recordData.display) ? recordData.display : 1;
+function bindView() {
+  const input = $("display") as HTMLSelectElement;
+  input.onchange = () => {
+    recordData.display = view.level = input.selectedIndex;
+    try {
+      localStorage.setItem(saveKey, JSON.stringify(recordData));
+    } catch {}
+  };
+}
+function entry(id: string, label: string) {
+  return '<button id="' + id + '">' + label + "</button>";
+}
+function menuTrials() {
+  title();
+  dialog(
+    "<h2>チャレンジ</h2><p>記録はモードごとに保存。通常の記録・図鑑・村には反映されません。</p>" +
+      challenges
+        .map(
+          ([name, , unit], i) =>
+            '<button class="trial" data-rule="' +
+            (i + 1) +
+            '">' +
+            name +
+            "<small>BEST " +
+            (Number(recordData.records[i === 5 ? dayJST() : String(i + 1)]) ||
+              0) +
+            " " +
+            unit +
+            "</small></button>",
+        )
+        .join("") +
+      entry("homeBtn", "タイトルへ"),
+  );
+  $("homeBtn").onclick = title;
+  card.querySelectorAll<HTMLButtonElement>("[data-rule]").forEach(
+    (el, i) =>
+      (el.onclick = () => {
+        const [name, desc] = challenges[i];
+        dialog(
+          "<h2>" +
+            name +
+            "</h2><p>" +
+            desc +
+            "</p>" +
+            (i === 5
+              ? "<p>" + dayJST() + "　#" + dailySeed(dayJST()) + "</p>"
+              : "") +
+            '<button id="goTrial" class="gold">スタート</button>' +
+            entry("backBtn", "一覧へ"),
+        );
+        $("goTrial").onclick = () => {
+          mode = i + 1;
+          start();
+        };
+        $("backBtn").onclick = menuTrials;
+      }),
+  );
+}
+function trialResult() {
+  const key = mode === 6 ? day : String(mode),
+    points = scoreOf(g, mode),
+    [name, , unit] = challenges[mode - 1],
+    scores = recordData.records;
+  scores[key] = Math.max(Number(scores[key]) || 0, points);
+  for (const d of Object.keys(scores)
+    .filter((k) => k.includes("-"))
+    .sort()
+    .slice(0, -31))
+    delete scores[d];
+  let msg = "";
+  try {
+    localStorage.setItem(saveKey, JSON.stringify(recordData));
+  } catch {
+    msg = " 保存できません";
+  }
+  dialog(
+    "<h2>" +
+      name +
+      "</h2><p>" +
+      (mode === 1 && g.a.tick >= 7200 ? "タイムアップ" : "落下で終了") +
+      "　" +
+      g.score +
+      " m</p><h2>" +
+      points +
+      " " +
+      unit +
+      "</h2><p>BEST " +
+      scores[key] +
+      " " +
+      unit +
+      msg +
+      "</p>" +
+      '<button class="gold" id="again">もう一度</button>' +
+      (mode === 4 ? entry("music", "♪ PLAY MUSIC") : "") +
+      entry("backBtn", "一覧へ") +
+      entry("exit", "タイトルへ"),
+  );
+  $("again").onclick = () => start();
+  $("backBtn").onclick = menuTrials;
+  $("exit").onclick = title;
+  if (mode === 4)
+    $("music").onclick = () => listen(g.a.music, muted ? 0 : c.volume);
+}
+function clean(on: boolean) {
+  view.clean = on;
+  hud.classList.toggle("watchClean", on);
+}
+hud.addEventListener("click", () => {
+  if (watching && view.clean) clean(false);
+});
+function autoMenu() {
+  title();
+  dialog(
+    '<h2>AUTO PLAY</h2><p>CPUの旅を観戦。通常記録や報酬は更新されません。</p><label>CPU方式<select id="strategy">' +
+      strategies
+        .map(
+          (p, i) =>
+            '<option value="' +
+            p +
+            '">' +
+            [
+              "安全優先",
+              "高度優先",
+              "特殊足場優先",
+              "コンボ優先",
+              "コイン優先",
+              "必殺技探索",
+              "世界探索",
+              "ランダム選択",
+            ][i] +
+            "</option>",
+        )
+        .join("") +
+      '</select></label><label>開始世界<select id="origin">' +
+      worlds.map((w) => "<option>" + w.name + "</option>").join("") +
+      '</select></label><label>シード <input id="watchSeed" type="number" min="0" max="4294967295" value="42"></label><label><input id="looping" type="checkbox" checked> 落下後に自動再スタート</label><p>Ⅱ で出来事とリプレイを確認。表示を隠した後は画面タップで戻ります。</p><button class="gold" id="goAuto">観戦開始</button>' +
+      entry("homeBtn", "戻る"),
+  );
+  $("homeBtn").onclick = title;
+  $("goAuto").onclick = () => {
+    strategy = Number(($("strategy") as HTMLSelectElement).value);
+    originWorld = ($("origin") as HTMLSelectElement).selectedIndex;
+    watchSeed = Number(($("watchSeed") as HTMLInputElement).value) >>> 0;
+    looping = ($("looping") as HTMLInputElement).checked;
+    watching = auto = true;
+    watchBest = restarts = 0;
+    recent = [];
+    start();
+  };
+}
+function autoPause() {
+  clean(false);
+  rec.flush(g);
+  const clips = [...rec.clips, ...recent].slice(0, 5);
+  dialog(
+    "<h2>AUTO PLAY</h2><p>" +
+      policies[policy] +
+      "　#" +
+      watchSeed +
+      "　再開 " +
+      restarts +
+      "回<br>最高 " +
+      watchBest +
+      " m　" +
+      worlds[g.sky.id].name +
+      "</p>" +
+      entry("resume", g.over ? "再スタート" : "観戦を続ける") +
+      entry("hide", "UIを隠して観戦") +
+      entry("exit", "観戦終了") +
+      displaySelect() +
+      "<h3>ハイライト</h3>" +
+      (clips.map((clip, i) => entry("clip" + i, "▶ " + clip.name)).join("") ||
+        "記録待ち") +
+      "<p>" +
+      g.a.events
+        .slice(-6)
+        .reverse()
+        .map((e) => Math.floor(e.time) + "秒　" + e.name)
+        .join("<br>") +
+      "</p>",
+  );
+  bindView();
+  const go = () => (g.over ? start() : resume());
+  $("resume").onclick = go;
+  $("hide").onclick = () => {
+    go();
+    clean(true);
+  };
+  $("exit").onclick = title;
+  clips.forEach((clip, i) => ($("clip" + i).onclick = () => watch(clip)));
+}
+function trophy() {
+  const canvas = $("souvenir") as HTMLCanvasElement,
+    ctx = canvas.getContext("2d")!;
+  postcardSky(ctx, 19);
+  ctx.fillStyle = "#0d1135d9";
+  ctx.fillRect(12, 184, 336, 257);
+  ctx.textAlign = "center";
+  for (const [text, y, size] of [
+    ["JUMP INFINITY", 228, 18],
+    ["∞", 304, 78],
+    ["100,000 m", 363, 42],
+    ["無限の旅人", 408, 24],
+  ] as const) {
+    ctx.fillStyle = y === 363 ? "#fff" : "#ffdf6d";
+    ctx.font = "900 " + size + "px system-ui";
+    ctx.fillText(text, 180, y);
+  }
+  const a = $("downloadSky") as HTMLAnchorElement;
+  a.href = canvas.toDataURL();
+  a.download = "jump-infinity-100000.png";
+}
+const trophyHtml =
+  '<canvas id="souvenir" width="360" height="680"></canvas><a id="downloadSky">記念画像を保存</a>';
+function celebrate() {
+  celebrated = true;
+  town.infinity ||= new Date().toISOString();
+  if (!town.mail.some((m) => m.id === "infinity")) {
+    town.mail.unshift({
+      id: "infinity",
+      text: "100,000 m 到達おめでとう！ 村のみんなで無限の旅人をお祝いします。",
+      read: false,
+      fav: false,
+    });
+    town.mail.splice(32);
+  }
+  if (!town.life.events.some((e) => e.cause === "infinity"))
+    recordVillage(
+      town,
+      "祝賀",
+      [town.id],
+      0,
+      "infinity",
+      "100,000 m 達成！ 村のみんなで無限の旅人を祝った",
+      5,
+    );
+  const saved = saveTown(town);
+  rec.flush(g);
+  save("highlights4", rec.clips);
+  dialog(
+    '<h2>無限次元に到達！</h2><button class="gold" id="continueSky">演出をスキップして続行</button>' +
+      trophyHtml +
+      "<p>称号「無限の旅人」" +
+      (saved ? "" : "　村の保存に失敗") +
+      "</p>",
+  );
+  trophy();
+  $("continueSky").onclick = resume;
+}
+$("trials").onclick = menuTrials;
+$("spectate").onclick = autoMenu;
+$("help").onclick = () => {
+  dialog(
+    "<h2>遊び方</h2><p>ジャンプは自動。左右キー・A / D、または画面の左右を長押し。画面の端から反対側へ回り込めます。</p><p>草の島が基本の道。特殊足場やコインでFEVERを狙おう。空の冒険の秘宝は村の冒険隊が測量すると復元されます。</p><p>ゲーム開始で地上から100,000 mへ。Ⅱ で一時停止と表示変更。自動観戦は記録対象外です。</p>" +
+      entry("homeBtn", "戻る"),
+  );
+  $("homeBtn").onclick = title;
+};
+
 let challenge = false;
 let training = -1;
 function expeditionMenu() {
   title();
   const count = (n: number) => quests.filter((_, i) => n & (1 << i)).length;
   dialog(
-    `<h2>✦ 空の冒険</h2><div class="skyProgress">秘宝 ${count(town.relics)} / 6　復元 ${count(town.relics & town.surveyed)} / 6</div><div id="skyMap">${quests
+    `<h2>✦ 空の冒険</h2><div class="skyProgress">秘宝 ${count(town.relics)} / ${quests.length}　復元 ${count(town.relics & town.surveyed)} / ${quests.length}</div><div id="skyMap">${quests
       .map(([name], i) => {
         const w = worlds[6 + i],
           bit = 1 << i;
@@ -164,7 +462,14 @@ function expeditionMenu() {
     .querySelectorAll<HTMLButtonElement>("[data-sky]")
     .forEach((button, i) => {
       const ctx = button.querySelector("canvas")!.getContext("2d")!;
-      ctx.setTransform(1 / 3, 0, 0, 1 / 3, 0, [-37, -5, -3, -8, -15, -4][i]);
+      ctx.setTransform(
+        1 / 3,
+        0,
+        0,
+        1 / 3,
+        0,
+        [-37, -5, -3, -8, -15, -4][i] ?? -23,
+      );
       postcardSky(ctx, i + 6);
       button.onclick = () => {
         const w = worlds[i + 6];
@@ -215,7 +520,7 @@ function enterVillage() {
 }
 $("village").onclick = enterVillage;
 function persist() {
-  if (lab || training >= 0) return;
+  if (lab || training >= 0 || watching || mode) return;
   const { volume, sensitivity, dead, smooth } = normal;
   Object.assign(recordData, {
     settings: { volume, sensitivity, dead, smooth },
@@ -240,6 +545,10 @@ function title() {
   Reflect.deleteProperty(window, "perfTest");
   Reflect.deleteProperty(window, "perfRead");
   training = -1;
+  watching = false;
+  mode = 0;
+  clean(false);
+  recent = [];
   challenge = false;
   silence();
   restore();
@@ -273,15 +582,32 @@ function start(fixture?: Kind | Kind[]) {
   inputAt = 0;
   if (lastEnd && !lab) timing.retry = performance.now() - lastEnd;
   control.clear();
+  celebrated = false;
+  if (mode) {
+    c = rules(normal, mode);
+    day = dayJST();
+  }
+  if (watching)
+    policy =
+      strategy < 0 ? strategies[Math.floor(Math.random() * 7)] : strategy;
   g = new Game(
     c,
     lab
       ? Number(($("seed") as HTMLInputElement).value)
-      : Math.random() * 2 ** 32,
+      : watching
+        ? watchSeed
+        : mode === 6
+          ? dailySeed(day)
+          : Math.random() * 2 ** 32,
     fixture,
   );
   if (!lab) {
     equip(g, town);
+    if (watching || mode) g.fox.personal = false;
+    if (watching && originWorld) {
+      startAt(g, originWorld, worlds[originWorld].m, false);
+      populate(g);
+    }
     g.sky.quest.restored = town.relics & town.surveyed;
     if (training >= 0) {
       startAt(g, training, worlds[training].m);
@@ -290,7 +616,7 @@ function start(fixture?: Kind | Kind[]) {
     trip = journey(g);
     history = [];
     next = 0;
-    g.previous = training >= 0 ? 0 : recordData.previous;
+    g.previous = training >= 0 || watching || mode ? 0 : recordData.previous;
     g.a.best = best;
     persist();
   }
@@ -316,6 +642,10 @@ function resume() {
   last = performance.now();
 }
 function pause() {
+  if (watching) {
+    autoPause();
+    return;
+  }
   if (lab) {
     if (!g.over) paused = !paused;
     control.clear();
@@ -324,6 +654,14 @@ function pause() {
   dialog(
     '<h2>一時停止</h2><button class="gold" id="resume">続ける</button><button id="edit">操作・サウンド設定</button><button id="exit">タイトルへ</button>',
   );
+  card.insertAdjacentHTML("afterbegin", displaySelect());
+  bindView();
+  if (mode) {
+    $("resume").onclick = resume;
+    $("exit").onclick = menuTrials;
+    $("edit").hidden = true;
+    return;
+  }
   if (training >= 0) {
     $("exit").textContent = challenge ? "空の地図へ" : "村へ戻る";
     $("exit").onclick = challenge ? expeditionMenu : enterVillage;
@@ -336,7 +674,7 @@ function pause() {
   $("edit").onclick = () => settings(true);
 }
 function tick() {
-  if (!lab && g.time >= next) {
+  if (!lab && !watching && !mode && g.time >= next) {
     history.push(g.snapshot());
     if (history.length > 13) history.shift();
     next += 0.25;
@@ -346,9 +684,11 @@ function tick() {
     inputAt = 0;
   }
   const t0 = performance.now();
-  g.policy = lab
-    ? Number(($("policy") as HTMLSelectElement).value) || Number(special)
-    : 0;
+  g.policy = watching
+    ? policy
+    : lab
+      ? Number(($("policy") as HTMLSelectElement).value) || Number(special)
+      : 0;
   if (probe.enabled) {
     probe.steps++;
     if (probe.mode === "stress") stressTick(g);
@@ -365,7 +705,13 @@ function tick() {
   mark("physics");
   const hit = g.step(input, command?.cpu ?? auto);
   mark("discovery");
-  if (!lab && training < 0) register(g, trip.log);
+  const regular = !lab && !mode && !watching && training < 0;
+  const reached = regular && !celebrated && g.score >= 100000;
+  if (reached) {
+    found(g, "title/infinity");
+    announce(g, "無限の旅人", 100);
+  }
+  if (regular) register(g, trip.log);
   else if (probe.enabled) simulateRecords(g);
   mark("highlight");
   if (capture && probe.mode !== "no-highlight") rec.end(g, input);
@@ -377,7 +723,26 @@ function tick() {
   if (g.sky.stageTime === g.time)
     tone(330 + g.sky.id * 70, v, 0.54, 840 + g.sky.id * 95);
   if (g.saveAt === g.time) tone(290, v, 0.55, 1500);
-  if (g.starAt === g.time && !lab && training < 0) {
+  if (reached) {
+    celebrate();
+    return;
+  }
+  if (watching) {
+    watchBest = Math.max(watchBest, g.score);
+    if (g.over) {
+      if (looping) {
+        recent = [...rec.clips, ...recent].slice(0, 4);
+        restarts++;
+        start();
+      } else autoPause();
+    }
+    return;
+  }
+  if (mode && g.over) {
+    trialResult();
+    return;
+  }
+  if (g.starAt === g.time && regular) {
     for (const [id, m] of Object.entries(g.a.echoes)) data.echoes[id] ??= m;
     save("profile", data);
     for (const id of g.found) recordData.stars[id] ??= new Date().toISOString();
@@ -495,7 +860,7 @@ function tick() {
   $("again").onclick = () => start();
   $("exit").onclick = title;
 }
-type Range = [keyof Config, string, number, number, number];
+type Range = [keyof typeof defaults, string, number, number, number];
 const ranges: Range[] = [
   ["sensitivity", "感度", 0.2, 3, 0.1],
   ["dead", "遊び角 °", 0, 15, 1],
@@ -543,7 +908,7 @@ function bind(root: HTMLElement) {
   root.querySelectorAll<HTMLInputElement>("[data-key]").forEach(
     (el) =>
       (el.oninput = () => {
-        const k = el.dataset.key as keyof Config;
+        const k = el.dataset.key as keyof typeof defaults;
         c[k] = Number(el.value);
         $("v" + k).textContent = el.value;
         if (k === "width")
@@ -563,6 +928,7 @@ function bind(root: HTMLElement) {
 function settings(inGame = false) {
   dialog(
     "<h2>設定</h2>" +
+      displaySelect() +
       quality() +
       options() +
       album() +
@@ -593,6 +959,7 @@ function settings(inGame = false) {
       '<button class="gold" id="done">戻る</button>',
   );
   bind(card);
+  bindView();
   preferences(false);
   bindAlbum(() => (muted ? 0 : c.volume));
   $("done").onclick = () => {
@@ -703,7 +1070,7 @@ function labScreen() {
     g.c = c;
     paused = true;
     panel.querySelectorAll<HTMLInputElement>("[data-key]").forEach((el) => {
-      const k = el.dataset.key as keyof Config;
+      const k = el.dataset.key as keyof typeof defaults;
       el.value = String(c[k]);
       $("v" + k).textContent = el.value;
     });
@@ -807,6 +1174,13 @@ $("lab").onclick = () => {
 $("museum").onclick = () => {
   dialog("");
   museum(card, title, muted ? 0 : c.volume);
+  if (town.infinity) {
+    card.insertAdjacentHTML(
+      "afterbegin",
+      "<details><summary>∞ 無限の旅人</summary>" + trophyHtml + "</details>",
+    );
+    trophy();
+  }
 };
 $("play").onclick = () => start();
 $("settings").onclick = () => settings();
@@ -827,6 +1201,8 @@ window.addEventListener("keydown", (e) => {
     e.code === "Escape" &&
     !e.repeat &&
     home.hidden &&
+    !playback &&
+    !$("continueSky") &&
     !g.over &&
     !(challenge && g.sky.quest.won)
   )
@@ -904,22 +1280,25 @@ function loop(now: number) {
   if ($("score").textContent !== g.score + " m")
     $("score").textContent = g.score + " m";
   if (!lab && home.hidden) {
-    const hint =
-      training >= 0
-        ? challenge
-          ? ""
-          : "練習旅行・記録対象外"
-        : control.status.includes("不可")
-          ? "傾き取得不可・左右タッチ"
-          : g.time < 3
-            ? {
-                keys: "← → または A / D で移動",
-                mouse: "マウスで左右に移動",
-                drag: "押した位置から左右にドラッグ",
-                touch: "画面の左・右を長押し",
-                tilt: "端末を左右に傾ける",
-              }[control.mode]
-            : "";
+    const hint = watching
+      ? "AUTO " + policies[policy] + "　最高 " + watchBest + " m"
+      : mode
+        ? statusOf(g, mode)
+        : training >= 0
+          ? challenge
+            ? ""
+            : "練習旅行・記録対象外"
+          : control.status.includes("不可")
+            ? "傾き取得不可・左右タッチ"
+            : g.time < 3
+              ? {
+                  keys: "← → または A / D で移動",
+                  mouse: "マウスで左右に移動",
+                  drag: "押した位置から左右にドラッグ",
+                  touch: "画面の左・右を長押し",
+                  tilt: "端末を左右に傾ける",
+                }[control.mode]
+              : "";
     if ($("hint").textContent !== hint) $("hint").textContent = hint;
   }
   if (lab && probe.mode !== "no-ui") {

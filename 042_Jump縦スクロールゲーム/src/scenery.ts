@@ -1,6 +1,8 @@
 import type { Game } from "./stage.ts";
 import { worlds, climates, times, festivals, islands } from "./world.ts";
 import type { Platform } from "./physics.ts";
+import { view } from "./modes.ts";
+import { cosmos, motion } from "./cosmos.ts";
 import { skyTile, specialArt, skyEffects } from "./sky-art.ts";
 import { objective } from "./adventure.ts";
 type C = CanvasRenderingContext2D;
@@ -88,9 +90,11 @@ function tile(id: number, l: number) {
       oval(c, 252, 214, 54, 54, "#fff9ab");
       for (let j = 0; j < 6; j++)
         b(174, 225 + j * 8, 150, 2 + j / 2, "#ff946e");
-    } else oval(c, 275, 180, 47, 47, "#fffcd475");
+    } else if (id < 12) oval(c, 275, 180, 47, 47, "#fffcd475");
     for (let i = 0; i < 18; i++)
       b((i * 73) % 360, 20 + ((i * 119) % 640), 3, 3, "#ffffff88");
+  } else if (id >= 12) {
+    cosmos(c, id, l);
   } else if (id >= 8) {
     skyTile(c, id, l, p);
   } else if (id === 6) {
@@ -275,7 +279,13 @@ export function scenery(c: C, g: Game, t: number) {
     for (let l = 0; l < 3; l++) {
       const start = performance.now();
       c.globalAlpha = alpha * [1, 0.68, 0.74][l];
-      const image = tile(id, l);
+      const cycle = Math.floor(g.score / 180);
+      const image = tile(
+        id === 19 && l
+          ? ((Math.imul(g.a.seed + cycle, 2654435761) >>> 0) + l * 7) % 19
+          : id,
+        l,
+      );
       const y =
         Math.floor(
           g.cam * [0, 0.08, 0.19][l] + (s.event === 4 && l ? t * 25 : 0),
@@ -297,6 +307,7 @@ export function scenery(c: C, g: Game, t: number) {
               4,
               "#4b214856",
             );
+    if (id >= 12) motion(c, g, id, t);
     if (id === 5 || id === 3)
       for (let i = 0; i < 6; i++)
         for (let j = 0; j < 65; j++)
@@ -451,10 +462,14 @@ export function overlaySky(
   badge: Badge,
 ) {
   const s = g.sky;
-  if (s.id >= 6)
+  if (
+    s.id >= 6 &&
+    g.c.mode !== 5 &&
+    (!view.clean || [7, 8, 9, 10].includes(s.id))
+  )
     badge(
       180,
-      643,
+      624,
       objective(g),
       s.quest.restored & (1 << (s.id - 6)) ? "#fff792" : "#b5fff2",
       13,
@@ -511,13 +526,14 @@ export function overlaySky(
     cloud(c, 271, 162, 0.6, "#fffbe0");
     badge(295, 153, "♪" + (note.tone + 1), "#ffffbc", 12);
   }
-  badge(
-    180,
-    13,
-    worlds[s.id].name + " · " + times[s.day] + " · " + climates[s.weather],
-    "#e1f8ff",
-    11,
-  );
+  if (!view.clean)
+    badge(
+      180,
+      13,
+      worlds[s.id].name + " · " + times[s.day] + " · " + climates[s.weather],
+      "#e1f8ff",
+      11,
+    );
   if (g.time < s.noticeUntil || s.event >= 0)
     badge(
       180,
