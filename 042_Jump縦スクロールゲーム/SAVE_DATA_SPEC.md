@@ -1,3 +1,7 @@
+# v0.7.0　保存項目
+
+旧キーを継続し jump-infinity.v2 内に display と records を追加。日替わりのキーは日本時間で YYYY-MM-DD。村の version は5のまま、relics と surveyed は0〜16383へ拡張。既存の下位6ビットを保持。infinity は通常到達日時。経路は world/0〜19。図鑑称号は title/infinity。自動観戦の高記録・ハイライトはセッション内のみ。
+
 # v0.6.0　互換性
 
 ji5.village の version は5を維持。relics と surveyed は各0〜63の整数。ビット0〜5は順に夕焼け、天空遺跡、虹、雷雲、機械都市、浮遊城を示す。論理積が復元状態。未設定や範囲外は0とする。life.reports の partner は任意の同行者ID。world/5 は引き続き天空の海。新世界は world/6〜11。旧スナップショットにミッション状態と追加足場の統計がなければ初期値を補う。

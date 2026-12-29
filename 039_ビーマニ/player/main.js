@@ -1,3 +1,4 @@
+import { keyboardLayout, keys, paintBar } from './keyboard.js';
 import { stageController } from './visuals.js';
 import { showAddresses } from './access.js';
 import { readFreeKeys, feedbackAlpha } from './feedback.js';
@@ -415,35 +416,46 @@ function refreshLaneInput(lane) {
   pads[lane].dataset.active = String(active);
 }
 
+let geometry, geometryWidth, geometryPixels;
 function draw(frame, rafMs) {
   const ratio = Math.min(2, window.devicePixelRatio || 1);
-  const width = Math.max(1, Math.round(canvas.clientWidth * ratio));
+  const cssWidth = Math.max(1, canvas.clientWidth);
+  const width = Math.max(1, Math.round(cssWidth * ratio));
   const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
   if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
   stage.render(song, frame, platter, rafMs, [...pointerStarts.values()].some(p=>p.index===5));
-  const step = width / 6.8;
-  const laneWidth = lane => lane===5 ? step*1.8 : step;
+  if (geometryWidth !== cssWidth || geometryPixels !== width) {
+    geometryWidth = cssWidth;
+    geometryPixels = width;
+    geometry = keyboardLayout(cssWidth, width);
+    $('pads').style.gridTemplateColumns = geometry.map(g => g.cssSize + 'fr').join(' ');
+  }
   const line = Math.round(height * 0.88);
   for (let lane = 0; lane < 6; lane++) {
-    paint.fillStyle = lane === 5 ? '#282421' : lane % 2 ? '#172130' : '#101923';
-    paint.fillRect(lane * step, 0, Math.ceil(laneWidth(lane)), height);
+    const {left, width: span, key} = geometry[lane];
+    paint.fillStyle = key.track;
+    paint.fillRect(left, 0, Math.ceil(span), height);
     const started = lanePressStarted[lane];
     if (started !== null) {
       const flash = reduceMotion.matches ? 0 : Math.max(0, 1 - Math.max(0, rafMs - started) / laneFlashMs);
-      const color = lane === 5 ? '255, 168, 91' : '90, 193, 255';
-      paint.fillStyle = `rgba(${color}, ${0.16 + flash * 0.19})`;
-      paint.fillRect(lane * step, 0, Math.ceil(laneWidth(lane)), height);
+      const color = key.light;
+      paint.fillStyle = `rgba(${color}, ${0.14 + flash * 0.15})`;
+      paint.fillRect(left, 0, Math.ceil(span), height);
       paint.fillStyle = `rgba(${color}, ${0.19 + flash * 0.12})`;
-      paint.fillRect(lane * step, line, Math.ceil(laneWidth(lane)), height - line);
+      paint.fillRect(left, line, Math.ceil(span), height - line);
     }
-    paint.fillStyle = '#364757';
-    paint.fillRect(Math.floor(lane * step), 0, 1, height);
+    paint.fillStyle = key.kind === 'scratch' ? '#c27749' : '#31465e';
+    paint.fillRect(Math.floor(left), 0, ratio, height);
   }
   paint.save();
   paint.shadowColor = paint.fillStyle = '#56f6ff';
   paint.shadowBlur = 8 * ratio;
   paint.fillRect(0, line, width, 2 * ratio);
   paint.restore();
+  for (const {center, noteWidth, key} of geometry) {
+    paint.fillStyle = key.edge;
+    paint.fillRect(center - noteWidth/2, line - ratio, noteWidth, 2*ratio);
+  }
   if (!song || mode() === 'background') return;
   const displayFrame = shiftFrame(frame, timing().displayMs, song.rate);
   const speed = Number($('speed').value);
@@ -453,9 +465,7 @@ function draw(frame, rafMs) {
     if (game.used.has(note.id)) continue;
     const y = noteY(note.judge, displayFrame, song.rate, line, 1.7 / speed);
     if (y < -14 || y > line) continue;
-    paint.fillStyle = note.lane === 5 ? '#ffcb87' : note.lane % 2 ? '#8cbcff' : '#cde8f6';
-    const inset = Math.max(2, step * 0.09);
-    paint.fillRect(note.lane * step + inset, y - 4 * ratio, laneWidth(note.lane) - inset * 2, 8 * ratio);
+    paintBar(paint, geometry[note.lane], y, ratio);
   }
   // The strip below the judgment line is outside the incoming notes.
   for (let lane = 0; lane < 6; lane++) {
@@ -465,16 +475,17 @@ function draw(frame, rafMs) {
     if (!alpha) { laneGrades[lane] = null; continue; }
     const h = Math.min(height - line - 3 * ratio, 26 * ratio);
     if (h < 5 * ratio) continue;
-    const cx = step * lane + laneWidth(lane)/2, y = line + 3 * ratio;
+    const {center: cx, left, width: span} = geometry[lane];
+    const y = line + 3 * ratio;
     paint.save();
     paint.globalAlpha = alpha * (mark.grade === 'FREE' ? .58 : mark.grade === 'GOOD' ? .8 : 1);
     paint.fillStyle = mark.grade === 'FREE' ? '#6846a6' : ['MISS', 'BAD'].includes(mark.grade) ? '#973541' : '#0c646d';
-    paint.fillRect(lane * step + 1, y, laneWidth(lane) - 2, h);
+    paint.fillRect(left + 1, y, span - 2, h);
     paint.fillStyle = ['PERFECT','GREAT'].includes(mark.grade) ? '#87ffff' : 'white';
     paint.font = 'bold ' + Math.round(h * .63) + 'px system-ui';
     paint.textAlign = 'center';
     paint.textBaseline = 'middle';
-    paint.fillText(mark.grade === 'FREE' ? '♪ FREE' : mark.grade, cx, y + h / 2, Math.max(1, laneWidth(lane) - 5 * ratio));
+    paint.fillText(mark.grade === 'FREE' ? '♪ FREE' : mark.grade, cx, y + h / 2, Math.max(1, span - 5 * ratio));
     paint.restore();
   }
 }
@@ -534,6 +545,7 @@ LANES.forEach((lane, index) => {
   const pad = document.createElement('button');
   pad.type = 'button';
   pad.className = 'pad';
+  pad.dataset.key = keys[index].kind;
   const hint = document.createElement('small');
   const cap = document.createElement('span');
   cap.className = index === 5 ? 'caption' : 'cap';

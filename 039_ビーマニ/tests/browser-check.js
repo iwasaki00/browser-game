@@ -102,6 +102,12 @@ async function runBrowser(name, executable, url) {
     }`);
     const position = () => evaluate('parseFloat(document.querySelector("#position").textContent)');
     await send('Runtime.enable');
+    if (process.argv[2] === '--keyboard') {
+      const { keyboardCheck } = await import('./keyboard-browser.js');
+      await keyboardCheck({send,evaluate,wait,click,name,url});
+      assert.deepEqual(exceptions,[]);
+      return;
+    }
     if (process.argv[2] === '--library') {
       const { checkLibrary } = await import('./library-browser.js');
       await checkLibrary({send,evaluate,click,wait,name,url,fixture:playerPackage});

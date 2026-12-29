@@ -1,3 +1,11 @@
+# JUMP INFINITY v0.7.0　FINAL EXPANSION
+
+[ゲームを起動](index.html) ・ [遊び方](GAME_MODE_SPEC.md) ・ [動画と性能グラフ](final-media/index.html) ・ [検証報告](FINAL_EXPANSION_REPORT.md)
+
+PCでは同梱の index.html をブラウザで開き「ゲーム開始」。dist/game.js と style.css を同じ配布構成で置く。自動ジャンプ中に左右キーまたは A / D で移動する。タッチでは左右を長押し。ローカル開発は npm.cmd run dev、再ビルドは npm.cmd run build。保存はブラウザと起動元ごとに異なるため、移行前に村の「くらし → 記録の管理」でバックアップする。
+
+全20世界。新しい8世界は「空の冒険」と「自動観戦」からも開始可能。チャレンジ6種は独立記録。通常プレイの100,000 m到達が称号「無限の旅人」の条件。詳細は [正式完成の判定項目](RELEASE_CHECKLIST.md) を参照。以下は旧版の記録。
+
 # JUMP INFINITY v0.6.0　WORLD EXPANSION & SKY ADVENTURE
 
 [ゲームを起動](index.html) ・ [動画と性能グラフ](adventure-media/index.html) ・ [実装と検証](SKY_ADVENTURE_REPORT.md)

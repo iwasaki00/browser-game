@@ -1,3 +1,13 @@
+# v0.7.0　限定検証
+
+[結果詳細](FINAL_EXPANSION_REPORT.md) ・ [生データと動画](final-media/index.html)
+
+- npm.cmd run build、node world-test.mjs、node adventure-test.mjs、node archive-test.mjs、node final-test.mjs が成功。
+- node final-browser.mjs と node final-browser.mjs webkit でモードの操作と記録を確認。到達演出と落下は状態を調整して境界を検査。実際の地上からの到達は別のNode試験で確認。
+- node final-worlds.mjs chromium / webkit で8世界を確認。node adventure-lab.mjs --final で入力再生と200回の切り替え。node final-webkit.mjs は追加比較を出力後に終了待ちが残った。
+- node benchmark/run.mjs 070 600 と node benchmark/run.mjs 070 180 spectate で比較用と高高度用を分離。node final-report.mjs で集計、node final-review.mjs で報告ページを検査。
+- node final-movie.mjs で動作動画を作成。FFmpeg使用。全件GUI・村100日・152アニメーション試験は対象外。
+
 # v0.6.0　対象試験
 
 [試験結果・画像・範囲](SKY_ADVENTURE_REPORT.md) ・ [動画](adventure-media/sky-adventure.mp4)
