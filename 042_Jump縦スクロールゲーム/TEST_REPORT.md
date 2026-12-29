@@ -1,3 +1,19 @@
+# v0.8.0　FINAL POLISH　2026年12月29日
+
+**iPhone実機の基本動作はユーザー確認済み。問題なしとの評価。** 詳細な端末条件と今回の変更後の実機再確認は報告されていない。[個別の未確認項目](IPHONE_ACCEPTANCE_TEST.md)
+
+npm.cmd run build で型検査と本番ビルド成功。配布用JSは197.53 kB、gzip 86.64 kB。node polish-test.mjs を隔離したブラウザで実行。配布用 index.html を直接開いた。
+
+|変更・影響範囲|Chromium|Windows WebKit|
+|---|---|---|
+|320×568、390×844、1100×820、360×680のタイトルボタン配置と文字幅|合格|合格|
+|遊び方、設定、開始、停止、タイトルへ戻る|合格|合格|
+|JSON出力、無効ファイル拒否、最高高度を表示して取消、同一ファイルで再試行|合格|合格|
+|復元後に再読込し最高高度の一致を確認、村からも無効ファイルを拒否|合格|合格|
+|ページ例外|0件|0件|
+
+[タイトル](polish-media/title.png) ・ [遊び方](polish-media/help.png) ・ [記録の管理](polish-media/records.png) のBESTはテスト値。画面寸法はPC上のブラウザで指定した。既存の全回帰、長時間稼働、FPS比較は今回の変更対象外。下記は前版での測定。
+
 # v0.7.0　限定検証
 
 [結果詳細](FINAL_EXPANSION_REPORT.md) ・ [生データと動画](final-media/index.html)

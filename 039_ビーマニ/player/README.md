@@ -1,6 +1,8 @@
-# RHYTHM AUDIO LAB PLAYER v0.9.7.3 — CLASSIC NOTE & KEYBOARD REDESIGN
+# RHYTHM AUDIO LAB PLAYER v0.9.7.4 — KEYBOARD LAYOUT SWITCH
 
-[限定試験・画面例](../reports/v0.9.7.3/README.md)
+[限定試験・画面例](../reports/v0.9.7.4/README.md)
+
+「設定」または一時停止中の「詳細設定・診断」で「鍵盤レイアウト」を変更できます。ピアノ風（既定）は黒鍵が細く短く、等間隔は5鍵の幅と長さがそろいます。設定は同じブラウザ・同じサイトで復元されます。
 
 白い幅広ノートはKEY1・3・5、青い細いノートはKEY2・4、オレンジはSCRです。短い黒鍵の下側も同じ黒鍵として押せます。指を滑らせても、押し始めた鍵盤に入力されます。
 

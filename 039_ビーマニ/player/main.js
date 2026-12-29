@@ -93,7 +93,49 @@ function showResult() {
     '\n\n入力ログ\n' + log.inputs.map(i=>[i.lane,i.grade ?? (i.freeSounds?.length?'FREE':'—'),i.deltaMs==null?'':i.deltaMs.toFixed(1)+' ms'].join(' ')).join('\n');
 }
 
+const layoutSelect = $('keyboard-layout');
+const preview = $('keyboard-preview');
+const layoutKey = 'ral.keyboardLayout';
+let layoutMode = 'piano';
+try {
+  if (localStorage.getItem(layoutKey) === 'equal') layoutMode = 'equal';
+} catch { /* Storage is optional. */ }
+layoutSelect.value = layoutMode;
+for (const [index,key] of keys.entries()) {
+  const cell = document.createElement('span');
+  cell.dataset.key = key.kind;
+  cell.textContent = index === 5 ? 'SCR' : String(index+1);
+  preview.append(cell);
+}
+
+function columns(lanes) {
+  return lanes.map(lane => lane.cssSize + 'fr').join(' ');
+}
+
+function previewLayout() {
+  preview.dataset.layout = layoutMode;
+  const width = canvas.clientWidth || document.querySelector('.shell').clientWidth;
+  preview.style.gridTemplateColumns = columns(keyboardLayout(width, width, layoutMode));
+}
+previewLayout();
+window.addEventListener('resize', previewLayout);
+layoutSelect.onchange = () => {
+  if (layoutSelect.disabled) {
+    layoutSelect.value = layoutMode;
+    return;
+  }
+  layoutMode = layoutSelect.value;
+  previewLayout();
+  try {
+    localStorage.setItem(layoutKey, layoutMode);
+    $('layout-warning').hidden = true;
+  } catch {
+    $('layout-warning').hidden = false;
+  }
+};
+
 function switchScreen(state) {
+  layoutSelect.disabled = !['ready','paused','interrupted'].includes(state);
   const page = state === 'ended' ? 'results' : state === 'ready' ? 'home' : 'game';
   if (document.body.dataset.page !== page) window.scrollTo(0,0);
   document.body.dataset.page = page;
@@ -416,7 +458,7 @@ function refreshLaneInput(lane) {
   pads[lane].dataset.active = String(active);
 }
 
-let geometry, geometryWidth, geometryPixels;
+let geometry, geometryWidth, geometryPixels, geometryMode;
 function draw(frame, rafMs) {
   const ratio = Math.min(2, window.devicePixelRatio || 1);
   const cssWidth = Math.max(1, canvas.clientWidth);
@@ -424,11 +466,13 @@ function draw(frame, rafMs) {
   const height = Math.max(1, Math.round(canvas.clientHeight * ratio));
   if (canvas.width !== width || canvas.height !== height) { canvas.width = width; canvas.height = height; }
   stage.render(song, frame, platter, rafMs, [...pointerStarts.values()].some(p=>p.index===5));
-  if (geometryWidth !== cssWidth || geometryPixels !== width) {
+  if (geometryWidth !== cssWidth || geometryPixels !== width || geometryMode !== layoutMode) {
+    geometryMode = layoutMode;
     geometryWidth = cssWidth;
     geometryPixels = width;
-    geometry = keyboardLayout(cssWidth, width);
-    $('pads').style.gridTemplateColumns = geometry.map(g => g.cssSize + 'fr').join(' ');
+    geometry = keyboardLayout(cssWidth, width, layoutMode);
+    $('pads').dataset.layout = layoutMode;
+    $('pads').style.gridTemplateColumns = columns(geometry);
   }
   const line = Math.round(height * 0.88);
   for (let lane = 0; lane < 6; lane++) {

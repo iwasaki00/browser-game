@@ -1,6 +1,6 @@
-# 遊び方と記録　v0.7.0
+# 遊び方と記録　v0.8.0
 
-[起動](index.html) ・ [操作動画](final-media/index.html) ・ [タイトル画面](final-media/title.png)
+[起動](index.html) ・ [操作説明書](USER_GUIDE.md) ・ [前版の操作動画](final-media/index.html) ・ [タイトル画面](polish-media/title.png)
 
 キツネは自動で跳ぶ。PCでは ← → または A / D、タッチでは画面の左右を長押し。横端は反対側に通じる。Ⅱで一時停止。画面下に落ち、復帰効果がなければ終了。通常とチャレンジの結果画面で「もう一度」を押すと再開する。
 

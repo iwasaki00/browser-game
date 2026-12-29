@@ -61,7 +61,7 @@
     <button id="play" class="primary" disabled>プレイ開始</button>
   </div>
   <p id="status" role="status"></p>
-  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.7.3</small></div>
+  <div class="home lower"><button id="practice-open">初めて遊ぶ</button><span id="current-keys"></span><small>PLAYER　v0.9.7.4</small></div>
   <div id="stage"><canvas width="960" height="240" aria-hidden="true"></canvas><span>VISUAL STAGE</span></div>
   <section class="playfield" aria-label="6レーンの演奏画面">
         <div class="board">
@@ -93,6 +93,14 @@
           <small id="free-help">ノート以外でもキー音を鳴らせます</small>
         </section>
 
+  <label class="layout-choice">鍵盤レイアウト
+    <select id="keyboard-layout">
+      <option value="piano">ピアノ風（既定）</option>
+      <option value="equal">等間隔</option>
+    </select>
+  </label>
+  <div id="keyboard-preview" aria-hidden="true"></div>
+  <small id="layout-warning" hidden>設定を保存できませんでした。今回は選択した配置で遊べます。</small>
   <div class="visual-settings">
     <label>ノート速度 <select id="speed"><option value="1">1.0×</option><option value="1.5">1.5×</option><option value="2">2.0×</option><option value="2.5">2.5×</option><option value="3">3.0×</option><option value="3.5">3.5×</option><option value="4">4.0×</option><option value="4.5">4.5×</option><option value="5">5.0×</option><option value="5.5">5.5×</option><option value="6">6.0×</option></select></label>
   </div>

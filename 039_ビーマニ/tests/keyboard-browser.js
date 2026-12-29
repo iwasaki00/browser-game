@@ -6,7 +6,7 @@ import {setTimeout as delay} from 'node:timers/promises';
 import {execFileSync} from 'node:child_process';
 
 export async function keyboardCheck({send,evaluate,wait,click,url,name}){
-  const dir='reports/v0.9.7.3';
+  const dir='reports/v0.9.7.4';
   await mkdir(dir,{recursive:true});
   const shot=async key=>{
     const {data}=await send('Page.captureScreenshot',{format:'png'});
@@ -21,6 +21,28 @@ export async function keyboardCheck({send,evaluate,wait,click,url,name}){
   await wait('document.querySelectorAll(".pad").length===6','keyboard ready');
   await size(390,844);
   await send('Page.bringToFront');
+  const selectValue='document.querySelector("#keyboard-layout").value';
+  assert.equal(await evaluate(selectValue),'piano');
+  const choose=async (mode,home=false)=>{
+    await click(home?'[data-open=prefs]':'#more');
+    await wait('document.querySelector("#prefs").open','settings');
+    await evaluate(`(()=>{
+      const e=document.querySelector('#keyboard-layout');
+      if(e.disabled) throw Error('disabled');
+      e.value='${mode}';e.dispatchEvent(new Event('change',{bubbles:true}));
+    })()`);
+    await delay(100);
+    if(home) await shot('settings');
+    await click('#prefs .close-dialog');
+    assert.equal(await evaluate('document.querySelector("#keyboard-preview").dataset.layout'),mode);
+    if(!home) await wait(`document.querySelector('#pads').dataset.layout==='${mode}'`,'drawn');
+  };
+  await choose('equal',true);
+  await evaluate('window.beforeReload=true');
+  await send('Page.reload',{ignoreCache:true});
+  await delay(400);
+  await wait('!window.beforeReload && document.querySelectorAll(".pad").length===6','reload');
+  assert.equal(await evaluate(selectValue),'equal');
   const {root}=await send('DOM.getDocument');
   const {nodeId}=await send('DOM.querySelector',{nodeId:root.nodeId,selector:'#zip'});
   await send('DOM.setFileInputFiles',{nodeId,files:[await realpath('songs/demo-ja/v1/song.zip')]});
@@ -45,54 +67,71 @@ export async function keyboardCheck({send,evaluate,wait,click,url,name}){
   await click('#pause');
   await wait(state('paused'),'paused');
   const measurements=[];
+  const position='document.querySelector("#position").dataset.frame';
+  await evaluate('new Promise(done=>requestAnimationFrame(()=>requestAnimationFrame(()=>done(true))))');
+  const frozen=await evaluate(position);
   for(const [w,h] of [[320,568],[375,812],[390,844],[1366,768]]){
     await size(w,h,w<600);
-    const result=await evaluate(`(async()=>{
-      const {keyboardLayout}=await import('./keyboard.js');
-      const canvas=document.querySelector('#highway'), rect=canvas.getBoundingClientRect();
-      const keys=keyboardLayout(rect.width,canvas.width);
-      const centers=[],widths=[];
-      let error=0;
-      for(const [i,pad] of [...document.querySelectorAll('.pad')].entries()){
-        const box=pad.getBoundingClientRect(), face=pad.querySelector('.cap,.platter').getBoundingClientRect();
-        const cx=rect.x+keys[i].center*rect.width/canvas.width;
-        error=Math.max(error,Math.abs(cx-box.x-box.width/2),Math.abs(cx-face.x-face.width/2));
-        centers.push(cx);widths.push(box.width);
-        for(const x of [box.left+1,cx,box.right-1]) for(const y of [box.top+5,box.bottom-5]){
-          if(document.elementFromPoint(x,y)?.closest('.pad')!==pad) throw Error('wrong region '+i+' '+x+','+y);
+    for(const layout of ['piano','equal']){
+      await choose(layout);
+      const result=await evaluate(`(async()=>{
+        const {keyboardLayout}=await import('./keyboard.js');
+        const canvas=document.querySelector('#highway'), rect=canvas.getBoundingClientRect();
+        const keys=keyboardLayout(rect.width,canvas.width,document.querySelector('#pads').dataset.layout);
+        const centers=[],faces=[],widths=[];
+        let error=0;
+        for(const [i,pad] of [...document.querySelectorAll('.pad')].entries()){
+          const box=pad.getBoundingClientRect(), face=pad.querySelector('.cap,.platter').getBoundingClientRect();
+          const cx=rect.x+keys[i].center*rect.width/canvas.width;
+          error=Math.max(error,Math.abs(cx-box.x-box.width/2),Math.abs(cx-face.x-face.width/2));
+          centers.push(cx);widths.push(box.width);faces.push(face.width);
+          for(const x of [box.left+1,cx,box.right-1]) for(const y of [box.top+5,box.bottom-5]){
+            if(document.elementFromPoint(x,y)?.closest('.pad')!==pad) throw Error('wrong region '+i+' '+x+','+y);
+          }
         }
-      }
-      return {widths,centers,error,inside:document.querySelector('#pads').getBoundingClientRect().bottom<=innerHeight};
-    })()`);
-    assert.ok(result.error<.5 && result.inside && Math.min(...result.widths)>=44,JSON.stringify(result));
-    measurements.push({w,h,...result});
-    await start('#play');
-    await shot('deck-'+w);
-    await click('#pause');
+        return {faces,widths,centers,error,inside:document.querySelector('#pads').getBoundingClientRect().bottom<=innerHeight};
+      })()`);
+      assert.ok(result.error<.5 && result.inside && Math.min(...result.widths)>=44,JSON.stringify(result));
+      if(layout==='equal'){
+        for(const values of [result.widths,result.faces]) assert.ok(values.slice(0,5).every(v=>Math.abs(v-values[0])<.04),JSON.stringify(result));
+        const piano=measurements.at(-1);
+        assert.ok(Math.abs(piano.centers[5]-result.centers[5])<.04 && Math.abs(piano.widths[5]-result.widths[5])<.04);
+      } else assert.ok(result.faces[1]<result.faces[0]);
+      measurements.push({w,h,layout,...result});
+      assert.equal(await evaluate(position),frozen);
+      await shot(layout+'-'+w);
+    }
   }
   await writeFile(join(dir,name+'-layout.json'),JSON.stringify(measurements,null,2));
   await size(390,844);
-  await start('#retry');
-  const points=await evaluate(`[...document.querySelectorAll('.pad')].map((el,i)=>{
-    const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height*.64,id:i+1}
-  })`);
-  const touch=(type,touchPoints=[])=>send('Input.dispatchTouchEvent',{type,touchPoints});
+  await start('#play');
+  assert.ok(await evaluate('document.querySelector("#keyboard-layout").disabled'));
+  await click('#pause');
   const check=async indexes=>assert.deepEqual(await evaluate('[...document.querySelectorAll(".pad")].flatMap((p,i)=>p.dataset.active==="true"?[i]:[])'),indexes);
-  for(let i=0;i<5;i++){
-    await touch('touchStart',[points[i]]);
-    await check([i]);
-    await touch('touchMove',[{...points[i+1],id:points[i].id}]);
-    await check([i]);
-    await touch('touchEnd');await check([]);
+  for(const layout of ['piano','equal']){
+    await choose(layout);
+    await start('#retry');
+    const points=await evaluate(`[...document.querySelectorAll('.pad')].map((el,i)=>{
+      const r=el.getBoundingClientRect();return {x:r.x+r.width/2,y:r.y+r.height*.64,id:i+1}
+    })`);
+    const touch=(type,touchPoints=[])=>send('Input.dispatchTouchEvent',{type,touchPoints});
+    for(let i=0;i<5;i++){
+      await touch('touchStart',[points[i]]);
+      await check([i]);
+      await touch('touchMove',[{...points[i+1],id:points[i].id}]);
+      await check([i]);
+      await touch('touchEnd');await check([]);
+    }
+    await touch('touchStart',points);
+    await check([0,1,2,3,4]);
+    points[5].x-=60;
+    await touch('touchMove',points);
+    await check([0,1,2,3,4,5]);
+    await shot('chord-'+layout);
+    await touch('touchCancel');await check([]);
+    await click('#pause');
   }
-  await touch('touchStart',points);
-  await check([0,1,2,3,4]);
-  points[5].x-=60;
-  await touch('touchMove',points);
-  await check([0,1,2,3,4,5]);
-  await shot('chord');
-  await touch('touchCancel');await check([]);
-  await click('#pause');await size(1366,768,false);
+  await size(1366,768,false);
   await start('#retry');
   for(const [i,code] of ['KeyA','KeyS','KeyD','KeyF','KeyG','Space'].entries()){
     await send('Input.dispatchKeyEvent',{type:'keyDown',code});

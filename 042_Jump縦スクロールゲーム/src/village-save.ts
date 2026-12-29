@@ -317,7 +317,7 @@ export function journey(g: Game) {
     changes.push(...grow(v, [...visits], true), ...stock(v, g.fox.observed));
     v.routes.unshift({
       seed: g.a.seed,
-      version: "0.7.0",
+      version: "0.8.0",
       height: g.score,
       hero: g.fox.id,
       personal: g.fox.personal,

@@ -3,10 +3,17 @@ import assert from 'node:assert/strict';
 import {keyboardLayout,paintBar} from '../player/keyboard.js';
 import {noteY} from '../player/game.js';
 
-for(const w of [308,363,378,714]) test('keys and bars '+w,()=>{
+for(const mode of ['piano','equal']) for(const w of [308,363,378,714]) test(mode+' keys and bars '+w,()=>{
   for(const dpr of [1,1.25,2]){
     const width=Math.round(w*dpr);
-    const layout=keyboardLayout(w,width);
+    const layout=keyboardLayout(w,width,mode);
+    const original=keyboardLayout(w,width);
+    if(mode==='piano') assert.deepEqual(layout,original);
+    else {
+      assert.ok(layout.slice(0,5).every(l=>l.width===layout[0].width));
+      assert.ok(Math.abs(layout[5].left-original[5].left)<.001);
+      assert.equal(layout[5].width,original[5].width);
+    }
     let right=0;
     for(const [index,lane] of layout.entries()){
       assert.ok(Math.abs(lane.left-right)<.001);

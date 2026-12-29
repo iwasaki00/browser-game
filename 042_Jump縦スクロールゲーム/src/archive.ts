@@ -22,7 +22,7 @@ export function backup(v: Town) {
   );
   return JSON.stringify({ app: "JUMP INFINITY", version: 5, values });
 }
-export function restoreArchive(raw: string) {
+function validateArchive(raw: string): Record<string, string | null> {
   if (raw.length > 2000000) throw Error("容量超過");
   const a = JSON.parse(raw);
   if (a.app !== "JUMP INFINITY" || a.version !== 5 || !a.values)
@@ -75,14 +75,18 @@ export function restoreArchive(raw: string) {
   const check = loadTown(a.values[villageKey], {}, 0, 0, {});
   if (v.life && JSON.stringify(v.life) !== JSON.stringify(check.life))
     throw Error("履歴");
+  return a.values;
+}
+export function restoreArchive(raw: string) {
+  const values = validateArchive(raw);
   const before = keys.map((k) => localStorage.getItem(k));
   function put(k: string, s: string | null) {
     if (s === null) localStorage.removeItem(k);
     else localStorage.setItem(k, s);
   }
   try {
-    for (const k of keys) put(k, a.values[k]);
-    put(villageKey + ".previous", before.at(-1) ?? a.values[villageKey]);
+    for (const k of keys) put(k, values[k]);
+    put(villageKey + ".previous", before.at(-1) ?? values[villageKey]);
   } catch (e) {
     keys.forEach((k, i) => put(k, before[i]));
     throw e;
@@ -99,39 +103,52 @@ export function download(name: string, url: string) {
 export function archivePanel(v: Town, body: HTMLElement) {
   body.insertAdjacentHTML(
     "beforeend",
-    '<p>ゲーム設定・記録・図鑑・村をJSON保存します。画像、練習とリプレイは除外。旧物理版のリプレイは非対応です。</p><button id="exportSave">バックアップ保存</button><label>復元<input id="importSave" type="file" accept=".json"></label><output id="archiveNote"></output>',
+    '<div class="archiveGuide"><b>このブラウザの記録</b><p>設定・記録・図鑑・村をまとめて保存します。画像・練習・リプレイは含みません。</p><button id="exportSave">バックアップ保存</button><p>端末の変更や復元の前に、保存先で <span style="white-space:nowrap">jump-village.json</span> を確認してください。</p><label><b>ファイルから復元</b><br>確認後に現在の記録を置き換えます。<input id="importSave" type="file" accept=".json,application/json"></label><output id="archiveNote" aria-live="polite"></output></div>',
   );
-  const note = document.getElementById("archiveNote")!;
-  document.getElementById("exportSave")!.onclick = () => {
+  const note = body.querySelector("output#archiveNote")!;
+  body.querySelector<HTMLButtonElement>("#exportSave")!.onclick = () => {
     try {
       download(
         "jump-village.json",
         "data:application/json;charset=utf-8," + encodeURIComponent(backup(v)),
       );
+      note.textContent = "保存先で jump-village.json を確認してください。";
     } catch {
-      note.textContent = "保存できません";
+      note.textContent =
+        "保存できません。ブラウザの保存設定を確認してください。";
     }
   };
-  const input = document.getElementById("importSave") as HTMLInputElement;
+  const input = body.querySelector<HTMLInputElement>("#importSave")!;
   input.onchange = async () => {
     const file = input.files?.[0];
     if (!file) return;
+    input.value = "";
+    input.disabled = true;
+    note.textContent = "ファイルを確認中…";
     try {
       if (file.size > 4000000) throw Error();
       const raw = await file.text();
+      if (!input.isConnected || body.closest("[hidden]")) return;
+      const best = validateArchive(raw)[keys[0]];
+      const height =
+        best === null ? "未記録" : Number(best).toLocaleString("ja-JP") + " m";
       if (
-        input.isConnected &&
         confirm(
-          "このブラウザの記録と設定を選択したバックアップで置き換えますか？",
+          file.name +
+            "\n最高高度　" +
+            height +
+            "\n今の記録・設定・村を置き換えて再起動しますか？",
         )
       ) {
         restoreArchive(raw);
         document.getElementById("town")!.hidden = true;
         location.reload();
-      }
+      } else note.textContent = "復元を取り消しました。";
     } catch {
       note.textContent =
         "復元できません。形式・バージョン・空き容量を確認してください。";
+    } finally {
+      input.disabled = false;
     }
   };
 }

@@ -1,3 +1,11 @@
+# JUMP INFINITY v0.8.0　FINAL POLISH
+
+[ゲームを起動](index.html) ・ [操作説明書](USER_GUIDE.md) ・ [モードの選び方](GAME_MODE_SPEC.md) ・ [検証結果](TEST_REPORT.md) ・ [完成判定](RELEASE_CHECKLIST.md)
+
+PCでは配布フォルダ内の index.html を開き、スマホでは配信先のURLを開く。「ゲーム開始」で自動ジャンプ。← →、A / D、または画面の左右を長押しして移動する。移行前はタイトルの「記録の管理」でJSONを保存する。
+
+開発用は npm.cmd run dev、本番ビルドは npm.cmd run build、変更箇所の確認は node polish-test.mjs。実行には依存関係とPlaywrightのChromium・WebKitが必要。iPhoneの基本動作は[ユーザー確認済み](IPHONE_ACCEPTANCE_TEST.md)。以下は旧版の記録。
+
 # JUMP INFINITY v0.7.0　FINAL EXPANSION
 
 [ゲームを起動](index.html) ・ [遊び方](GAME_MODE_SPEC.md) ・ [動画と性能グラフ](final-media/index.html) ・ [検証報告](FINAL_EXPANSION_REPORT.md)

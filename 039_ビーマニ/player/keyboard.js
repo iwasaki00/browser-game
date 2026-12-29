@@ -4,7 +4,7 @@ const black = {kind:'black', track:'#0a1323', light:'43, 142, 255', fill:'#1877f
 const scratch = {kind:'scratch', track:'#261d21', light:'255, 154, 62', fill:'#ff8b29', edge:'#ffbb62', stripe:'#fff0bd', fraction:.84};
 export const keys = [white,black,white,black,white,scratch];
 
-export function keyboardLayout(cssWidth, pixelWidth=cssWidth) {
+export function keyboardLayout(cssWidth, pixelWidth=cssWidth, mode='piano') {
   const unit=cssWidth/6.8;
   // Keep a full-height touch target even where a raised black key ends.
   const narrow=Math.min(unit,Math.max(44,unit*.82));
@@ -12,7 +12,7 @@ export function keyboardLayout(cssWidth, pixelWidth=cssWidth) {
   const scale=pixelWidth/cssWidth;
   let offset=0;
   return keys.map(key=>{
-    const cssSize=key===scratch ? 1.8*unit : key===white ? wide : narrow;
+    const cssSize=key===scratch ? 1.8*unit : mode==='equal' ? unit : key===white ? wide : narrow;
     const left=offset*scale;
     offset+=cssSize;
     const width=cssSize*scale;

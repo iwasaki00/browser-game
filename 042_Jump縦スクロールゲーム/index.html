@@ -6,7 +6,8 @@
       name="viewport"
       content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
-    <title>JUMP INFINITY | FINAL EXPANSION</title>
+    <title>JUMP INFINITY | FINAL POLISH v0.8.0</title>
+    <meta name="theme-color" content="#212750" />
     <link rel="stylesheet" href="./style.css" />
   </head>
   <body>
@@ -26,8 +27,9 @@
               ><button id="settings">設定</button>
             </div>
             <div class="links">
-              <button id="help">遊び方</button><small>v0.7.0</small
-              ><button id="lab">DEBUG LAB</button>
+              <button id="help">遊び方</button>
+              <button id="records">記録の管理</button>
+              <button id="lab">DEBUG LAB</button>
             </div>
           </div>
         </div>
@@ -43,7 +45,7 @@
           <div id="vSheet" hidden><article id="vBody"></article></div>
         </section>
         <div id="hud" hidden>
-          <strong id="score"></strong><button id="pause">Ⅱ</button>
+          <strong id="score"></strong><button id="pause" aria-label="一時停止">Ⅱ</button>
           <div id="hint"></div>
         </div>
         <div id="overlay" hidden><article id="card"></article></div>

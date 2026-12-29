@@ -316,3 +316,21 @@ button:enabled:active,.file:active {filter:brightness(1.28)}
 #visual-options label {display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px}
 #visual-options small {display:block;margin:8px 0;color:#bdcede}
 #visual-options select {min-height:44px;font-size:16px}
+
+/* Equal mode changes only the five playing surfaces. Keep the platter intact. */
+#pads[data-layout=equal] .pad[data-key=black] .cap {
+  inset:0 1px;padding-bottom:14px;box-shadow:inset 0 -6px #03080f,inset 0 -8px #486181;
+}
+#pads[data-layout=equal] .pad[data-key=black]::before {content:none}
+#pads[data-layout=equal] .pad[data-key=black][data-active=true] .cap {
+  box-shadow:inset 0 -4px #228faf,inset 0 0 15px white,0 0 12px #00d9ff;
+}
+.layout-choice {display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+#keyboard-layout {font-size:16px;min-height:44px}
+#keyboard-preview {display:grid;background:#071526;padding:5px;border-radius:7px}
+#keyboard-preview span {display:grid;place-items:center;margin:0 1px;height:52px;
+  font:bold 14px monospace;border-radius:3px;color:#16233a;
+  background:linear-gradient(#bdccd8,#fffdf5);box-shadow:inset 0 -4px #8c9dad}
+#keyboard-preview [data-key=black] {background:linear-gradient(#253957,#081729);color:#84ceff;box-shadow:inset 0 -4px #245a9e}
+#keyboard-preview[data-layout=piano] [data-key=black] {margin-inline:8%;height:38px}
+#keyboard-preview [data-key=scratch] {background:radial-gradient(circle,#522a15 17px,#ffa252 18px,#282128 20px);color:#ffd1a0;box-shadow:none}

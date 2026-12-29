@@ -1,3 +1,4 @@
+import { archivePanel } from "./archive.ts";
 import { beginFrame, mark, probe } from "./probe.ts";
 import {
   simulateRecords,
@@ -432,9 +433,14 @@ function celebrate() {
 }
 $("trials").onclick = menuTrials;
 $("spectate").onclick = autoMenu;
+$("records").onclick = () => {
+  dialog('<h2>記録の管理</h2><div id="archive"></div>' + entry("homeBtn", "タイトルへ"));
+  archivePanel(town, $("archive"));
+  $("homeBtn").onclick = title;
+};
 $("help").onclick = () => {
   dialog(
-    "<h2>遊び方</h2><p>ジャンプは自動。左右キー・A / D、または画面の左右を長押し。画面の端から反対側へ回り込めます。</p><p>草の島が基本の道。特殊足場やコインでFEVERを狙おう。空の冒険の秘宝は村の冒険隊が測量すると復元されます。</p><p>ゲーム開始で地上から100,000 mへ。Ⅱ で一時停止と表示変更。自動観戦は記録対象外です。</p>" +
+    '<h2>遊び方</h2><div class="guide"><p><b>まずは「ゲーム開始」</b><br>自動でジャンプするキツネを草の島へ。画面の端から反対側に回り込めます。</p><p><b>左右に移動</b><br>スマホ　画面の左側・右側を長押し<br>PC　← → キー または A / D<br>Ⅱ で一時停止。設定で表示や音量を調整。</p><p><b>次の目標</b><br>特殊足場やコインで FEVER を狙おう。空の冒険で秘宝を手に入れたら、村の「くらし」から冒険隊を送ろう。</p><p><b>記録を残す</b><br>自動観戦は記録対象外。端末やブラウザを変える前に「記録の管理」で保存してください。</p></div><p class="edition">v0.8.0　FINAL POLISH</p>' +
       entry("homeBtn", "戻る"),
   );
   $("homeBtn").onclick = title;

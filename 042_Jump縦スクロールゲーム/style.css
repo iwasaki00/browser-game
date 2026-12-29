@@ -110,9 +110,33 @@ button:active {
 }
 .launch{display:grid;grid-template-columns:1fr 1fr;gap:2.7cqw 2cqw;margin-top:3.4cqw}
 .menu .launch button,.menu #adventure{margin:0;padding:.55em .1em;white-space:nowrap;font-size:3.7cqw}
-.links{margin-top:3.2cqw;display:flex;align-items:center;justify-content:space-between}
-.links button{padding:1cqw;color:#ecf6ff;font:bold 3.1cqw system-ui;background:#151e4ccc;border:1px solid #627892;box-shadow:none}
-.links small{font-size:3cqw;color:#e6ecff}
+.links {
+  display: grid;
+  grid-template-columns: 1fr 1.35fr 1fr;
+  gap: 1.5cqw;
+  margin-top: 3cqw;
+}
+.links button {
+  min-height: 10cqw;
+  padding: 0;
+  color: #f3f8ff;
+  font: bold 3.5cqw system-ui;
+  background: #151e4ced;
+  border: 1px solid #8eaada;
+  box-shadow: none;
+}
+.links #lab { color: #c5d4ed; font-size: 3cqw; }
+button:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 3px solid #ffdf68;
+  outline-offset: 2px;
+}
+#card .guide, .archiveGuide { text-align: left; line-height: 1.6; }
+.guide b, .archiveGuide b { color: #91f4db; }
+.archiveGuide { font-size: 14px; }
+.archiveGuide label { display: block; }
+#importSave { display: block; width: 100%; margin-top: 6px; padding: 6px; background: #101633; border-radius: 8px; }
+#archiveNote { overflow-wrap: anywhere; font-family: system-ui; }
+#card .edition { font: bold 12px system-ui; color: #b3c9fa; }
 #card .trial{display:flex;align-items:center;justify-content:space-between;width:100%;font-size:3.4cqw}
 .trial small{letter-spacing:0;color:#195984;font-size:3cqw}
 #card input[type=number]{max-width:55%}
