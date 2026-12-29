@@ -5,7 +5,8 @@ internal sealed partial class EditorForm
     private (PreviewMode Mode, FrameRange Range)? verticalLoop;
     private bool verticalListening;
     internal sealed record TimelinePreview(PreviewMode Mode, AudioTrack Track, FrameRange Range, float Gain, int Offset, string Label, bool Loop,
-        string? StemId = null, int StemOffset = 0, bool ChartTransport = false, string? AdoptedSourceId = null)
+        string? StemId = null, int StemOffset = 0, bool ChartTransport = false, string? AdoptedSourceId = null,
+        double Speed = 1, bool Preserve = true, int? Seek = null)
     {
         internal int ProjectFrame(int frame, int rate) => PreviewAudio.MapFrame(frame, Track.Rate, rate) + Offset;
     }
@@ -77,6 +78,10 @@ internal sealed partial class EditorForm
         private readonly ComboBox viewMode = Choice(), tool = Choice(), measures = Choice(), previewMode = Choice(), density = Choice(), chartMode = Choice();
         private readonly NumericUpDown jump = Number(0, 180, 0, 2);
         private readonly NumericUpDown secondsView = Number(1, 30, 8), chartVolume = Number(0, 100, 50);
+        private readonly ComboBox speedBox = Choice();
+        private readonly CheckBox preservePitch = new() { Text = "音程維持", Checked=true, AutoSize=true };
+        private readonly CheckBox waveLoop = new() { Text = "横波形の選択範囲", AutoSize=true };
+        private double Speed => (speedBox.SelectedIndex+1)*.25;
         private readonly CheckBox chartLoop = new() { Text = "ループ", AutoSize = true },
             fromView = new() { Text = "表示先頭から", AutoSize = true }, byBars = new() { Text = "小節表示", AutoSize = true },
             alignedStem = new() { Text = "音源補正を適用", AutoSize = true };
@@ -148,6 +153,8 @@ internal sealed partial class EditorForm
             var revision = ++chartRequest;
             var selected = seekFrame ?? markedFrame;
             var projectRange = TimelineViewport.Playback(selected, verticalStart, verticalSpan, raw.Frames, chartLoop.Checked, fromView.Checked);
+            bool useSelection = chartLoop.Checked && waveLoop.Checked;
+            if (useSelection) projectRange = editor.wave.Selection;
             var (start, end) = (projectRange.Start, projectRange.End);
             var offset = 0;
             var sourceGain = 1f;
@@ -230,7 +237,9 @@ internal sealed partial class EditorForm
             if (feedback.Text == "採用ノートがありません") feedback.Text = "";
             editor.StopPlayback();
             await editor.StartTimelinePreviewAsync(new(mode, track, new(start, end), sourceGain, offset, label, chartLoop.Checked, stemId, stemOffset,
-                ChartTransport: true, AdoptedSourceId: adoptedSourceId), paused);
+                ChartTransport: true, AdoptedSourceId: adoptedSourceId,
+                Speed: Speed, Preserve: preservePitch.Checked, Seek: useSelection && selected is int at && at>=projectRange.Start && at<projectRange.End
+                    ? PreviewAudio.MapFrame(at-offset,raw.Rate,track.Rate) : null), paused);
         }
         private readonly VScrollBar chartScroll = new() { Dock = DockStyle.Right };
         private readonly Panel trackSlot = new() { Dock = DockStyle.Fill, Height = 310 };
@@ -344,7 +353,36 @@ internal sealed partial class EditorForm
             AddRow(transport, Buttons(chartMode, stemSummary));
             AddRow(transport, Buttons(playStemAdopted, playAdopted));
             chartVolume.Dock = DockStyle.None;
-            AddRow(transport, Buttons(chartLoop, fromView, alignedStem));
+            speedBox.Items.AddRange(["0.25×","0.50×","0.75×","1.00×","1.25×","1.50×"]);
+            speedBox.Width=86;
+            speedBox.SelectedIndex=3;
+            var half=ButtonFor("半速");
+            var speedLabel=Info("速度 1.00×");
+            speedBox.SelectedIndexChanged+=(_,_)=>speedLabel.Text=$"速度 {Speed:F2}×";
+            half.Click+=(_,_)=>speedBox.SelectedIndex=1;
+            void RestartRequired(object? sender,EventArgs e)
+            {
+                if(editor.timelinePreview is { ChartTransport:true } || editor.output.Preparing) StopChartPlayback();
+                else chartRequest++;
+            }
+            speedBox.SelectedIndexChanged+=RestartRequired;
+            preservePitch.CheckedChanged+=RestartRequired;
+            chartLoop.CheckedChanged+=RestartRequired;
+            waveLoop.CheckedChanged+=(_,_)=>{
+                RestartRequired(null,EventArgs.Empty);
+                if(!waveLoop.Checked) return;
+                chartLoop.Checked=true;
+                if(!ShowHorizontalWave) toggleWave.PerformClick();
+            };
+            editor.hints.SetToolTip(waveLoop,"横波形をドラッグして範囲を選び、F8で繰り返し再生。範囲変更は次の再生から反映します。");
+            editor.hints.SetToolTip(speedBox,"譜面の再生操作専用。設定を変えると停止します。F8で再生してください。");
+            AddRow(transport, Buttons(speedLabel,speedBox,half,preservePitch));
+            AddRow(transport, Buttons(chartLoop,waveLoop));
+            var live=ButtonFor("リアルタイム譜面割当");
+            live.BackColor=Color.LightCyan;
+            live.Click+=(_,_)=>OpenAssignment();
+            AddRow(transport,Buttons(live));
+            AddRow(transport, Buttons(fromView, alignedStem));
             chartPlaying.Width = 174;
             AddRow(transport, Buttons(Info("音量 %"), chartVolume, chartPlaying));
             AddWorkspaceGroup("再生操作", transport);

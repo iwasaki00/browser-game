@@ -5,6 +5,7 @@ namespace RhythmAudioLab.Editor;
 internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initialize = null) : IDisposable
 {
     private WaveOutEvent? device;
+    private EditingStream? editing;
     private PreviewProvider? provider;
     private ComparePlayback? comparison;
     private DeviceStartPcm? stream;
@@ -19,7 +20,7 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     public bool Started => started;
     internal PlaybackDiagnostics? Diagnostics { get; private set; }
     public bool Paused => pausedBeforeStart || device?.PlaybackState == PlaybackState.Paused;
-    internal void SetGain(float gain) => provider?.SetGain(gain);
+    internal void SetGain(float gain) { provider?.SetGain(gain); editing?.SetGain(gain); }
     public PreviewMode Mode { get; private set; }
     public int? Frame
     {
@@ -38,7 +39,7 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
                 }
             }
             var played = stream!.SongFrames(deviceFrames);
-            var frame = comparison?.PositionAt(played) ?? Math.Clamp(range.Start + (int)played, range.Start, range.End);
+            var frame = editing?.FrameAt(played) ?? comparison?.PositionAt(played) ?? Math.Clamp(range.Start + (int)played, range.Start, range.End);
             Diagnostics!.Record("position", deviceFrames, songFrame: frame);
             return frame;
         }
@@ -53,6 +54,17 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
         Mode = mode;
         provider = new(track, range, gain, notes, preparedClip ? 0 : track.FramesFromMs(2), preserveSongStart: true);
         return provider;
+    }
+
+    internal Task<bool> StartEditingAsync(PreviewMode mode, AudioTrack track, FrameRange selection, float gain,
+        double speed, bool preserve, bool loop, bool paused = false, int? seek = null)
+    {
+        if (speed == 1 && !loop) return StartAsync(mode, track, selection, gain, paused: paused);
+        Stop();
+        Mode = mode;
+        range = selection;
+        editing = new(track, range, gain, speed, preserve, loop, seek);
+        return StartDevice(editing, paused, true);
     }
 
     public Task<bool> StartAsync(PreviewMode mode, AudioTrack track, FrameRange selection, float gain, IReadOnlyList<NoteClip>? notes = null,
@@ -164,7 +176,7 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
     public long Stop()
     {
         var old = device;
-        var clipped = provider?.ClampedSamples ?? 0;
+        var clipped = provider?.ClampedSamples ?? editing?.Clamped ?? 0;
         if (Preparing || old is not null) Diagnostics?.Record("stop");
         generation++;
         Preparing = false;
@@ -173,6 +185,7 @@ internal sealed class AudioOutput(Action<WaveOutEvent, IWaveProvider>? initializ
         stream = null;
         started = false;
         provider = null;
+        editing = null;
         comparison = null;
         if (old is null) return clipped;
         old.PlaybackStopped -= OnStopped;

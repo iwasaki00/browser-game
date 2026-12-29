@@ -602,7 +602,9 @@ internal sealed partial class EditorForm : Form
         SetStatus("音声出力を準備しています。");
         if (selectedTrack is not null) assistPanel?.ShowChartPlaying($"準備中　{selectedTrack.Label}");
         var gain = selectedTrack is not null && assistPanel is not null ? assistPanel.ResolveTimelineGain(selectedTrack) : Gain(previewGain);
-        var preparation = output.StartAsync(mode, track, selection, gain, mode == PreviewMode.Manual ? mix.Clips : null, paused: paused);
+        var preparation = selectedTrack is {ChartTransport:true} chart
+            ? output.StartEditingAsync(mode, track, selection, gain, chart.Speed, chart.Preserve, chart.Loop, paused, chart.Seek)
+            : output.StartAsync(mode, track, selection, gain, mode == PreviewMode.Manual ? mix.Clips : null, paused: paused);
         SynchronizeButtons();
         if (!await AwaitPreviewAsync(preparation) || IsDisposed) return;
         if (mode == PreviewMode.Manual)

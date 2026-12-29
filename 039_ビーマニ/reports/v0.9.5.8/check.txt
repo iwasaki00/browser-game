@@ -1,0 +1,10 @@
+ambiguous, conflict, retry, no match, correction, preserve, adopted review OK
+A frame=24465, expected=24017, delta=9.33 ms
+S frame=48158, expected=48016, delta=2.96 ms
+D frame=72046, expected=72016, delta=0.62 ms
+F frame=96238, expected=96015, delta=4.65 ms
+G frame=120051, expected=120014, delta=0.77 ms
+Space frame=125379, expected=125187, delta=4.00 ms
+simultaneous keys, repeat suppression, individual and safe batch selection OK
+two live loop passes, duplicate blocked, retry preserves earlier take OK
+6 lanes, timing unchanged, atomic rejection, undo/redo, save/reload OK

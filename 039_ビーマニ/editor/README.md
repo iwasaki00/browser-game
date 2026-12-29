@@ -1,4 +1,6 @@
-# RHYTHM AUDIO LAB v0.9.5.6 — PROJECT UX & SOURCE SWITCH PERFORMANCE
+# RHYTHM AUDIO LAB v0.9.5.8 — REALTIME NOTE ASSIGNMENT
+
+縦型譜面の再生操作に[速度・区間ループ](../reports/v0.9.5.7/README.md)と[リアルタイム譜面割当](../reports/v0.9.5.8/README.md)を追加。半速で既存候補に合わせて A/S/D/F/G/Space を押し、停止後に一覧で確認してから採用します。
 
 保存済みのプロジェクトも、新規作成の前に確認します。音源別の譜面で音源を切り替えても、スクロール位置や表示秒数を維持します。[計測結果と画面](../reports/v0.9.5.6/README.md)
 

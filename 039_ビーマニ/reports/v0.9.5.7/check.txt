@@ -1,0 +1,24 @@
+0.25 preserve=True frames=192000 Hz=437.75
+0.25 preserve=False frames=192000 Hz=110.00
+0.5 preserve=True frames=96000 Hz=438.50
+0.5 preserve=False frames=96000 Hz=220.00
+0.75 preserve=True frames=64000 Hz=440.25
+0.75 preserve=False frames=64000 Hz=330.00
+1 preserve=True frames=48000 Hz=440.00
+1 preserve=False frames=48000 Hz=440.00
+1.25 preserve=True frames=38400 Hz=440.00
+1.25 preserve=False frames=38400 Hz=550.00
+1.5 preserve=True frames=32000 Hz=441.00
+1.5 preserve=False frames=32000 Hz=660.00
+0.25 transient deviation -16.50 ms
+0.5 transient deviation -7.00 ms
+0.75 transient deviation -0.50 ms
+1 transient deviation 0.00 ms
+1.25 transient deviation 7.50 ms
+1.5 transient deviation 10.00 ms
+paused 52320 at 48000 Hz
+loop 1 frame=48176
+loop 2 frame=48133
+loop 3 frame=48060
+seek 54000
+normal 4427
