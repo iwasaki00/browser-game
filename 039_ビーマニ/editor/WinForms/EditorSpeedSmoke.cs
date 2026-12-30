@@ -7,7 +7,7 @@ internal sealed partial class EditorForm
         const int rate=48000;
         var track=new AudioTrack("tone",rate,1,Enumerable.Range(0,rate).Select(i=>(float)(.1*Math.Sin(i*2*Math.PI*440/rate))).ToArray());
         var log=new List<string>();
-        foreach(double speed in new[]{.25,.5,.75,1,1.25,1.5})
+        foreach(double speed in EditingStream.Rates)
         foreach(bool pitch in new[]{true,false})
         {
             var stream=new EditingStream(track,track.Extent,1,speed,pitch,false);
@@ -19,7 +19,7 @@ internal sealed partial class EditorForm
             if(Math.Abs(hz-440*(pitch?1:speed))>10 || n!=rate/speed || stream.FrameAt(n/2)!=rate/2)
                 throw new Exception(log.Last());
         }
-        foreach(double speed in new[]{.25,.5,.75,1,1.25,1.5})
+        foreach(double speed in EditingStream.Rates)
         {
             float[] pulse=new float[rate];
             for(int i=rate/2;i<rate/2+960;i++) pulse[i]=.4f;
@@ -43,42 +43,56 @@ internal sealed partial class EditorForm
     {
         internal async Task CheckSpeed(string folder,List<string> log)
         {
-            speedBox.SelectedIndex=1;
-            waveLoop.Checked=true;
-            int rate=raw!.Rate;
-            editor.wave.Select(new(rate,rate+rate/4),true);
-            await Task.Delay(150);
-            CaptureControl(editor,Path.Combine(folder,"speed.png"));
-            await PlayChartAsync(0);
             var audio=editor.output;
             async Task Wait(Func<bool> check)
             {
                 for(int i=0;i<250;i++) {if(check())return;await Task.Delay(12);}
                 throw new Exception(editor.status.Text+" "+audio.Frame);
             }
-            await Wait(()=>audio.Frame>rate+rate/12);
-            audio.TogglePause();
-            await Task.Delay(80);
-            int? paused=audio.Frame;
-            await Task.Delay(120);
-            if(audio.Frame!=paused)throw new Exception("pause");
-            log.Add($"paused {paused} at {rate} Hz");
-            CaptureControl(editor,Path.Combine(folder,"loop.png"));
-            audio.TogglePause();
-            for(int i=0;i<3;i++){
-                await Wait(()=>audio.Frame>rate+rate/6);
-                await Wait(()=>audio.Frame<rate+rate/12);
-                log.Add($"loop {i+1} frame={audio.Frame}");
+            foreach(double factor in new[]{.30,.40})
+            foreach(bool keep in new[]{true,false})
+            {
+                speedBox.SelectedIndex=Array.IndexOf(EditingStream.Rates,factor);
+                preservePitch.Checked=keep;
+                log.Add($"chart {Speed} pitch={keep}");
+                File.WriteAllLines(Path.Combine(folder,"check.txt"),log);
+                waveLoop.Checked=true;
+                chartLoop.Checked=true;
+                int rate=raw!.Rate;
+                editor.wave.Select(new(rate,rate+rate/4),true);
+                await Task.Delay(150);
+                CaptureControl(editor,Path.Combine(folder,"speed.png"));
+                await PlayChartAsync(0);
+                await Wait(()=>audio.Frame>rate+rate/12);
+                var from=audio.Frame!.Value;
+                var watch=System.Diagnostics.Stopwatch.StartNew();
+                await Wait(()=>audio.Frame>from+rate/10);
+                double observed=(audio.Frame!.Value-from)/(double)rate/watch.Elapsed.TotalSeconds;
+                log.Add($"device speed {observed:F3}");
+                if(Math.Abs(observed-factor)>.06)throw new Exception("device clock");
+                audio.TogglePause();
+                await Task.Delay(80);
+                int? paused=audio.Frame;
+                await Task.Delay(120);
+                if(audio.Frame!=paused)throw new Exception("pause");
+                log.Add($"paused {paused} at {rate} Hz");
+                CaptureControl(editor,Path.Combine(folder,"loop.png"));
+                audio.TogglePause();
+                for(int i=0;i<3;i++){
+                    await Wait(()=>audio.Frame>rate+rate/6);
+                    await Wait(()=>audio.Frame<rate+rate/12);
+                    log.Add($"loop {i+1} frame={audio.Frame}");
+                }
+                await PlayChartAsync(seekFrame:rate+rate/8,paused:true);
+                if(audio.Frame!=rate+rate/8)throw new Exception("seek "+audio.Frame);
+                log.Add($"seek {audio.Frame}");
+                StopChartPlayback();
+                chartLoop.Checked=false;
             }
-            await PlayChartAsync(seekFrame:rate+rate/8,paused:true);
-            if(audio.Frame!=rate+rate/8)throw new Exception("seek "+audio.Frame);
-            log.Add($"seek {audio.Frame}");
-            StopChartPlayback();
-            chartLoop.Checked=false;
-            speedBox.SelectedIndex=3;
+            speedBox.SelectedIndex=Array.IndexOf(EditingStream.Rates,1);
             await PlayChartAsync(0);
-            await Wait(()=>audio.Frame>rate/12);
-            log.Add($"normal {audio.Frame}");
+            await Wait(()=>editor.output.Frame>raw.Rate/12);
+            log.Add($"normal {editor.output.Frame}");
             StopChartPlayback();
         }
     }

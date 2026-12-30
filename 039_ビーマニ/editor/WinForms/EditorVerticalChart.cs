@@ -81,7 +81,7 @@ internal sealed partial class EditorForm
         private readonly ComboBox speedBox = Choice();
         private readonly CheckBox preservePitch = new() { Text = "音程維持", Checked=true, AutoSize=true };
         private readonly CheckBox waveLoop = new() { Text = "横波形の選択範囲", AutoSize=true };
-        private double Speed => (speedBox.SelectedIndex+1)*.25;
+        private double Speed => EditingStream.Rates[speedBox.SelectedIndex];
         private readonly CheckBox chartLoop = new() { Text = "ループ", AutoSize = true },
             fromView = new() { Text = "表示先頭から", AutoSize = true }, byBars = new() { Text = "小節表示", AutoSize = true },
             alignedStem = new() { Text = "音源補正を適用", AutoSize = true };
@@ -353,13 +353,12 @@ internal sealed partial class EditorForm
             AddRow(transport, Buttons(chartMode, stemSummary));
             AddRow(transport, Buttons(playStemAdopted, playAdopted));
             chartVolume.Dock = DockStyle.None;
-            speedBox.Items.AddRange(["0.25×","0.50×","0.75×","1.00×","1.25×","1.50×"]);
+            EditingStream.Populate(speedBox,1);
             speedBox.Width=86;
-            speedBox.SelectedIndex=3;
             var half=ButtonFor("半速");
             var speedLabel=Info("速度 1.00×");
             speedBox.SelectedIndexChanged+=(_,_)=>speedLabel.Text=$"速度 {Speed:F2}×";
-            half.Click+=(_,_)=>speedBox.SelectedIndex=1;
+            half.Click+=(_,_)=>speedBox.SelectedIndex=Array.IndexOf(EditingStream.Rates,.5);
             void RestartRequired(object? sender,EventArgs e)
             {
                 if(editor.timelinePreview is { ChartTransport:true } || editor.output.Preparing) StopChartPlayback();

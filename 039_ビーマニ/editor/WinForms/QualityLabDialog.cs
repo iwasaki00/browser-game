@@ -18,6 +18,7 @@ internal sealed partial class EditorForm
             session = await Task.Run(() => TakeQuality.Read(folder.SelectedPath, logs.FileNames)));
         if (session is null) return;
         using var dialog = new QualityLabDialog(session);
+        RememberWindow(dialog);
         dialog.ShowDialog(this);
     }
 }

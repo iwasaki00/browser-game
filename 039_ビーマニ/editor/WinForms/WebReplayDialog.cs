@@ -15,6 +15,7 @@ internal sealed partial class EditorForm
             async () => result = await Task.Run(() => WebReplay.Read(log.FileName, folder.SelectedPath)));
         if (result is null) return;
         using var dialog = new WebReplayDialog(result);
+        RememberWindow(dialog);
         dialog.ShowDialog(this);
         SetStatus("Web演奏ログの比較を終了しました。");
     }

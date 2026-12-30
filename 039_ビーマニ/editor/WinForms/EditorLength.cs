@@ -32,6 +32,7 @@ internal sealed partial class EditorForm
         StopPlayback();
         assistPanel?.StopTrial();
         using var dialog=new LengthDialog(this);
+        RememberWindow(dialog);
         if(dialog.ShowDialog(this)==DialogResult.OK) ApplyLength(dialog.Value);
     }
 

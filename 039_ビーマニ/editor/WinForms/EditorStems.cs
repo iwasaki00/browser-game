@@ -302,6 +302,7 @@ internal sealed partial class EditorForm
     {
         if (FocusedStem is not { } stem) return;
         using var picker = new StemSettingsDialog(stem.Spec);
+        RememberWindow(picker);
         if (picker.ShowDialog(this) != DialogResult.OK) return;
         var spec = picker.Result;
         await WorkAsync("音源設定を適用しています。", async () =>

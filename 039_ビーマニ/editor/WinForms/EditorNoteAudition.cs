@@ -132,21 +132,24 @@ internal sealed partial class EditorForm
             });
         }
 
-        private NoteAudition? PrepareNote(NoteCandidate? item, int? noteId)
+        internal bool BoostEnabled=>auditionBoost.Checked;
+        private NoteAudition? PrepareNote(NoteCandidate? item,int? noteId)=>editor.ResolveNote(item,noteId);
+    }
+
+    private NoteAudition? ResolveNote(NoteCandidate? item, int? noteId)
+    {
+        if (noteId is int id && mix?.Clips.FirstOrDefault(clip => clip.Note.Id == id) is { } clip)
         {
-            if (noteId is int id && editor.mix?.Clips.FirstOrDefault(clip => clip.Note.Id == id) is { } clip)
-            {
-                var cut = clip.Note.Cut;
-                var input = clip.ResolvedSourceId == StemLibrary.OriginalId ? editor.original
-                    : editor.stems.FirstOrDefault(loaded => loaded.Spec.Id == clip.ResolvedSourceId)?.Aligned?.Track;
-                if (input is not null && cut.Start >= 0 && cut.End <= input.Frames)
-                    return new(input, clip.Audio, cut, item?.Onset, clip.Note.FadeIn, clip.Note.FadeOut, clip.Note.PlaybackStart);
-                return null;
-            }
-            if (item is null || source.SelectedItem is not LoadedStem stem || stem.Aligned is not { } aligned
-                || item.SourceOffset != aligned.OffsetFrames || item.Cut.Intersect(aligned.Coverage) != item.Cut) return null;
-            var sound = ChartAssist.Preview(aligned.Track, item, stem.Spec.Gain * (stem.Spec.Invert ? -1 : 1));
-            return new(aligned.Track, sound, item.Cut, item.Onset, item.FadeIn, item.FadeOut, item.Cut.Start);
+            var cut = clip.Note.Cut;
+            var input = clip.ResolvedSourceId == StemLibrary.OriginalId ? original
+                : stems.FirstOrDefault(loaded => loaded.Spec.Id == clip.ResolvedSourceId)?.Aligned?.Track;
+            if (input is not null && cut.Length > 0 && cut.Start >= 0 && cut.End <= input.Frames)
+                return new(input, clip.Audio, cut, item?.Onset, clip.Note.FadeIn, clip.Note.FadeOut, clip.Note.PlaybackStart);
+            return null;
         }
+        if (item is null || item.Cut.Length<=0 || stems.FirstOrDefault(s=>s.Spec.Id==item.SourceId) is not LoadedStem stem || stem.Aligned is not { } aligned
+            || item.SourceOffset != aligned.OffsetFrames || item.Cut.Intersect(aligned.Coverage) != item.Cut) return null;
+        var sound = ChartAssist.Preview(aligned.Track, item, stem.Spec.Gain * (stem.Spec.Invert ? -1 : 1));
+        return new(aligned.Track, sound, item.Cut, item.Onset, item.FadeIn, item.FadeOut, item.Cut.Start);
     }
 }

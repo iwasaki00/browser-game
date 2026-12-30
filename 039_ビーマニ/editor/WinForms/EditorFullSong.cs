@@ -24,6 +24,7 @@ internal sealed partial class EditorForm
             ClientSize = new(930, 595);
             MinimumSize = new(760, 440);
             StartPosition = FormStartPosition.CenterParent;
+            editor.RememberWindow(this);
             var seconds = (project.GameLength?.Frames??project.Original.Frames) / (decimal)project.Original.Rate;
             position = Number(0, seconds, 0, 3);
             encoding.Items.AddRange(["単一PCM16 WAV（40 MiBまで）", "30秒チャンク（長時間曲）"]);
@@ -156,6 +157,7 @@ internal sealed partial class EditorForm
             using var dialog = new CompareDialog(choices, data, stats, null, null, [], default, "全曲パッケージ", raw.Name,
                 variantCaption: $"ゲーム {first / (double)rate:F3}～{(first + frames) / (double)rate:F3} 秒。再生時刻はこの抜粋の相対位置です。"
                     + (window.Manual is null ? "\nD は全曲編集画面の「手動ログを選ぶ」で、この区間を含むWeb演奏ログを指定すると比較できます。" : ""));
+            editor.RememberWindow(dialog);
             dialog.ShowDialog(this);
         }
     }

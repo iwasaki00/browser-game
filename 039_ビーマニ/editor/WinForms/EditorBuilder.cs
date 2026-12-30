@@ -17,6 +17,7 @@ internal sealed partial class EditorForm
             var state=editor.assist;
             var chart=editor.notes;
             using var dialog=new BuilderWindow(editor,ViewRange);
+            editor.RememberWindow(dialog);
             if(inspect!=null)dialog.Shown+=(_,_)=>inspect(dialog);
             if(dialog.ShowDialog(editor)!=DialogResult.OK || dialog.Result is not {} result)return;
             await GuardAsync(async ()=>{
@@ -98,9 +99,13 @@ internal sealed partial class EditorForm
             }
             host.Resize+=(_,_)=>Fit();
             Shown+=(_,_)=>{
-                var area=Screen.FromControl(owner).WorkingArea;
-                Size=new(Math.Min(Width,area.Width),Math.Min(Height,area.Height));
-                CenterToParent();Fit();
+                if(StartPosition!=FormStartPosition.Manual && WindowState==FormWindowState.Normal)
+                {
+                    var area=Screen.FromControl(owner).WorkingArea;
+                    Size=new(Math.Min(Width,area.Width),Math.Min(Height,area.Height));
+                    CenterToParent();
+                }
+                Fit();
             };
             var saved=editor.assist.Builder;
             foreach(var c in parts)

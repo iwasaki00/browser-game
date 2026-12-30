@@ -1,0 +1,12 @@
+ambiguous, conflict, retry, no match, correction, preserve, adopted review OK
+D frame=24144, expected=24017, delta=2.65 ms
+F frame=48240, expected=48016, delta=4.67 ms
+A frame=72192, expected=72016, delta=3.67 ms
+S frame=96539, expected=96015, delta=10.92 ms
+G frame=120169, expected=120014, delta=3.23 ms
+Space frame=125652, expected=125187, delta=9.69 ms
+fixed baseline, right change, pause, 45/60/90%, shared Y, post-line, linked selection, restored setting OK
+simultaneous keys, repeat suppression, individual and safe batch selection OK
+730x560 and 150% control/font scaling simulation OK
+two live loop passes, duplicate blocked, retry preserves earlier take OK
+6 lanes, timing unchanged, atomic rejection, undo/redo, save/reload OK

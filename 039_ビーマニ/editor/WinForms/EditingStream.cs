@@ -5,6 +5,13 @@ namespace RhythmAudioLab.Editor;
 // All timing is relative to submitted PCM after device priming. No accumulated rounding.
 internal sealed class EditingStream : ISampleProvider
 {
+    internal static readonly double[] Rates = [.25, .30, .40, .50, .75, 1, 1.25, 1.50];
+    internal static void Populate(ComboBox box,double initial)
+    {
+        foreach(var value in Rates) box.Items.Add(value.ToString("0.00",System.Globalization.CultureInfo.InvariantCulture)+"×");
+        box.SelectedIndex=Array.IndexOf(Rates,initial);
+    }
+
     readonly AudioTrack track;
     readonly FrameRange range;
     readonly double speed;
@@ -39,7 +46,7 @@ internal sealed class EditingStream : ISampleProvider
         WaveFormat = WaveFormat.CreateIeeeFloatWaveFormat(track.Rate, channels);
         Length = (long)Math.Ceiling(range.Length / speed);
         if (seek is int at && at>=range.Start && at<range.End)
-            position=initial=(long)((at-range.Start)/speed);
+            position=initial=(long)Math.Ceiling((at-range.Start)/speed);
         fade = (int)Math.Min(Length / 2, track.FramesFromMs(2));
         hop = Math.Max(1,track.FramesFromMs(16));
         if (preserve && speed != 1) grain = new float[2 * hop * channels];

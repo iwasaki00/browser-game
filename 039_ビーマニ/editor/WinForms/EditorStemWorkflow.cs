@@ -51,6 +51,7 @@ internal sealed partial class EditorForm
             ClientSize = new(1230, 760);
             MinimumSize = new(980, 630);
             StartPosition = FormStartPosition.CenterParent;
+            editor.RememberWindow(this);
             AutoScaleMode = AutoScaleMode.Dpi;
             var saved = editor.workflow;
             method.Text = saved.Details.Method;
@@ -428,6 +429,7 @@ internal sealed partial class EditorForm
         {
             var item = Selected ?? throw new InvalidOperationException("音源を1件選んでください。");
             using var form = new StemSettingsDialog(item.Spec);
+            editor.RememberWindow(form);
             if (form.ShowDialog(this) != DialogResult.OK) return;
             await Change(item, form.Result);
         });
@@ -488,6 +490,7 @@ internal sealed partial class EditorForm
             using var dialog = new CompareDialog(choices, project, value, null, null, [], default, chosen?.Spec.Name ?? "分離音源", raw.Name,
                 editor.ArchiveEvaluation, "分離音源の合計と原曲を同期比較します。波形差分は「原曲 − 合計」です。",
                 new { reviewMix.IncludedIds, Separation = Details(), Stems = prepared.Select(item => item.Spec).ToArray() });
+            editor.RememberWindow(dialog);
             dialog.ShowDialog(this);
             editor.workflow = editor.workflow.Advance(WorkflowStep.Compared);
         });

@@ -717,6 +717,7 @@ internal sealed partial class EditorForm
                 }
             };
             if (observe != null) dialog.Shown += (_, _) => observe(dialog);
+            editor.RememberWindow(dialog,"Arrangement");
             if (dialog.ShowDialog(editor) != DialogResult.OK || !accept.Enabled) return;
             await GuardAsync(async () =>
             {

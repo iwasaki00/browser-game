@@ -23,6 +23,7 @@ internal sealed partial class EditorForm
         }
         if (sectionProject is { } project) sectionProject = project.Capture(CaptureProject());
         using var dialog = new SectionsDialog(this);
+        RememberWindow(dialog);
         dialog.ShowDialog(this);
         if (CurrentLesson?.Id == "sections" && sectionProject is not null) RecordTutorial("sections");
         SynchronizeButtons();

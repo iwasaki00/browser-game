@@ -17,11 +17,9 @@ internal sealed partial class EditorForm
             excluded=new(){AutoSize=true,Text="除外も対象"}, adopted=new(){AutoSize=true,Text="採用済みも対象",Checked=true};
         readonly NumericUpDown first=Seconds(),last=Seconds(),tolerance=new(){Minimum=10,Maximum=250,Value=100,Width=64},
             correction=new(){Minimum=-100,Maximum=100,Width=64};
-        readonly DataGridView grid=new(){Dock=DockStyle.Fill,AllowUserToAddRows=false,AllowUserToDeleteRows=false,
-            RowHeadersVisible=false,BackgroundColor=Color.White,Visible=false,AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.DisplayedCells};
         readonly Button start=ButtonFor("再生して割当"),stop=ButtonFor("停止して比較"),again=ButtonFor("今回のテイクをやり直し"),
             discard=ButtonFor("仮割当を全破棄"),back=ButtonFor("編集へ戻る"),apply=ButtonFor("選択したものを採用"),
-            all=ButtonFor("すべて採用（採用候補のみ）");
+            all=ButtonFor("安全な変更を一括採用");
         readonly LoadedStem[] sources;
         readonly float gain;
         readonly int rate;
@@ -30,7 +28,7 @@ internal sealed partial class EditorForm
         bool recording, committing, done;
         string sourceName="";
 
-        double Speed=>(speed.SelectedIndex+1)*.25;
+        double Speed=>EditingStream.Rates[speed.SelectedIndex];
         static ComboBox ChoiceBox()=>new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=175};
         static NumericUpDown Seconds()=>new(){DecimalPlaces=3,Maximum=100000,Increment=.1m,Width=94};
         static Label Caption(string text)=>new(){Text=text,AutoSize=true,Margin=new(6,6,2,2)};
@@ -42,37 +40,28 @@ internal sealed partial class EditorForm
             Icon=editor.Icon;
             Text="リアルタイム譜面割当";
             StartPosition=FormStartPosition.CenterParent;
-            Size=new(1080,720);
-            MinimumSize=new(740,550);
+            AutoScaleDimensions=new SizeF(96,96);
+            AutoScaleMode=AutoScaleMode.Dpi;
+            Size=new(1240,760);
+            MinimumSize=new(700,520);
+            MaximizeBox=true;
             KeyPreview=true;
             sources=editor.stems.Where(s=>s.Spec.Active && s.Spec.IncludeInBackground && s.Aligned!=null).ToArray();
             stemBox.Items.Add("原曲（全音源の候補）");
             foreach(var s in sources)stemBox.Items.Add(s.Spec.Name);
             stemBox.SelectedIndex=Array.IndexOf(sources,stem)+1;
             speed.Width=82;
-            speed.Items.AddRange(["0.25×","0.50×","0.75×","1.00×","1.25×","1.50×"]);
-            speed.SelectedIndex=(int)(factor*4)-1;
-            pitch.Checked=maintain;
+            var prefs=owner.workspaceSettings;
+            EditingStream.Populate(speed,prefs.AssignmentSpeed is double previous && EditingStream.Rates.Contains(previous)?previous:factor);
+            pitch.Checked=prefs.AssignmentPitch??maintain;
+            adopted.Checked=prefs.IncludeAdopted;
+            excluded.Checked=prefs.IncludeExcluded;
             repeat.Checked=loop;
             first.Value=Math.Round((decimal)selected.Start/rate,3);
             last.Value=Math.Ceiling((decimal)selected.End*1000/rate)/1000;
             setup.Controls.AddRange([Caption("音源"),stemBox,Caption("開始 秒"),first,Caption("終了 秒"),last,repeat,
                 Caption("速度"),speed,pitch,adopted,excluded,Caption("許容 ±ms"),tolerance,Caption("入力補正 ms"),correction]);
-            var header=new Label{Text="  ① 音源と区間を選択　 ② 線に合わせ A S D F G / Space　 ③ 停止して確認・採用",
-                Dock=DockStyle.Top,Height=42,TextAlign=ContentAlignment.MiddleLeft,BackColor=Color.FromArgb(22,48,79),ForeColor=Color.White};
-            actions.Controls.AddRange([start,stop,again,apply,all,discard,back]);
-            Controls.AddRange([roll,grid,statusLine,actions,setup,header]);
-            grid.Columns.Add(new DataGridViewCheckBoxColumn{HeaderText="採用"});
-            foreach(string title in new[]{"テイク","音源","候補","時刻 秒","元の状態","元KEY","仮KEY","入力 秒","補正後差 ms","判定"})
-                grid.Columns.Add(new DataGridViewTextBoxColumn{HeaderText=title,ReadOnly=true});
-            foreach(DataGridViewColumn col in grid.Columns) col.SortMode=DataGridViewColumnSortMode.NotSortable;
-            grid.RowTemplate.Height=30;
-            grid.ColumnHeadersDefaultCellStyle.WrapMode=DataGridViewTriState.False;
-            grid.Columns[0].MinimumWidth=58;
-            grid.Columns[10].AutoSizeMode=DataGridViewAutoSizeColumnMode.Fill;
-            grid.Columns[10].MinimumWidth=160;
-            grid.ColumnHeadersHeightSizeMode=DataGridViewColumnHeadersHeightSizeMode.AutoSize;
-            grid.AutoSizeColumnsMode=DataGridViewAutoSizeColumnsMode.DisplayedCells;
+            BuildComparison();
             start.Click+=async(_,_)=>await BeginAsync(false);
             again.Click+=async(_,_)=>await BeginAsync(true);
             stop.Click+=(_,_)=>Review();
@@ -80,9 +69,10 @@ internal sealed partial class EditorForm
             discard.Click+=(_,_)=>{
                 if(!ConfirmDiscard())return;
                 draft.Entries.Clear();
-                grid.Rows.Clear();
+                checks.Clear();
                 Idle();
             };
+            acceptAll.Click+=async(_,_)=>await AcceptAvailableAsync();
             all.Click+=async(_,_)=>await AcceptAsync(true);
             apply.Click+=async(_,_)=>await AcceptAsync(false);
             stemBox.SelectedIndexChanged+=(_,_)=>UpdateTargets();
@@ -97,9 +87,12 @@ internal sealed partial class EditorForm
                 }
                 catch(Exception ex){Review(ex.Message);}
             };
-            audio.Ended+=(error,_)=>Review(error?.Message);
+            audio.Ended+=(error,_)=>{if(error==null)roll.UpdatePosition(range.End);Review(error?.Message);};
             Deactivate+=(_,_)=>roll.Release();
             KeyUp+=(_,e)=>{int i=Array.IndexOf(DefaultLaneKeys,e.KeyCode);if(i>=0)roll.Light(i,false);};
+            FormClosed+=(_,_)=>owner.workspaceSettings=owner.workspaceSettings with {
+                AssignmentSpeed=Speed,AssignmentPitch=pitch.Checked,IncludeAdopted=adopted.Checked,IncludeExcluded=excluded.Checked };
+            owner.RememberWindow(this);
             FormClosing+=(_,e)=>{
                 if(committing){e.Cancel=true;return;}
                 if(recording){Review();e.Cancel=true;return;}
@@ -112,40 +105,53 @@ internal sealed partial class EditorForm
 
         void UpdateTargets()
         {
+            SetListeningMode(true);
             var stem=stemBox.SelectedIndex==0 ? null : sources[stemBox.SelectedIndex-1];
             sourceName=stem?.Spec.Name??"原曲";
             range=new((int)Math.Round(first.Value*rate),Math.Min(owner.original!.Frames,(int)Math.Round(last.Value*rate)));
             targets=owner.assist.Candidates.Where(c=>(stem==null || c.SourceId==stem.Spec.Id)
                 && (c.Status!=CandidateStatus.Excluded || excluded.Checked) && (c.Status!=CandidateStatus.Adopted || adopted.Checked)
                 && c.Judge>=range.Start && c.Judge<range.End).OrderBy(c=>c.Judge).ToArray();
-            roll.LoadChart(targets,range.Start,rate,draft);
-            if(!grid.Visible)statusLine.Text=$"{sourceName}　対象 {targets.Length}件　入力補正は実時間で指定（遅押しはマイナス）。入力後に原曲上のずれを表示します。";
+            roll.LoadChart(targets,range.Start,rate,false);
+            states=draft.Assess(owner.notes);
+            Project();
+            if(!reviewing)statusLine.Text=$"{sourceName}　対象 {targets.Length}件　入力補正は実時間で指定（遅押しはマイナス）。入力後に原曲上のずれを表示します。";
         }
         void Idle()
         {
             recording=false;
-            grid.Visible=false;
+            reviewing=false;
+            focus=-1;
+            checks.Clear();
+            pause.Visible=resumeSetup.Visible=navigation.Visible=scrub.Visible=false;
+            setup.Visible=true;
             roll.Visible=setup.Enabled=true;
-            stop.Visible=again.Visible=discard.Visible=apply.Visible=all.Visible=false;
-            start.Text="再生して割当";
+            stop.Visible=apply.Visible=acceptAll.Visible=all.Visible=false;
+            reviewAgain.Visible=discard.Visible=again.Visible=draft.Entries.Count>0;
+            start.Text=draft.Entries.Count>0?"保持して再演奏":"再生して割当";
             UpdateTargets();
         }
         async Task BeginAsync(bool retry)
         {
             if(recording || committing)return;
-            UpdateTargets();
+            Idle();
             if(targets.Length==0 || range.Length<=0){statusLine.Text="対象がありません。区間・音源と候補の状態を確認してください。";return;}
             var track=stemBox.SelectedIndex==0?owner.original!:sources[stemBox.SelectedIndex-1].Aligned!.Track;
             try
             {
+                SetListeningMode(false);
                 recording=true;
-                setup.Enabled=grid.Visible=again.Visible=discard.Visible=apply.Visible=all.Visible=start.Visible=back.Visible=false;
+                pause.Visible=true;
+                pause.Text="一時停止";
+                reviewAgain.Visible=setup.Enabled=again.Visible=discard.Visible=apply.Visible=acceptAll.Visible=all.Visible=start.Visible=back.Visible=false;
                 roll.Visible=stop.Visible=true;
                 roll.Focus();
                 statusLine.Text="音声を準備しています…";
                 if(!await audio.StartEditingAsync(PreviewMode.Monitor,track,range,gain,Speed,pitch.Checked,repeat.Checked))return;
                 draft.Begin(retry);
-                roll.LoadChart(targets,range.Start,rate,draft);
+                roll.LoadChart(targets,range.Start,rate,false);
+                states=draft.Assess(owner.notes);
+                Project();
                 statusLine.Text=$"テイク {draft.Take}　{sourceName}　{Speed:F2}×　候補に合わせて押してください。Space は SCRATCH 専用です。";
                 timer.Start();
             }
@@ -153,6 +159,7 @@ internal sealed partial class EditorForm
         }
         protected override bool ProcessCmdKey(ref Message msg,Keys keyData)
         {
+            if(keyData==Keys.Escape && (audition.Active || audition.Preparing)){StopListening();return true;}
             int i=Array.IndexOf(DefaultLaneKeys,keyData);
             if(!recording || i<0)return base.ProcessCmdKey(ref msg,keyData);
             if((msg.LParam.ToInt64() & (1L<<30))==0 && !roll.Held[i])
@@ -163,52 +170,20 @@ internal sealed partial class EditorForm
         }
         void Press(int index)
         {
-            if(audio.Frame is not int at || !audio.Started || at>=range.End)return;
+            if(audio.Paused || audio.Frame is not int at || !audio.Started || at>=range.End)return;
             roll.Light(index,true);
             var entry=draft.Add(targets,at,index+1,rate,(int)tolerance.Value,(int)correction.Value,Speed,sourceName,range,repeat.Checked);
-            roll.Preview(entry);
+            states=draft.Assess(owner.notes);
+            Project(entry.Target?.Id);
             string detail=entry.Target is {} t ? $"候補 #{t.Id}　{t.Judge/(double)rate:F3} 秒　差 {entry.Delta*1000d/rate:+0.0;-0.0;0} ms" : "対応候補なし";
-            statusLine.Text=$"テイク {draft.Take}　{draft.Entries.Count}入力　{LaneName(index)}　{detail}　（仮登録）";
+            statusLine.Text=$"テイク {draft.Take}　{draft.Entries.Count}入力　{LaneName(index)}　{detail}　{states[entry]}";
         }
 
-        void Review(string? error=null)
-        {
-            timer.Stop();
-            audio.Stop();
-            roll.Release();
-            recording=false;
-            setup.Enabled=grid.Visible=start.Visible=back.Visible=true;
-            roll.Visible=stop.Visible=false;
-            start.Text="保持して再演奏";
-            again.Visible=discard.Visible=apply.Visible=all.Visible=draft.Entries.Count>0;
-            grid.Rows.Clear();
-            var states=draft.Assess(owner.notes);
-            string Key(int? lane)=>lane is >0 ? LaneName(lane.Value-1):"—";
-            var names=owner.stems.ToDictionary(s=>s.Spec.Id,s=>s.Spec.Name);
-            foreach(var e in draft.Entries)
-            {
-                var t=e.Target;
-                string prior=t?.Status switch{CandidateStatus.Pending=>"保留",CandidateStatus.Excluded=>"除外",CandidateStatus.Adopted=>"採用",_=>"—"};
-                int index=grid.Rows.Add(states[e]=="採用候補",e.Take,t==null?e.Source:names.GetValueOrDefault(t.SourceId,t.SourceId),
-                    t?.Id.ToString()??"—",t==null?"—":$"{t.Judge/(double)rate:F3}",prior,Key(t?.Lane),Key(e.Lane),
-                    $"{e.Input/(double)rate:F3}",t==null?"—":$"{e.Delta*1000d/rate:+0.0;-0.0;0}",states[e]);
-                var row=grid.Rows[index];
-                row.Tag=e;
-                row.Cells[0].ReadOnly=t==null;
-                if(states[e]!="採用候補")row.DefaultCellStyle.BackColor=t==null?Color.Gainsboro:Color.LemonChiffon;
-            }
-            statusLine.Text=error??$"入力 {draft.Entries.Count}件　競合・要確認は個別にチェックしてください。対応候補なしは採用できません。";
-        }
-        AssignmentDraft.Entry[] Picks(bool automatic)
-        {
-            grid.EndEdit();
-            return grid.Rows.Cast<DataGridViewRow>().Where(r=>automatic ? r.Cells[10].Value as string=="採用候補" : r.Cells[0].Value is true)
-                .Select(r=>(AssignmentDraft.Entry)r.Tag!).ToArray();
-        }
         async Task AcceptAsync(bool automatic)
         {
+            StopListening();
             var rows=Picks(automatic);
-            if(rows.Length==0){statusLine.Text="採用対象がありません。確認した行をチェックして「選択したものを採用」を押してください。";return;}
+            if(rows.Length==0){statusLine.Text="採用対象がありません。ノートを選び「採用する」にチェックを入れてください。";return;}
             int moved=rows.Count(e=>e.Target!.Status==CandidateStatus.Adopted);
             if(MessageBox.Show(this,$"新規採用 {rows.Length-moved}件、採用済みの割当 {moved}件を反映しますか？\n未選択の入力 {draft.Entries.Count-rows.Length}件は破棄します。Ctrl＋Zで譜面を戻せます。",Text,
                 MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return;
@@ -225,65 +200,8 @@ internal sealed partial class EditorForm
         }
         protected override void Dispose(bool disposing)
         {
-            if(disposing){timer.Dispose();audio.Dispose();}
+            if(disposing){timer.Dispose();audition.Dispose();audio.Dispose();}
             base.Dispose(disposing);
-        }
-    }
-
-    private sealed class AssignmentRoll : Control
-    {
-        public readonly bool[] Held=new bool[6];
-        NoteCandidate[] notes=[];
-        readonly Dictionary<int,int> assigned=[];
-        int at,rate=1;
-        public AssignmentRoll(){DoubleBuffered=true;ResizeRedraw=true;BackColor=Color.FromArgb(12,24,40);}
-        public void Release(){Array.Clear(Held);Invalidate();}
-        public void Light(int index,bool value){Held[index]=value;Invalidate();}
-        public void LoadChart(NoteCandidate[] items,int start,int hz,AssignmentDraft history)
-        {
-            notes=items;
-            rate=hz;
-            assigned.Clear();
-            foreach(var e in history.Entries) Preview(e);
-            UpdatePosition(start);
-        }
-        public void Preview(AssignmentDraft.Entry input)
-        {
-            if(input.Target is {} candidate) assigned[candidate.Id]=input.Lane;
-        }
-        public void UpdatePosition(int frame){at=frame;Invalidate();}
-        protected override void OnPaint(PaintEventArgs e)
-        {
-            var g=e.Graphics;
-            int w=Width/7,line=Height-68;
-            using var blue=new SolidBrush(Color.FromArgb(40,132,255));
-            using var dark=new SolidBrush(Color.FromArgb(7,15,29));
-            using var pen=new Pen(Color.FromArgb(58,84,110));
-            for(int i=0;i<6;i++)
-            {
-                int x=(i+1)*w;
-                bool black=i is 1 or 3;
-                if(black)g.FillRectangle(dark,x,0,w,line);
-                g.DrawLine(pen,x,0,x,line);
-                var key=new Rectangle(x+3,line+8,w-6,black?42:54);
-                g.FillRectangle(Held[i]?Brushes.Cyan:i==5?Brushes.Orange:black?blue:Brushes.Ivory,key);
-                TextRenderer.DrawText(g,KeyLabel(DefaultLaneKeys[i])+" · "+LaneName(i),Font,key,black&&!Held[i]?Color.White:Color.Black);
-            }
-            g.DrawLine(Pens.Cyan,0,line,Width,line);
-            g.DrawString($"{at/(double)rate:F3} s",Font,Brushes.Cyan,6,line+10);
-            foreach(var c in notes)
-            {
-                double dt=(c.Judge-at)/(double)rate;
-                if(dt>2.5)break;
-                if(dt<-.15)continue;
-                bool preview=assigned.TryGetValue(c.Id,out int key);
-                int lane=preview?key:c.Lane,y=line-(int)(dt*line/2.5);
-                int inset=lane is 2 or 4 ? w/5:6;
-                var bar=new Rectangle(lane*w+inset,y-5,w-2*inset,10);
-                g.FillRectangle(lane switch{2 or 4=>blue,6=>Brushes.Orange,0=>Brushes.Gold,_=>Brushes.Ivory},bar);
-                if(preview){bar.Inflate(2,2);g.DrawRectangle(Pens.Cyan,bar);}
-                g.DrawString($"#{c.Id}  {c.Judge/(double)rate:F3}",Font,Brushes.LightBlue,4,y-19);
-            }
         }
     }
 }

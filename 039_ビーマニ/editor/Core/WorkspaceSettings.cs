@@ -3,7 +3,9 @@ using System.Text.Json;
 
 namespace RhythmAudioLab;
 
-public sealed record WorkspaceSettings(int Version = 2, WindowPlacement? Window = null, ChartWorkspaceSettings? Chart = null, bool FreeKeys = true)
+public sealed record WorkspaceSettings(int Version = 2, WindowPlacement? Window = null, ChartWorkspaceSettings? Chart = null, bool FreeKeys = true, int AssignmentLine = 70, bool ReverseAssignmentWheel = false,
+    Dictionary<string,WindowPlacement>? Windows = null, double? AssignmentSpeed = null, bool? AssignmentPitch = null,
+    bool IncludeAdopted = true, bool IncludeExcluded = false)
 {
     public static WorkspaceSettings Read(string path)
     {
@@ -39,4 +41,4 @@ public sealed record ChartWorkspaceSettings(bool Open = false, bool Vertical = t
     int Seconds = 8, TimelineFollow Follow = TimelineFollow.Smooth, bool AdoptedOnly = false, int CandidateFilter = 0, int AudioMode = 0,
     int Volume = 50, string? Project = null, string? SourceId = null, int First = 0, int? Marker = null, bool ShowWave = false,
     string? PlaybackStemId = null, bool DisplayOpen = true, bool SuggestionsOpen = true, bool InspectorHidden = false, int PanelScroll = 0,
-    bool SourceView = false, bool AnimateSources = true, string[]? SourceOrder = null);
+    bool SourceView = false, bool AnimateSources = true, string[]? SourceOrder = null, double Speed = 1, bool PreservePitch = true);

@@ -1,0 +1,27 @@
+ambiguous, conflict, retry, no match, correction, preserve, adopted review OK
+D frame=24336, expected=24017, delta=6.65 ms
+F frame=48092, expected=48016, delta=1.58 ms
+A frame=72201, expected=72016, delta=3.85 ms
+S frame=96314, expected=96015, delta=6.23 ms
+G frame=120182, expected=120014, delta=3.50 ms
+Space frame=125319, expected=125187, delta=2.75 ms
+standard down +250 ms, reverse down -250 ms
+Paused and stopped audition, PCM supplied, both sides, replay, selection isolation, recording lock, switch, Esc, missing source OK
+fixed baseline, right change, pause, 45/60/90%, shared Y, post-line, linked selection, restored setting OK
+simultaneous keys, repeat suppression, individual and safe batch selection OK
+730x560 and 150% control/font scaling simulation OK
+two live loop passes, duplicate blocked, retry preserves earlier take OK
+6 lanes, timing unchanged, atomic rejection, undo/redo, save/reload OK
+入力 34件　安全 0　既存編集 4　要確認 1　競合 4　候補なし 25　その他不可 0
+入力 34件　安全 0　既存編集 4　要確認 1　競合 4　候補なし 25　その他不可 0
+
+採用可能 6件　既存譜面の変更 5件　新規採用 1件　KEY変更 5件
+今回反映しない入力 28件　競合・同じ候補 3件 ／ 候補なし 25件
+
+安全・既存編集はチェックの有無にかかわらず反映します。近接・競合は個別に選んだ入力だけを反映します。同じ候補の別入力は取り下げ、未解決分は比較画面に残します。
+Modal confirmation: cancel preserves chart, draft and checks; OK applies selection
+6件を反映。別のKEYを選んだ重複入力 1件を取り下げ。 未反映 27件
+競合・同じ候補 2件 ／ 候補なし 25件
+34 synthetic, 0 safe, 4 edited + 1 near + 1 winner applied; 1 superseded, 27 retained
+All commit undo/redo/reload OK
+Legacy JSON, offscreen and 144dpi geometry, separate main & assignment maximize/minimize/restore, chart and assignment speeds/pitch, wheel and height OK

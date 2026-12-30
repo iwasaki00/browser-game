@@ -1,0 +1,39 @@
+{
+  "Version": 2,
+  "Window": {
+    "X": 282,
+    "Y": 131,
+    "Width": 1366,
+    "Height": 850,
+    "Dpi": 96,
+    "Maximized": false
+  },
+  "Chart": {
+    "Open": true,
+    "Vertical": true,
+    "Focused": false,
+    "LeftWidth": 402,
+    "Groups": 31,
+    "Seconds": 8,
+    "Follow": 0,
+    "AdoptedOnly": false,
+    "CandidateFilter": 0,
+    "AudioMode": 0,
+    "Volume": 50,
+    "Project": "@demo",
+    "SourceId": "demo",
+    "First": 0,
+    "Marker": null,
+    "ShowWave": false,
+    "PlaybackStemId": "demo",
+    "DisplayOpen": true,
+    "SuggestionsOpen": true,
+    "InspectorHidden": false,
+    "PanelScroll": 0,
+    "SourceView": false,
+    "AnimateSources": true,
+    "SourceOrder": []
+  },
+  "FreeKeys": true,
+  "AssignmentLine": 60
+}

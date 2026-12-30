@@ -21,19 +21,7 @@ internal sealed partial class EditorForm
         workspaceSettings = WorkspaceSettings.Read(UiSettingsFile);
         if (workspaceSettings.Chart is { } chart) normalAdoptedFocus = chart.AdoptedOnly;
         restoreWorkspaceOnLoad = workspaceSettings.Chart?.Open == true;
-        if (workspaceSettings.Window is { } placement)
-        {
-            var saved = new Rectangle(Math.Clamp(placement.X, -100000, 100000), Math.Clamp(placement.Y, -100000, 100000),
-                Math.Clamp(placement.Width, 1, 10000), Math.Clamp(placement.Height, 1, 10000));
-            var screen = Screen.FromRectangle(saved);
-            StartPosition = FormStartPosition.Manual;
-            FitWindow(placement, screen.WorkingArea);
-            Shown += (_, _) =>
-            {
-                FitWindow(placement, Screen.FromControl(this).WorkingArea);
-                if (placement.Maximized) WindowState = FormWindowState.Maximized;
-            };
-        }
+        RestoreWindow(this,workspaceSettings.Window);
         Resize += (_, _) => { if (WindowState != FormWindowState.Minimized) restoreMaximized = WindowState == FormWindowState.Maximized; };
     }
 
@@ -48,18 +36,11 @@ internal sealed partial class EditorForm
         if (useLocalViewPreferences && !e.Cancel) SaveWorkspace();
     }
 
-    private void FitWindow(WindowPlacement placement, Rectangle area)
-    {
-        MinimumSize = new(Math.Min(MinimumSize.Width, area.Width), Math.Min(MinimumSize.Height, area.Height));
-        Bounds = placement.SafeBounds(area, MinimumSize, DeviceDpi);
-    }
-
     private void SaveWorkspace()
     {
-        var bounds = WindowState == FormWindowState.Normal ? Bounds : RestoreBounds;
         var chart = beforeTutorialView ?? assistPanel?.CaptureWorkspace()
             ?? workspaceSettings.Chart ?? new(AdoptedOnly: normalAdoptedFocus);
-        var settings = new WorkspaceSettings(Window: new(bounds.X, bounds.Y, bounds.Width, bounds.Height, DeviceDpi, restoreMaximized), Chart: chart, FreeKeys: workspaceSettings.FreeKeys);
+        var settings = workspaceSettings with { Window=CaptureWindow(this,restoreMaximized), Chart=chart };
         try
         {
             var path = UiSettingsFile;
@@ -99,10 +80,12 @@ internal sealed partial class EditorForm
             (TimelineFollow)followMode.SelectedIndex, adoptedFocus.Checked, filter.SelectedIndex, chartMode.SelectedIndex, (int)chartVolume.Value,
             editor.WorkspaceProject, (source.SelectedItem as LoadedStem)?.Spec.Id, verticalStart, markedFrame, ShowHorizontalWave,
             editor.FocusedStem?.Spec.Id, displayToggle.Checked, suggestionToggle.Checked, hideInspector.Checked, -leftScroll.AutoScrollPosition.Y,
-            sourceView.SelectedIndex == 1, animateSources.Checked, sourceOrder);
+            sourceView.SelectedIndex == 1, animateSources.Checked, sourceOrder, Speed, preservePitch.Checked);
 
         internal void ApplyWorkspace(ChartWorkspaceSettings settings, bool restorePosition)
         {
+            speedBox.SelectedIndex=Array.IndexOf(EditingStream.Rates,EditingStream.Rates.Contains(settings.Speed)?settings.Speed:1);
+            preservePitch.Checked=settings.PreservePitch;
             sourceOrder = settings.SourceOrder ?? [];
             animateSources.Checked = settings.AnimateSources;
             sourceView.SelectedIndex = settings.SourceView ? 1 : 0;

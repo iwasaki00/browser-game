@@ -29,6 +29,7 @@ internal sealed partial class EditorForm
             if (!bank.Checks.Any(x=>visible.Contains(x.Item.Id)))
             { Report("比較できる候補がありません。絞り込み・使用中の分離音源・位置補正を確認してください。"); return; }
             using var dialog=new TailDialog(bank,visible,selected,auditionBoost.Checked,threeRepeats.Checked,SelectCandidate);
+            editor.RememberWindow(dialog);
             if (observe!=null) dialog.Shown+=(_,_)=>observe(dialog);
             if (dialog.ShowDialog(editor)!=DialogResult.OK || dialog.Current is not { } view) return;
             await GuardAsync(async () =>

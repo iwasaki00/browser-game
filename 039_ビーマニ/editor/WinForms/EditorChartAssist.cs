@@ -667,6 +667,7 @@ internal sealed partial class EditorForm
             Audition[] sounds = [new("A 原曲", preview.Original), new("B 背景のみ", preview.Background), new("C オート", preview.Auto)];
             using var viewer = new CompareDialog(sounds, project, comparison, null, null, [], default, SelectedSource.Spec.Name, raw.Name,
                 variantCaption: "採用前の配置案。同じ区間の背景とオートを試聴できます。Dの手動再演奏は採用後にメイン画面で行います。");
+            editor.RememberWindow(viewer);
             viewer.ShowDialog(editor);
         });
 

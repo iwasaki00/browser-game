@@ -214,7 +214,7 @@ internal sealed partial class EditorForm
         {
             var screen = Screen.FromControl(this).WorkingArea;
             if (WindowState == FormWindowState.Normal && (Width > screen.Width || Height > screen.Height))
-                FitWindow(new(screen.X, screen.Y, screen.Width, screen.Height, DeviceDpi, false), screen);
+                Bounds=screen;
             hoverClock.Start();
         };
         FormClosed += (_, _) => { hoverClock.Dispose(); hints.Dispose(); };

@@ -6,6 +6,7 @@ internal sealed class AssignmentDraft
     internal sealed record Entry(int Take, int Input, int Corrected, int Lane, NoteCandidate? Target,
         bool Ambiguous, string Source)
     {
+        public NoteCandidate[] Alternatives {get; init;}=[];
         public int? Delta => Corrected - Target?.Judge;
     }
     public readonly List<Entry> Entries = [];
@@ -25,9 +26,12 @@ internal sealed class AssignmentDraft
         var close=targets.Where(c=>c.Judge>=range.Start && c.Judge<range.End)
             .Select(c=>(Item:c,Distance:Math.Abs(c.Judge-corrected)))
             .Where(x=>x.Distance<=rate*toleranceMs/1000)
-            .OrderBy(x=>x.Distance).ThenBy(x=>x.Item.Id).Take(2).ToArray();
+            .OrderBy(x=>x.Distance).ThenBy(x=>x.Item.Id).ToArray();
         bool ambiguous=close.Length>1 && close[1].Distance-close[0].Distance<=rate*.025;
-        var entry=new Entry(Take,frame,corrected,lane,close.FirstOrDefault().Item,ambiguous,source);
+        var entry=new Entry(Take,frame,corrected,lane,close.FirstOrDefault().Item,ambiguous,source)
+        {
+            Alternatives=ambiguous ? close.TakeWhile(x=>x.Distance-close[0].Distance<=rate*.025).Select(x=>x.Item).ToArray() : []
+        };
         Entries.Add(entry);
         return entry;
     }
@@ -95,11 +99,11 @@ internal sealed partial class EditorForm
             var selection=waveLoop.Checked && chartLoop.Checked ? waveform.Selection :
                 TimelineViewport.Playback(markedFrame,verticalStart,verticalSpan,raw.Frames,chartLoop.Checked,fromView.Checked);
             using var dialog=new AssignmentWindow(editor, PlaybackStem,selection,Speed,preservePitch.Checked,chartLoop.Checked,Gain(chartVolume));
-            if(dialog.ShowDialog(editor)==DialogResult.OK)
+            if(dialog.ShowDialog(editor)==DialogResult.OK || dialog.HasApplied)
             {
                 Reload();
                 editor.SaveTutorialDraft();
-                editor.SetStatus("リアルタイム割当を反映しました。Ctrl＋Zで戻せます。");
+                editor.SetStatus(dialog.Completion+" Ctrl＋Zで戻せます。");
             }
         }
     }

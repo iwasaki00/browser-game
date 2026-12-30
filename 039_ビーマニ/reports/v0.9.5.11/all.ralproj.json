@@ -1,0 +1,692 @@
+{
+  "SchemaVersion": 2,
+  "Title": "RHYTHM AUDIO LAB \u30C7\u30E2",
+  "Bpm": 120,
+  "OriginalPath": null,
+  "SourcePath": null,
+  "DemoOriginal": true,
+  "DemoSource": false,
+  "Rate": 48000,
+  "Channels": 2,
+  "Frames": 384000,
+  "UseFullMix": false,
+  "AlignmentMs": 0,
+  "Levels": {
+    "Original": 1,
+    "Target": 1,
+    "Removal": 1
+  },
+  "Range": {
+    "Start": 0,
+    "End": 384000,
+    "Length": 384000
+  },
+  "Notes": [
+    {
+      "Id": 17,
+      "Lane": 4,
+      "Start": 24017,
+      "Length": 11568,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 23633,
+      "Removal": 1,
+      "SourceId": "demo",
+      "PlaybackStart": 23633,
+      "Cut": {
+        "Start": 23633,
+        "End": 35201,
+        "Length": 11568
+      }
+    },
+    {
+      "Id": 18,
+      "Lane": 5,
+      "Start": 48016,
+      "Length": 11664,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 47632,
+      "Removal": 1,
+      "SourceId": "demo",
+      "PlaybackStart": 47632,
+      "Cut": {
+        "Start": 47632,
+        "End": 59296,
+        "Length": 11664
+      }
+    },
+    {
+      "Id": 19,
+      "Lane": 2,
+      "Start": 72016,
+      "Length": 11568,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 71632,
+      "Removal": 1,
+      "SourceId": "demo",
+      "PlaybackStart": 71632,
+      "Cut": {
+        "Start": 71632,
+        "End": 83200,
+        "Length": 11568
+      }
+    },
+    {
+      "Id": 20,
+      "Lane": 3,
+      "Start": 96015,
+      "Length": 11568,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 95631,
+      "Removal": 1,
+      "SourceId": "demo",
+      "PlaybackStart": 95631,
+      "Cut": {
+        "Start": 95631,
+        "End": 107199,
+        "Length": 11568
+      }
+    },
+    {
+      "Id": 21,
+      "Lane": 5,
+      "Start": 120014,
+      "Length": 16704,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 119630,
+      "Removal": 1,
+      "SourceId": "demo",
+      "PlaybackStart": 119630,
+      "Cut": {
+        "Start": 119630,
+        "End": 136334,
+        "Length": 16704
+      }
+    },
+    {
+      "Id": 22,
+      "Lane": 3,
+      "Start": 125187,
+      "Length": 12432,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 124803,
+      "Removal": 1,
+      "SourceId": "demo",
+      "PlaybackStart": 124803,
+      "Cut": {
+        "Start": 124803,
+        "End": 137235,
+        "Length": 12432
+      }
+    },
+    {
+      "Id": 23,
+      "Lane": 2,
+      "Start": 144017,
+      "Length": 11568,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 143633,
+      "Removal": 1,
+      "SourceId": "demo",
+      "PlaybackStart": 143633,
+      "Cut": {
+        "Start": 143633,
+        "End": 155201,
+        "Length": 11568
+      }
+    }
+  ],
+  "ManualOffsetMs": 0,
+  "PreviewGain": 0.75,
+  "SeparationMethod": "",
+  "OriginalMute": false,
+  "OriginalSolo": false,
+  "SourceMute": false,
+  "SourceSolo": false,
+  "Stems": [
+    {
+      "Id": "demo",
+      "Group": "\u5BFE\u8C61\u97F3",
+      "Name": "\u30C7\u30E2\u5206\u96E2\u97F3",
+      "Method": "\u4EBA\u5DE5\u97F3\u6E90",
+      "Path": null,
+      "Demo": true,
+      "Gain": 1,
+      "Mute": false,
+      "Solo": false,
+      "OffsetMs": 0,
+      "IncludeInBackground": true,
+      "Active": true,
+      "Invert": false,
+      "Category": "",
+      "Origin": null
+    }
+  ],
+  "FocusStemId": "demo",
+  "Evaluations": [],
+  "LastComparison": null,
+  "MeasurementRange": null,
+  "LastPcm16": null,
+  "ChartAssist": {
+    "Grid": {
+      "Origin": 0,
+      "Division": 4,
+      "Snap": false,
+      "Visible": true,
+      "Meter": 0,
+      "OriginConfirmed": false
+    },
+    "Runs": [
+      {
+        "Id": 1,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "Options": {
+          "Range": {
+            "Start": 0,
+            "End": 384000,
+            "Length": 384000
+          },
+          "Sensitivity": 64,
+          "MinGapMs": 85,
+          "NoiseDb": -45,
+          "PreMs": 8,
+          "TailMs": 22,
+          "MaxClipMs": 340,
+          "FadeInMs": 2,
+          "FadeOutMs": 14,
+          "LanePolicy": 1,
+          "Lane": 1,
+          "Cycle": [
+            1,
+            2,
+            3,
+            4,
+            5
+          ]
+        },
+        "At": "2026-12-30T19:32:52.1683708+09:00",
+        "Count": 16,
+        "Method": "envelope-rise-v1",
+        "Bpm": 120,
+        "Grid": {
+          "Origin": 0,
+          "Division": 4,
+          "Snap": false,
+          "Visible": true,
+          "Meter": 0,
+          "OriginConfirmed": false
+        }
+      }
+    ],
+    "Candidates": [
+      {
+        "Id": 1,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 24017,
+        "Cut": {
+          "Start": 23633,
+          "End": 35201,
+          "Length": 11568
+        },
+        "Strength": 0.1766520475636044,
+        "Lane": 4,
+        "Judge": 24017,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 17
+      },
+      {
+        "Id": 2,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 48016,
+        "Cut": {
+          "Start": 47632,
+          "End": 59296,
+          "Length": 11664
+        },
+        "Strength": 0.17602182351347231,
+        "Lane": 5,
+        "Judge": 48016,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 18
+      },
+      {
+        "Id": 3,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 72016,
+        "Cut": {
+          "Start": 71632,
+          "End": 83200,
+          "Length": 11568
+        },
+        "Strength": 0.17776334099111188,
+        "Lane": 2,
+        "Judge": 72016,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 19
+      },
+      {
+        "Id": 4,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 96015,
+        "Cut": {
+          "Start": 95631,
+          "End": 107199,
+          "Length": 11568
+        },
+        "Strength": 0.17474420955164713,
+        "Lane": 3,
+        "Judge": 96015,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 20
+      },
+      {
+        "Id": 5,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 120014,
+        "Cut": {
+          "Start": 119630,
+          "End": 136334,
+          "Length": 16704
+        },
+        "Strength": 0.17569989082097173,
+        "Lane": 5,
+        "Judge": 120014,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": true,
+        "QuietTail": false,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 21
+      },
+      {
+        "Id": 6,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 125187,
+        "Cut": {
+          "Start": 124803,
+          "End": 137235,
+          "Length": 12432
+        },
+        "Strength": 0.13010296792453077,
+        "Lane": 3,
+        "Judge": 125187,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 22
+      },
+      {
+        "Id": 7,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 144017,
+        "Cut": {
+          "Start": 143633,
+          "End": 155201,
+          "Length": 11568
+        },
+        "Strength": 0.1766520453975401,
+        "Lane": 2,
+        "Judge": 144017,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 23
+      },
+      {
+        "Id": 8,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 168016,
+        "Cut": {
+          "Start": 167632,
+          "End": 179296,
+          "Length": 11664
+        },
+        "Strength": 0.17602182270780758,
+        "Lane": 3,
+        "Judge": 168016,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 9,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 192016,
+        "Cut": {
+          "Start": 191632,
+          "End": 203200,
+          "Length": 11568
+        },
+        "Strength": 0.17776334099111188,
+        "Lane": 4,
+        "Judge": 192016,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 10,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 216015,
+        "Cut": {
+          "Start": 215631,
+          "End": 227199,
+          "Length": 11568
+        },
+        "Strength": 0.17474420955164713,
+        "Lane": 5,
+        "Judge": 216015,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 11,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 240014,
+        "Cut": {
+          "Start": 239630,
+          "End": 251198,
+          "Length": 11568
+        },
+        "Strength": 0.17569989082097173,
+        "Lane": 1,
+        "Judge": 240014,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 12,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 264013,
+        "Cut": {
+          "Start": 263629,
+          "End": 280333,
+          "Length": 16704
+        },
+        "Strength": 0.1758435528013238,
+        "Lane": 2,
+        "Judge": 264013,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": true,
+        "QuietTail": false,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 13,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 269088,
+        "Cut": {
+          "Start": 268704,
+          "End": 281232,
+          "Length": 12528
+        },
+        "Strength": 0.12497847632776399,
+        "Lane": 3,
+        "Judge": 269088,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 14,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 288016,
+        "Cut": {
+          "Start": 287632,
+          "End": 299296,
+          "Length": 11664
+        },
+        "Strength": 0.1760218235989337,
+        "Lane": 4,
+        "Judge": 288016,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 15,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 312016,
+        "Cut": {
+          "Start": 311632,
+          "End": 323200,
+          "Length": 11568
+        },
+        "Strength": 0.17776334099111188,
+        "Lane": 5,
+        "Judge": 312016,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      },
+      {
+        "Id": 16,
+        "SourceId": "demo",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 336015,
+        "Cut": {
+          "Start": 335631,
+          "End": 347199,
+          "Length": 11568
+        },
+        "Strength": 0.17474420955164713,
+        "Lane": 1,
+        "Judge": 336015,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 0,
+        "Edited": false,
+        "ChartNoteId": null
+      }
+    ],
+    "History": [
+      {
+        "At": "2026-12-30T19:33:07.6065+09:00",
+        "Action": "\u63A1\u7528",
+        "CandidateIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "At": "2026-12-30T19:33:07.6074017+09:00",
+        "Action": "\u30EA\u30A2\u30EB\u30BF\u30A4\u30E0\u8B5C\u9762\u5272\u5F53",
+        "CandidateIds": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      {
+        "At": "2026-12-30T19:33:08.3627094+09:00",
+        "Action": "\u5143\u306B\u623B\u3059",
+        "CandidateIds": []
+      },
+      {
+        "At": "2026-12-30T19:33:08.5991428+09:00",
+        "Action": "\u3084\u308A\u76F4\u3059",
+        "CandidateIds": []
+      },
+      {
+        "At": "2026-12-30T19:33:10.0900026+09:00",
+        "Action": "\u63A1\u7528",
+        "CandidateIds": [
+          7
+        ]
+      },
+      {
+        "At": "2026-12-30T19:33:10.0900283+09:00",
+        "Action": "\u30EA\u30A2\u30EB\u30BF\u30A4\u30E0\u8B5C\u9762\u5272\u5F53",
+        "CandidateIds": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7
+        ]
+      },
+      {
+        "At": "2026-12-30T19:33:10.271811+09:00",
+        "Action": "\u5143\u306B\u623B\u3059",
+        "CandidateIds": []
+      },
+      {
+        "At": "2026-12-30T19:33:10.2862027+09:00",
+        "Action": "\u3084\u308A\u76F4\u3059",
+        "CandidateIds": []
+      }
+    ],
+    "Builder": null,
+    "Musical": null
+  },
+  "Workflow": {
+    "Details": {
+      "Method": "\u5206\u96E2\u6E08\u307FWAV",
+      "Tool": "",
+      "Model": "",
+      "SoftwareTerms": "",
+      "ModelTerms": ""
+    },
+    "Events": [
+      {
+        "Step": 0,
+        "At": "2026-12-30T19:32:28.0036299+09:00"
+      },
+      {
+        "Step": 4,
+        "At": "2026-12-30T19:32:52.1807473+09:00"
+      },
+      {
+        "Step": 5,
+        "At": "2026-12-30T19:33:08.0786208+09:00"
+      }
+    ],
+    "Conversions": [],
+    "GuiExecutable": "",
+    "CliExecutable": "",
+    "OutputFolder": ""
+  },
+  "GameLength": null
+}

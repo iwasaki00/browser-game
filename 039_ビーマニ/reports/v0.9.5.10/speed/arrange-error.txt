@@ -1,0 +1,6 @@
+System.Exception: 原曲 を再生中。 113335
+   at RhythmAudioLab.Editor.EditorForm.ChartAssistPanel.<>c__DisplayClass239_0.<<CheckSpeed>g__Wait|0>d.MoveNext() in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\EditorSpeedSmoke.cs:line 50
+--- End of stack trace from previous location ---
+   at RhythmAudioLab.Editor.EditorForm.ChartAssistPanel.CheckSpeed(String folder, List`1 log) in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\EditorSpeedSmoke.cs:line 81
+   at RhythmAudioLab.Editor.EditorForm.SpeedTestAsync(String folder) in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\EditorSpeedSmoke.cs:line 38
+   at RhythmAudioLab.Editor.Program.<>c__DisplayClass0_1.<<Main>b__10>d.MoveNext() in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\Program.cs:line 23

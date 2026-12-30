@@ -195,6 +195,7 @@ internal sealed partial class EditorForm
                 ArchiveEvaluation, savedPcm: lastPcm16, evaluationNoteId: selectedNote?.Id, simple: Simple);
         });
         if (dialog is null) return;
+        RememberWindow(dialog);
         using (dialog)
         {
             dialog.ShowDialog(this);
@@ -236,6 +237,7 @@ internal sealed partial class EditorForm
         await WorkAsync("同じノートで分離方式を再構成しています。", async () =>
             dialog = await CreateVariantDialogAsync(raw, current, active, other));
         if (dialog is null) return;
+        RememberWindow(dialog);
         using (dialog) dialog.ShowDialog(this);
         SynchronizeButtons();
         SetStatus("方式比較を終了しました。採用する場合は音源を選び「採用」を押してください。");
@@ -322,6 +324,7 @@ internal sealed partial class EditorForm
     {
         if (original is not { } audio || manualInputs.Count == 0) return;
         using var dialog = new TimingDialog(audio, manualInputs.ToArray(), (double)manualOffset.Value);
+        RememberWindow(dialog);
         dialog.ShowDialog(this);
     }
 }

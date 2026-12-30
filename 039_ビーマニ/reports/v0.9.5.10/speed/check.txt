@@ -1,0 +1,53 @@
+0.25 preserve=True frames=192000 Hz=437.75
+0.25 preserve=False frames=192000 Hz=110.00
+0.3 preserve=True frames=160000 Hz=438.30
+0.3 preserve=False frames=160000 Hz=132.00
+0.4 preserve=True frames=120000 Hz=438.40
+0.4 preserve=False frames=120000 Hz=176.00
+0.5 preserve=True frames=96000 Hz=438.50
+0.5 preserve=False frames=96000 Hz=220.00
+0.75 preserve=True frames=64000 Hz=440.25
+0.75 preserve=False frames=64000 Hz=330.00
+1 preserve=True frames=48000 Hz=440.00
+1 preserve=False frames=48000 Hz=440.00
+1.25 preserve=True frames=38400 Hz=440.00
+1.25 preserve=False frames=38400 Hz=550.00
+1.5 preserve=True frames=32000 Hz=441.00
+1.5 preserve=False frames=32000 Hz=660.00
+0.25 transient deviation -16.50 ms
+0.3 transient deviation -15.56 ms
+0.4 transient deviation -9.62 ms
+0.5 transient deviation -7.00 ms
+0.75 transient deviation -0.50 ms
+1 transient deviation 0.00 ms
+1.25 transient deviation 7.50 ms
+1.5 transient deviation 10.00 ms
+chart 0.3 pitch=True
+device speed 0.300
+paused 57504 at 48000 Hz
+loop 1 frame=48026
+loop 2 frame=48143
+loop 3 frame=48025
+seek 54000
+chart 0.3 pitch=False
+device speed 0.300
+paused 57216 at 48000 Hz
+loop 1 frame=48195
+loop 2 frame=48022
+loop 3 frame=48038
+seek 54000
+chart 0.4 pitch=True
+device speed 0.400
+paused 57792 at 48000 Hz
+loop 1 frame=48021
+loop 2 frame=48013
+loop 3 frame=48190
+seek 54000
+chart 0.4 pitch=False
+device speed 0.400
+paused 57600 at 48000 Hz
+loop 1 frame=48009
+loop 2 frame=48250
+loop 3 frame=48180
+seek 54000
+normal 4558
