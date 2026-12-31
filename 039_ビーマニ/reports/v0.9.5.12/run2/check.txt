@@ -1,0 +1,14 @@
+6 signal onsets in simple mode
+inline size {Width=573, Height=188} notes {Width=712, Height=771}
+overlap warning
+before audible PCM supplied
+left drag
+right drag and release audition
+B peak 0.3500061; FrameRange { Start = 9120, End = 16321, Length = 7201 } detected B 16801 fade 192; 0.190 to ~0.340, A retained, B outside clip, fade 4ms
+after PCM supplied
+drafts survive switch, no project changes
+committed 3
+discard and exit
+judge, lanes, unrelated note unchanged
+edited flags and statuses
+preview = final key PCM, auto error below 1e-6

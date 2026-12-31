@@ -15,6 +15,9 @@ internal sealed partial class EditorForm
 
         private void BuildNoteAudition(TableLayoutPanel sidebar)
         {
+            var cuts=ButtonFor("切り出し編集");
+            cuts.Click+=(_,_)=>BeginCuts();
+            AddRow(sidebar,cuts);
             AddRow(sidebar, ActionButton("音の長さ・余韻を比較", () => OpenTailAsync()));
             AddRow(sidebar, miniature);
             AddRow(sidebar, miniatureLegend);

@@ -1,4 +1,6 @@
-# RHYTHM AUDIO LAB v0.9.5.11 — WINDOW RESTORE & NOTE AUDITION
+# RHYTHM AUDIO LAB v0.9.5.12 — EASY NOTE CLIP EDITOR
+
+[切り出し編集の操作・検証](../reports/v0.9.5.12/README.md)　「選択した候補」から「切り出し編集」を開き、複数の音を試聴しながら調整してまとめて反映できます。
 
 [画面復元と個別試聴](../reports/v0.9.5.11/README.md)　左右のノートをクリックして選択、ダブルクリックで試聴、Escで停止します。個別採用は「採用する」にチェックを入れてください。
 

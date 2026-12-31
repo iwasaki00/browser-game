@@ -1,0 +1,4 @@
+System.Exception: Ctrl+Z routed / 停止しました。
+   at RhythmAudioLab.Editor.EditorForm.<>c__DisplayClass53_1.<ClipTestAsync>g__Check|1(Boolean result, String text) in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\EditorClipSmoke.cs:line 12
+   at RhythmAudioLab.Editor.EditorForm.ClipTestAsync(String folder) in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\EditorClipSmoke.cs:line 43
+   at RhythmAudioLab.Editor.Program.<>c__DisplayClass0_1.<<Main>b__10>d.MoveNext() in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\Program.cs:line 22

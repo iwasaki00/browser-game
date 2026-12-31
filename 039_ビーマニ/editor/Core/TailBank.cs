@@ -46,17 +46,18 @@ public sealed class TailBank
 
     public bool Overlaps(NoteCandidate item) => clips.Values.Any(c=>c.Note.Id!=item.ChartNoteId && c.Note.Cut.Intersect(item.Cut).Length>0);
 
-    public AudioTrack Key(NoteCandidate item)
+    public AudioTrack Key(NoteCandidate item, IEnumerable<NoteCandidate>? drafts=null)
     {
         if (item.Cut.Intersect(Coverage)!=item.Cut) throw new ArgumentException("音源の範囲を超えています。");
         if (item.ChartNoteId is not int id) return ChartAssist.Preview(Source,item,Gain);
         var current=clips[id];
         var note=TailAnalysis.Recut(current.Note,item,Source.Rate);
-        if (note.Cut==current.Note.Cut && note.FadeIn==current.Note.FadeIn && note.FadeOut==current.Note.FadeOut)
+        if (drafts==null && note.Cut==current.Note.Cut && note.FadeIn==current.Note.FadeIn && note.FadeOut==current.Note.FadeOut)
             return current.Audio;
 
         // Only re-evaluate the selected interval. Other notes share the same subtraction envelope.
-        var parts=clips.Values.Select(c=>c.Note.Id==id ? note : c.Note).Where(n=>n.Cut.Intersect(note.Cut).Length>0).ToArray();
+        var changes=drafts?.Where(n=>n.ChartNoteId!=null && n.SourceId==item.SourceId).ToDictionary(n=>n.ChartNoteId!.Value);
+        var parts=clips.Values.Select(c=>c.Note.Id==id ? note : changes!=null && changes.TryGetValue(c.Note.Id,out var d) ? TailAnalysis.Recut(c.Note,d,Source.Rate) : c.Note).Where(n=>n.Cut.Intersect(note.Cut).Length>0).ToArray();
         var pcm=new float[note.Length*Source.Channels];
         for (int i=0; i<note.Length; i++)
         {

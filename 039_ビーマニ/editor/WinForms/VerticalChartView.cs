@@ -424,6 +424,12 @@ internal sealed partial class VerticalChartView : Control
                 using var edge = new Pen(Color.Aqua, 2);
                 g.DrawRectangle(edge, Rectangle.Inflate(bounds, 1, 1));
             }
+            if(ClipChanges?.TryGetValue(item.CandidateId??-item.NoteId.GetValueOrDefault(),out var draft)==true)
+            {
+                using var ring=new Pen(Color.Orange,2);
+                g.DrawRectangle(ring,Rectangle.Inflate(bounds,3,3));
+                if(draft.Overlap)g.FillEllipse(Brushes.Red,bounds.Right-5,bounds.Top-5,10,10);
+            }
             if (!active && item.CandidateId is int selectedId && selected.Contains(selectedId))
             {
                 using var border = new Pen(Color.White, 2);
@@ -495,8 +501,11 @@ internal sealed partial class VerticalChartView : Control
 
     protected override void OnMouseDown(MouseEventArgs e) => BeginGesture(e.Location, e.Button, ModifierKeys);
 
+    internal Action<Item[]>? InlinePick;
+    internal Dictionary<int,NoteCandidate>? ClipChanges;
     internal void BeginGesture(Point location, MouseButtons button, Keys keys)
     {
+        if(InlinePick!=null){if(button==MouseButtons.Left && location.Y>=Header && span>0 && HitItems(location) is {Length:>0} found)InlinePick(found);return;}
         if (SplitSources && SourceGesture(location, button)) return;
         if (button is not (MouseButtons.Left or MouseButtons.Right) || location.Y < Header || span == 0 || dragStart.HasValue) return;
         contextGesture = button == MouseButtons.Right;

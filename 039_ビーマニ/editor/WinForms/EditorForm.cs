@@ -160,6 +160,12 @@ internal sealed partial class EditorForm : Form
 
     protected override bool ProcessCmdKey(ref Message message, Keys keyData)
     {
+        if(assistPanel?.Cutting==true)
+        {
+            if(keyData==Keys.Escape || keyData==(Keys.Control|Keys.N) || keyData==(Keys.Control|Keys.O))
+            { BeginInvoke(async()=>await FinishCutsAsync(keyData));return true; }
+            return base.ProcessCmdKey(ref message,keyData);
+        }
         const int keyDown = 0x0100;
         const long previouslyDown = 1L << 30;
         if (practice is { } panel)

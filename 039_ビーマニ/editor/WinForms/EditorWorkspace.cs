@@ -27,6 +27,7 @@ internal sealed partial class EditorForm
 
     protected override void OnFormClosing(FormClosingEventArgs e)
     {
+        if(assistPanel?.Cutting==true){e.Cancel=true;BeginInvoke(async()=>await FinishCutsAsync(Keys.None));return;}
         base.OnFormClosing(e);
         if (!e.Cancel && Interactive && tutorial is null && !closeConfirmed && Unsaved)
         {

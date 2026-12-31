@@ -1,0 +1,6 @@
+6 signal onsets in simple mode
+inline size {Width=573, Height=0} notes {Width=712, Height=771}
+overlap warning
+before audible PCM supplied
+left drag
+right drag and release audition
