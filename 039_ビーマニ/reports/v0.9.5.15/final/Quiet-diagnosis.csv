@@ -1,0 +1,3 @@
+﻿id,source,onset_s,start_s,end_s,proposed_end_s,next_gap_ms,strength,cross,weak,rejected_frame,protected,reason
+1,Quiet,0.200042,0.192042,0.293042,0.293042,200.000,0.463388,False,False,,False,未確定
+2,Quiet,0.400042,0.392042,0.483042,0.483042,,0.024791,False,True,,False,B? 弱い立ち上がり

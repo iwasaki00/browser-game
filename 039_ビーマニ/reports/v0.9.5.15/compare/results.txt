@@ -1,0 +1,25 @@
+Bass-old weak=0 gapReject=0 n=2 overlaps=1 TP=2 FN=0 FP=0 errorSumMs=12.1667 times=200.167,360.000
+Bass-new weak=0 gapReject=0 n=2 overlaps=0 TP=2 FN=0 FP=0 errorSumMs=12.1667 times=200.167,360.000
+Drums-old weak=0 gapReject=1 n=1 overlaps=0 TP=1 FN=1 FP=0 errorSumMs=0.0208 times=200.021
+Drums-new weak=0 gapReject=1 n=1 overlaps=0 TP=1 FN=1 FP=0 errorSumMs=0.0208 times=200.021
+Quiet-old weak=2 gapReject=0 n=1 overlaps=0 TP=1 FN=1 FP=0 errorSumMs=0.0417 times=200.042
+Quiet-new weak=2 gapReject=0 n=2 overlaps=0 TP=2 FN=0 FP=0 errorSumMs=0.0833 times=200.042,400.042
+Tail-old weak=0 gapReject=0 n=2 overlaps=1 TP=2 FN=0 FP=0 errorSumMs=0.1042 times=200.083,400.021
+Tail-new weak=0 gapReject=0 n=2 overlaps=0 TP=2 FN=0 FP=0 errorSumMs=0.1042 times=200.083,400.021
+Sustain-old weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.1667 times=200.167
+Sustain-new weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.1667 times=200.167
+Simultaneous-old weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0417 times=200.042
+Simultaneous-new weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0417 times=200.042
+Silence-old weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Silence-new weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Noise-old weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Noise-new weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Fade-old weak=0 gapReject=0 n=1 overlaps=0 TP=0 FN=0 FP=1 errorSumMs=0.0000 times=46.000
+Fade-new weak=0 gapReject=0 n=1 overlaps=0 TP=0 FN=0 FP=1 errorSumMs=0.0000 times=46.000
+Pulse-old weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0208 times=200.021
+Pulse-new weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0208 times=200.021
+RealDrums-old weak=0 gapReject=583 n=641 overlaps=231 medianMs=74.15 allocBytes=2592827
+RealDrums-new weak=0 gapReject=583 n=641 overlaps=80 medianMs=106.62 allocBytes=2683484
+RealBass-old weak=0 gapReject=1084 n=860 overlaps=682 medianMs=123.42 allocBytes=2627668
+RealBass-new weak=0 gapReject=1084 n=860 overlaps=435 medianMs=110.10 allocBytes=2754864
+real source + project hashes unchanged

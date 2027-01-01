@@ -1,0 +1,3 @@
+index,onset,start,end,nextGapMs,strength,overlap
+1,9604,9220,25924,199.938,0.395804,True
+2,19201,18817,27889,0.000,0.282110,False

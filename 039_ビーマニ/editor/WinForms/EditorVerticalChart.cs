@@ -878,8 +878,25 @@ internal sealed partial class EditorForm
             if (occupied || editor.busy) return Task.CompletedTask;
             var ids = suggestions.Where(id => visibleCandidates.GetValueOrDefault(id) is { Edited: false, Status: CandidateStatus.Pending }).ToHashSet();
             if (ids.Count == 0) { Report("表示中に採用できる提案がありません。「提案を表示」を押してください。"); return Task.CompletedTask; }
+            var capacity = new ClipCapacity(editor.notes.Length + ids.Count,
+                editor.notes.Sum(n=>(long)n.Length) + ids.Sum(id=>(long)visibleCandidates[id].Cut.Length),raw.Rate,raw.Channels);
+            var summary = $"採用予定 {ids.Count} 件　{capacity.Summary}";
+            try
+            {
+                // Build the immutable note plan only. Audio is allocated after confirmation.
+                capacity.Ensure();
+                editor.PrepareAdoption(ids);
+            }
+            catch(InvalidOperationException ex)
+            {
+                string reason=$"一括採用できません。{ids.Count}件は未採用です。\n{ex.Message}";
+                Report(reason);
+                editor.SetStatus(reason,true);
+                if(confirm==null)MessageBox.Show(editor,summary+"\n\n"+reason+"\n対象を選び直してF5で採用できます。","提案の採用",MessageBoxButtons.OK,MessageBoxIcon.Warning);
+                return Task.CompletedTask;
+            }
             if (!(confirm?.Invoke(ids.Count) ?? (MessageBox.Show(editor,
-                $"表示中の提案 {ids.Count} 件を使う音にしますか？ 手動で選んだ状態と手動編集済みの音は保持します。",
+                summary+"\n\n制限内です。表示中の提案をまとめて採用しますか？\n手動編集済みの音は保持します。",
                 "提案の採用", MessageBoxButtons.YesNo, MessageBoxIcon.Question, MessageBoxDefaultButton.Button2) == DialogResult.Yes)))
                 return Task.CompletedTask;
             return AdoptAsync(ids);

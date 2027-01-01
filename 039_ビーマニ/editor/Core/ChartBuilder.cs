@@ -125,7 +125,7 @@ public static class ChartBuilder
         Stage(4);
         var used=notes.Select(n=>(At:n.Start,n.Lane)).ToList();
         var taken=rows.Values.Where(r=>r.Choice==Proposal.Take).ToList();
-        long budget=90L*raw.Rate-notes.Sum(n=>(long)n.Length);
+        long budget=ClipCapacity.FrameLimit(raw.Channels)-notes.Sum(n=>(long)n.Length);
         var load=Enumerable.Range(0,7).Select(l=>used.Count(n=>n.Lane==l)).ToArray();
         Stage(5);
         // Reserve protected notes first, then allocate globally in descending priority.
@@ -163,7 +163,7 @@ public static class ChartBuilder
             {Reject(Proposal.Wait,"linked","同じ音源・切り抜きの既存ノートを保護");continue;}
             if(r.Pin>0 && Block(r.Pin)){Reject(Proposal.Wait,"fixed","固定KEYが競合するため配置を維持して保留");continue;}
             if(r.Pin==0 && choices.Length==0){Reject(Proposal.Wait,"busy","連打間隔と手の移動量を満たす空きKEYなし");continue;}
-            if(budget<c.Cut.Length || used.Count>=Reconstructor.MaxNotes){Reject(Proposal.Wait,"capacity","切り抜き総尺90秒またはノート上限");continue;}
+            if(budget<c.Cut.Length || used.Count>=Reconstructor.MaxNotes){Reject(Proposal.Wait,"capacity",budget<c.Cut.Length?"キー音メモリ上限":"ノート件数上限");continue;}
             double Cost(int l)=> (l==r.Lane?0:options.Policy==0?20:2)+Math.Abs(l-r.Lane)*.3+
                 Move(l)*(options.Policy==1?2:.25)+(double)load[l]/(1+used.Count)*(options.Policy==2?16:1);
             int best=r.Pin>0?r.Pin:choices.MinBy(Cost);

@@ -426,7 +426,7 @@ internal sealed partial class VerticalChartView : Control
             }
             if(ClipChanges?.TryGetValue(item.CandidateId??-item.NoteId.GetValueOrDefault(),out var draft)==true)
             {
-                using var ring=new Pen(Color.Orange,2);
+                using var ring=new Pen(NewClips?.Contains(draft.Id)==true?Color.SpringGreen:Color.Orange,2);
                 g.DrawRectangle(ring,Rectangle.Inflate(bounds,3,3));
                 if(draft.Overlap)g.FillEllipse(Brushes.Red,bounds.Right-5,bounds.Top-5,10,10);
             }
@@ -503,6 +503,8 @@ internal sealed partial class VerticalChartView : Control
 
     internal Action<Item[]>? InlinePick;
     internal Dictionary<int,NoteCandidate>? ClipChanges;
+    internal HashSet<int>? NewClips;
+    internal void PreviewMarks(Item[] sorted){items=sorted;InvalidateScene();}
     internal void BeginGesture(Point location, MouseButtons button, Keys keys)
     {
         if(InlinePick!=null){if(button==MouseButtons.Left && location.Y>=Header && span>0 && HitItems(location) is {Length:>0} found)InlinePick(found);return;}

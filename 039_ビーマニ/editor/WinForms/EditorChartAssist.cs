@@ -485,18 +485,23 @@ internal sealed partial class EditorForm
             cycle.Text = string.Join(",", data.Cycle ?? (editor.tutorial?.Course == 1 ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5]));
         }
 
+        private AssistOptions CurrentDetectionOptions()
+        {
+            var layout = (LanePolicy)policy.SelectedIndex;
+            int[]? lanes = layout == LanePolicy.Cycle
+                ? cycle.Text.Split(',', StringSplitOptions.TrimEntries).Select(text => int.TryParse(text, out var lane) ? lane : 0).ToArray() : null;
+            return new AssistOptions(new(Frame(from), Frame(to)), (int)sensitivity.Value, (double)gap.Value, (double)noise.Value,
+                (double)pre.Value, (double)tail.Value, (double)maximum.Value, (double)fadeHead.Value, (double)fadeTail.Value,
+                layout, layout == LanePolicy.Manual ? 0 : chosenLane.SelectedIndex, lanes);
+        }
+
         private Task AnalyzeAsync() => GuardAsync(async () =>
         {
             var stem = SelectedSource;
             if (!stem.Spec.Active || !stem.Spec.IncludeInBackground || stem.Aligned is not { } aligned)
                 throw new InvalidOperationException("音源設定で採用中かつ背景生成の対象になっている分離WAVを選んでください。");
             if (editor.assist.Runs.Length >= 2000) throw new InvalidOperationException("解析履歴が2,000件に達しました。");
-            var layout = (LanePolicy)policy.SelectedIndex;
-            int[]? lanes = layout == LanePolicy.Cycle
-                ? cycle.Text.Split(',', StringSplitOptions.TrimEntries).Select(text => int.TryParse(text, out var lane) ? lane : 0).ToArray() : null;
-            var options = new AssistOptions(new(Frame(from), Frame(to)), (int)sensitivity.Value, (double)gap.Value, (double)noise.Value,
-                (double)pre.Value, (double)tail.Value, (double)maximum.Value, (double)fadeHead.Value, (double)fadeTail.Value,
-                layout, layout == LanePolicy.Manual ? 0 : chosenLane.SelectedIndex, lanes);
+            var options=CurrentDetectionOptions();
             var grid = GridFromFields();
             var bpm = editor.Simple ? editor.bpm.Value : tempo.Value;
             var token = processing!.Token;
@@ -613,12 +618,24 @@ internal sealed partial class EditorForm
             var pending = selectedIds.Where(id => visibleCandidates.GetValueOrDefault(id) is { Status: not CandidateStatus.Adopted }).ToHashSet();
             if (pending.Count == 0) return;
             Report($"{pending.Count}件を採用しています。");
-            var next = editor.PrepareAdoption(pending);
-            var count = next.Notes.Length - editor.notes.Length;
-            await editor.ApplyAssistAsync(next.State, chart: next.Notes, newId: next.NextId);
+            var previous=editor.assist;
+            try
+            {
+                var next = editor.PrepareAdoption(pending);
+                await editor.ApplyAssistAsync(next.State, chart: next.Notes, newId: next.NextId);
+            }
+            catch(Exception e) when (editor.assist==previous)
+            {
+                var reason=$"採用失敗・未採用 {pending.Count}件　{e.Message}";
+                Report(reason);
+                editor.SetStatus(reason,true);
+                return;
+            }
             editor.workflow = editor.workflow.Advance(WorkflowStep.Adopted);
             Reload(Selected?.Id);
-            feedback.Text = $"{count}件を採用しました。「音の抜き出し・復元を比較」で試聴できます。";
+            var result=$"{pending.Count}件を採用しました。譜面全体 {editor.notes.Length}ノート ／ 保留 {editor.assist.Candidates.Count(n=>n.Status==CandidateStatus.Pending)}件";
+            Report(result);
+            editor.SetStatus(result);
         });
 
         internal AssistEdit Snapshot() => new(editor.assist,editor.notes,editor.bpm.Value,selection.ToArray(),focusedId,standaloneNote);

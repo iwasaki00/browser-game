@@ -1,0 +1,3 @@
+﻿id,source,onset_s,start_s,end_s,proposed_end_s,next_gap_ms,strength,cross,weak,rejected_frame,protected,reason
+1,Tail,0.200083,0.192083,0.540083,0.396021,199.938,0.395804,True,False,,False,A 次音越え
+2,Tail,0.400021,0.392021,0.581021,0.581021,,0.282110,False,False,,False,未確定

@@ -550,6 +550,7 @@ internal sealed partial class EditorForm
                         Report($"{sound.Clip.Name} を試聴しています。{(count > 1 ? $"{count}件を発音順に再生します。" : "")}");
                         chartPlaying.Text = $"試聴中 {index + 1}/{count} 件　F9 停止";
                         auditionDevice.Text = "音声出力を準備しています。";
+                        inspectAudition?.Invoke(clip);
                         if (!await trial.StartAsync(PreviewMode.Monitor, clip, clip.Extent, 1, preparedClip: mixRange is null)) return;
                         if (await ended.Task.WaitAsync(TimeSpan.FromSeconds(Math.Max(3, clip.Frames / (double)clip.Rate + 3)), token) is { } error)
                             throw error;

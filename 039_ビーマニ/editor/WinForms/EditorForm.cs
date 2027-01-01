@@ -162,6 +162,11 @@ internal sealed partial class EditorForm : Form
     {
         if(assistPanel?.Cutting==true)
         {
+            if(keyData==Keys.F11)
+            {
+                if(Enabled && !EditingInput() && (message.LParam.ToInt64() & (1L<<30))==0) assistPanel.ListenDraft();
+                return true;
+            }
             if(keyData==Keys.Escape || keyData==(Keys.Control|Keys.N) || keyData==(Keys.Control|Keys.O))
             { BeginInvoke(async()=>await FinishCutsAsync(keyData));return true; }
             return base.ProcessCmdKey(ref message,keyData);

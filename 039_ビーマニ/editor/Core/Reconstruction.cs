@@ -81,8 +81,7 @@ public static class Reconstructor
     private static Reconstruction BuildParts(AudioTrack original, IReadOnlyList<ChartNote> notes, TrackLevels levels,
         Func<ChartNote, MixPart> resolve)
     {
-        if (notes.Count > MaxNotes || notes.Sum(note => (long)note.Length) > original.Rate * 90L)
-            throw new ArgumentException($"ノートは{MaxNotes}件、切り抜き長の合計は90秒以下にしてください。");
+        ClipCapacity.Measure(notes,original).Ensure();
         if (notes.Select(note => note.Id).Distinct().Count() != notes.Count)
             throw new ArgumentException("ノートIDが重複しています。");
         var rate = original.Rate;

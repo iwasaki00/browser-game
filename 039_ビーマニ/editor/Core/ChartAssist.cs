@@ -22,7 +22,11 @@ public sealed record AnalysisRun(int Id, string SourceId, int SourceOffset, Assi
     int Count, string Method = "envelope-rise-v1", decimal? Bpm = null, BeatGrid? Grid = null);
 public sealed record NoteCandidate(int Id, string SourceId, int SourceOffset, int RunId, int Onset, FrameRange Cut, double Strength,
     int Lane, int Judge, int FadeIn, int FadeOut, bool Overlap, bool QuietTail, CandidateStatus Status = CandidateStatus.Pending,
-    bool Edited = false, int? ChartNoteId = null);
+    bool Edited = false, int? ChartNoteId = null)
+{
+    public bool ManualCreated { get; init; }
+    public int? SplitFromId { get; init; }
+}
 public sealed record CandidateAction(DateTimeOffset At, string Action, int[] CandidateIds);
 public sealed record AssistState(BeatGrid Grid, AnalysisRun[] Runs, NoteCandidate[] Candidates, CandidateAction[] History)
 {
@@ -36,7 +40,7 @@ public static class ChartAssist
     public const int MaxCandidates = 6000;
 
     public static NoteCandidate[] Detect(AlignedTarget source, string sourceId, AssistOptions options, BeatGrid grid, decimal bpm,
-        CancellationToken cancellation = default)
+        CancellationToken cancellation = default, OnsetEvidence? evidence = null)
     {
         var track = source.Track;
         ValidateOptions(options, track.Frames);
@@ -75,7 +79,19 @@ public static class ChartAssist
         for (var i = 0; i < count; i++)
         {
             if ((i & 127) == 0) cancellation.ThrowIfCancellationRequested();
-            if (flux[i] < threshold) continue;
+            if (flux[i] < threshold)
+            {
+                if(evidence!=null && i>=18 && i+1<count && flux[i]>=Math.Max(3*floor,threshold*.5)
+                    && flux[i]>flux[i-1] && flux[i]>=flux[i+1])
+                {
+                    int at=Refine(i);
+                    int j=(at-first)/hop;
+                    bool quiet=j>=12 && at>=range.Start && at<range.End;
+                    for(int k=j-12;quiet && k<j;k++)quiet=block[k]<=floor*floor;
+                    if(quiet)evidence.Weak.Add((at,flux[i]));
+                }
+                continue;
+            }
             var peak = i;
             var last = Math.Min(count - 1, i + 7);
             for (var j = i + 1; j <= last; j++)
@@ -85,7 +101,10 @@ public static class ChartAssist
             if (onset < range.Start || onset >= range.End) continue;
             if (peaks.Count > 0 && onset - peaks[^1].At < spacing)
             {
-                if (flux[peak] > peaks[^1].Value) peaks[^1] = (onset, flux[peak]);
+                bool replace=flux[peak]>peaks[^1].Value;
+                if(evidence!=null && onset-peaks[^1].At>=track.FramesFromMs(18))
+                    evidence.Suppressed.Add(replace?peaks[^1].At:onset);
+                if(replace)peaks[^1]=(onset,flux[peak]);
             }
             else peaks.Add((onset, flux[peak]));
         }
@@ -106,19 +125,30 @@ public static class ChartAssist
         {
             cancellation.ThrowIfCancellationRequested();
             var (onset, strength) = peaks[i];
-            var start = Math.Max(source.Coverage.Start, onset - track.FramesFromMs(options.PreMs));
-            var limit = Math.Min(source.Coverage.End, onset + track.FramesFromMs(options.MaxClipMs));
-            var quiet = FindQuiet(track, onset, limit, floor, hop);
-            var end = quiet is int at ? Math.Min(limit, at + track.FramesFromMs(options.TailMs)) : limit;
-            end = Math.Clamp(end, onset + 1, source.Coverage.End);
-            var length = end - start;
             var next = i + 1 < peaks.Count ? peaks[i + 1].At : int.MaxValue;
-            var lane = options.LanePolicy == LanePolicy.Cycle ? (options.Cycle ?? [1, 2, 3, 4, 5])[i % (options.Cycle?.Length ?? 5)] : options.Lane;
-            result.Add(new(0, sourceId, source.OffsetFrames, 0, onset, new(start, end), strength, lane,
-                grid.Place(onset, track.Rate, track.Frames, bpm), Math.Min(length / 2, track.FramesFromMs(options.FadeInMs)),
-                Math.Min(length / 2, track.FramesFromMs(options.FadeOutMs)), next < end, quiet is not null));
+            result.Add(MakeCandidate(source,sourceId,options,grid,bpm,onset,strength,i,next));
         }
         return result.ToArray();
+    }
+
+    internal static NoteCandidate MakeCandidate(AlignedTarget source,string sourceId,AssistOptions options,BeatGrid grid,
+        decimal bpm,int onset,double strength,int i,int next)
+    {
+        var track=source.Track;
+        var floor=Math.Pow(10,options.NoiseDb/20);
+        var hop=Math.Max(1,track.FramesFromMs(2));
+        var start = Math.Max(source.Coverage.Start, onset - track.FramesFromMs(options.PreMs));
+        var limit = Math.Min(source.Coverage.End, onset + track.FramesFromMs(options.MaxClipMs));
+        var quiet = FindQuiet(track, onset, limit, floor, hop);
+        var end = quiet is int at ? Math.Min(limit, at + track.FramesFromMs(options.TailMs)) : limit;
+        end = Math.Clamp(end, onset + 1, source.Coverage.End);
+        var length = end - start;
+        var lane = options.LanePolicy == LanePolicy.Cycle ? (options.Cycle ?? [1, 2, 3, 4, 5])[i % (options.Cycle?.Length ?? 5)] : options.Lane;
+        if(lane==6)lane=0; // Scratch requires explicit manual placement.
+        return new(0, sourceId, source.OffsetFrames, 0, onset, new(start, end), strength, lane,
+            grid.Place(onset, track.Rate, track.Frames, bpm), Math.Min(length / 2, track.FramesFromMs(options.FadeInMs)),
+            Math.Min(length / 2, track.FramesFromMs(options.FadeOutMs)), next < end, quiet is not null);
+
     }
 
     private static int? FindQuiet(AudioTrack track, int onset, int end, double floor, int hop)
@@ -207,7 +237,7 @@ public static class ChartAssist
     {
         var taken = state.Candidates.Where(item => ids.Contains(item.Id) && item.Status != CandidateStatus.Adopted).ToArray();
         if (taken.Length == 0) throw new InvalidOperationException("採用する保留または除外の候補を選んでください。");
-        if (taken.Any(item => item.Lane == 0)) throw new InvalidOperationException("手動配置の候補にはレーンを指定してください。");
+        if (taken.Any(item => item.Lane == 0)) throw new InvalidOperationException("KEY未指定の候補があります。分割・手動追加した音は「切り出し編集」でKEYを選び、採用して反映してください。その他の候補は詳細編集でレーンを指定してください。");
         var existing = notes.Select(note => (note.SourceId, note.Lane, note.Start, note.Cut)).ToHashSet();
         var chart = new List<ChartNote>(notes);
         var mapped = new Dictionary<int, int>();
@@ -217,14 +247,13 @@ public static class ChartAssist
             if (!sources.TryGetValue(item.SourceId, out var source) || item.SourceOffset != source.OffsetFrames
                 || item.Cut.Intersect(source.Coverage) != item.Cut)
                 throw new InvalidOperationException($"候補 #{item.Id} の音源設定が変わりました。採用中の音源で再解析してください。");
-            if (!existing.Add((item.SourceId, item.Lane, item.Judge, item.Cut))) continue;
+            if (!existing.Add((item.SourceId, item.Lane, item.Judge, item.Cut)))
+                throw new InvalidOperationException($"候補 #{item.Id} と同じ判定・KEY・切り抜き・音源のノートがあります。重複を外してください。");
             mapped.Add(item.Id, nextId);
             chart.Add(new(nextId++, item.Lane, item.Judge, item.Cut.Length, item.FadeIn, item.FadeOut, 1,
                 item.Cut.Start - item.Judge, item.Cut.Start, SourceId: item.SourceId));
         }
-        if (mapped.Count == 0) throw new InvalidOperationException("同じ判定・切り抜き・音源のノートがすでにあります。");
-        if (chart.Count > Reconstructor.MaxNotes || chart.Sum(note => (long)note.Length) > original.Rate * 90L)
-            throw new InvalidOperationException($"ノートは{Reconstructor.MaxNotes}件、切り抜き合計は90秒までです。少ない候補で試してください。");
+        ClipCapacity.Measure(chart,original).Ensure();
         var next = state with { Candidates = state.Candidates.Select(item => mapped.TryGetValue(item.Id, out var id)
             ? item with { Status = CandidateStatus.Adopted, ChartNoteId = id } : item).ToArray() };
         return (Record(next, "採用", mapped.Keys), chart.ToArray(), nextId);

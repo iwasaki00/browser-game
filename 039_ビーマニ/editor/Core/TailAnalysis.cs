@@ -93,7 +93,7 @@ public static class TailAnalysis
             if (note.SourceId!=original.SourceId) throw new InvalidOperationException("割り当て音源を確認してください。");
             var replacement=Recut(note,proposal,rate);
             updated=notes.Select(n=>n.Id==id ? replacement : n).ToArray();
-            if (updated.Sum(n=>(long)n.Length)>rate*90L) throw new InvalidOperationException("切り抜き合計が90秒を超えます。延長を短くしてください。");
+            ClipCapacity.Measure(updated,source.Track).Ensure();
         }
         if (Math.Abs((long)cut.Start-original.Judge)>rate)
             throw new InvalidOperationException("判定位置と切り抜き位置の差を1秒以内にしてください。");

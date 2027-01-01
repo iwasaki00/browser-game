@@ -39,6 +39,13 @@ function Start-Editor {
     $arch = if ($env:PROCESSOR_ARCHITEW6432) { $env:PROCESSOR_ARCHITEW6432 } else { $env:PROCESSOR_ARCHITECTURE }
     $rid = if ($arch -eq 'ARM64') { 'win-arm64' } else { 'win-x64' }
     $published = Join-Path $editor "publish\$rid"
+    # A running editor can lock its installation folder during publication.
+    $alternate = "$published.next"
+    if (Test-EditorFiles $alternate $true) {
+        $current = Get-Item -LiteralPath (Join-Path $published 'RhythmAudioLab.Editor.exe') -ErrorAction SilentlyContinue
+        $candidate = Get-Item -LiteralPath (Join-Path $alternate 'RhythmAudioLab.Editor.exe')
+        if ((-not $current -or [version]$candidate.VersionInfo.FileVersion -gt [version]$current.VersionInfo.FileVersion) -and (Start-EditorExe $alternate)) { return }
+    }
     $built = Join-Path $editor 'WinForms\bin\Release\net10.0-windows'
     $sdk = Join-Path $editor '.sdk'
     $localDotnet = Join-Path $sdk 'dotnet.exe'

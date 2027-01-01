@@ -1,0 +1,2 @@
+A,B,new,onsetA,onsetB,startA,seam,endB,strength,confidence,reason
+1,2,True,9601,13633,9217,13537,16369,0.04051135542045663,高,音量と高域の再上昇

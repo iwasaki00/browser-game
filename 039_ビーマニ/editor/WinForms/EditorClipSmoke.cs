@@ -2,7 +2,7 @@ namespace RhythmAudioLab.Editor;
 
 internal sealed partial class EditorForm
 {
-    internal async Task ClipTestAsync(string folder)
+    internal async Task ClipTestAsync(string folder,bool splitting=false)
     {
         Size=new(1366,810);
         var log=new List<string>();
@@ -24,13 +24,16 @@ internal sealed partial class EditorForm
         await RegisterWavsAsync([paths[1]]);
         song.Text="切り出し試験";
         ShowAssistPanel(stemId:stems[0].Spec.Id,vertical:true);
+        if(splitting)await assistPanel!.EmptySourceTest(Check);
         await assistPanel!.DetectForAssignment();
         Check(Simple && assist.Candidates.Length==6,"6 signal onsets in simple mode");
         var arr=assist.Candidates.ToArray();
         arr[0]=arr[0] with {Cut=new(9120,24000)};
         arr[2]=arr[2] with {Status=CandidateStatus.Excluded};
-        var adopted=ChartAssist.Adopt(assist with {Candidates=arr},notes,new HashSet<int>{arr[0].Id,arr[3].Id},nextNoteId,AssistSources(),original!);
+        if(splitting)arr=arr.Where((_,i)=>i!=1&&i!=2).ToArray();
+        var adopted=ChartAssist.Adopt(assist with {Candidates=arr},notes,splitting?new HashSet<int>{arr[0].Id}:new HashSet<int>{arr[0].Id,arr[3].Id},nextNoteId,AssistSources(),original!);
         await ApplyAssistAsync(adopted.State,chart:adopted.Notes,newId:adopted.NextId);
+        if(splitting){await SplitChecks(folder,Check);Check(paths.Select(WebReplay.Fingerprint).SequenceEqual(hashes),"both WAV hashes unchanged");return;}
         var prior=assist;var old=notes;
         AudioTrack pcm;
         try{pcm=await assistPanel.ExerciseCuts(folder,Check);}

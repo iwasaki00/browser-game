@@ -1,0 +1,34 @@
+6 signal onsets in simple mode
+normal F11
+full F11 14880
+reject too short
+draft F11 14400
+temporary end
+marker drag
+unassigned, duplicate detected
+cancel split
+A F11 7200
+B F11 7200
+A excludes B, B retained
+manual stage
+cancel manual
+manual F11 12000
+drafts isolated
+cancel confirmation
+apply all 
+A preserved, B and manual adopted
+auto reconstruction error <1e-6
+preview matches key 7200
+preview matches key 7200
+preview matches key 12000
+Undo routed
+Undo restores one note
+Redo routed
+Redo IDs and cuts
+save reload
+ZIP note count
+ZIP PCM 7200
+ZIP PCM 7200
+ZIP PCM 12000
+reanalysis protects manual without duplicates
+both WAV hashes unchanged

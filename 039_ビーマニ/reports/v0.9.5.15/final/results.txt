@@ -1,0 +1,59 @@
+Bass-old first key peak after true second=0.49326
+PASS Bass-old actual PCM
+Bass-old weak=0 gapReject=0 n=2 overlaps=1 TP=2 FN=0 FP=0 errorSumMs=12.1667 times=200.167,360.000
+Bass-new first key peak after true second=0.00000
+PASS Bass-new actual PCM
+Bass-new weak=0 gapReject=0 n=2 overlaps=0 TP=2 FN=0 FP=0 errorSumMs=12.1667 times=200.167,360.000
+Drums-old first key peak after true second=0.34610
+PASS 40ms pair retained at 30ms minimum
+Drums-old weak=0 gapReject=1 n=1 overlaps=0 TP=1 FN=1 FP=0 errorSumMs=0.0208 times=200.021
+Drums-new first key peak after true second=0.34610
+PASS 40ms pair retained at 30ms minimum
+Drums-new weak=0 gapReject=1 n=1 overlaps=0 TP=1 FN=1 FP=0 errorSumMs=0.0208 times=200.021
+PASS Quiet state and manual protection
+PASS Quiet idempotent
+Quiet actual A=0 C-in-cut=0 protected=0 trimmed=0 weak-add=1
+Quiet-old first key peak after true second=0.00000
+Quiet-old weak=2 gapReject=0 n=1 overlaps=0 TP=1 FN=1 FP=0 errorSumMs=0.0417 times=200.042
+Quiet-new first key peak after true second=0.00000
+PASS quiet hit recovered
+Quiet-new weak=2 gapReject=0 n=2 overlaps=0 TP=2 FN=0 FP=0 errorSumMs=0.0833 times=200.042,400.042
+PASS Tail state and manual protection
+PASS Tail idempotent
+Tail actual A=1 C-in-cut=0 protected=0 trimmed=1 weak-add=0
+Tail-old first key peak after true second=0.49945
+PASS Tail-old actual PCM
+Tail-old weak=0 gapReject=0 n=2 overlaps=1 TP=2 FN=0 FP=0 errorSumMs=0.1042 times=200.083,400.021
+Tail-new first key peak after true second=0.00000
+PASS Tail-new actual PCM
+Tail-new weak=0 gapReject=0 n=2 overlaps=0 TP=2 FN=0 FP=0 errorSumMs=0.1042 times=200.083,400.021
+Sustain-old weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.1667 times=200.167
+PASS sustained bass retained
+PASS no automatic SCRATCH
+Sustain-new weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.1667 times=200.167
+Simultaneous-old weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0417 times=200.042
+Simultaneous-new weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0417 times=200.042
+Silence-old weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Silence-new weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Noise-old weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Noise-new weak=0 gapReject=0 n=0 overlaps=0 TP=0 FN=0 FP=0 errorSumMs=0.0000 times=
+Fade-old weak=0 gapReject=0 n=1 overlaps=0 TP=0 FN=0 FP=1 errorSumMs=0.0000 times=46.000
+Fade-new weak=0 gapReject=0 n=1 overlaps=0 TP=0 FN=0 FP=1 errorSumMs=0.0000 times=46.000
+Pulse-old weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0208 times=200.021
+Pulse-new weak=0 gapReject=0 n=1 overlaps=0 TP=1 FN=0 FP=0 errorSumMs=0.0208 times=200.021
+RealDrums-old weak=0 gapReject=583 n=641 overlaps=231 medianMs=54.88 allocBytes=2592628
+RealDrums-new weak=0 gapReject=583 n=641 overlaps=80 medianMs=68.29 allocBytes=2683584
+PASS RealDrums state and manual protection
+PASS RealDrums idempotent
+RealDrums actual A=231 C-in-cut=306 protected=0 trimmed=151 weak-add=0
+RealBass-old weak=0 gapReject=1084 n=860 overlaps=682 medianMs=66.31 allocBytes=2627668
+RealBass-new weak=0 gapReject=1084 n=860 overlaps=435 medianMs=90.42 allocBytes=2754764
+PASS RealBass state and manual protection
+PASS RealBass idempotent
+RealBass actual A=682 C-in-cut=453 protected=110 trimmed=220 weak-add=0
+real source + project hashes unchanged
+PASS preview applied
+PASS preview undo
+PASS preview redo
+PASS review reload and reconstruction
+PASS review ZIP frames 9789

@@ -1,0 +1,6 @@
+System.InvalidOperationException: Sequence contains no elements
+   at System.Linq.ThrowHelper.ThrowNoElementsException()
+   at System.Linq.Enumerable.Single[TSource](IEnumerable`1 source)
+   at RhythmAudioLab.Editor.EditorForm.RecoveryUiAsync(String folder, Action`2 check) in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\EditorRecoveryTest.cs:line 119
+   at RhythmAudioLab.Editor.EditorForm.RecoveryTestAsync(String folder) in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\EditorRecoveryTest.cs:line 107
+   at RhythmAudioLab.Editor.Program.<>c__DisplayClass0_1.<<Main>b__10>d.MoveNext() in C:\_wk\github\browser-game\039_ビーマニ\editor\WinForms\Program.cs:line 22

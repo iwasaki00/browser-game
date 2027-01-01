@@ -1,0 +1,346 @@
+{
+  "SchemaVersion": 2,
+  "Title": "reference",
+  "Bpm": 120,
+  "OriginalPath": "reference.wav",
+  "SourcePath": null,
+  "DemoOriginal": false,
+  "DemoSource": false,
+  "Rate": 48000,
+  "Channels": 1,
+  "Frames": 96000,
+  "UseFullMix": false,
+  "AlignmentMs": 0,
+  "Levels": {
+    "Original": 1,
+    "Target": 1,
+    "Removal": 1
+  },
+  "Range": {
+    "Start": 0,
+    "End": 96000,
+    "Length": 96000
+  },
+  "Notes": [
+    {
+      "Id": 1,
+      "Lane": 2,
+      "Start": 11521,
+      "Length": 2880,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -144,
+      "CutStart": 11377,
+      "Removal": 1,
+      "SourceId": "1094988ed8e045578df98a4f383a2e67",
+      "PlaybackStart": 11377,
+      "Cut": {
+        "Start": 11377,
+        "End": 14257,
+        "Length": 2880
+      }
+    },
+    {
+      "Id": 2,
+      "Lane": 6,
+      "Start": 59521,
+      "Length": 2832,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -96,
+      "CutStart": 59425,
+      "Removal": 1,
+      "SourceId": "1094988ed8e045578df98a4f383a2e67",
+      "PlaybackStart": 59425,
+      "Cut": {
+        "Start": 59425,
+        "End": 62257,
+        "Length": 2832
+      }
+    },
+    {
+      "Id": 3,
+      "Lane": 1,
+      "Start": 9601,
+      "Length": 2160,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 9217,
+      "Removal": 1,
+      "SourceId": "1094988ed8e045578df98a4f383a2e67",
+      "PlaybackStart": 9217,
+      "Cut": {
+        "Start": 9217,
+        "End": 11377,
+        "Length": 2160
+      }
+    },
+    {
+      "Id": 4,
+      "Lane": 2,
+      "Start": 57601,
+      "Length": 2208,
+      "FadeIn": 96,
+      "FadeOut": 672,
+      "Gain": 1,
+      "TimingOffset": -384,
+      "CutStart": 57217,
+      "Removal": 1,
+      "SourceId": "1094988ed8e045578df98a4f383a2e67",
+      "PlaybackStart": 57217,
+      "Cut": {
+        "Start": 57217,
+        "End": 59425,
+        "Length": 2208
+      }
+    }
+  ],
+  "ManualOffsetMs": 0,
+  "PreviewGain": 0.75,
+  "SeparationMethod": "",
+  "OriginalMute": false,
+  "OriginalSolo": false,
+  "SourceMute": false,
+  "SourceSolo": false,
+  "Stems": [
+    {
+      "Id": "1094988ed8e045578df98a4f383a2e67",
+      "Group": "Drums",
+      "Name": "Drums",
+      "Method": "\u672A\u8A2D\u5B9A",
+      "Path": "Drums.wav",
+      "Demo": false,
+      "Gain": 1,
+      "Mute": false,
+      "Solo": false,
+      "OffsetMs": 0,
+      "IncludeInBackground": true,
+      "Active": true,
+      "Invert": false,
+      "Category": "",
+      "Origin": null
+    }
+  ],
+  "FocusStemId": "1094988ed8e045578df98a4f383a2e67",
+  "Evaluations": [],
+  "LastComparison": null,
+  "MeasurementRange": null,
+  "LastPcm16": null,
+  "ChartAssist": {
+    "Grid": {
+      "Origin": 0,
+      "Division": 4,
+      "Snap": false,
+      "Visible": true,
+      "Meter": 0,
+      "OriginConfirmed": false
+    },
+    "Runs": [
+      {
+        "Id": 1,
+        "SourceId": "1094988ed8e045578df98a4f383a2e67",
+        "SourceOffset": 0,
+        "Options": {
+          "Range": {
+            "Start": 0,
+            "End": 96000,
+            "Length": 96000
+          },
+          "Sensitivity": 64,
+          "MinGapMs": 85,
+          "NoiseDb": -45,
+          "PreMs": 8,
+          "TailMs": 22,
+          "MaxClipMs": 340,
+          "FadeInMs": 2,
+          "FadeOutMs": 14,
+          "LanePolicy": 1,
+          "Lane": 1,
+          "Cycle": null
+        },
+        "At": "2027-01-01T17:21:48.2211869+09:00",
+        "Count": 2,
+        "Method": "envelope-tail-v2",
+        "Bpm": 120,
+        "Grid": {
+          "Origin": 0,
+          "Division": 4,
+          "Snap": false,
+          "Visible": true,
+          "Meter": 0,
+          "OriginConfirmed": false
+        }
+      }
+    ],
+    "Candidates": [
+      {
+        "Id": 1,
+        "SourceId": "1094988ed8e045578df98a4f383a2e67",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 9601,
+        "Cut": {
+          "Start": 9217,
+          "End": 11377,
+          "Length": 2160
+        },
+        "Strength": 0.26446898717428413,
+        "Lane": 1,
+        "Judge": 9601,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 3,
+        "ManualCreated": false,
+        "SplitFromId": null
+      },
+      {
+        "Id": 3,
+        "SourceId": "1094988ed8e045578df98a4f383a2e67",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 11521,
+        "Cut": {
+          "Start": 11377,
+          "End": 14257,
+          "Length": 2880
+        },
+        "Strength": 0.04051135542045663,
+        "Lane": 2,
+        "Judge": 11521,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 1,
+        "ManualCreated": true,
+        "SplitFromId": 1
+      },
+      {
+        "Id": 2,
+        "SourceId": "1094988ed8e045578df98a4f383a2e67",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 57601,
+        "Cut": {
+          "Start": 57217,
+          "End": 59425,
+          "Length": 2208
+        },
+        "Strength": 0.26446898717428413,
+        "Lane": 2,
+        "Judge": 57601,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 4,
+        "ManualCreated": false,
+        "SplitFromId": null
+      },
+      {
+        "Id": 4,
+        "SourceId": "1094988ed8e045578df98a4f383a2e67",
+        "SourceOffset": 0,
+        "RunId": 1,
+        "Onset": 59521,
+        "Cut": {
+          "Start": 59425,
+          "End": 62257,
+          "Length": 2832
+        },
+        "Strength": 0.04051135542045663,
+        "Lane": 6,
+        "Judge": 59521,
+        "FadeIn": 96,
+        "FadeOut": 672,
+        "Overlap": false,
+        "QuietTail": true,
+        "Status": 1,
+        "Edited": true,
+        "ChartNoteId": 2,
+        "ManualCreated": true,
+        "SplitFromId": 2
+      }
+    ],
+    "History": [
+      {
+        "At": "2027-01-01T17:21:48.2212635+09:00",
+        "Action": "\u767A\u97F3\u8A3A\u65AD\u3092\u53CD\u6620",
+        "CandidateIds": [
+          1,
+          2
+        ]
+      },
+      {
+        "At": "2027-01-01T17:22:05.9185857+09:00",
+        "Action": "\u81EA\u52D5\u5206\u5272",
+        "CandidateIds": [
+          1,
+          3,
+          2,
+          4
+        ]
+      },
+      {
+        "At": "2027-01-01T17:22:05.9236513+09:00",
+        "Action": "\u63A1\u7528",
+        "CandidateIds": [
+          3,
+          4
+        ]
+      },
+      {
+        "At": "2027-01-01T17:22:06.804143+09:00",
+        "Action": "\u5143\u306B\u623B\u3059",
+        "CandidateIds": []
+      },
+      {
+        "At": "2027-01-01T17:22:07.0398032+09:00",
+        "Action": "\u3084\u308A\u76F4\u3059",
+        "CandidateIds": []
+      },
+      {
+        "At": "2027-01-01T17:22:07.043971+09:00",
+        "Action": "\u63A1\u7528",
+        "CandidateIds": [
+          1,
+          2
+        ]
+      }
+    ],
+    "Builder": null,
+    "Musical": null
+  },
+  "Workflow": {
+    "Details": {
+      "Method": "\u5206\u96E2\u6E08\u307FWAV",
+      "Tool": "",
+      "Model": "",
+      "SoftwareTerms": "",
+      "ModelTerms": ""
+    },
+    "Events": [
+      {
+        "Step": 0,
+        "At": "2027-01-01T17:21:47.891517+09:00"
+      }
+    ],
+    "Conversions": [],
+    "GuiExecutable": "",
+    "CliExecutable": "",
+    "OutputFolder": ""
+  },
+  "GameLength": null
+}

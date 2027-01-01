@@ -1,0 +1,20 @@
+Bass truth=200,372 old=2/0/0/2.1667 new=2/0/0/2.1667 detected=2 pairs=0 added=0 ms=0.39+3.82 bytes=15416+816
+Tail truth=200,372 old=1/1/0/0.1667 new=2/0/0/0.1875 detected=1 pairs=1 added=1 ms=0.25+3.84 bytes=14432+1080
+PCM Tail before=0.6277 A=0.0000 B=0.6277 frames=8441/16512 edge=0.00000
+Quiet truth=200,372 old=2/0/0/0.2500 new=2/0/0/0.2500 detected=2 pairs=0 added=0 ms=0.26+1.69 bytes=15592+816
+Drums40 truth=200,240 old=1/1/0/0.0208 new=2/0/0/0.0417 detected=1 pairs=1 added=1 ms=0.13+0.48 bytes=14648+1080
+PCM Drums40 before=0.3461 A=0.0000 B=0.3461 frames=2208/2832 edge=0.00000
+Drums60 truth=200,260 old=1/1/0/0.0208 new=1/1/0/0.0208 detected=1 pairs=0 added=0 ms=0.15+0.23 bytes=14648+584
+Drums84 truth=200,284 old=1/1/0/0.0208 new=1/1/0/0.0208 detected=1 pairs=0 added=0 ms=0.14+0.20 bytes=14648+584
+Drums86 truth=200,286 old=2/0/0/0.0417 new=2/0/0/0.0417 detected=2 pairs=0 added=0 ms=0.32+0.59 bytes=15416+816
+Sustain truth=200 old=1/0/0/0.1667 new=1/0/0/0.1667 detected=1 pairs=0 added=0 ms=0.23+4.74 bytes=14432+584
+Vibrato truth=200 old=1/0/0/0.1667 new=1/0/0/0.1667 detected=1 pairs=0 added=0 ms=0.26+3.77 bytes=14432+584
+Chord truth=200 old=1/0/0/0.0625 new=1/0/0/0.0625 detected=1 pairs=0 added=0 ms=0.27+4.11 bytes=14432+584
+NoiseTail truth=200 old=1/0/0/0.1667 new=1/0/0/0.1667 detected=1 pairs=0 added=0 ms=0.28+5.51 bytes=14432+584
+Fade truth= old=0/0/1/0.0000 new=0/0/1/0.0000 detected=1 pairs=0 added=0 ms=0.28+4.41 bytes=14432+584
+RealDrums truth= old=- new=- detected=641 pairs=165 added=91 ms=97.75+1149.64 bytes=2958947+63057
+PASS source hash ドラム
+RealBass truth= old=- new=- detected=860 pairs=436 added=1 ms=95.89+813.76 bytes=3105491+61496
+PASS saved #4 → #5 protected seam 3.043061
+PASS source hash ベース
+PASS project hash

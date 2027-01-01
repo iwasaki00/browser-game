@@ -1,0 +1,23 @@
+860 candidates / 731 real suggestions
+一括採用できません。731件は未採用です。
+キー音のメモリ上限を超えています。この形式では合計475.54秒までです。 対象を減らすか、切り出し範囲を見直してください。
+100 clips / 20s within old limit, preflight isolated
+2001 notes blocked independently
+860 candidates / 731 real suggestions
+860件検出 / 860件表示 / 0件選択 / 採用 731 / 保留 129 / 除外 0
+反映後 731 / 2,000 ノート　切り抜き合計 146.200 秒
+キー音のメモリ 49.19 / 160 MiB (old check: count OK, total >90s)
+731 audible PCM clips
+reconstruction error <1e-6
+undo 0/860
+redo 731/129
+reload 731/129 with clips
+ZIP 731 notes and 731 complete key sounds
+reload legacy-style 1/860
+saved B editable
+missing KEY guidance
+explicit B adoption
+confirm saved B 
+861件検出 / 861件表示 / 1件選択 / 採用 2 / 保留 859 / 除外 0
+B repaired: 2/859, A unchanged
+WAV hashes unchanged

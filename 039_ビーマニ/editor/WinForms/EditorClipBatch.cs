@@ -13,17 +13,20 @@ internal sealed partial class EditorForm
     {
         void DiscardCuts()
         {
-            drafts.Clear();fadeModes.Clear();
-            ChooseCut(current!);
+            foreach(var id in added.ToArray())RemoveNew(id);
+            splits.Clear();takeClips.Clear();heldClips.Clear();drafts.Clear();fadeModes.Clear();RefreshMarks();
+            ChooseCut(originals.GetValueOrDefault(current!.Id)??order[0]);
         }
 
         AudioTrack CutAudio(bool after)
         {
             var n=current!;
+            if(n.Id==0)throw new InvalidOperationException("先にノートを追加してください。");
+            if(!after && PairFor(n.Id) is {} pair)return new TailBank(raw,editor.stems.Single(s=>s.Spec.Id==n.SourceId),editor.mix!,editor.applied.Levels,[]).Key(pair.Before);
             if(!after)return editor.ResolveNote(n,n.ChartNoteId)?.Clip??throw new InvalidOperationException("元の音源を確認してください。");
             var stem=editor.stems.Single(s=>s.Spec.Id==n.SourceId);
             var bank=new TailBank(raw,stem,editor.mix!,editor.applied.Levels,[]);
-            return bank.Key(Draft,drafts.Values);
+            return bank.Key(Draft,drafts.Values,takeClips);
         }
 
         async Task HearCutAsync(bool after)
@@ -42,7 +45,7 @@ internal sealed partial class EditorForm
             catch(Exception ex){if(Cutting)cutStatus.Text=ex.Message;}
         }
 
-        (AssistState State,ChartNote[] Notes) PrepareCuts()
+        (AssistState State,ChartNote[] Notes,int Next) PrepareCuts()
         {
             var changes=drafts.Values.OrderBy(n=>n.Cut.Length-originals[n.Id].Cut.Length).ToArray();
             var state=editor.assist;
@@ -50,8 +53,13 @@ internal sealed partial class EditorForm
             var sources=editor.AssistSources();
             foreach(var n in changes)
             {
+                if(added.Contains(n.Id))continue;
                 var src=sources[n.SourceId];
-                if(n.Id>0)(state,chart)=TailAnalysis.Apply(state,chart,n,src);
+                if(n.Id>0)
+                {
+                    (state,chart)=TailAnalysis.Apply(state,chart,n,src);
+                    if(CanDecide(n))state=state with{Candidates=state.Candidates.Select(c=>c.Id==n.Id?c with{Lane=n.Lane}:c).ToArray()};
+                }
                 else
                 {
                     var note=chart.Single(c=>c.Id==n.ChartNoteId && c.SourceId==n.SourceId);
@@ -60,8 +68,8 @@ internal sealed partial class EditorForm
                     chart=chart.Select(c=>c.Id==note.Id?replacement:c).ToArray();
                 }
             }
-            if(chart.Sum(n=>(long)n.Length)>90L*raw.Rate)throw new InvalidOperationException("採用ノートの切り出し合計は90秒までです。");
-            return (ChartAssist.Record(state with {History=editor.assist.History},"切り出しの一括変更",changes.Where(n=>n.Id>0).Select(n=>n.Id)),chart);
+            ClipCapacity.Measure(chart,raw).Ensure();
+            return InsertNew(ChartAssist.Record(state with {History=editor.assist.History},"切り出しの一括変更",changes.Where(n=>n.Id>0).Select(n=>n.Id)),chart);
         }
 
         Form CutConfirmation(bool leaving)
@@ -69,17 +77,19 @@ internal sealed partial class EditorForm
             var f=new Form{Text="切り出し編集 • 変更の確認",Icon=editor.Icon,StartPosition=FormStartPosition.CenterParent,
                 AutoScaleMode=AutoScaleMode.Dpi,AutoScaleDimensions=new(96,96),ClientSize=new(730,390),MinimumSize=new(460,270),ShowInTaskbar=false};
             var list=new ListBox{Dock=DockStyle.Fill,HorizontalScrollbar=true,IntegralHeight=false};
-            int starts=0,ends=0,fades=0;
+            var planned=editor.notes.Select(c=>(c.Start,c.Lane)).Concat(takeClips.Select(Value).Select(n=>(n.Judge,n.Lane))).ToArray();
             foreach(var n in drafts.Values.OrderBy(n=>n.Judge))
             {
                 var o=originals[n.Id];
-                if(o.Cut.Start!=n.Cut.Start)starts++;
-                if(o.Cut.End!=n.Cut.End)ends++;
-                if(o.FadeOut!=n.FadeOut)fades++;
-                list.Items.Add($"{IdText(n)}　{CutText(o)} → {CutText(n)}　終端 {Ms(o.FadeOut)} → {Ms(n.FadeOut)} ms"+(n.Overlap?"　重なりあり":""));
+                var tag=(added.Contains(n.Id)?"新規 ":"")+(takeClips.Contains(n.Id)?"採用":CandidateStatusText(n.Status));
+                if(PairFor(n.Id) is {} p)tag+=p.A==n.Id?" 音A":" 音B";
+                if(originals.Values.Any(o=>o.Id!=0 && o.Id!=n.Id && o.SourceId==n.SourceId && Math.Abs(o.Onset-n.Onset)<=raw.FramesFromMs(35)))tag+=" 近接あり";
+                list.Items.Add($"{tag} {IdText(n)}　発音 {Sec(n.Onset)} 秒　判定 {Sec(n.Judge)} 秒　{LaneText(n.Lane)}");
+                bool overlaps=originals.Values.Any(t=>t.Id!=0 && t.Id!=n.Id && t.SourceId==n.SourceId && Value(t.Id).Cut.Intersect(n.Cut).Length>0);
+                list.Items.Add($"　{CutText(o)} → {CutText(n)}　フェード 入 {Ms(n.FadeIn)} / 出 {Ms(n.FadeOut)} ms"+(overlaps?"　重なりあり":""));
             }
-            var summary=new Label{Dock=DockStyle.Top,Height=62,TextAlign=ContentAlignment.MiddleLeft,BackColor=Color.FromArgb(19,47,79),ForeColor=Color.White,
-                Text=$"   変更対象 {drafts.Count} 件　　開始 {starts} 件　終了 {ends} 件　フェード {fades} 件（重複あり）\n   反映後は Ctrl＋Z でまとめて元に戻せます。"};
+            var summary=new Label{Dock=DockStyle.Top,Height=90,TextAlign=ContentAlignment.MiddleLeft,BackColor=Color.FromArgb(19,47,79),ForeColor=Color.White,
+                Text=$"   {CountsText}　反映後 {planned.Length}ノート\n   新規 {added.Count}件　新規採用 {takeClips.Count}件　保留 {drafts.Values.Count(n=>n.Status==CandidateStatus.Pending&&!takeClips.Contains(n.Id))}件　KEY未指定 {drafts.Values.Count(n=>n.Lane==0)}件\n   {ChartAssist.Density(planned,raw.Rate)}"};
             var ok=ButtonFor("変更をまとめて反映");ok.DialogResult=DialogResult.OK;
             var no=ButtonFor("変更を破棄");no.DialogResult=DialogResult.No;no.Visible=leaving;
             var stay=ButtonFor("編集を続ける");stay.DialogResult=DialogResult.Cancel;
@@ -103,14 +113,16 @@ internal sealed partial class EditorForm
             try
             {
                 var next=PrepareCuts();
-                await editor.ApplyAssistAsync(next.State,chart:next.Notes==editor.notes?null:next.Notes);
-                drafts.Clear();fadeModes.Clear();
+                await editor.ApplyAssistAsync(next.State,chart:next.Notes==editor.notes?null:next.Notes,newId:next.Next);
+                int adoptedNow=takeClips.Count;
+                if(adoptedNow>0)editor.workflow=editor.workflow.Advance(WorkflowStep.Adopted);
+                drafts.Clear();fadeModes.Clear();added.Clear();splits.Clear();takeClips.Clear();heldClips.Clear();
                 Reload(id>0?id:null);
                 editor.SaveTutorialDraft();
-                editor.SetStatus($"切り出し {count}件を反映しました。Ctrl＋Zで戻せます。");
+                editor.SetStatus($"変更 {count}件を反映。新規採用 {adoptedNow}件 ／ 全体 {editor.notes.Length}ノート ／ 保留 {editor.assist.Candidates.Count(n=>n.Status==CandidateStatus.Pending)}件。Ctrl＋Zで戻せます。");
                 return true;
             }
-            catch(Exception ex){cutStatus.Text=ex.Message;return false;}
+            catch(Exception ex){cutStatus.Text=$"未反映 {count}件（未採用 {takeClips.Count}件）　{ex.Message}";return false;}
             finally{cutBusy=false;cutHost.Enabled=true;}
         }
 
@@ -120,7 +132,7 @@ internal sealed partial class EditorForm
             if(drafts.Count>0 && !await CommitCutsAsync(!apply))return false;
             StopTrial();
             int? id=current?.Id;
-            vertical.InlinePick=null;vertical.ClipChanges=null;
+            vertical.NewClips=null;vertical.PreviewMarks(marks);vertical.InlinePick=null;vertical.ClipChanges=null;
             chartSurface.Dock=DockStyle.None;
             chartHost.Controls.Add(chartSurface);
             var host=cutHost!;

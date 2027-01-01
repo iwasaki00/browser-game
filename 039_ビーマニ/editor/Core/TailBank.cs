@@ -46,18 +46,22 @@ public sealed class TailBank
 
     public bool Overlaps(NoteCandidate item) => clips.Values.Any(c=>c.Note.Id!=item.ChartNoteId && c.Note.Cut.Intersect(item.Cut).Length>0);
 
-    public AudioTrack Key(NoteCandidate item, IEnumerable<NoteCandidate>? drafts=null)
+    public AudioTrack Key(NoteCandidate item, IEnumerable<NoteCandidate>? drafts=null, IReadOnlySet<int>? staged=null)
     {
         if (item.Cut.Intersect(Coverage)!=item.Cut) throw new ArgumentException("音源の範囲を超えています。");
-        if (item.ChartNoteId is not int id) return ChartAssist.Preview(Source,item,Gain);
-        var current=clips[id];
-        var note=TailAnalysis.Recut(current.Note,item,Source.Rate);
-        if (drafts==null && note.Cut==current.Note.Cut && note.FadeIn==current.Note.FadeIn && note.FadeOut==current.Note.FadeOut)
+        // Negative chart IDs exist only during audition. Use the same overlap weights as the final mix.
+        static ChartNote Temporary(NoteCandidate n)=>new(-n.Id,n.Lane,n.Judge,n.Cut.Length,n.FadeIn,n.FadeOut,1,
+            n.Cut.Start-n.Judge,n.Cut.Start,SourceId:n.SourceId);
+        if(item.ChartNoteId==null && staged?.Contains(item.Id)!=true)return ChartAssist.Preview(Source,item,Gain);
+        var current=item.ChartNoteId is int linked?clips[linked]:null;
+        var note=current==null?Temporary(item):TailAnalysis.Recut(current.Note,item,Source.Rate);
+        if (drafts==null && current!=null && note.Cut==current.Note.Cut && note.FadeIn==current.Note.FadeIn && note.FadeOut==current.Note.FadeOut)
             return current.Audio;
 
         // Only re-evaluate the selected interval. Other notes share the same subtraction envelope.
         var changes=drafts?.Where(n=>n.ChartNoteId!=null && n.SourceId==item.SourceId).ToDictionary(n=>n.ChartNoteId!.Value);
-        var parts=clips.Values.Select(c=>c.Note.Id==id ? note : changes!=null && changes.TryGetValue(c.Note.Id,out var d) ? TailAnalysis.Recut(c.Note,d,Source.Rate) : c.Note).Where(n=>n.Cut.Intersect(note.Cut).Length>0).ToArray();
+        var extra=drafts?.Where(n=>n.SourceId==item.SourceId && staged?.Contains(n.Id)==true && (n.Lane>0 || n.Id==item.Id)).Select(Temporary)??[];
+        var parts=clips.Values.Select(c=>c.Note.Id==note.Id ? note : changes!=null && changes.TryGetValue(c.Note.Id,out var d) ? TailAnalysis.Recut(c.Note,d,Source.Rate) : c.Note).Concat(extra).Where(n=>n.Cut.Intersect(note.Cut).Length>0).ToArray();
         var pcm=new float[note.Length*Source.Channels];
         for (int i=0; i<note.Length; i++)
         {
@@ -76,7 +80,7 @@ public sealed class TailBank
             for (int ch=0; ch<Source.Channels; ch++)
                 pcm[i*Source.Channels+ch]=Source.Samples[frame*Source.Channels+ch]*factor;
         }
-        return current.Audio with { Samples=pcm };
+        return (current?.Audio??Source) with { Samples=pcm };
     }
 }
 

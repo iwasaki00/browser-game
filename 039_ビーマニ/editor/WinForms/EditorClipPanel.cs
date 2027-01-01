@@ -20,7 +20,7 @@ internal sealed partial class EditorForm
         Button trim=null!,commit=null!;
         CheckBox hearOnRelease=null!;
         const int GapMs=10;
-        int? NextOnset=>current==null?null:following[current.Id];
+        int? NextOnset=>current==null?null:added.Select(Value).Where(n=>n.SourceId==current.SourceId && n.Onset>current.Onset).Select(n=>(int?)n.Onset).Append(following.GetValueOrDefault(current.Id)).Min();
         NoteCandidate Draft=>drafts.GetValueOrDefault(current!.Id,current);
         string Sec(int frame)=>$"{frame/(double)raw.Rate:F3}";
         string CutText(NoteCandidate n)=>$"{Sec(n.Cut.Start)} ～ {Sec(n.Cut.End)} 秒";
@@ -63,7 +63,15 @@ internal sealed partial class EditorForm
                 }
             }
             order=marks.Select(m=>originals.GetValueOrDefault(m.CandidateId??-m.NoteId.GetValueOrDefault())).OfType<NoteCandidate>().ToArray();
-            if(order.Length==0){Report("切り出せる分離音源の候補がありません。音源の登録・位置補正・絞り込みを確認してください。",true);return;}
+
+            nextClip=editor.assist.Candidates.Select(n=>n.Id).Concat(editor.assist.History.SelectMany(h=>h.CandidateIds)).DefaultIfEmpty().Max()+1;
+            if(source.SelectedItem is LoadedStem selected && sources.TryGetValue(selected.Spec.Id,out var target) && !order.Any(n=>n.SourceId==selected.Spec.Id))
+            {
+                int start=Math.Clamp(verticalStart,target.Coverage.Start,target.Coverage.End-1);
+                originals[0]=new(0,selected.Spec.Id,target.OffsetFrames,0,start,new(start,Math.Min(start+raw.Rate,target.Coverage.End)),0,0,start,0,0,false,false);
+                order=[originals[0],..order];
+            }
+            if(order.Length==0){Report("有効な分離音源を選んでください。",true);return;}
             cutHost=new(){Dock=DockStyle.Fill,SplitterWidth=8,BackColor=Color.SteelBlue};
             editor.Controls.Add(cutHost);
             cutHost.BringToFront();
@@ -90,7 +98,7 @@ internal sealed partial class EditorForm
             Arrange();
             vertical.InlinePick=PickCut;
             vertical.ClipChanges=drafts;
-            ChooseCut(order.FirstOrDefault(n=>n.Id==(focusedId??-standaloneNote))??order[0]);
+            ChooseCut(order[0].Id==0?order[0]:order.FirstOrDefault(n=>n.Id==(focusedId??-standaloneNote))??order.FirstOrDefault(n=>n.SourceId==(source.SelectedItem as LoadedStem)?.Spec.Id)??order[0]);
         }
 
         void BuildCuts(Control host)
@@ -122,7 +130,7 @@ internal sealed partial class EditorForm
             clipWave.Changed+=SetDraft;
             clipWave.Released+=async()=>{if(hearOnRelease.Checked)await HearCutAsync(true);};
             Row(Buttons(B("前のノート",()=>StepCut(-1)),B("次のノート",()=>StepCut(1)),B("−",()=>clipWave.Zoom(1.5)),B("＋",()=>clipWave.Zoom(.66)),B("◀",()=>clipWave.Pan(-1)),B("▶",()=>clipWave.Pan(1)),B("全体",()=>ChooseCut(current!))));
-            Row(cutDetails);
+
             NumericUpDown SecondsBox(bool start)
             {
                 var num=new NumericUpDown{Width=LogicalToDeviceUnits(111),DecimalPlaces=3,Increment=.001m,Maximum=1000000};
@@ -136,19 +144,45 @@ internal sealed partial class EditorForm
             }
             fromCut=SecondsBox(true);toCut=SecondsBox(false);
             Label L(string s){var l=TextLine(navy);l.Text=s;return l;}
+            marker=new(){Width=LogicalToDeviceUnits(104),DecimalPlaces=3,Increment=.001m,Maximum=1000000};
+            marker.ValueChanged+=(_,_)=>{if(!syncingCut)MoveMarker((int)Math.Min(raw.Frames,Math.Round(marker.Value*raw.Rate)));};
+            pointer=L("波形をクリック");
+            clipWave.Positioned+=MoveMarker;
+            clipWave.HoverFrame+=f=>pointer.Text=$"{Sec(f)} 秒 / {Ms(f)} ms";
+            Row(Buttons(L("▼ 位置 秒"),marker,pointer));
+            split=B("この位置で2ノートに分割",()=>RequestNew(true));
+            Row(Buttons(split,B("この位置にノートを追加",()=>RequestNew(false))));
+            partInfo=L("");Row(partInfo);
+            partA=B("音A",()=>ChooseCut(originals[PairFor(current!.Id)!.A]));
+            partB=B("音B",()=>ChooseCut(originals[PairFor(current!.Id)!.B]));
+            keyBox=new(){Width=LogicalToDeviceUnits(135),DropDownStyle=ComboBoxStyle.DropDownList};
+            keyBox.Items.AddRange(Enumerable.Range(0,7).Select(LaneText).ToArray());
+            judgeBox=new(){Width=LogicalToDeviceUnits(100),DecimalPlaces=3,Increment=.001m,Maximum=1000000};
+            judgeBox.ValueChanged+=(_,_)=>AssignNew();
+            keyBox.SelectedIndexChanged+=(_,_)=>AssignNew();
+            keyBox.SelectionChangeCommitted+=(_,_)=>BeginInvoke(()=>clipWave.Focus());
+            Row(Buttons(partA,partB,L("判定 秒"),judgeBox,keyBox));
+            takeClip=B("音Bを採用",()=>DecideClip(true));
+            holdClip=B("保留",()=>DecideClip(false));
+            cancelClip=B("追加を取り消す",CancelCurrent);
+            decisionRow=Buttons(takeClip,holdClip,cancelClip);
+            Row(decisionRow);
             Row(Buttons(L("開始 秒"),fromCut,L("終了 秒"),toCut,L("▲▼ で 1 ms 調整")));
             fadeChoice=new(){DropDownStyle=ComboBoxStyle.DropDownList,Width=LogicalToDeviceUnits(125)};
             fadeChoice.Items.AddRange(["既存値を維持","自動（14ms）","短め（4ms）","長め（35ms）"]);
             fadeChoice.SelectedIndexChanged+=(_,_)=>{if(!syncingCut)SetDraft(Draft.Cut);};
             trim=B("次の発音直前まで短縮",()=>SetDraft(new(Draft.Cut.Start,NextOnset!.Value-raw.FramesFromMs(GapMs))));
-            Row(Buttons(L("終端フェード"),fadeChoice,trim));
+            riseBox=new(){Width=LogicalToDeviceUnits(84),DecimalPlaces=2,Increment=.5m,Maximum=10000000};
+            riseBox.ValueChanged+=(_,_)=>AdjustRise();
+            Row(Buttons(L("入 ms"),riseBox,L("終端フェード"),fadeChoice,trim));
             Row(cutWarn);
             hearOnRelease=new(){AutoSize=true,Text="ドラッグ終了後に自動試聴"};
-            Row(Buttons(B("変更前を試聴",async()=>await HearCutAsync(false)),B("変更後を試聴",async()=>await HearCutAsync(true)),B("停止",()=>{StopTrial();cutStatus.Text="停止しました。";}),hearOnRelease));
-            Row(Buttons(B("この音の変更を取り消す",()=>{drafts.Remove(current!.Id);fadeModes.Remove(current.Id);ChooseCut(current);}),B("未反映の変更をすべて破棄",()=>{if(MessageBox.Show(editor,$"仮変更 {drafts.Count}件を破棄しますか？","切り出し編集",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes)DiscardCuts();})));
+            beforeSound=B("変更前を試聴",async()=>await HearCutAsync(false));
+            Row(Buttons(beforeSound,B("選択音を試聴 F11",ListenDraft),B("停止",()=>{StopTrial();cutStatus.Text="停止しました。";}),hearOnRelease));
+            Row(Buttons(B("この変更・分割を取り消す",CancelCurrent),B("未反映の変更をすべて破棄",()=>{if(MessageBox.Show(editor,$"仮変更 {drafts.Count}件を破棄しますか？","切り出し編集",MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)==DialogResult.Yes)DiscardCuts();})));
             commit=B("変更をまとめて反映",async()=>await EndCutsAsync(true));
             commit.BackColor=Color.FromArgb(175,237,208);
-            Row(Buttons(commit,cutStatus));
+            Row(Buttons(commit,cutStatus));Row(cutDetails);
             void Fit()
             {
                 int w=Math.Max(280,scroll.ClientSize.Width-scroll.Padding.Horizontal-16);
@@ -170,8 +204,12 @@ internal sealed partial class EditorForm
             var stem=editor.stems.Single(s=>s.Spec.Id==n.SourceId);
             cutTitle.Text=$"{IdText(n)}　{stem.Spec.Name}　判定 {Sec(n.Judge)} 秒　{CandidateStatusText(n.Status)}";
             cutStatus.Text="境界をドラッグ • 空白で移動 • ホイールで拡大縮小";
-            clipWave.LoadClip(stem.Aligned,n.Cut,Draft.Cut,NextOnset);
-            if(n.Judge<verticalStart || n.Judge>=verticalStart+verticalSpan)SetVerticalWindow(n.Judge-verticalSpan/3);
+            var pair=PairFor(n.Id);
+            clipWave.LoadClip(stem.Aligned,pair?.Before.Cut??n.Cut,Draft.Cut,NextOnset);
+            MoveMarker(pair!=null?Value(pair.B).Onset:added.Contains(n.Id)?n.Onset:NextOnset is int at && at<Draft.Cut.End?at:Draft.Cut.Start+Draft.Cut.Length/2);
+            if(pair!=null)clipWave.FitPair(new(Math.Min(pair.Before.Cut.Start,Math.Min(Value(pair.A).Cut.Start,Value(pair.B).Cut.Start)),Math.Max(pair.Before.Cut.End,Math.Max(Value(pair.A).Cut.End,Value(pair.B).Cut.End))));
+            clipWave.Focus();
+            if(Draft.Judge<verticalStart || Draft.Judge>=verticalStart+verticalSpan)SetVerticalWindow(Draft.Judge-verticalSpan/3);
             vertical.SetSelection(new HashSet<int>{n.Id},suggestions,n,NextOnset);
             ShowCut();
         }
@@ -182,11 +220,12 @@ internal sealed partial class EditorForm
             fromCut.Value=Math.Round(n.Cut.Start/(decimal)raw.Rate,3);
             toCut.Value=Math.Round(n.Cut.End/(decimal)raw.Rate,3);
             fadeChoice.SelectedIndex=fadeModes.GetValueOrDefault(n.Id);
+            ShowParts();
             syncingCut=false;
             clipWave.SetCut(n.Cut);
-            cutCount.Text=$"未反映の変更　{drafts.Count}件";
+            cutCount.Text=CountsText;
             commit.Enabled=drafts.Count>0;
-            cutDetails.Text=$"変更前（破線） {CutText(current!)}　終端フェード {Ms(current!.FadeOut)} ms\n調整後 {CutText(n)}　長さ {Ms(n.Cut.Length)} ms\nフェード　入 {Ms(n.FadeIn)} / 出 {Ms(n.FadeOut)} ms　{fadeChoice.Text}";
+            cutDetails.Text=$"基準範囲 {CutText(PairFor(n.Id)?.Before??current!)}\n調整後 {CutText(n)}　長さ {Ms(n.Cut.Length)} ms\nフェード　入 {Ms(n.FadeIn)} / 出 {Ms(n.FadeOut)} ms　{fadeChoice.Text}";
             trim.Enabled=NextOnset is int next && next-raw.FramesFromMs(GapMs)<n.Cut.End && next-raw.FramesFromMs(GapMs)>n.Cut.Start;
             cutWarn.ForeColor=NextOnset is int pos && pos>=n.Cut.Start && pos<n.Cut.End?Color.Firebrick:Color.SlateGray;
             cutWarn.Text=NextOnset is int at?$"次の発音 {Sec(at)} 秒"+(at>=n.Cut.Start && at<n.Cut.End?"　次の音を含む可能性があります。":""):"次の発音候補はありません。";
@@ -197,17 +236,18 @@ internal sealed partial class EditorForm
         {
             StopTrial();
             var n=current!;
+            if(n.Id==0){ShowCut();cutStatus.Text="先にノートを追加してください。";return;}
             int mode=fadeChoice.SelectedIndex;
-            int fade=mode==0?n.FadeOut:Math.Min(Math.Max(0,range.Length-n.FadeIn),raw.FramesFromMs(new[]{0,14,4,35}[mode]));
+            int fade=mode==0?n.FadeOut:Math.Min(Math.Max(0,range.Length-Draft.FadeIn),raw.FramesFromMs(new[]{0,14,4,35}[mode]));
             var coverage=editor.stems.Single(s=>s.Spec.Id==n.SourceId).Aligned!.Coverage;
-            if(range.Length<=0 || range.Intersect(coverage)!=range || Math.Abs((long)range.Start-n.Judge)>raw.Rate || range.Length<n.FadeIn+fade)
+            if(range.Length<(added.Contains(n.Id)||PairFor(n.Id)!=null?raw.FramesFromMs(10):1) || range.Intersect(coverage)!=range || Math.Abs((long)range.Start-Draft.Judge)>raw.Rate || range.Length<Draft.FadeIn+fade)
             {
                 cutStatus.Text="音源内で開始と判定の差を1秒以内にし、フェード分の長さを確保してください。";
                 ShowCut();return;
             }
             fadeModes[n.Id]=mode;
-            var changed=n with {Cut=range,FadeOut=fade,Overlap=NextOnset is int at && at>=range.Start && at<range.End};
-            if(n.Cut==range && n.FadeOut==fade)drafts.Remove(n.Id);
+            var changed=Draft with {Cut=range,FadeOut=fade,Overlap=NextOnset is int at && at>=range.Start && at<range.End};
+            if(!takeClips.Contains(n.Id)&&!added.Contains(n.Id)&&PairFor(n.Id)==null&&changed.Lane==n.Lane&&n.Cut==range && n.FadeOut==fade && n.FadeIn==Draft.FadeIn)drafts.Remove(n.Id);
             else drafts[n.Id]=changed;
             cutStatus.Text="仮編集中 • オレンジ枠は未反映";
             ShowCut();

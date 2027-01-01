@@ -8,6 +8,12 @@ internal sealed class ClipWave : Control
     FrameRange old,coverage;
     int first,span,drag,origin,anchor;
     int? next;
+    internal int Marker;
+    internal FrameRange? Other;
+    internal bool IsB;
+    internal event Action<int>? Positioned;
+    internal event Action<int>? HoverFrame;
+    internal void FitPair(FrameRange r){int margin=track!.Rate/18;View(r.Start-margin,r.Length+2*margin);}
     bool moved;
     internal FrameRange Range { get; private set; }
     internal event Action<FrameRange>? Changed;
@@ -66,36 +72,41 @@ internal sealed class ClipWave : Control
         var a=Math.Abs(X(Range.Start)-e.X);
         var b=Math.Abs(X(Range.End)-e.X);
         drag=Math.Min(a,b)>Pad?3:a<=b?1:2;
+        if(e.Y<24 && Math.Abs(X(Marker)-e.X)<Pad)drag=4;
         origin=e.X;anchor=first;moved=false;Capture=true;
     }
     protected override void OnMouseMove(MouseEventArgs e)
     {
         if(track==null)return;
+        HoverFrame?.Invoke(Math.Clamp(Frame(e.X),coverage.Start,coverage.End-1));
         Cursor=Math.Min(Math.Abs(X(Range.Start)-e.X),Math.Abs(X(Range.End)-e.X))<=Pad?Cursors.SizeWE:Cursors.Hand;
         if(drag==0 || !Capture || (!moved && Math.Abs(origin-e.X)<2))return;
         moved=true;
+        if(drag==4){Positioned?.Invoke(Math.Clamp(Frame(e.X),coverage.Start,coverage.End-1));return;}
         if(drag==3){View(anchor+Frame(origin)-Frame(e.X),span);return;}
         int at=Math.Clamp(Frame(e.X),coverage.Start,coverage.End);
         Changed?.Invoke(drag==1?new(Math.Min(at,Range.End-1),Range.End):new(Range.Start,Math.Max(at,Range.Start+1)));
     }
     protected override void OnMouseUp(MouseEventArgs e)
     {
+        if(!moved && drag==3)Positioned?.Invoke(Math.Clamp(Frame(e.X),coverage.Start,coverage.End-1));
         bool play=moved && drag is 1 or 2;
         drag=0;Capture=false;
         if(play)Released?.Invoke();
     }
-    internal void DragForTest(int a,int b)
+    internal void DragForTest(int a,int b,int y=40)
     {
-        OnMouseDown(new(MouseButtons.Left,1,a,40,0));
-        OnMouseMove(new(MouseButtons.Left,1,b,40,0));
-        OnMouseUp(new(MouseButtons.Left,1,b,40,0));
+        OnMouseDown(new(MouseButtons.Left,1,a,y,0));
+        OnMouseMove(new(MouseButtons.Left,1,b,y,0));
+        OnMouseUp(new(MouseButtons.Left,1,b,y,0));
     }
     protected override void OnPaint(PaintEventArgs e)
     {
         if(track==null || Height<50)return;
         var g=e.Graphics;
         int mid=Height/2;
-        using var tint=new SolidBrush(Color.FromArgb(52,42,215,244));
+        if(Other is {} other){using var fill=new SolidBrush(Color.FromArgb(55,IsB?Color.Cyan:Color.Orange));g.FillRectangle(fill,X(other.Start),0,X(other.End)-X(other.Start),Height);}
+        using var tint=new SolidBrush(Color.FromArgb(85,IsB?Color.Orange:Color.Cyan));
         g.FillRectangle(tint,X(Range.Start),0,X(Range.End)-X(Range.Start),Height);
         using var wave=new Pen(Color.LightSkyBlue);
         g.DrawLine(Pens.SlateGray,Pad,mid,Width-Pad,mid);
@@ -118,8 +129,9 @@ internal sealed class ClipWave : Control
             g.DrawLine(pen,x,0,x,Height);
             TextRenderer.DrawText(g,name,Font,new Rectangle(x-Pad,top,Pad*2,Font.Height+6),Color.Black,color,TextFormatFlags.HorizontalCenter|TextFormatFlags.VerticalCenter);
         }
-        Edge(Range.Start,Color.Cyan,"開始",0);
+        Edge(Range.Start,Color.Cyan,"開始",Font.Height+7);
         Edge(Range.End,Color.Orange,"終了",Height-Font.Height-6);
-        if(next is int n)Edge(n,Color.Salmon,"次",0);
+        if(next is int n)Edge(n,Color.Salmon,"次",Height/2);
+        Edge(Marker,Color.Gold,"▼",0);
     }
 }
