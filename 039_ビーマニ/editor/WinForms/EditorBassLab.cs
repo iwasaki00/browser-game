@@ -79,7 +79,7 @@ internal sealed partial class EditorForm
         internal NoteCandidate? Approved;
         bool loading=true;
         internal static string LocalFolder=>Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"RhythmAudioLab","BassLab");
-        internal LabDialog(EditorForm editor,LoadedStem stem,OnsetPlan plan,SplitProposal[] pairs,int selected,bool compensate,string? saveDir=null)
+        internal LabDialog(EditorForm editor,LoadedStem stem,OnsetPlan plan,SplitProposal[] pairs,int selected,bool compensate,string? saveDir=null,bool comparisonOnly=false)
         {
             this.editor=editor;this.stem=stem;this.plan=plan;this.pairs=pairs.ToDictionary(p=>p.Original.Id);
             folder=saveDir??Path.Combine(LocalFolder,DateTime.Now.ToString("yyyyMMdd-HHmmss")+"-"+Guid.NewGuid().ToString("N")[..6]);
@@ -104,7 +104,7 @@ internal sealed partial class EditorForm
             picker.Items.AddRange(items.Select(n=>$"#{n.Id}　{n.Onset/(double)bank.Source.Rate:F6} 秒　{State(n)}").ToArray());
             picker.SelectedIndex=Array.FindIndex(items,n=>n.Id==selected);
             Bar(0,picker,B("前へ",()=>MoveBy(-1)),B("次へ",()=>MoveBy(1)),B("次音越えへ",NextCross),
-                B("拡大",()=>wave.Zoom(.65)),B("縮小",()=>wave.Zoom(1.5)),B("切り出し編集へ",()=>DialogResult=DialogResult.Retry));
+                B("拡大",()=>wave.Zoom(.65)),B("縮小",()=>wave.Zoom(1.5)),B(comparisonOnly?"一覧へ戻る":"切り出し編集へ",()=>DialogResult=DialogResult.Retry));
             body.Controls.Add(summary,0,1);body.Controls.Add(wave,0,2);
             method.Items.AddRange(["低エネルギー位置","発音の5ms前","発音の10ms前","発音の20ms前","手動境界"]);
             method.SelectedIndex=0;
@@ -153,6 +153,7 @@ internal sealed partial class EditorForm
                 else mark=at;
                 UpdateView();
             };
+            if(comparisonOnly)apply.Visible=false;
             apply.Click+=(_,_)=>Confirm();
             batch.Click+=async(_,_)=>await AnalyzeRecords();
             LoadItem();

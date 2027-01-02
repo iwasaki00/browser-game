@@ -19,6 +19,7 @@ internal sealed partial class EditorForm
             cuts.Click+=(_,_)=>BeginCuts();
             AddRow(sidebar,Buttons(cuts,ActionButton("発音診断",ReviewOnsetsAsync)));
             AddRow(sidebar,ActionButton("発音解析実験LAB",OpenLabAsync));
+            AddRow(sidebar,ActionButton("Bass切り出し一括修正",OpenBassBatchAsync));
             AddRow(sidebar, ActionButton("音の長さ・余韻を比較", () => OpenTailAsync()));
             AddRow(sidebar, miniature);
             AddRow(sidebar, miniatureLegend);

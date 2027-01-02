@@ -10,7 +10,7 @@ internal static class Program
             return TestQuality(args[1], args[2], args[3..]);
         if (args is ["--web-replay-test", var replayDirectory, var package, var log])
             return TestWebReplay(replayDirectory, package, log);
-        if (args is [var taskName and ("--lab-test" or "--recovery-test" or "--onset-test" or "--adoption-test" or "--split-test" or "--clip-test" or "--assign-test" or "--speed-test" or "--switch-test" or "--lifecycle-test" or "--polish-test" or "--safe-test" or "--builder-test" or "--drum-test" or "--focus-test" or "--free-restore-test" or "--length-test" or "--sources-test" or "--sources-restore-test" or "--free-test" or "--practice-test" or "--practice-long" or "--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
+        if (args is [var taskName and ("--batch-test" or "--lab-test" or "--recovery-test" or "--onset-test" or "--adoption-test" or "--split-test" or "--clip-test" or "--assign-test" or "--speed-test" or "--switch-test" or "--lifecycle-test" or "--polish-test" or "--safe-test" or "--builder-test" or "--drum-test" or "--focus-test" or "--free-restore-test" or "--length-test" or "--sources-test" or "--sources-restore-test" or "--free-test" or "--practice-test" or "--practice-long" or "--files-test" or "--files-restart-test" or "--menu-test" or "--tail-test" or "--arrange-test" or "--arrange-restore-test" or "--real-test" or "--real-restore-test"), var folder])
         {
             Directory.CreateDirectory(folder);
             using var qa = new EditorForm(true, Path.Combine(folder, "ui-settings.json"));
@@ -19,7 +19,8 @@ internal static class Program
             {
                 try
                 {
-                    if(taskName=="--lab-test")await qa.LabTestAsync(folder);
+                    if(taskName=="--batch-test")await qa.BatchTestAsync(folder);
+                    else if(taskName=="--lab-test")await qa.LabTestAsync(folder);
                     else if(taskName=="--recovery-test")await qa.RecoveryTestAsync(folder);
                     else if(taskName=="--onset-test")await qa.OnsetTestAsync(folder);
                     else if(taskName=="--adoption-test")await qa.AdoptionTestAsync(folder);

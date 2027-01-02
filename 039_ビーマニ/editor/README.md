@@ -1,4 +1,10 @@
-# RHYTHM AUDIO LAB v0.9.5.17 — BASS ONSET DEBUG LAB
+# RHYTHM AUDIO LAB v0.9.5.18 — BASS CLIP BATCH REPAIR
+
+かんたん編集でBass音源を選び「Bass切り出し一括修正」を開きます。B（現在）とC（次音直前の低エネルギー位置まで短縮）を切り替えて F11 で確認し、左端をクリックまたは Space でチェックします。超過は混入の目安です。持続音は余韻も聴き比べてください。
+
+「選択済み」で別フィルターのチェックも確認してから「チェックした切り出しを修正」で反映します。手動保護は追加確認が必要です。Ctrl＋Z / Ctrl＋Y は一括で動作します。保存は通常のプロジェクト保存を使います。ログは %LOCALAPPDATA%/RhythmAudioLab/BassLab/batch-*.json に出力されます。
+
+## v0.9.5.17 — BASS ONSET DEBUG LAB
 
 かんたん編集で候補を選び「発音解析実験LAB」へ。A 分離音源、B 現在のキー音、C 自動分割境界、D 実験境界をF11で試聴。CまたはDを選んで「選択案で音Aを修正」を確認すると、採用済みでも音Aの範囲を短縮できます。記録は %LOCALAPPDATA%/RhythmAudioLab/BassLab に別保存します。
 
